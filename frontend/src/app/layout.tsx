@@ -6,6 +6,7 @@ import { LanguageProvider } from "@/components/language/LanguageProvider";
 import PyqThemeScope from "@/components/PyqThemeScope";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import AuthModal from "@/components/AuthModal";
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
 
@@ -56,6 +57,7 @@ export default function RootLayout({
             <Header />
             {children}
             <Footer />
+            <AuthModal />
           </LanguageProvider>
         </ThemeProvider>
         <ScrollToTop />

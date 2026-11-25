@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -24,6 +24,8 @@ export function Header() {
   const prefersReducedMotion = useReducedMotion();
 
   const [user, setUser] = useState<User | null>(null);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [checking, setChecking] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -182,12 +184,7 @@ export function Header() {
           <ThemeToggle />
 
           {!checking && !user && (
-            <Link
-              href="/login"
-              className="rounded-full bg-gradient-to-r from-[#090d0b] via-[#0d3b27] to-[#0f764b] px-4 py-1.5 text-xs font-semibold text-white shadow-[0_6px_20px_-4px_rgba(15,118,75,0.45)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] sm:px-4"
-            >
-              Login
-            </Link>
+            <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("sarjom:auth-modal", { detail: "login" }))} className="rounded-full bg-gradient-to-r from-[#090d0b] via-[#0d3b27] to-[#0f764b] px-4 py-1.5 text-xs font-semibold text-white shadow-[0_6px_20px_-4px_rgba(15,118,75,0.45)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] sm:px-4">Login</button>
           )}
 
           {!checking && user && isAdmin && (

@@ -1,5 +1,7 @@
-"use client";
+﻿"use client";
 
+
+import { EXAM_UPDATES_CATALOG, getLatestExamUpdatesSorted } from "@/data/examUpdatesCatalog";
 import "./homepage-premium.css";
 
 import { useEffect, useState } from "react";
@@ -24,9 +26,65 @@ type TickerItem = {
   source?: string;
 };
 
-const initialNotices: TickerItem[] = [
-  { id: "ssb-ja-admit-1", title: "SSB Odisha Junior Assistant Admit Card Out: Download Hall Ticket from Official Portal", category: "admit-card", label: "ADMIT CARD OUT", link: "https://ssbodisha.ac.in/", source: "SSB Odisha" },
-];
+function mapKindToTickerCategory(kind: string): TickerItem["category"] {
+  const lower = kind.toLowerCase();
+  if (lower.includes("admit")) return "admit-card";
+  if (lower.includes("result")) return "result";
+  if (lower.includes("answer")) return "answer-key";
+  if (lower.includes("calendar") || lower.includes("schedule")) return "deadline";
+  if (lower.includes("strategy") || lower.includes("guide")) return "pyq";
+  return "exam";
+}
+
+function getNoticeCategoryColors(label: string) {
+  const upper = label.toUpperCase();
+  if (upper.includes("ADMIT")) {
+    return {
+      pillStyle: "border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20",
+      badgeStyle: "bg-emerald-600 text-white",
+      textStyle: "text-emerald-950 dark:text-emerald-100",
+    };
+  }
+  if (upper.includes("NOTIFICATION")) {
+    return {
+      pillStyle: "border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20",
+      badgeStyle: "bg-blue-600 text-white",
+      textStyle: "text-blue-950 dark:text-blue-100",
+    };
+  }
+  if (upper.includes("CALENDAR") || upper.includes("SCHEDULE") || upper.includes("DATE")) {
+    return {
+      pillStyle: "border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20",
+      badgeStyle: "bg-amber-600 text-white",
+      textStyle: "text-amber-950 dark:text-amber-100",
+    };
+  }
+  if (upper.includes("RESULT")) {
+    return {
+      pillStyle: "border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20",
+      badgeStyle: "bg-purple-600 text-white",
+      textStyle: "text-purple-950 dark:text-purple-100",
+    };
+  }
+  return {
+    pillStyle: "border-teal-500/40 bg-teal-500/10 hover:bg-teal-500/20",
+    badgeStyle: "bg-teal-600 text-white",
+    textStyle: "text-teal-950 dark:text-teal-100",
+  };
+}
+
+const initialNotices: TickerItem[] = getLatestExamUpdatesSorted(EXAM_UPDATES_CATALOG).map((item) => {
+  const shortLine = item.shortNotice && item.shortNotice.trim() ? item.shortNotice.trim() : item.title;
+  const cat = mapKindToTickerCategory(item.kind);
+  return {
+    id: item.id,
+    title: shortLine,
+    category: cat,
+    label: item.kind.toUpperCase(),
+    link: `/exams/updates/${item.slug}`,
+    source: `${item.state} · ${item.examTag}`,
+  };
+});
 
 const popularCoreExams = [
   "Odisha Police SI",
@@ -200,41 +258,41 @@ export default function HomePage() {
 
           <div className="sarjom-live-window group" aria-label="Latest LIVE UPDATES">
             <div className="sarjom-live-track sarjom-marquee-active group-hover:[animation-play-state:paused]">
-              {displayNotices.map((item, idx) =>
-                item.link.startsWith("http") ? (
-                  <a
-                    key={`${item.id}-${idx}`} data-category={item.category || "Notification"}
-                    href={item.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex flex-shrink-0 items-center gap-2.5 text-xs font-medium text-slate-200 transition hover:text-primary"
-                  >
-                    <span className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold ${getBadgeClass(item.category)}`}>
-                      {item.label}
-                    </span>
-                    <span>{item.title}</span>
-                    {item.source && (
-                      <span className="font-mono text-[11px] text-slate-400">[{item.source}]</span>
-                    )}
-                    <span className="text-slate-600">●</span>
-                  </a>
-                ) : (
-                  <Link
-                    key={`${item.id}-${idx}`}
-                    href={item.link}
-                    className="inline-flex flex-shrink-0 items-center gap-2.5 text-xs font-medium text-slate-200 transition hover:text-primary"
-                  >
-                    <span className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold ${getBadgeClass(item.category)}`}>
-                      {item.label}
-                    </span>
-                    <span>{item.title}</span>
-                    {item.source && (
-                      <span className="font-mono text-[11px] text-slate-400">[{item.source}]</span>
-                    )}
-                    <span className="text-slate-600">●</span>
-                  </Link>
-                )
-              )}
+              {displayNotices.map((item, idx) => {
+  const palette = getNoticeCategoryColors(item.label);
+  const content = (
+    <>
+      <span
+        className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${palette.badgeStyle}`}
+      >
+        {item.label}
+      </span>
+      <span className={`font-semibold ${palette.textStyle}`}>{item.title}</span>
+    </>
+  );
+
+  return item.link.startsWith("http") ? (
+    <a
+      key={`${item.id}-${idx}`}
+      data-category={item.category || "Notification"}
+      href={item.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`sarjom-live-item inline-flex items-center gap-2 rounded-full border px-3 py-1 transition ${palette.pillStyle}`}
+    >
+      {content}
+    </a>
+  ) : (
+    <Link
+      key={`${item.id}-${idx}`}
+      data-category={item.category || "Notification"}
+      href={item.link}
+      className={`sarjom-live-item inline-flex items-center gap-2 rounded-full border px-3 py-1 transition ${palette.pillStyle}`}
+    >
+      {content}
+    </Link>
+  );
+})}
             </div>
           </div>
         </div>

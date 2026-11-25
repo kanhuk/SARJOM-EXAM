@@ -1189,7 +1189,62 @@ const [questions, setQuestions] = useState<Question[]>([
     return { overallAcc, totalAttempted, totalCorrect, strongCount, avgCount, weakCount, topicsData, focusTopic };
   }, [questions, answers, mistakesHistory, selectedExam]);
 
-  function triggerInstructions(paper: PaperCard, type: "cbt" | "tutor") {
+    const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [pendingAuthAction, setPendingAuthAction] = useState<{
+    paper: PaperCard;
+    type: "cbt" | "tutor";
+  } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void supabase.auth.getSession().then(({ data }) => {
+      if (active) setCurrentUserId(data.session?.user?.id ?? null);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!active) return;
+      const uid = session?.user?.id ?? null;
+      setCurrentUserId(uid);
+      if (uid && pendingAuthAction) {
+        const nextAction = pendingAuthAction;
+        setPendingAuthAction(null);
+        setActivePaper(nextAction.paper);
+        setMode(nextAction.type);
+        setInstructionsAccepted(false);
+        setInstructionsAccepted(true);
+      }
+    });
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
+  }, [pendingAuthAction]);
+
+  async function requireAuthForPyq(paper: PaperCard, type: "cbt" | "tutor"): Promise<boolean> {
+    const { data } = await supabase.auth.getSession();
+    const uid = data.session?.user?.id ?? currentUserId;
+    if (uid) return true;
+    setPendingAuthAction({ paper, type });
+    window.dispatchEvent(new CustomEvent("sarjom:auth-modal", { detail: "login" }));
+    return false;
+  }
+  async   function openAuthModalForMode(paper: PaperCard, mode: "cbt" | "tutor") {
+    setPendingAuthAction({ paper, type: mode });
+    setInstructionsAccepted(false);
+    window.dispatchEvent(new CustomEvent("sarjom:auth-modal", { detail: "login" }));
+  }
+
+  async function guardModeClick(paper: PaperCard, mode: "cbt" | "tutor"): Promise<boolean> {
+    const { data } = await supabase.auth.getSession();
+    const uid = data.session?.user?.id ?? currentUserId;
+    if (uid) return true;
+    openAuthModalForMode(paper, mode);
+    return false;
+  }
+  async function triggerInstructions(paper: PaperCard, type: "cbt" | "tutor") {
+    const ok = await guardModeClick(paper, type);
+    if (!ok) return;
+    const allowed = await requireAuthForPyq(paper, type);
+    if (!allowed) return;
     setActivePaper(paper);
     setTargetPracticeType(type);
     setInstructionsAccepted(false);
@@ -1197,7 +1252,12 @@ const [questions, setQuestions] = useState<Question[]>([
     setMode("instructions");
   }
 
-  function launchExamSession() {
+  async function launchExamSession() {
+    const { data } = await supabase.auth.getSession();
+    if (!data.session?.user?.id && !currentUserId) {
+      window.dispatchEvent(new CustomEvent("sarjom:auth-modal", { detail: "login" }));
+      return;
+    }
     if (!instructionsAccepted || !activePaper) return;
     
     try {

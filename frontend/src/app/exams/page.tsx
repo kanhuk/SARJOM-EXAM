@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { EXAM_UPDATES_CATALOG, getLatestExamUpdatesSorted } from "@/data/examUpdatesCatalog";
 import { motion, useReducedMotion } from "framer-motion";
 import { Search, ArrowLeft, ArrowRight, Sparkles, X, CheckCircle2 } from "lucide-react";
 
@@ -19,7 +20,30 @@ type ExamBlueprint = {
 };
 
 const examDirectory: ExamBlueprint[] = [
+    {
+    id: "jssc-jtglcce",
+    title: "JSSC JTGLCCE & Graduate Level Recruitment 2026",
+    category: "Jharkhand State Competitive Exams",
+    conductingBody: "Jharkhand Staff Selection Commission (JSSC)",
+    officialPortal: "https://jssc.jharkhand.gov.in",
+    qualification: "Graduation / Technical Degree",
+    totalMarks: 300,
+    status: "Notification Active",
+    stages: ["Written CBT Exam", "Document Verification"],
+    hasPyq: true
+  },
   {
+    id: "jpsc-civil-services",
+    title: "JPSC Combined Civil Services Examination",
+    category: "Jharkhand State Competitive Exams",
+    conductingBody: "Jharkhand Public Service Commission (JPSC)",
+    officialPortal: "https://www.jpsc.gov.in",
+    qualification: "Bachelor Degree",
+    totalMarks: 1050,
+    status: "Calendar Active",
+    stages: ["Prelims", "Mains", "Interview"],
+    hasPyq: true
+  },{
     id: "ossc-cgl-specialist",
     title: "OSSC CGL Specialist 2025 (Exam: 30/11/2026)",
     category: "Odisha State Competitive Exams",
@@ -322,6 +346,7 @@ const examDirectory: ExamBlueprint[] = [
 ];
 
 export default function ExamsPage() {
+  const [selectedUpdateState, setSelectedUpdateState] = useState<"All" | "Odisha" | "Jharkhand" | "All India">("All");
   const prefersReducedMotion = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -449,7 +474,7 @@ export default function ExamsPage() {
             filteredExams.map((exam) => (
               <motion.div
                 key={exam.id}
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
                 className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
@@ -496,19 +521,25 @@ export default function ExamsPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-border pt-4">
+                <div className="mt-6 grid grid-cols-3 gap-2 border-t border-border pt-4">
                   <Link
                     href={`/exams/details?id=${exam.id}`}
-                    className="flex items-center justify-center rounded-xl border border-border bg-background px-3 py-2.5 text-center text-xs font-bold text-text-primary transition hover:border-primary hover:text-primary"
+                    className="flex items-center justify-center rounded-xl border border-border bg-background px-2.5 py-2.5 text-center text-xs font-bold text-text-primary transition hover:border-primary hover:text-primary"
                   >
-                    Exam Details
+                    Details
+                  </Link>
+                  <Link
+                    href={`/mock-test?exam=${encodeURIComponent(exam.title)}`}
+                    className="flex items-center justify-center rounded-xl border border-primary/40 bg-primary/10 px-2.5 py-2.5 text-center text-xs font-bold text-primary transition hover:bg-primary/15"
+                  >
+                    Mock Test
                   </Link>
                   <button
                     type="button"
                     onClick={() => handlePyqClick(exam)}
-                    className="flex items-center justify-center gap-1 rounded-xl bg-primary px-3 py-2.5 text-center text-xs font-extrabold text-slate-950 shadow-sm transition hover:opacity-90"
+                    className="flex items-center justify-center gap-1 rounded-xl bg-primary px-2.5 py-2.5 text-center text-xs font-extrabold text-slate-950 shadow-sm transition hover:opacity-90"
                   >
-                    <span>Practice PYQs</span>
+                    <span>PYQs</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -516,6 +547,101 @@ export default function ExamsPage() {
             ))
           )}
         </div>
+        <section className="mt-14 rounded-3xl border border-border bg-surface p-6 sm:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                TODAY EXAM UPDATES AND GUIDES
+              </p>
+              <h2 className="mt-1 text-xl font-extrabold text-text-primary sm:text-2xl">
+                Odisha and Jharkhand Exam Notifications, Admit Cards and Guides
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(["All", "Odisha", "Jharkhand", "All India"] as const).map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => setSelectedUpdateState(st)}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    selectedUpdateState === st
+                      ? "bg-primary text-slate-950"
+                      : "border border-border bg-background text-text-secondary hover:text-text-primary"
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {getLatestExamUpdatesSorted(EXAM_UPDATES_CATALOG).filter(
+              (item) => selectedUpdateState === "All" || item.state === selectedUpdateState,
+            ).map((item) => (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between rounded-2xl border border-border bg-background p-5"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-lg bg-slate-900 px-2.5 py-1 font-bold text-white">
+                        {item.state}
+                      </span>
+                      <span className="rounded-lg bg-primary/15 px-2.5 py-1 font-bold text-primary">
+                        {item.examTag} · {item.kind}
+                      </span>
+                    </div>
+                    <span className="text-text-secondary">{item.publishedOn}</span>
+                  </div>
+                  <h3 className="mt-3 text-base font-bold text-text-primary">
+                    <Link href={`/exams/updates/${item.slug}`} className="transition hover:text-primary">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-[11px] font-medium text-text-secondary">
+                    By{" "}
+                    <Link href={`/authors/${item.authorId}`} className="font-semibold text-primary hover:underline">
+                      {item.authorName}
+                    </Link>
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-2 border-t border-border/70 pt-3 text-xs font-semibold">
+                  <Link
+                    href={`/exams/updates/${item.slug}`}
+                    className="rounded-lg border border-border bg-surface px-3 py-1.5 font-bold text-primary hover:border-primary"
+                  >
+                    Read Full Update
+                  </Link>
+                  <Link
+                    href={`/syllabus/${item.syllabusSlug}`}
+                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-text-primary hover:border-primary"
+                  >
+                    Syllabus
+                  </Link>
+                  <Link
+                    href={`/pyq?exam=${encodeURIComponent(item.pyqQuery)}`}
+                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-text-primary hover:border-primary"
+                  >
+                    PYQs
+                  </Link>
+                  <Link
+                    href={`/mock-test?exam=${encodeURIComponent(item.examTag)}`}
+                    className="rounded-lg bg-primary px-3 py-1.5 font-bold text-slate-950"
+                  >
+                    Mock Test
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
 
       {modalOpen && (

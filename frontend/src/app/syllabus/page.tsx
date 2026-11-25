@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import "@/app/homepage-premium.css";
 import { useEffect, useMemo, useState } from "react";
@@ -287,6 +287,7 @@ export default function SyllabusPage() {
                       </p>
                     </div>
 
+                    <Link href="/mock-test" className="rounded-md bg-primary px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:opacity-90">CBT Mock Test</Link>
                     <Link
                       href={`/syllabus/${activeExam.slug || activeExam.id}`}
                       className="rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-text-primary transition hover:border-text-primary"

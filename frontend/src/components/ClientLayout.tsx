@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Header from "@/components/Header";
+import AuthModal from "@/components/AuthModal";
 import { LanguageProvider } from "@/components/language/LanguageProvider";
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
@@ -12,6 +13,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         <main className="flex-1">
           {children}
         </main>
+        <AuthModal />
       </div>
     </LanguageProvider>
   );
