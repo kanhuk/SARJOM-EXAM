@@ -1,4 +1,5 @@
 ﻿"use client";
+import LiveRankPanel from "@/components/LiveRankPanel";
 import { getDistractorReason } from "../utils/distractorExplanation";
 
 
@@ -2305,6 +2306,16 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                 </p>
               </div>
             </div>
+
+                        <LiveRankPanel
+              paperId={activePaper.id}
+              paperTitle={activePaper.title}
+              exam={selectedExam}
+              netScore={netScore}
+              maxMarks={totalMaxMarks}
+              accuracy={scorePercent}
+              timeSeconds={seconds}
+            />
 
             {/* FULL SOLUTIONS */}
             <div className="space-y-6 rounded-2xl border border-border bg-surface p-6">
