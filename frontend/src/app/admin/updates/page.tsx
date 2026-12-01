@@ -85,6 +85,44 @@ export default function AdminUpdatesStudioPage() {
   function handleSmartParseNotice() {
     const raw = rawNoticePaste.trim();
     if (!raw) return;
+
+    // 1-Click Structured Section Parser ([STATE], [TYPE], [EXAM_TAG], [TITLE], etc.)
+    if (/^\[(STATE|TYPE|EXAM_TAG|TITLE|TICKER|SUMMARY|HIGHLIGHTS|OVERVIEW|PATTERN|SYLLABUS|CHECKLIST|FAQS|SYLLABUS_SLUG|PORTAL_NAME|PORTAL_URL)\]/im.test(raw)) {
+      const sections: Record<string, string[]> = {};
+      let currentKey = "";
+      for (const line of raw.split(/\r?\n/)) {
+        const match = line.trim().match(/^\[([A-Z_]+)\]$/);
+        if (match) {
+          currentKey = match[1];
+          sections[currentKey] = [];
+        } else if (currentKey) {
+          sections[currentKey].push(line);
+        }
+      }
+      const getSec = (k: string) => (sections[k] || []).join("\n").trim();
+
+      setForm((prev) => ({
+        ...prev,
+        state: (getSec("STATE") as ExamStateGroup) || prev.state,
+        kind: (getSec("TYPE") as ExamUpdateKind) || prev.kind,
+        examTag: getSec("EXAM_TAG") || prev.examTag,
+        title: getSec("TITLE") || prev.title,
+        shortNotice: getSec("TICKER") || prev.shortNotice,
+        summary: getSec("SUMMARY") || prev.summary,
+        examHighlightsText: getSec("HIGHLIGHTS") || prev.examHighlightsText,
+        overviewText: getSec("OVERVIEW") || prev.overviewText,
+        patternNotesText: getSec("PATTERN") || prev.patternNotesText,
+        syllabusPointsText: getSec("SYLLABUS") || prev.syllabusPointsText,
+        preparationPlanText: getSec("CHECKLIST") || prev.preparationPlanText,
+        faqsText: getSec("FAQS") || prev.faqsText,
+        syllabusSlug: getSec("SYLLABUS_SLUG") || prev.syllabusSlug,
+        officialPortalLabel: getSec("PORTAL_NAME") || prev.officialPortalLabel,
+        officialPortalUrl: getSec("PORTAL_URL") || prev.officialPortalUrl,
+      }));
+      setStatusMsg({ type: "ok", text: "Auto-filled all sections from structured block! Review and click Publish Update." });
+      return;
+    }
+
     const lines = raw
       .split(/\r?\n/)
       .map((l) => l.trim())
