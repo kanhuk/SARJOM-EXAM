@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+﻿import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -51,7 +51,6 @@ export async function POST(request: NextRequest) {
       content_type: "question_report",
       title: `${issueType}: ${questionText.slice(0, 120) || questionId}`,
       description: comment || issueType,
-      category: "REPORT",
       status: "pending",
       created_at: now,
       metadata: {
