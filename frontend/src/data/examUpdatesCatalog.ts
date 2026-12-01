@@ -34,6 +34,69 @@ export interface ExamUpdateItem {
 }
 
 export const EXAM_UPDATES_CATALOG: ExamUpdateItem[] = [
+  {
+    id: "opsc-aee-civil-prelims-admit-card-2026",
+    slug: "opsc-aee-civil-prelims-admit-card-2026",
+    state: "Odisha",
+    examTag: "OPSC AEE Civil",
+    kind: "Admit Card",
+    title: "OPSC AEE (Civil) Prelims Admit Card 2026 Out (Advt. No. 07 of 2026 27), Exam on 29 November 2026",
+    shortNotice: "OPSC AEE (Civil) Prelims Admit Card 2026 Out, Exam on 29 November 2026",
+    authorId: "priyanshi-sahu",
+    authorName: "Priyanshi Sahu",
+    publishedOn: "November 26, 2026 04:30 PM IST",
+    metaDescription: "Odisha Public Service Commission has released the OPSC AEE Civil Prelims Admit Card 2026 under Advt. No. 07 of 2026 27 for 46 posts scheduled on 29 November 2026.",
+    summary: "Odisha Public Service Commission has activated the Admission Certificate download link for the Assistant Executive Engineer (Civil) Preliminary Examination under Advt. No. 07 of 2026 27 for 46 vacancies. The Prelims exam will be held on Sunday, 29 November 2026 from 10:00 AM to 11:30 AM across designated centres in Odisha.",
+    syllabusSlug: "opsc-aee-civil",
+    pyqQuery: "OPSC AEE Civil",
+    officialPortalLabel: "OPSC Official Portal (opsc.gov.in)",
+    officialPortalUrl: "https://www.opsc.gov.in",
+    overview: [
+      "Odisha Public Service Commission has released the Prelims Admission Certificate for Assistant Executive Engineer (Civil) recruitment under Advertisement No. 07 of 2026 27.",
+      "The recruitment drive covers 46 Assistant Executive Engineer (Civil) posts in Group A of Odisha Engineering Service under the Water Resources Department.",
+      "Candidates who submitted valid online applications can download their hall ticket and check roll number, reporting time, and exam centre venue on opsc.gov.in."
+    ],
+    examHighlights: [
+      "Conducting Authority: Odisha Public Service Commission (OPSC)",
+      "Post Name: Assistant Executive Engineer (Civil) Group A",
+      "Advertisement Number: 07 of 2026 27",
+      "Total Vacancies: 46 Posts",
+      "Preliminary Exam Date: Sunday, 29 November 2026",
+      "Exam Timing: 10:00 AM to 11:30 AM (90 Minutes)"
+    ],
+    patternNotes: [
+      "The Preliminary Examination consists of one objective multiple choice paper covering Civil Engineering subjects.",
+      "Total duration of the Prelims paper is 1 hour 30 minutes from 10:00 AM to 11:30 AM.",
+      "Candidates must carefully verify negative marking rules and OMR or CBT instructions printed on the Admission Certificate before starting the test."
+    ],
+    syllabusPoints: [
+      "Strength of Materials, Structural Analysis, and Design of Concrete and Steel Structures",
+      "Soil Mechanics, Foundation Engineering, and Geotechnical Engineering",
+      "Fluid Mechanics, Open Channel Flow, Hydrology, and Water Resources Engineering",
+      "Environmental Engineering, Water Supply, and Wastewater Treatment",
+      "Highway Engineering, Surveying, Construction Planning, and Building Materials"
+    ],
+    preparationPlan: [
+      "Download and print two clear copies of the OPSC AEE (Civil) Admission Certificate immediately and verify name, roll number, photograph, and venue address.",
+      "Keep an original valid photo identity proof such as Aadhaar Card, Voter ID, Driving Licence, or Passport along with two recent passport size photographs.",
+      "Revise high weightage Civil Engineering formulas, IS code provisions, and previous OPSC AEE objective papers in the final days before 29 November 2026.",
+      "Plan travel in advance and reach the examination centre at least 45 minutes before the reporting time mentioned on the admit card."
+    ],
+    faqs: [
+      {
+        question: "When is the OPSC AEE (Civil) Preliminary Examination 2026 scheduled?",
+        answer: "The OPSC Assistant Executive Engineer (Civil) Preliminary Examination is scheduled for Sunday, 29 November 2026 from 10:00 AM to 11:30 AM."
+      },
+      {
+        question: "What details are required to download the OPSC AEE (Civil) Admit Card 2026?",
+        answer: "Candidates need their PPSAN or Registration Number along with their Date of Birth on the official OPSC portal opsc.gov.in."
+      },
+      {
+        question: "How many vacancies are covered under OPSC AEE (Civil) Advt. No. 07 of 2026 27?",
+        answer: "A total of 46 Assistant Executive Engineer (Civil) Group A vacancies are covered under Advertisement No. 07 of 2026 27."
+      }
+    ]
+  },
     {
     id: "ousssc-cpse-2024-omr-schedule-967",
     slug: "ousssc-cpse-2024-written-exam-schedule-notice-967",
