@@ -224,26 +224,6 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
   {
     "id": "opsc-aso-2022-p1-gs-012",
     "subject": "General Awareness",
-    "topic": "History & Culture",
-    "question": "Which of the following statements is not correct?\n(I) The Chang'e-5 Lunar Space Craft Mission is undertaken by China\n(II) It found water at its landing site\n(III) It is the third Lunar Exploration Mission of Russia\n(IV) The Chang'e-5 Lunar Space Craft was launched on November 23, 2020\n[Note: Marked 'Not Valued' in OPSC Official Key; factually statement (III) is incorrect]",
-    "options": [
-      "(II) and (IV)",
-      "(III) only",
-      "(IV) only",
-      "(I) only"
-    ],
-    "correctAnswer": 1,
-    "explanation": "[OPSC Official Key: Not Valued / Prorated] Factually, Chang'e-5 is China's fifth lunar exploration mission (launched Nov 23, 2020), not Russia's third mission — making statement (III) incorrect.\n\nTrick: Match the exact ruler, Charter Act clause, or freedom fighter's publication/organization to eliminate wrong pairs.",
-    "optionExplanations": [
-      "(A) (II) and (IV) — Incorrect Option: \"(II) and (IV)\" does not match the verified factual criteria for this question; the correct answer is \"(III) only\".",
-      "(B) (III) only — ସଠିକ୍ ଉତ୍ତର (Correct): [OPSC Official Key: Not Valued / Prorated] Factually, Chang'e-5 is China's fifth lunar exploration mission (launched Nov 23, 2020), not Russia's third mission — making statement (III) incorrect.",
-      "(C) (IV) only — Incorrect Option: \"(IV) only\" does not match the verified factual criteria for this question; the correct answer is \"(III) only\".",
-      "(D) (I) only — Incorrect Option: \"(I) only\" does not match the verified factual criteria for this question; the correct answer is \"(III) only\"."
-    ]
-  },
-  {
-    "id": "opsc-aso-2022-p1-gs-013",
-    "subject": "General Awareness",
     "topic": "International Affairs",
     "question": "Which country recently passed a law to make 'ethnic unity' mandatory?",
     "options": [
@@ -262,7 +242,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-014",
+    "id": "opsc-aso-2022-p1-gs-013",
     "subject": "General Awareness",
     "topic": "International Organizations",
     "question": "Which of the following countries is not a Member of SAARC?",
@@ -282,7 +262,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-015",
+    "id": "opsc-aso-2022-p1-gs-014",
     "subject": "General Awareness",
     "topic": "Environment & Current Affairs",
     "question": "The 15th 'World Forestry Congress' was held at",
@@ -302,7 +282,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-016",
+    "id": "opsc-aso-2022-p1-gs-015",
     "subject": "General Awareness",
     "topic": "International Organizations",
     "question": "'South Asia Economic Focus' a bi-annual Economic Report is published by",
@@ -322,7 +302,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-017",
+    "id": "opsc-aso-2022-p1-gs-016",
     "subject": "General Awareness",
     "topic": "Environment & Ecology",
     "question": "'Minamata Convention' is an international platform to discuss about",
@@ -342,7 +322,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-018",
+    "id": "opsc-aso-2022-p1-gs-017",
     "subject": "General Awareness",
     "topic": "World Geography",
     "question": "Which of the following statements is not correct?",
@@ -362,7 +342,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-019",
+    "id": "opsc-aso-2022-p1-gs-018",
     "subject": "General Awareness",
     "topic": "Current Affairs & GK",
     "question": "According to 'Charitable Aid Foundation' which country topped 'World Giving Index, 2021'?",
@@ -382,7 +362,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-020",
+    "id": "opsc-aso-2022-p1-gs-019",
     "subject": "General Awareness",
     "topic": "Science & Awards",
     "question": "With which American Scientist did Professor Deepak Dhar share the prestigious Boltzmann medal in Statistical Physics for the Year 2022?",
@@ -402,7 +382,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-021",
+    "id": "opsc-aso-2022-p1-gs-020",
     "subject": "General Awareness",
     "topic": "Defence & Current Affairs",
     "question": "'Dharma Guardian Military Exercise' is conducted between which of the following countries?",
@@ -422,7 +402,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-022",
+    "id": "opsc-aso-2022-p1-gs-021",
     "subject": "General Awareness",
     "topic": "History & Culture",
     "question": "Which of the following is not a matched pair?",
@@ -442,7 +422,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-023",
+    "id": "opsc-aso-2022-p1-gs-022",
     "subject": "General Awareness",
     "topic": "History & Culture",
     "question": "Which is not the matched pair?",
@@ -462,7 +442,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-024",
+    "id": "opsc-aso-2022-p1-gs-023",
     "subject": "General Awareness",
     "topic": "History & Culture",
     "question": "Clause 43 of the Charter Act of 1813 of the British Parliament concerned:",
@@ -482,7 +462,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-025",
+    "id": "opsc-aso-2022-p1-gs-024",
     "subject": "General Awareness",
     "topic": "History & Culture",
     "question": "For colonial times in India, which of the following sequence is in proper order from the lowest to the highest?",
@@ -502,7 +482,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-026",
+    "id": "opsc-aso-2022-p1-gs-025",
     "subject": "General Awareness",
     "topic": "History & Culture",
     "question": "Bhangi was a clan that ruled over a",
@@ -522,7 +502,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-027",
+    "id": "opsc-aso-2022-p1-gs-026",
     "subject": "General Awareness",
     "topic": "History & Culture",
     "question": "\"Ekam sat, vipraha bahudha vadanti\" comes from the:",
@@ -542,7 +522,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-028",
+    "id": "opsc-aso-2022-p1-gs-027",
     "subject": "General Awareness",
     "topic": "History & Economy",
     "question": "Deindustrialisation was the result of:",
@@ -562,7 +542,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-029",
+    "id": "opsc-aso-2022-p1-gs-028",
     "subject": "General Awareness",
     "topic": "History & Culture",
     "question": "Which of the combination is correct?",
@@ -582,7 +562,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-030",
+    "id": "opsc-aso-2022-p1-gs-029",
     "subject": "General Awareness",
     "topic": "History & Culture",
     "question": "Which ruler was known as 'but shikan'?",
@@ -602,7 +582,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-031",
+    "id": "opsc-aso-2022-p1-gs-030",
     "subject": "General Awareness",
     "topic": "International Relations & History",
     "question": "The five principles of Panchsheel are substantially a reiteration of:",
@@ -622,7 +602,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-032",
+    "id": "opsc-aso-2022-p1-gs-031",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "From which Constitution did Indian Constitution borrow the provision of Single Citizenship?",
@@ -642,7 +622,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-033",
+    "id": "opsc-aso-2022-p1-gs-032",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "Who/which among the following has been given the power by the Constitution of India to impose 'Reasonable Restrictions' on the Fundamental Rights?",
@@ -662,7 +642,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-034",
+    "id": "opsc-aso-2022-p1-gs-033",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "Article 21A refers to:",
@@ -682,7 +662,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-035",
+    "id": "opsc-aso-2022-p1-gs-034",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "Which of the Rights deals with Right to Vote and to be elected in India?",
@@ -702,7 +682,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-036",
+    "id": "opsc-aso-2022-p1-gs-035",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "Who / Which of the following can abolish a State Legislative Council?",
@@ -722,7 +702,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-037",
+    "id": "opsc-aso-2022-p1-gs-036",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "Which of the following Articles of the Constitution of India refers to Proportional Representation by means of the single transferable vote?",
@@ -742,7 +722,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-038",
+    "id": "opsc-aso-2022-p1-gs-037",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "In which year did the Constitution (99th) Amendment Act come into force?",
@@ -762,7 +742,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-039",
+    "id": "opsc-aso-2022-p1-gs-038",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "Which of the following statements is not correct?",
@@ -782,7 +762,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-040",
+    "id": "opsc-aso-2022-p1-gs-039",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "Which of the following Amendments has repealed Articles 19(1)(f) and 31?",
@@ -802,7 +782,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-041",
+    "id": "opsc-aso-2022-p1-gs-040",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "Who among the following appoints Comptroller and Auditor General of India?",
@@ -822,7 +802,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-042",
+    "id": "opsc-aso-2022-p1-gs-041",
     "subject": "General Awareness",
     "topic": "Governance & Polity",
     "question": "Which of the following has submitted 'Right to Information: Master key to Good Governance' report?",
@@ -842,7 +822,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-043",
+    "id": "opsc-aso-2022-p1-gs-042",
     "subject": "General Awareness",
     "topic": "Governance & Polity",
     "question": "Which of the following commissions has identified 27 modes of corruption?",
@@ -862,7 +842,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-044",
+    "id": "opsc-aso-2022-p1-gs-043",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "How many members are in Finance Commission?",
@@ -882,7 +862,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-045",
+    "id": "opsc-aso-2022-p1-gs-044",
     "subject": "General Awareness",
     "topic": "Governance & Polity",
     "question": "Which of the following is the most effective means of citizen's control over administration?",
@@ -902,7 +882,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-046",
+    "id": "opsc-aso-2022-p1-gs-045",
     "subject": "General Awareness",
     "topic": "Indian Polity",
     "question": "How can a new All India Service be created?",
@@ -922,7 +902,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-047",
+    "id": "opsc-aso-2022-p1-gs-046",
     "subject": "General Awareness",
     "topic": "Governance & GK",
     "question": "Which of the following committees laid down the British concept of Civil Service neutrality?",
@@ -942,7 +922,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-048",
+    "id": "opsc-aso-2022-p1-gs-047",
     "subject": "General Awareness",
     "topic": "Indian Economy",
     "question": "In which of the Five Year Plans in India was the concept of financial inclusion included for the first time?",
@@ -962,7 +942,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-049",
+    "id": "opsc-aso-2022-p1-gs-048",
     "subject": "General Awareness",
     "topic": "Indian Economy",
     "question": "Which of the following is accountable for the assessment of poverty?",
@@ -982,7 +962,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-050",
+    "id": "opsc-aso-2022-p1-gs-049",
     "subject": "General Awareness",
     "topic": "Indian Economy",
     "question": "Who among the following had adopted the strategy of 'Rolling Plan'?",
@@ -1002,7 +982,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-051",
+    "id": "opsc-aso-2022-p1-gs-050",
     "subject": "General Awareness",
     "topic": "International Organizations",
     "question": "Which country hosted the virtual mode of the Summit meeting of 20th Shanghai Cooperation Organisation (SCO) in November, 2021?",
@@ -1022,7 +1002,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-052",
+    "id": "opsc-aso-2022-p1-gs-051",
     "subject": "General Awareness",
     "topic": "Governance & Polity",
     "question": "Who is the first Chairperson of the National Human Rights Commission?",
@@ -1042,7 +1022,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-053",
+    "id": "opsc-aso-2022-p1-gs-052",
     "subject": "General Awareness",
     "topic": "International Organizations",
     "question": "Where is the Headquarter of the International Solar Alliance?",
@@ -1062,7 +1042,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-054",
+    "id": "opsc-aso-2022-p1-gs-053",
     "subject": "General Awareness",
     "topic": "Indian Economy",
     "question": "Which of the lists contains Economic Planning as a subject?",
@@ -1082,7 +1062,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-055",
+    "id": "opsc-aso-2022-p1-gs-054",
     "subject": "General Awareness",
     "topic": "International Organizations",
     "question": "What are the total membership countries of NATO?",
@@ -1102,7 +1082,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-056",
+    "id": "opsc-aso-2022-p1-gs-055",
     "subject": "General Awareness",
     "topic": "International Organizations",
     "question": "Where is the headquarter of the NATO?",
@@ -1122,7 +1102,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-057",
+    "id": "opsc-aso-2022-p1-gs-056",
     "subject": "General Awareness",
     "topic": "International Organizations",
     "question": "Which country hosted the fifth Summit meeting of BIMSTEC in virtual mode in March, 2022?",
@@ -1142,7 +1122,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-058",
+    "id": "opsc-aso-2022-p1-gs-057",
     "subject": "General Awareness",
     "topic": "International Organizations",
     "question": "Which among the following countries was elected to the UN Security Council as a Non-permanent member in June 2022?",
@@ -1162,7 +1142,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-059",
+    "id": "opsc-aso-2022-p1-gs-058",
     "subject": "General Awareness",
     "topic": "International Organizations",
     "question": "How many years does a non-permanent member serve in the UN Security Council?",
@@ -1182,7 +1162,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-060",
+    "id": "opsc-aso-2022-p1-gs-059",
     "subject": "General Awareness",
     "topic": "Environment & Organizations",
     "question": "Which organization's vision is to enable 'One World, One Sun, One Grid'?",
@@ -1202,7 +1182,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-061",
+    "id": "opsc-aso-2022-p1-gs-060",
     "subject": "General Awareness",
     "topic": "Environment & Ecology",
     "question": "With which is the principle of 'Common But Differentiated Responsibilities' associated?",
@@ -1222,7 +1202,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-062",
+    "id": "opsc-aso-2022-p1-gs-061",
     "subject": "General Awareness",
     "topic": "Physical Geography",
     "question": "Which one of the following options is not correctly matched with respect to the name of plates and the type of plate boundary?",
@@ -1242,7 +1222,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-063",
+    "id": "opsc-aso-2022-p1-gs-062",
     "subject": "General Awareness",
     "topic": "Physical Geography",
     "question": "Which one of the following ocean currents is found in southern hemisphere?",
@@ -1262,7 +1242,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-064",
+    "id": "opsc-aso-2022-p1-gs-063",
     "subject": "General Awareness",
     "topic": "World Geography",
     "question": "Which one of the following is not correctly matched?",
@@ -1282,7 +1262,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-065",
+    "id": "opsc-aso-2022-p1-gs-064",
     "subject": "General Awareness",
     "topic": "Physical Geography",
     "question": "Match List-I (Type of Mountain) with List-II (Example):\n(a) Block-mountain — (i) Himalayas\n(b) Old folded mountain — (ii) Black-forest\n(c) Relict mountain — (iii) Scottish Highlands\n(d) Young folded mountain — (iv) Appalachian",
@@ -1302,7 +1282,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-066",
+    "id": "opsc-aso-2022-p1-gs-065",
     "subject": "General Awareness",
     "topic": "Physical Geography",
     "question": "Which one of the following regions has the largest number of active volcanoes?",
@@ -1322,7 +1302,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-067",
+    "id": "opsc-aso-2022-p1-gs-066",
     "subject": "General Awareness",
     "topic": "Physical Geography",
     "question": "Which one of the following rivers has a \"bird-foot\" delta?",
@@ -1342,7 +1322,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-068",
+    "id": "opsc-aso-2022-p1-gs-067",
     "subject": "General Awareness",
     "topic": "Climatology",
     "question": "Which one of the following is not correctly matched?",
@@ -1362,7 +1342,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-069",
+    "id": "opsc-aso-2022-p1-gs-068",
     "subject": "General Awareness",
     "topic": "Climatology",
     "question": "Match List-I (Tropical Cyclone) with List-II (Region/Country):\n(a) Baguio — (i) China\n(b) Cyclone — (ii) Philippines\n(c) Hurricane — (iii) Madagascar\n(d) Typhoon — (iv) USA",
@@ -1382,7 +1362,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-070",
+    "id": "opsc-aso-2022-p1-gs-069",
     "subject": "General Awareness",
     "topic": "Climatology",
     "question": "Match List-I (Koppen's Symbol) with List-II (Climate):\n(a) BWk — (i) Cold Mid-latitude steppe\n(b) BWh — (ii) Hot Mid-latitude steppe\n(c) BSh — (iii) Hot low latitude desert\n(d) BSk — (iv) Cold low latitude desert\n[Note: Marked 'Not Valued' in OPSC Official Key due to 'low/mid-latitude' phrasing]",
@@ -1402,7 +1382,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-071",
+    "id": "opsc-aso-2022-p1-gs-070",
     "subject": "General Awareness",
     "topic": "Oceanography",
     "question": "The widest continental shelf is found in the:",
@@ -1422,7 +1402,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-072",
+    "id": "opsc-aso-2022-p1-gs-071",
     "subject": "General Awareness",
     "topic": "Indian Geography",
     "question": "Which one of the following geosynclines is the oldest?",
@@ -1442,7 +1422,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-073",
+    "id": "opsc-aso-2022-p1-gs-072",
     "subject": "General Awareness",
     "topic": "Indian Geography",
     "question": "Which one of the following rivers does not originate from the Maikal Range?",
@@ -1462,7 +1442,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-074",
+    "id": "opsc-aso-2022-p1-gs-073",
     "subject": "General Awareness",
     "topic": "Indian Geography",
     "question": "Which category of the following forests occupies the largest percentage in India?",
@@ -1482,7 +1462,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-075",
+    "id": "opsc-aso-2022-p1-gs-074",
     "subject": "General Awareness",
     "topic": "Indian Geography",
     "question": "Consider the following statements and select the correct answer using the code given below:\n(i) The Gujarat Plain was formed by the depositional work of parallel consequent rivers\n(ii) The Gujarat Plain contains the Cretaceous lava formations",
@@ -1502,7 +1482,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-076",
+    "id": "opsc-aso-2022-p1-gs-075",
     "subject": "General Awareness",
     "topic": "Indian Geography",
     "question": "Who among the following scholars did not delineate 'the climatic regions of India'?\n[Note: Marked 'Not Valued' in OPSC Official Key]",
@@ -1522,7 +1502,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-077",
+    "id": "opsc-aso-2022-p1-gs-076",
     "subject": "General Awareness",
     "topic": "Odisha GK & Geography",
     "question": "Arrange the rivers in descending/ascending order of their contribution to the formation of Odisha coastal plains:\n[Note: Marked 'Not Valued' in OPSC Official Key due to 'ascending' vs '>' symbol]",
@@ -1542,7 +1522,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-078",
+    "id": "opsc-aso-2022-p1-gs-077",
     "subject": "General Awareness",
     "topic": "Odisha GK & Geography",
     "question": "Match the morphological units of Rolling uplands (List-I) with the correct river basin (List-II):\n(a) The Rajgangpur - Panposh Uplands — (i) Ib Basin\n(b) The Jharsuguda Uplands — (ii) Northern Tel Basin\n(c) The Balangir-Titlagarh-Patnagarh Uplands — (iii) The Sabari Basin\n(d) The Malkangiri Uplands — (iv) Koel and the Sankh Rivers",
@@ -1562,7 +1542,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-079",
+    "id": "opsc-aso-2022-p1-gs-078",
     "subject": "General Awareness",
     "topic": "Odisha GK & Geography",
     "question": "Ranga Mati and Rugidia soil belongs to which primary soil group in Odisha?",
@@ -1582,7 +1562,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-080",
+    "id": "opsc-aso-2022-p1-gs-079",
     "subject": "General Awareness",
     "topic": "Indian Geography & Climatology",
     "question": "Which of the following factors is responsible for fluctuation in Monsoon in India?\n[Note: Marked 'Not Valued' in OPSC Official Key]",
@@ -1602,7 +1582,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-081",
+    "id": "opsc-aso-2022-p1-gs-080",
     "subject": "General Awareness",
     "topic": "Indian Geography",
     "question": "Among the following options which mountain pass doesn't belong to the correct state:",
@@ -1622,7 +1602,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-082",
+    "id": "opsc-aso-2022-p1-gs-081",
     "subject": "General Awareness",
     "topic": "Defence & GK",
     "question": "The Indian National Defence University (INDU) is located at:",
@@ -1642,7 +1622,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-083",
+    "id": "opsc-aso-2022-p1-gs-082",
     "subject": "General Awareness",
     "topic": "Defence & Current Affairs",
     "question": "The Chief of Air Staff of India (as of August 2022) was:",
@@ -1662,7 +1642,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-084",
+    "id": "opsc-aso-2022-p1-gs-083",
     "subject": "General Awareness",
     "topic": "International Affairs",
     "question": "QUAD comprises of the following countries:",
@@ -1682,7 +1662,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-085",
+    "id": "opsc-aso-2022-p1-gs-084",
     "subject": "General Awareness",
     "topic": "Science & Defence",
     "question": "Who is known as the 'Missile Woman of India'?",
@@ -1702,7 +1682,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-086",
+    "id": "opsc-aso-2022-p1-gs-085",
     "subject": "General Awareness",
     "topic": "Defence & Current Affairs",
     "question": "On 28 January, 2022, which helicopter was officially inducted into Indian Naval Ship (INS) Utkrosh at Port Blair:",
@@ -1722,7 +1702,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-087",
+    "id": "opsc-aso-2022-p1-gs-086",
     "subject": "General Awareness",
     "topic": "Defence & GK",
     "question": "The only Air Force Officer to have received the Param Vir Chakra is:",
@@ -1742,7 +1722,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-088",
+    "id": "opsc-aso-2022-p1-gs-087",
     "subject": "General Awareness",
     "topic": "Defence & Current Affairs",
     "question": "The S-400 Triumf Missile Defence System is procured by India from:",
@@ -1762,7 +1742,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-089",
+    "id": "opsc-aso-2022-p1-gs-088",
     "subject": "General Awareness",
     "topic": "Defence & Current Affairs",
     "question": "In a boost to Atmanirbhar Bharat, which aircraft was given Acceptance of Necessity by the Defence Acquisition Council in June 2022, to be manufactured by HAL?",
@@ -1782,7 +1762,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-090",
+    "id": "opsc-aso-2022-p1-gs-089",
     "subject": "General Awareness",
     "topic": "Infrastructure & Geography",
     "question": "In January 2022, the Border Roads Organisation carried out the final blast on Sela Tunnel. The tunnel is located in:",
@@ -1802,7 +1782,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-091",
+    "id": "opsc-aso-2022-p1-gs-090",
     "subject": "General Awareness",
     "topic": "Defence & GK",
     "question": "The equivalent rank of a Squadron Leader in the Indian Army is:",
@@ -1822,7 +1802,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-092",
+    "id": "opsc-aso-2022-p1-gs-091",
     "subject": "General Awareness",
     "topic": "Science & Awards",
     "question": "Who were awarded the Nobel Prize in Chemistry in 2019 for developing lithium-ion batteries?",
@@ -1842,7 +1822,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-093",
+    "id": "opsc-aso-2022-p1-gs-092",
     "subject": "General Awareness",
     "topic": "Environment & Current Affairs",
     "question": "Which recent online campaign led to the declaration of Dehing Patkai / Jaypore Rainforest as a National Park in Assam?",
@@ -1862,7 +1842,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-094",
+    "id": "opsc-aso-2022-p1-gs-093",
     "subject": "General Awareness",
     "topic": "Environment & Ecology",
     "question": "Which of the following is not a greenhouse gas?",
@@ -1882,7 +1862,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-095",
+    "id": "opsc-aso-2022-p1-gs-094",
     "subject": "General Awareness",
     "topic": "Environment & Ecology",
     "question": "Who developed the concept of biodiversity hotspots?",
@@ -1902,7 +1882,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-096",
+    "id": "opsc-aso-2022-p1-gs-095",
     "subject": "General Awareness",
     "topic": "Environment & Ecology",
     "question": "What are parasitic, photosynthetic plants called?",
@@ -1922,7 +1902,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-097",
+    "id": "opsc-aso-2022-p1-gs-096",
     "subject": "General Awareness",
     "topic": "Environment & Governance",
     "question": "How frequently are pollutants monitored under the National Air Quality Monitoring Programme (NAMP)?",
@@ -1942,7 +1922,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-098",
+    "id": "opsc-aso-2022-p1-gs-097",
     "subject": "General Awareness",
     "topic": "Environment & Ecology",
     "question": "What is the total species diversity across all communities within a geographic area called?",
@@ -1962,7 +1942,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-099",
+    "id": "opsc-aso-2022-p1-gs-098",
     "subject": "General Awareness",
     "topic": "Environment & Current Affairs",
     "question": "Which is the world's largest Solar Park?",
@@ -1982,7 +1962,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-100",
+    "id": "opsc-aso-2022-p1-gs-099",
     "subject": "General Awareness",
     "topic": "Environment & Ecology",
     "question": "What is the modeling approach for evaluating the response of individual species to climate change called?",
@@ -2002,7 +1982,7 @@ export const opscAso2022Paper1Questions: QuestionData[] = [
     ]
   },
   {
-    "id": "opsc-aso-2022-p1-gs-101",
+    "id": "opsc-aso-2022-p1-gs-100",
     "subject": "General Awareness",
     "topic": "Environment & Ecology",
     "question": "Which of the following have high assimilation efficiencies of over 90 percent?",
