@@ -32,7 +32,7 @@ const SITE_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://sarjomexam.in
 async function getArticleBySlug(slug: string): Promise<ExamUpdateItem | null> {
   const localMatch = EXAM_UPDATES_CATALOG.find((item) => item.slug === slug) ?? null;
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^[\uFEFF\s]+|[\s]+$/g, ""));
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (supabaseUrl && supabaseKey) {
