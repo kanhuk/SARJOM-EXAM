@@ -25,6 +25,17 @@ function slugify(input: string): string {
     .slice(0, 120);
 }
 
+function getSupabaseHeaders(key: string, extra: Record<string, string> = {}) {
+  const headers: Record<string, string> = {
+    apikey: key,
+    ...extra,
+  };
+  if (key.startsWith("eyJ")) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 function getSupabaseAdminConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
   const key =
@@ -86,10 +97,7 @@ export async function GET(request: NextRequest) {
   if (url && key) {
     try {
       const res = await fetch(`${url}/rest/v1/exam_updates?select=*`, {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-        },
+        headers: getSupabaseHeaders(key),
         cache: "no-store",
       });
       if (res.ok) {
@@ -218,12 +226,7 @@ export async function POST(request: NextRequest) {
 
     const upsertRes = await fetch(`${url}/rest/v1/exam_updates?on_conflict=slug`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        Prefer: "resolution=merge-duplicates,return=representation",
-      },
+      headers: getSupabaseHeaders(key, { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" }),
       body: JSON.stringify(payload),
     });
 
@@ -249,7 +252,7 @@ export async function POST(request: NextRequest) {
     return jsonRes({ success: true, slug, message: "Exam update published and synced live!" });
   } catch (error) {
     console.error("Admin update publish failed:", error);
-    return jsonRes({ success: false, error: "Failed to publish update." }, 500);
+    return jsonRes({ success: false, error: error instanceof Error ? error.message : "Failed to publish update." }, 500);
   }
 }
 
@@ -274,10 +277,7 @@ export async function DELETE(request: NextRequest) {
       `${url}/rest/v1/exam_updates?slug=eq.${encodeURIComponent(slug)}`,
       {
         method: "DELETE",
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-        },
+        headers: getSupabaseHeaders(key),
       },
     );
 
