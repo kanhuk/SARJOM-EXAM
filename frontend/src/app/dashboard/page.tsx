@@ -936,7 +936,7 @@ function DashboardWorkspace() {
   ];
 
   const activeNavClass =
-    "bg-emerald-600 text-white shadow-sm dark:bg-amber-400/15 dark:text-amber-300 dark:border dark:border-amber-400/45";
+    "bg-emerald-600 text-white shadow-sm dark:bg-amber-400/15 dark:text-amber-900 dark:text-amber-200 dark:border dark:border-amber-400/45";
 
   return (
     <main className="min-h-[calc(100vh-4.5rem)] bg-background text-text-primary">
@@ -978,14 +978,14 @@ function DashboardWorkspace() {
                       className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-bold transition ${
                         isActive
                           ? activeNavClass
-                          : "text-text-secondary hover:bg-background hover:text-text-primary dark:hover:text-amber-200"
+                          : "text-text-secondary hover:bg-background hover:text-text-primary dark:hover:text-amber-900 dark:text-amber-200"
                       }`}
                     >
                       <span>{item.label}</span>
                       <span
                         className={`rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${
                           isActive
-                            ? "bg-white/15 dark:bg-amber-400/20 dark:text-amber-300"
+                            ? "bg-white/15 dark:bg-amber-400/20 dark:text-amber-900 dark:text-amber-200"
                             : "opacity-75"
                         }`}
                       >
@@ -1043,7 +1043,7 @@ function DashboardWorkspace() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-300">
+              <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-900 dark:text-amber-200">
                 {selectedExams.length} {selectedExams.length === 1 ? "exam" : "exams"} active
               </span>
               <span className="text-[11px] font-semibold text-text-secondary">
@@ -1053,7 +1053,7 @@ function DashboardWorkspace() {
           </div>
 
           {statusMsg && (
-            <p role="status" className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-600 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-300">
+            <p role="status" className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-600 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-900 dark:text-amber-200">
               {statusMsg}
             </p>
           )}
@@ -1068,7 +1068,7 @@ function DashboardWorkspace() {
               <div className="relative overflow-hidden rounded-3xl border border-emerald-500/25 bg-gradient-to-r from-[#0e2920] via-[#13382c] to-[#1d4c3b] p-6 text-white shadow-lg sm:p-8 dark:border-amber-400/20">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300 dark:text-amber-300">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300 dark:text-amber-900 dark:text-amber-200">
                       {todayFormatted}
                     </p>
                     <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -1082,7 +1082,7 @@ function DashboardWorkspace() {
                       {selectedExams.map((exam) => (
                         <span
                           key={exam.id}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-[11px] font-bold text-amber-200"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-[11px] font-bold text-amber-900 dark:text-amber-200"
                         >
                           <span>{toShortExamLabel(exam.name)}</span>
                           <button
@@ -1099,9 +1099,9 @@ function DashboardWorkspace() {
                       <button
                         type="button"
                         onClick={() => setPickerOpen((prev) => !prev)}
-                        className="rounded-full border border-amber-300/45 bg-amber-400/15 px-3.5 py-1 text-[11px] font-extrabold text-amber-200 transition hover:bg-amber-400/25"
+                        className="rounded-full border border-amber-300/45 bg-amber-400/15 px-3.5 py-1 text-[11px] font-extrabold text-amber-900 dark:text-amber-200 transition hover:bg-amber-400/25"
                       >
-                        {pickerOpen ? "Close Exam Picker" : "Select Target Exams (Dropdown)"}
+                        {pickerOpen ? "Close Exam Picker" : "+ Add Target Exam"}
                       </button>
                     </div>
                   </div>
@@ -1173,7 +1173,7 @@ function DashboardWorkspace() {
                             key={exam.id}
                             className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
                               checked
-                                ? "border-amber-400/70 bg-amber-400/15 text-amber-200"
+                                ? "border-amber-400/70 bg-amber-400/15 text-amber-900 dark:text-amber-200"
                                 : "border-white/10 bg-slate-900/70 text-slate-200 hover:border-white/25"
                             }`}
                           >
@@ -1187,7 +1187,7 @@ function DashboardWorkspace() {
                               <span className="truncate">{exam.name}</span>
                             </span>
                             {checked && (
-                              <span className="shrink-0 rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">
+                              <span className="shrink-0 rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-900 dark:text-amber-200">
                                 Active
                               </span>
                             )}
@@ -1207,7 +1207,7 @@ function DashboardWorkspace() {
               <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
                 <div className="rounded-2xl border border-border bg-surface p-4">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">Selected Exams</p>
-                  <p className="mt-1.5 text-base font-extrabold text-emerald-600 dark:text-amber-300">
+                  <p className="mt-1.5 text-base font-extrabold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
                     {selectedExams.length} {selectedExams.length === 1 ? "Exam" : "Exams"}
                   </p>
                   <p className="mt-1 truncate text-[11px] text-text-secondary">
@@ -1221,7 +1221,7 @@ function DashboardWorkspace() {
                 </div>
                 <div className="rounded-2xl border border-border bg-surface p-4">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">Attempt Audit</p>
-                  <p className="mt-1.5 text-base font-extrabold text-emerald-600 dark:text-amber-300">
+                  <p className="mt-1.5 text-base font-extrabold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
                     {assessmentSummary.doneCount} Done · {assessmentSummary.skippedCount} Skipped
                   </p>
                   <p className="mt-1 truncate text-[11px] text-text-secondary">
@@ -1258,7 +1258,7 @@ function DashboardWorkspace() {
                     <button
                       type="button"
                       onClick={() => navigateTab("syllabus")}
-                      className="text-left text-xs font-bold text-emerald-600 hover:underline dark:text-amber-300"
+                      className="text-left text-xs font-bold text-emerald-600 hover:underline dark:text-amber-900 dark:text-amber-200"
                     >
                       Open syllabus view →
                     </button>
@@ -1307,7 +1307,7 @@ function DashboardWorkspace() {
                         onClick={() => setSelectedSubjectFilter("ALL")}
                         className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                           selectedSubjectFilter === "ALL"
-                            ? "bg-slate-900 text-white dark:bg-amber-400/20 dark:text-amber-300 dark:border dark:border-amber-400/40"
+                            ? "bg-slate-900 text-white dark:bg-amber-400/20 dark:text-amber-900 dark:text-amber-200 dark:border dark:border-amber-400/40"
                             : "border border-border bg-surface text-text-secondary hover:text-text-primary"
                         }`}
                       >
@@ -1320,7 +1320,7 @@ function DashboardWorkspace() {
                           onClick={() => setSelectedSubjectFilter(subj)}
                           className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                             selectedSubjectFilter === subj
-                              ? "bg-slate-900 text-white dark:bg-amber-400/20 dark:text-amber-300 dark:border dark:border-amber-400/40"
+                              ? "bg-slate-900 text-white dark:bg-amber-400/20 dark:text-amber-900 dark:text-amber-200 dark:border dark:border-amber-400/40"
                               : "border border-border bg-surface text-text-secondary hover:text-text-primary"
                           }`}
                         >
@@ -1340,7 +1340,7 @@ function DashboardWorkspace() {
                         >
                           <div>
                             <div className="flex items-center justify-between gap-2">
-                              <span className="rounded-full border border-border bg-background/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider dark:border-amber-400/30 dark:text-amber-200">
+                              <span className="rounded-full border border-border bg-background/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider dark:border-amber-400/30 dark:text-amber-900 dark:text-amber-200">
                                 {toShortExamLabel(track.examName)}
                               </span>
                               <span className="text-[11px] font-semibold text-text-secondary">
@@ -1358,7 +1358,7 @@ function DashboardWorkspace() {
                                   className="flex items-center justify-between rounded-xl border border-border/70 bg-background/75 px-2.5 py-1.5 text-[11px] transition hover:border-emerald-500/50 dark:hover:border-amber-400/50"
                                 >
                                   <span className="truncate font-semibold text-text-primary">{tp.topic}</span>
-                                  <span className="ml-2 shrink-0 font-bold text-emerald-600 dark:text-amber-300">
+                                  <span className="ml-2 shrink-0 font-bold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
                                     {tp.accuracy}% acc
                                   </span>
                                 </Link>
@@ -1380,7 +1380,7 @@ function DashboardWorkspace() {
                             <button
                               type="button"
                               onClick={() => router.push("/pyq")}
-                              className="mt-3.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:underline dark:text-amber-300"
+                              className="mt-3.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:underline dark:text-amber-900 dark:text-amber-200"
                             >
                               Practice subject PYQs →
                             </button>
@@ -1411,7 +1411,7 @@ function DashboardWorkspace() {
 {activeTab === "assessment" && (
             <div className="space-y-5">
               <div className="rounded-3xl border border-border bg-surface p-5 shadow-sm">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-300">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-900 dark:text-amber-200">
                   Progress & Skip Audit
                 </p>
                 <h1 className="mt-1 text-xl font-extrabold tracking-tight">
@@ -1424,7 +1424,7 @@ function DashboardWorkspace() {
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <div className="rounded-2xl border border-border bg-background p-3.5">
                     <p className="text-[11px] font-bold text-text-secondary">Completed (Attempted)</p>
-                    <p className="mt-1 text-lg font-extrabold text-emerald-600 dark:text-amber-300">
+                    <p className="mt-1 text-lg font-extrabold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
                       {assessmentSummary.doneCount}
                     </p>
                     <p className="text-[11px] text-text-secondary">
@@ -1439,10 +1439,10 @@ function DashboardWorkspace() {
                   </div>
 
                   <div className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-3.5">
-                    <p className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                    <p className="text-[11px] font-bold text-amber-700 dark:text-amber-900 dark:text-amber-200">
                       Skipped Questions
                     </p>
-                    <p className="mt-1 text-lg font-extrabold text-amber-700 dark:text-amber-300">
+                    <p className="mt-1 text-lg font-extrabold text-amber-700 dark:text-amber-900 dark:text-amber-200">
                       {assessmentSummary.skippedCount}
                     </p>
                     <p className="text-[11px] text-text-secondary">Marked skipped in drill</p>
@@ -1493,7 +1493,7 @@ function DashboardWorkspace() {
                           <span className="rounded-md bg-background px-2 py-0.5 text-[10px] font-extrabold text-text-secondary">
                             {item.kind}
                           </span>
-                          <span className="text-xs font-extrabold text-emerald-700 dark:text-amber-300">
+                          <span className="text-xs font-extrabold text-emerald-700 dark:text-amber-900 dark:text-amber-200">
                             {item.examLabel}
                           </span>
                           <span className="text-xs font-semibold text-text-secondary">
@@ -1509,7 +1509,7 @@ function DashboardWorkspace() {
                             status === "DONE"
                               ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                               : status === "SKIPPED"
-                                ? "bg-amber-400/20 text-amber-700 dark:text-amber-300"
+                                ? "bg-amber-400/20 text-amber-700 dark:text-amber-900 dark:text-amber-200"
                                 : "bg-background text-text-secondary border border-border"
                           }`}
                         >
@@ -1532,7 +1532,7 @@ function DashboardWorkspace() {
           {activeTab === "syllabus" && (
             <div className="space-y-5">
               <div className="rounded-3xl border border-border bg-surface p-5 shadow-sm">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-300">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-900 dark:text-amber-200">
                   Selected Exams Syllabus
                 </p>
                 <h1 className="mt-1 text-xl font-extrabold tracking-tight">
@@ -1550,7 +1550,7 @@ function DashboardWorkspace() {
                     className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-sm"
                   >
                     <div>
-                      <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-300">
+                      <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-900 dark:text-amber-200">
                         {toShortExamLabel(track.examName)}
                       </span>
                       <h2 className="mt-2.5 text-sm font-extrabold">{track.subject}</h2>
@@ -1567,7 +1567,7 @@ function DashboardWorkspace() {
                       <span className="font-bold text-text-secondary">{track.coverage}% covered</span>
                       <Link
                         href={`/syllabus/${encodeURIComponent(track.examId)}`}
-                        className="font-bold text-emerald-600 hover:underline dark:text-amber-300"
+                        className="font-bold text-emerald-600 hover:underline dark:text-amber-900 dark:text-amber-200"
                       >
                         Full blueprint →
                       </Link>
@@ -1581,7 +1581,7 @@ function DashboardWorkspace() {
           {activeTab === "settings" && (
             <div className="space-y-6">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-600 dark:text-amber-300">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-600 dark:text-amber-900 dark:text-amber-200">
                   Account Preferences
                 </p>
                 <h1 className="mt-1 text-2xl font-extrabold tracking-tight">Candidate Settings</h1>
@@ -1623,7 +1623,7 @@ function DashboardWorkspace() {
                           ? selectedExams.map((ex) => toShortExamLabel(ex.name)).join(", ")
                           : "Select target exams from dropdown"}
                       </span>
-                      <span className="ml-2 shrink-0 text-xs font-bold text-emerald-600 dark:text-amber-300">
+                      <span className="ml-2 shrink-0 text-xs font-bold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
                         {pickerOpen ? "Hide ▲" : "Select ▼"}
                       </span>
                     </button>
@@ -1657,7 +1657,7 @@ function DashboardWorkspace() {
                                 key={exam.id}
                                 className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold transition ${
                                   checked
-                                    ? "bg-emerald-500/15 text-emerald-700 dark:bg-amber-400/15 dark:text-amber-300"
+                                    ? "bg-emerald-500/15 text-emerald-700 dark:bg-amber-400/15 dark:text-amber-900 dark:text-amber-200"
                                     : "text-text-primary hover:bg-background"
                                 }`}
                               >
@@ -1692,7 +1692,7 @@ function DashboardWorkspace() {
                         {selectedExams.map((ex) => (
                           <span
                             key={ex.id}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-300"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-900 dark:text-amber-200"
                           >
                             <span>{toShortExamLabel(ex.name)}</span>
                             <button
