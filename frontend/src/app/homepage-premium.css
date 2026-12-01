@@ -139,7 +139,7 @@ div[class*="nextjs-toast"] {
   gap: 8px;
   padding: 0 16px;
   color: #FFFFFF;
-  background: #059669;
+  background: #046c4e;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
@@ -378,7 +378,7 @@ div[class*="nextjs-toast"] {
 }
 
 .sarjom-btn-single-search {
-  background: #059669;
+  background: #046c4e;
   color: #FFFFFF;
   border: none;
   border-radius: 11px;

@@ -188,7 +188,7 @@ export function Header() {
               <span className={`whitespace-nowrap font-serif font-semibold uppercase tracking-[0.04em] text-text-primary transition-all duration-200 ease-out ${scrolled ? "text-xs md:text-[14px]" : "text-sm md:text-[18px]"}`}>
                 SARJOM
               </span>
-              <span className={`whitespace-nowrap font-sans font-semibold uppercase text-primary transition-all duration-200 ease-out ${scrolled ? "mt-0.5 text-[7px] tracking-[0.28em] md:text-[8px]" : "mt-1 text-[8px] tracking-[0.34em] md:text-[9px]"}`}>
+              <span className={`whitespace-nowrap font-sans font-bold uppercase text-emerald-700 dark:text-emerald-400 transition-all duration-200 ease-out ${scrolled ? "mt-0.5 text-[7px] tracking-[0.28em] md:text-[8px]" : "mt-1 text-[8px] tracking-[0.34em] md:text-[9px]"}`}>
                 EXAM
               </span>
             </span>
