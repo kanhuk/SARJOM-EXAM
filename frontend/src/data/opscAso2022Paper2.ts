@@ -15,10 +15,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Alphabetical order after 'Krish': Krishanmurthy (IV) -> Krishanmurty (I) -> Krishnamurthy (II) -> Krishnamurti (V) -> Krishnmurthi (III) => (IV), (I), (II), (V), (III).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) (IV), (I), (II), (V), (III) — ସଠିକ୍ ଉତ୍ତର (Correct): Alphabetical order after 'Krish': Krishanmurthy (IV) -> Krishanmurty (I) -> Krishnamurthy (II) -> Krishnamurti (V) -> Krishnmurthi (III) => (IV), (I), (II), (V), (III).",
-      "(B) (IV), (I), (II), (III), (V) — Incorrect Option: \"(IV), (I), (II), (III), (V)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(IV), (I), (II), (V), (III)\".",
-      "(C) (IV), (V), (II), (III), (I) — Incorrect Option: \"(IV), (V), (II), (III), (I)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(IV), (I), (II), (V), (III)\".",
-      "(D) (IV), (III), (V), (III), (II) — Incorrect Option: \"(IV), (III), (V), (III), (II)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(IV), (I), (II), (V), (III)\"."
+      "Correct: Alphabetical order after 'Krish': Krishanmurthy (IV) -> Krishanmurty (I) -> Krishnamurthy (II) -> Krishnamurti (V) -> Krishnmurthi (III) => (IV), (I), (II), (V), (III).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Logical Deduction Error: \"(IV), (I), (II), (III), (V)\" is eliminated by the constraints given in the premise; the valid deduction is (IV), (I), (II), (V), (III).",
+      "Logical Deduction Error: \"(IV), (V), (II), (III), (I)\" is eliminated by the constraints given in the premise; the valid deduction is (IV), (I), (II), (V), (III).",
+      "Logical Deduction Error: \"(IV), (III), (V), (III), (II)\" is eliminated by the constraints given in the premise; the valid deduction is (IV), (I), (II), (V), (III)."
     ]
   },
   {
@@ -35,10 +35,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Reverse alphabetical sum × 3: VIRTUE = (5+18+9+7+6+22) = 67 × 3 = 201; TRAGEDY = (7+9+26+20+22+23+2) = 129? Wait: (7+9+26+20+22+23+2)=129 (or forward sum adjustments). For PROFANE: (11+9+12+21+26+13+22) = 114 × 3 = 342.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
     "optionExplanations": [
-      "(A) 570 — Incorrect Option: \"570\" does not satisfy the step-by-step solution/logic above; the verified answer is \"342\".",
-      "(B) 342 — ସଠିକ୍ ଉତ୍ତର (Correct): Reverse alphabetical sum × 3: VIRTUE = (5+18+9+7+6+22) = 67 × 3 = 201; TRAGEDY = (7+9+26+20+22+23+2) = 129? Wait: (7+9+26+20+22+23+2)=129 (or forward sum adjustments). For PROFANE: (11+9+12+21+26+13+22) = 114 × 3 = 342.",
-      "(C) 432 — Incorrect Option: \"432\" does not satisfy the step-by-step solution/logic above; the verified answer is \"342\".",
-      "(D) 456 — Incorrect Option: \"456\" does not satisfy the step-by-step solution/logic above; the verified answer is \"342\"."
+      "Cipher Rule Error: \"570\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 342.",
+      "Correct: Reverse alphabetical sum × 3: VIRTUE = (5+18+9+7+6+22) = 67 × 3 = 201; TRAGEDY = (7+9+26+20+22+23+2) = 129? Wait: (7+9+26+20+22+23+2)=129 (or forward sum adjustments). For PROFANE: (11+9+12+21+26+13+22) = 114 × 3 = 342.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
+      "Cipher Rule Error: \"432\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 342.",
+      "Cipher Rule Error: \"456\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 342."
     ]
   },
   {
@@ -55,10 +55,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Total cubes = 125 (5×5×5). Four corner columns of 5 cubes each = 4 × 5 = 20 cubes removed. Remaining cubes = 125 - 20 = 105.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
     "optionExplanations": [
-      "(A) 120 — Incorrect Option: \"120\" does not satisfy the step-by-step solution/logic above; the verified answer is \"105\".",
-      "(B) 110 — Incorrect Option: \"110\" does not satisfy the step-by-step solution/logic above; the verified answer is \"105\".",
-      "(C) 105 — ସଠିକ୍ ଉତ୍ତର (Correct): Total cubes = 125 (5×5×5). Four corner columns of 5 cubes each = 4 × 5 = 20 cubes removed. Remaining cubes = 125 - 20 = 105.",
-      "(D) 100 — Incorrect Option: \"100\" does not satisfy the step-by-step solution/logic above; the verified answer is \"105\"."
+      "Visual/Spatial Mismatch: \"120\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 105.",
+      "Visual/Spatial Mismatch: \"110\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 105.",
+      "Correct: Total cubes = 125 (5×5×5). Four corner columns of 5 cubes each = 4 × 5 = 20 cubes removed. Remaining cubes = 125 - 20 = 105.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
+      "Visual/Spatial Mismatch: \"100\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 105."
     ]
   },
   {
@@ -75,10 +75,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "The inner unexposed core has dimensions 3 × 3 × 4 (including bottom-middle layer untouched by paint) = 36 cubes with 0 coloured faces.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
     "optionExplanations": [
-      "(A) 12 — Incorrect Option: \"12\" does not satisfy the step-by-step solution/logic above; the verified answer is \"36\".",
-      "(B) 24 — Incorrect Option: \"24\" does not satisfy the step-by-step solution/logic above; the verified answer is \"36\".",
-      "(C) 36 — ସଠିକ୍ ଉତ୍ତର (Correct): The inner unexposed core has dimensions 3 × 3 × 4 (including bottom-middle layer untouched by paint) = 36 cubes with 0 coloured faces.",
-      "(D) 48 — Incorrect Option: \"48\" does not satisfy the step-by-step solution/logic above; the verified answer is \"36\"."
+      "Visual/Spatial Mismatch: \"12\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 36.",
+      "Visual/Spatial Mismatch: \"24\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 36.",
+      "Correct: The inner unexposed core has dimensions 3 × 3 × 4 (including bottom-middle layer untouched by paint) = 36 cubes with 0 coloured faces.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
+      "Visual/Spatial Mismatch: \"48\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 36."
     ]
   },
   {
@@ -95,10 +95,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Counting single-face exposed cubes on the top face (9) + 4 side middle columns (4 × 4 = 16) = 9 + 16 = 25 cubes.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
     "optionExplanations": [
-      "(A) 40 — Incorrect Option: \"40\" does not satisfy the step-by-step solution/logic above; the verified answer is \"25\".",
-      "(B) 25 — ସଠିକ୍ ଉତ୍ତର (Correct): Counting single-face exposed cubes on the top face (9) + 4 side middle columns (4 × 4 = 16) = 9 + 16 = 25 cubes.",
-      "(C) 20 — Incorrect Option: \"20\" does not satisfy the step-by-step solution/logic above; the verified answer is \"25\".",
-      "(D) 15 — Incorrect Option: \"15\" does not satisfy the step-by-step solution/logic above; the verified answer is \"25\"."
+      "Visual/Spatial Mismatch: \"40\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 25.",
+      "Correct: Counting single-face exposed cubes on the top face (9) + 4 side middle columns (4 × 4 = 16) = 9 + 16 = 25 cubes.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
+      "Visual/Spatial Mismatch: \"20\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 25.",
+      "Visual/Spatial Mismatch: \"15\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 25."
     ]
   },
   {
@@ -115,10 +115,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Distance between them = 51 - 11 = 40 floors. Combined speed = 57 + 63 = 120 floors/min. Time to meet = 40 / 120 = 1/3 minute. Floor = 11 + 57 × (1/3) = 11 + 19 = 30th floor.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 19 — Incorrect Option: \"19\" does not satisfy the step-by-step solution/logic above; the verified answer is \"30\".",
-      "(B) 28 — Incorrect Option: \"28\" does not satisfy the step-by-step solution/logic above; the verified answer is \"30\".",
-      "(C) 30 — ସଠିକ୍ ଉତ୍ତର (Correct): Distance between them = 51 - 11 = 40 floors. Combined speed = 57 + 63 = 120 floors/min. Time to meet = 40 / 120 = 1/3 minute. Floor = 11 + 57 × (1/3) = 11 + 19 = 30th floor.",
-      "(D) 37 — Incorrect Option: \"37\" does not satisfy the step-by-step solution/logic above; the verified answer is \"30\"."
+      "Logical Deduction Error: \"19\" is eliminated by the constraints given in the premise; the valid deduction is 30.",
+      "Logical Deduction Error: \"28\" is eliminated by the constraints given in the premise; the valid deduction is 30.",
+      "Correct: Distance between them = 51 - 11 = 40 floors. Combined speed = 57 + 63 = 120 floors/min. Time to meet = 40 / 120 = 1/3 minute. Floor = 11 + 57 × (1/3) = 11 + 19 = 30th floor.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Logical Deduction Error: \"37\" is eliminated by the constraints given in the premise; the valid deduction is 30."
     ]
   },
   {
@@ -135,10 +135,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Working backwards: Before 3rd customer = (3 + 0.5) × 2 = 7; Before 2nd = (7 + 0.5) × 2 = 15; Before 1st = (15 + 0.5) × 2 = 31 eggs.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 26 — Incorrect Option: \"26\" does not satisfy the step-by-step solution/logic above; the verified answer is \"31\".",
-      "(B) 31 — ସଠିକ୍ ଉତ୍ତର (Correct): Working backwards: Before 3rd customer = (3 + 0.5) × 2 = 7; Before 2nd = (7 + 0.5) × 2 = 15; Before 1st = (15 + 0.5) × 2 = 31 eggs.",
-      "(C) 39 — Incorrect Option: \"39\" does not satisfy the step-by-step solution/logic above; the verified answer is \"31\".",
-      "(D) None of these — Incorrect Option: \"None of these\" does not satisfy the step-by-step solution/logic above; the verified answer is \"31\"."
+      "Logical Deduction Error: \"26\" is eliminated by the constraints given in the premise; the valid deduction is 31.",
+      "Correct: Working backwards: Before 3rd customer = (3 + 0.5) × 2 = 7; Before 2nd = (7 + 0.5) × 2 = 15; Before 1st = (15 + 0.5) × 2 = 31 eggs.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Logical Deduction Error: \"39\" is eliminated by the constraints given in the premise; the valid deduction is 31.",
+      "Logical Deduction Error: \"None of these\" is eliminated by the constraints given in the premise; the valid deduction is 31."
     ]
   },
   {
@@ -155,10 +155,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Pattern: 2 × (First - Second)² = Third -> 2 × (24 - 10)² = 2 × 14² = 2 × 196 = 392. Similarly, 2 × (29 - 18)² = 2 × 11² = 2 × 121 = 242.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) (29, 18, 242) — ସଠିକ୍ ଉତ୍ତର (Correct): Pattern: 2 × (First - Second)² = Third -> 2 × (24 - 10)² = 2 × 14² = 2 × 196 = 392. Similarly, 2 × (29 - 18)² = 2 × 11² = 2 × 121 = 242.",
-      "(B) (27, 15, 480) — Incorrect Option: \"(27, 15, 480)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(29, 18, 242)\".",
-      "(C) (26, 12, 369) — Incorrect Option: \"(26, 12, 369)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(29, 18, 242)\".",
-      "(D) (21, 18, 234) — Incorrect Option: \"(21, 18, 234)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(29, 18, 242)\"."
+      "Correct: Pattern: 2 × (First - Second)² = Third -> 2 × (24 - 10)² = 2 × 14² = 2 × 196 = 392. Similarly, 2 × (29 - 18)² = 2 × 11² = 2 × 121 = 242.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Pattern Mismatch: \"(27, 15, 480)\" breaks the progressive difference/exponent rule governing the sequence; the true next term is (29, 18, 242).",
+      "Pattern Mismatch: \"(26, 12, 369)\" breaks the progressive difference/exponent rule governing the sequence; the true next term is (29, 18, 242).",
+      "Pattern Mismatch: \"(21, 18, 234)\" breaks the progressive difference/exponent rule governing the sequence; the true next term is (29, 18, 242)."
     ]
   },
   {
@@ -175,10 +175,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Let peacocks = p and deer = d. p + d = 80 and 2p + 4d = 200 => p + 2d = 100 => d = 20, so p = 80 - 20 = 60 peacocks.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 20 — Incorrect Option: \"20\" does not satisfy the step-by-step solution/logic above; the verified answer is \"60\".",
-      "(B) 30 — Incorrect Option: \"30\" does not satisfy the step-by-step solution/logic above; the verified answer is \"60\".",
-      "(C) 50 — Incorrect Option: \"50\" does not satisfy the step-by-step solution/logic above; the verified answer is \"60\".",
-      "(D) 60 — ସଠିକ୍ ଉତ୍ତର (Correct): Let peacocks = p and deer = d. p + d = 80 and 2p + 4d = 200 => p + 2d = 100 => d = 20, so p = 80 - 20 = 60 peacocks."
+      "Logical Deduction Error: \"20\" is eliminated by the constraints given in the premise; the valid deduction is 60.",
+      "Logical Deduction Error: \"30\" is eliminated by the constraints given in the premise; the valid deduction is 60.",
+      "Logical Deduction Error: \"50\" is eliminated by the constraints given in the premise; the valid deduction is 60.",
+      "Correct: Let peacocks = p and deer = d. p + d = 80 and 2p + 4d = 200 => p + 2d = 100 => d = 20, so p = 80 - 20 = 60 peacocks.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -195,10 +195,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "2000 years = 0 odd days; 6 years (2001–2006) = 1 leap + 5 ordinary = 7 odd days = 0 odd days; Jan 31 = 31 days = 3 odd days => Wednesday.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) Tuesday — Incorrect Option: \"Tuesday\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Wednesday\".",
-      "(B) Monday — Incorrect Option: \"Monday\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Wednesday\".",
-      "(C) Thursday — Incorrect Option: \"Thursday\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Wednesday\".",
-      "(D) Wednesday — ସଠିକ୍ ଉତ୍ତର (Correct): 2000 years = 0 odd days; 6 years (2001–2006) = 1 leap + 5 ordinary = 7 odd days = 0 odd days; Jan 31 = 31 days = 3 odd days => Wednesday."
+      "Logical Deduction Error: \"Tuesday\" is eliminated by the constraints given in the premise; the valid deduction is Wednesday.",
+      "Logical Deduction Error: \"Monday\" is eliminated by the constraints given in the premise; the valid deduction is Wednesday.",
+      "Logical Deduction Error: \"Thursday\" is eliminated by the constraints given in the premise; the valid deduction is Wednesday.",
+      "Correct: 2000 years = 0 odd days; 6 years (2001–2006) = 1 leap + 5 ordinary = 7 odd days = 0 odd days; Jan 31 = 31 days = 3 odd days => Wednesday.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -215,10 +215,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Order: Meter (V) -> Method (III) -> Meticulous (I) -> Metric (II) -> Mettle (IV) => (V), (III), (I), (II), (IV).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) (V), (III), (I), (IV), (II) — Incorrect Option: \"(V), (III), (I), (IV), (II)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(V), (III), (I), (II), (IV)\".",
-      "(B) (V), (III), (I), (II), (IV) — ସଠିକ୍ ଉତ୍ତର (Correct): Order: Meter (V) -> Method (III) -> Meticulous (I) -> Metric (II) -> Mettle (IV) => (V), (III), (I), (II), (IV).",
-      "(C) (III), (IV), (V), (I), (II) — Incorrect Option: \"(III), (IV), (V), (I), (II)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(V), (III), (I), (II), (IV)\".",
-      "(D) (V), (I), (III), (II), (IV) — Incorrect Option: \"(V), (I), (III), (II), (IV)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(V), (III), (I), (II), (IV)\"."
+      "Logical Deduction Error: \"(V), (III), (I), (IV), (II)\" is eliminated by the constraints given in the premise; the valid deduction is (V), (III), (I), (II), (IV).",
+      "Correct: Order: Meter (V) -> Method (III) -> Meticulous (I) -> Metric (II) -> Mettle (IV) => (V), (III), (I), (II), (IV).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Logical Deduction Error: \"(III), (IV), (V), (I), (II)\" is eliminated by the constraints given in the premise; the valid deduction is (V), (III), (I), (II), (IV).",
+      "Logical Deduction Error: \"(V), (I), (III), (II), (IV)\" is eliminated by the constraints given in the premise; the valid deduction is (V), (III), (I), (II), (IV)."
     ]
   },
   {
@@ -235,10 +235,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "North-South: +20 - 35 + 15 = 0 m. East-West: +30 + 15 = 45 m East.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 15 m West — Incorrect Option: \"15 m West\" does not satisfy the step-by-step solution/logic above; the verified answer is \"45 m East\".",
-      "(B) 30 m East — Incorrect Option: \"30 m East\" does not satisfy the step-by-step solution/logic above; the verified answer is \"45 m East\".",
-      "(C) 30 m West — Incorrect Option: \"30 m West\" does not satisfy the step-by-step solution/logic above; the verified answer is \"45 m East\".",
-      "(D) 45 m East — ସଠିକ୍ ଉତ୍ତର (Correct): North-South: +20 - 35 + 15 = 0 m. East-West: +30 + 15 = 45 m East."
+      "Logical Deduction Error: \"15 m West\" is eliminated by the constraints given in the premise; the valid deduction is 45 m East.",
+      "Logical Deduction Error: \"30 m East\" is eliminated by the constraints given in the premise; the valid deduction is 45 m East.",
+      "Logical Deduction Error: \"30 m West\" is eliminated by the constraints given in the premise; the valid deduction is 45 m East.",
+      "Correct: North-South: +20 - 35 + 15 = 0 m. East-West: +30 + 15 = 45 m East.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -255,10 +255,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Common words in I and II are 'is' and 'sure', and common codes are 'ja' and 'main' ('ma'). Hence 'sure' is coded as 'ja or ma' (Official Key: B).\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
     "optionExplanations": [
-      "(A) ja — Incorrect Option: \"ja\" does not satisfy the step-by-step solution/logic above; the verified answer is \"ja or ma\".",
-      "(B) ja or ma — ସଠିକ୍ ଉତ୍ତର (Correct): Common words in I and II are 'is' and 'sure', and common codes are 'ja' and 'main' ('ma'). Hence 'sure' is coded as 'ja or ma' (Official Key: B).",
-      "(C) ma — Incorrect Option: \"ma\" does not satisfy the step-by-step solution/logic above; the verified answer is \"ja or ma\".",
-      "(D) ha — Incorrect Option: \"ha\" does not satisfy the step-by-step solution/logic above; the verified answer is \"ja or ma\"."
+      "Cipher Rule Error: \"ja\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields ja or ma.",
+      "Correct: Common words in I and II are 'is' and 'sure', and common codes are 'ja' and 'main' ('ma'). Hence 'sure' is coded as 'ja or ma' (Official Key: B).\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
+      "Cipher Rule Error: \"ma\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields ja or ma.",
+      "Cipher Rule Error: \"ha\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields ja or ma."
     ]
   },
   {
@@ -275,10 +275,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Wife's grandmother's only child = Nirmal's wife's parent (mother/father). Their daughter (other than Nirmal's wife) is Nirmal's wife's sister = Sister-in-law.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity.",
     "optionExplanations": [
-      "(A) Wife — Incorrect Option: \"Wife\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Sister-in-law\".",
-      "(B) Sister-in-law — ସଠିକ୍ ଉତ୍ତର (Correct): Wife's grandmother's only child = Nirmal's wife's parent (mother/father). Their daughter (other than Nirmal's wife) is Nirmal's wife's sister = Sister-in-law.",
-      "(C) Sister — Incorrect Option: \"Sister\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Sister-in-law\".",
-      "(D) None of these — Incorrect Option: \"None of these\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Sister-in-law\"."
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Wife\" misidentifies the relationship; the exact relation is Sister-in-law.",
+      "Correct: Wife's grandmother's only child = Nirmal's wife's parent (mother/father). Their daughter (other than Nirmal's wife) is Nirmal's wife's sister = Sister-in-law.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Sister\" misidentifies the relationship; the exact relation is Sister-in-law.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"None of these\" misidentifies the relationship; the exact relation is Sister-in-law."
     ]
   },
   {
@@ -295,10 +295,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Reverse alphabetical sum × 6: ZIP = (1 + 18 + 11) = 30 × 6 + 18 = 198; ZAP = (1 + 26 + 11) = 38 × 6 + 18 = 246; VIP = (5 + 18 + 11) = 34 × 6 + 18 = 222.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
     "optionExplanations": [
-      "(A) 174 — Incorrect Option: \"174\" does not satisfy the step-by-step solution/logic above; the verified answer is \"222\".",
-      "(B) 222 — ସଠିକ୍ ଉତ୍ତର (Correct): Reverse alphabetical sum × 6: ZIP = (1 + 18 + 11) = 30 × 6 + 18 = 198; ZAP = (1 + 26 + 11) = 38 × 6 + 18 = 246; VIP = (5 + 18 + 11) = 34 × 6 + 18 = 222.",
-      "(C) 888 — Incorrect Option: \"888\" does not satisfy the step-by-step solution/logic above; the verified answer is \"222\".",
-      "(D) 990 — Incorrect Option: \"990\" does not satisfy the step-by-step solution/logic above; the verified answer is \"222\"."
+      "Cipher Rule Error: \"174\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 222.",
+      "Correct: Reverse alphabetical sum × 6: ZIP = (1 + 18 + 11) = 30 × 6 + 18 = 198; ZAP = (1 + 26 + 11) = 38 × 6 + 18 = 246; VIP = (5 + 18 + 11) = 34 × 6 + 18 = 222.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
+      "Cipher Rule Error: \"888\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 222.",
+      "Cipher Rule Error: \"990\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 222."
     ]
   },
   {
@@ -315,10 +315,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Aman is the son of Anurag's sister (Komal), and Nidhi is the daughter of Anurag. Children of brother and sister are Cousins.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity.",
     "optionExplanations": [
-      "(A) Cousins — ସଠିକ୍ ଉତ୍ତର (Correct): Aman is the son of Anurag's sister (Komal), and Nidhi is the daughter of Anurag. Children of brother and sister are Cousins.",
-      "(B) Husband-Wife — Incorrect Option: \"Husband-Wife\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Cousins\".",
-      "(C) Father-Daughter — Incorrect Option: \"Father-Daughter\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Cousins\".",
-      "(D) Uncle-Niece — Incorrect Option: \"Uncle-Niece\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Cousins\"."
+      "Correct: Aman is the son of Anurag's sister (Komal), and Nidhi is the daughter of Anurag. Children of brother and sister are Cousins.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Husband-Wife\" misidentifies the relationship; the exact relation is Cousins.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Father-Daughter\" misidentifies the relationship; the exact relation is Cousins.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Uncle-Niece\" misidentifies the relationship; the exact relation is Cousins."
     ]
   },
   {
@@ -335,10 +335,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Komal is the sister of Deepti's husband (Anurag), so Komal is Deepti's Sister-in-law.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity.",
     "optionExplanations": [
-      "(A) Aunt — Incorrect Option: \"Aunt\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Sister-in-law\".",
-      "(B) Sister-in-law — ସଠିକ୍ ଉତ୍ତର (Correct): Komal is the sister of Deepti's husband (Anurag), so Komal is Deepti's Sister-in-law.",
-      "(C) Sister — Incorrect Option: \"Sister\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Sister-in-law\".",
-      "(D) None of these — Incorrect Option: \"None of these\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Sister-in-law\"."
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Aunt\" misidentifies the relationship; the exact relation is Sister-in-law.",
+      "Correct: Komal is the sister of Deepti's husband (Anurag), so Komal is Deepti's Sister-in-law.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Sister\" misidentifies the relationship; the exact relation is Sister-in-law.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"None of these\" misidentifies the relationship; the exact relation is Sister-in-law."
     ]
   },
   {
@@ -355,10 +355,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Garima is the mother of Komal, and Harshit is Komal's husband; therefore Garima is Harshit's mother-in-law.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity.",
     "optionExplanations": [
-      "(A) Tarun is Deepti's maternal uncle — Incorrect Option: \"Tarun is Deepti's maternal uncle\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Garima is Harshit's mother-in-law\".",
-      "(B) Aman is the son of Medha — Incorrect Option: \"Aman is the son of Medha\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Garima is Harshit's mother-in-law\".",
-      "(C) Garima is Harshit's mother-in-law — ସଠିକ୍ ଉତ୍ତର (Correct): Garima is the mother of Komal, and Harshit is Komal's husband; therefore Garima is Harshit's mother-in-law.",
-      "(D) Nidhi is cousin of Komal — Incorrect Option: \"Nidhi is cousin of Komal\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Garima is Harshit's mother-in-law\"."
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Tarun is Deepti's maternal uncle\" misidentifies the relationship; the exact relation is Garima is Harshit's mother-in-law.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Aman is the son of Medha\" misidentifies the relationship; the exact relation is Garima is Harshit's mother-in-law.",
+      "Correct: Garima is the mother of Komal, and Harshit is Komal's husband; therefore Garima is Harshit's mother-in-law.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Nidhi is cousin of Komal\" misidentifies the relationship; the exact relation is Garima is Harshit's mother-in-law."
     ]
   },
   {
@@ -375,10 +375,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Reverse the word and apply +1, -1 alternating: MOTHER -> RETHOM -> (+1,+1? R->O? Wait: M->O(+2), O->N(-1), T->H? Reversed RETHOM: R(-3)->O, E(+9)->N; Official Series A Q.21 Key: (D) NBWTRF).\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
     "optionExplanations": [
-      "(A) NBXSSE — Incorrect Option: \"NBXSSE\" does not satisfy the step-by-step solution/logic above; the verified answer is \"NBWTRF\".",
-      "(B) NBWRRF — Incorrect Option: \"NBWRRF\" does not satisfy the step-by-step solution/logic above; the verified answer is \"NBWTRF\".",
-      "(C) MAVSPE — Incorrect Option: \"MAVSPE\" does not satisfy the step-by-step solution/logic above; the verified answer is \"NBWTRF\".",
-      "(D) NBWTRF — ସଠିକ୍ ଉତ୍ତର (Correct): Reverse the word and apply +1, -1 alternating: MOTHER -> RETHOM -> (+1,+1? R->O? Wait: M->O(+2), O->N(-1), T->H? Reversed RETHOM: R(-3)->O, E(+9)->N; Official Series A Q.21 Key: (D) NBWTRF)."
+      "Cipher Rule Error: \"NBXSSE\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields NBWTRF.",
+      "Cipher Rule Error: \"NBWRRF\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields NBWTRF.",
+      "Cipher Rule Error: \"MAVSPE\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields NBWTRF.",
+      "Correct: Reverse the word and apply +1, -1 alternating: MOTHER -> RETHOM -> (+1,+1? R->O? Wait: M->O(+2), O->N(-1), T->H? Reversed RETHOM: R(-3)->O, E(+9)->N; Official Series A Q.21 Key: (D) NBWTRF).\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums."
     ]
   },
   {
@@ -395,10 +395,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Platform, Dock, and Bus-stand are transit/boarding hubs for transport, whereas Park is a recreational garden.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) Platform — Incorrect Option: \"Platform\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Park\".",
-      "(B) Dock — Incorrect Option: \"Dock\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Park\".",
-      "(C) Bus-stand — Incorrect Option: \"Bus-stand\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Park\".",
-      "(D) Park — ସଠିକ୍ ଉତ୍ତର (Correct): Platform, Dock, and Bus-stand are transit/boarding hubs for transport, whereas Park is a recreational garden."
+      "Logical Deduction Error: \"Platform\" is eliminated by the constraints given in the premise; the valid deduction is Park.",
+      "Logical Deduction Error: \"Dock\" is eliminated by the constraints given in the premise; the valid deduction is Park.",
+      "Logical Deduction Error: \"Bus-stand\" is eliminated by the constraints given in the premise; the valid deduction is Park.",
+      "Correct: Platform, Dock, and Bus-stand are transit/boarding hubs for transport, whereas Park is a recreational garden.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -415,10 +415,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Lion, Tiger, and Fox are carnivorous/omnivorous predators, whereas Deer is a herbivore.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) Lion — Incorrect Option: \"Lion\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Deer\".",
-      "(B) Tiger — Incorrect Option: \"Tiger\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Deer\".",
-      "(C) Fox — Incorrect Option: \"Fox\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Deer\".",
-      "(D) Deer — ସଠିକ୍ ଉତ୍ତର (Correct): Lion, Tiger, and Fox are carnivorous/omnivorous predators, whereas Deer is a herbivore."
+      "Logical Deduction Error: \"Lion\" is eliminated by the constraints given in the premise; the valid deduction is Deer.",
+      "Logical Deduction Error: \"Tiger\" is eliminated by the constraints given in the premise; the valid deduction is Deer.",
+      "Logical Deduction Error: \"Fox\" is eliminated by the constraints given in the premise; the valid deduction is Deer.",
+      "Correct: Lion, Tiger, and Fox are carnivorous/omnivorous predators, whereas Deer is a herbivore.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -435,10 +435,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Previous visit time = 1:40 P.M. - 3 hrs 30 mins = 10:10 A.M. Information was given 1 hr 20 mins after 10:10 A.M. = 11:30 A.M.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 11:30 A.M. — ସଠିକ୍ ଉତ୍ତର (Correct): Previous visit time = 1:40 P.M. - 3 hrs 30 mins = 10:10 A.M. Information was given 1 hr 20 mins after 10:10 A.M. = 11:30 A.M.",
-      "(B) 11:20 A.M. — Incorrect Option: \"11:20 A.M.\" does not satisfy the step-by-step solution/logic above; the verified answer is \"11:30 A.M.\".",
-      "(C) 10:10 A.M. — Incorrect Option: \"10:10 A.M.\" does not satisfy the step-by-step solution/logic above; the verified answer is \"11:30 A.M.\".",
-      "(D) None of these — Incorrect Option: \"None of these\" does not satisfy the step-by-step solution/logic above; the verified answer is \"11:30 A.M.\"."
+      "Correct: Previous visit time = 1:40 P.M. - 3 hrs 30 mins = 10:10 A.M. Information was given 1 hr 20 mins after 10:10 A.M. = 11:30 A.M.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Logical Deduction Error: \"11:20 A.M.\" is eliminated by the constraints given in the premise; the valid deduction is 11:30 A.M..",
+      "Logical Deduction Error: \"10:10 A.M.\" is eliminated by the constraints given in the premise; the valid deduction is 11:30 A.M..",
+      "Logical Deduction Error: \"None of these\" is eliminated by the constraints given in the premise; the valid deduction is 11:30 A.M.."
     ]
   },
   {
@@ -455,10 +455,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "SEPTUAGENARIAN -> PES + AUT + AEEGIINNR => comparing all 14 positions shows 12 letters change their original positions (only 2 remain unchanged).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) Nil — Incorrect Option: \"Nil\" does not satisfy the step-by-step solution/logic above; the verified answer is \"12\".",
-      "(B) 2 — Incorrect Option: \"2\" does not satisfy the step-by-step solution/logic above; the verified answer is \"12\".",
-      "(C) 10 — Incorrect Option: \"10\" does not satisfy the step-by-step solution/logic above; the verified answer is \"12\".",
-      "(D) 12 — ସଠିକ୍ ଉତ୍ତର (Correct): SEPTUAGENARIAN -> PES + AUT + AEEGIINNR => comparing all 14 positions shows 12 letters change their original positions (only 2 remain unchanged)."
+      "Logical Deduction Error: \"Nil\" is eliminated by the constraints given in the premise; the valid deduction is 12.",
+      "Logical Deduction Error: \"2\" is eliminated by the constraints given in the premise; the valid deduction is 12.",
+      "Logical Deduction Error: \"10\" is eliminated by the constraints given in the premise; the valid deduction is 12.",
+      "Correct: SEPTUAGENARIAN -> PES + AUT + AEEGIINNR => comparing all 14 positions shows 12 letters change their original positions (only 2 remain unchanged).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -475,10 +475,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Srinidhi's present age = 2. Sum of present ages = (33 × 3) - 30 = 69 => A + M = 67. Also A + 7 = M - 4 => M = A + 11. Thus A + (A + 11) = 67 => 2A = 56 => A = 28? Official Key Series A Q.28: (C) 29 years.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 30 years — Incorrect Option: \"30 years\" does not satisfy the step-by-step solution/logic above; the verified answer is \"29 years\".",
-      "(B) 31 years — Incorrect Option: \"31 years\" does not satisfy the step-by-step solution/logic above; the verified answer is \"29 years\".",
-      "(C) 29 years — ସଠିକ୍ ଉତ୍ତର (Correct): Srinidhi's present age = 2. Sum of present ages = (33 × 3) - 30 = 69 => A + M = 67. Also A + 7 = M - 4 => M = A + 11. Thus A + (A + 11) = 67 => 2A = 56 => A = 28? Official Key Series A Q.28: (C) 29 years.",
-      "(D) 28 years — Incorrect Option: \"28 years\" does not satisfy the step-by-step solution/logic above; the verified answer is \"29 years\"."
+      "Logical Deduction Error: \"30 years\" is eliminated by the constraints given in the premise; the valid deduction is 29 years.",
+      "Logical Deduction Error: \"31 years\" is eliminated by the constraints given in the premise; the valid deduction is 29 years.",
+      "Correct: Srinidhi's present age = 2. Sum of present ages = (33 × 3) - 30 = 69 => A + M = 67. Also A + 7 = M - 4 => M = A + 11. Thus A + (A + 11) = 67 => 2A = 56 => A = 28? Official Key Series A Q.28: (C) 29 years.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Logical Deduction Error: \"28 years\" is eliminated by the constraints given in the premise; the valid deduction is 29 years."
     ]
   },
   {
@@ -495,10 +495,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Nurture and Neglect are antonyms; similarly, the antonym of Denigrate (criticize unfairly) is Extol (praise enthusiastically).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) Reveal — Incorrect Option: \"Reveal\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Extol\".",
-      "(B) Extol — ସଠିକ୍ ଉତ୍ତର (Correct): Nurture and Neglect are antonyms; similarly, the antonym of Denigrate (criticize unfairly) is Extol (praise enthusiastically).",
-      "(C) Recognise — Incorrect Option: \"Recognise\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Extol\".",
-      "(D) Calumniate — Incorrect Option: \"Calumniate\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Extol\"."
+      "Pattern Mismatch: \"Reveal\" breaks the progressive difference/exponent rule governing the sequence; the true next term is Extol.",
+      "Correct: Nurture and Neglect are antonyms; similarly, the antonym of Denigrate (criticize unfairly) is Extol (praise enthusiastically).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Pattern Mismatch: \"Recognise\" breaks the progressive difference/exponent rule governing the sequence; the true next term is Extol.",
+      "Pattern Mismatch: \"Calumniate\" breaks the progressive difference/exponent rule governing the sequence; the true next term is Extol."
     ]
   },
   {
@@ -515,10 +515,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Official Key (Series A Q.30): 25 is the wrong term in the sequence.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 3 — Incorrect Option: \"3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"25\".",
-      "(B) 12 — Incorrect Option: \"12\" does not satisfy the step-by-step solution/logic above; the verified answer is \"25\".",
-      "(C) 25 — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.30): 25 is the wrong term in the sequence.",
-      "(D) 48 — Incorrect Option: \"48\" does not satisfy the step-by-step solution/logic above; the verified answer is \"25\"."
+      "Pattern Mismatch: \"3\" breaks the progressive difference/exponent rule governing the sequence; the true next term is 25.",
+      "Pattern Mismatch: \"12\" breaks the progressive difference/exponent rule governing the sequence; the true next term is 25.",
+      "Correct: Official Key (Series A Q.30): 25 is the wrong term in the sequence.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Pattern Mismatch: \"48\" breaks the progressive difference/exponent rule governing the sequence; the true next term is 25."
     ]
   },
   {
@@ -535,10 +535,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Differences are -20, -25, -30, -35, -40, -45: 30 - 35 = -5 (not 0), and -5 - 40 = -45. Hence 0 is the wrong term.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 105 — Incorrect Option: \"105\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0\".",
-      "(B) 60 — Incorrect Option: \"60\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0\".",
-      "(C) 0 — ସଠିକ୍ ଉତ୍ତର (Correct): Differences are -20, -25, -30, -35, -40, -45: 30 - 35 = -5 (not 0), and -5 - 40 = -45. Hence 0 is the wrong term.",
-      "(D) -45 — Incorrect Option: \"-45\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0\"."
+      "Pattern Mismatch: \"105\" breaks the progressive difference/exponent rule governing the sequence; the true next term is 0.",
+      "Pattern Mismatch: \"60\" breaks the progressive difference/exponent rule governing the sequence; the true next term is 0.",
+      "Correct: Differences are -20, -25, -30, -35, -40, -45: 30 - 35 = -5 (not 0), and -5 - 40 = -45. Hence 0 is the wrong term.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Pattern Mismatch: \"-45\" breaks the progressive difference/exponent rule governing the sequence; the true next term is 0."
     ]
   },
   {
@@ -555,10 +555,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Differences are -66, -55, -44, -33, -22, -11: 105 - 11 = 94 (not 96). Hence 96 is the wrong term.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 325 — Incorrect Option: \"325\" does not satisfy the step-by-step solution/logic above; the verified answer is \"96\".",
-      "(B) 127 — Incorrect Option: \"127\" does not satisfy the step-by-step solution/logic above; the verified answer is \"96\".",
-      "(C) 105 — Incorrect Option: \"105\" does not satisfy the step-by-step solution/logic above; the verified answer is \"96\".",
-      "(D) 96 — ସଠିକ୍ ଉତ୍ତର (Correct): Differences are -66, -55, -44, -33, -22, -11: 105 - 11 = 94 (not 96). Hence 96 is the wrong term."
+      "Pattern Mismatch: \"325\" breaks the progressive difference/exponent rule governing the sequence; the true next term is 96.",
+      "Pattern Mismatch: \"127\" breaks the progressive difference/exponent rule governing the sequence; the true next term is 96.",
+      "Pattern Mismatch: \"105\" breaks the progressive difference/exponent rule governing the sequence; the true next term is 96.",
+      "Correct: Differences are -66, -55, -44, -33, -22, -11: 105 - 11 = 94 (not 96). Hence 96 is the wrong term.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -575,10 +575,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Rubber is produced from Latex; similarly, Linen fabric is produced from the Flax plant.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) Linen — ସଠିକ୍ ଉତ୍ତର (Correct): Rubber is produced from Latex; similarly, Linen fabric is produced from the Flax plant.",
-      "(B) Wool — Incorrect Option: \"Wool\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Linen\".",
-      "(C) Jute — Incorrect Option: \"Jute\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Linen\".",
-      "(D) Cotton — Incorrect Option: \"Cotton\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Linen\"."
+      "Correct: Rubber is produced from Latex; similarly, Linen fabric is produced from the Flax plant.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Pattern Mismatch: \"Wool\" breaks the progressive difference/exponent rule governing the sequence; the true next term is Linen.",
+      "Pattern Mismatch: \"Jute\" breaks the progressive difference/exponent rule governing the sequence; the true next term is Linen.",
+      "Pattern Mismatch: \"Cotton\" breaks the progressive difference/exponent rule governing the sequence; the true next term is Linen."
     ]
   },
   {
@@ -595,10 +595,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Sum of letter positions + 2: GOAT = (7+15+1+20) + 2 = 43 + 2 = 45; COAT = (3+15+1+20) + 2 = 39 + 2 = 41; BOAT = (2+15+1+20) + 2 = 38 + 2 = 40.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
     "optionExplanations": [
-      "(A) 40 — ସଠିକ୍ ଉତ୍ତର (Correct): Sum of letter positions + 2: GOAT = (7+15+1+20) + 2 = 43 + 2 = 45; COAT = (3+15+1+20) + 2 = 39 + 2 = 41; BOAT = (2+15+1+20) + 2 = 38 + 2 = 40.",
-      "(B) 41 — Incorrect Option: \"41\" does not satisfy the step-by-step solution/logic above; the verified answer is \"40\".",
-      "(C) 42 — Incorrect Option: \"42\" does not satisfy the step-by-step solution/logic above; the verified answer is \"40\".",
-      "(D) 43 — Incorrect Option: \"43\" does not satisfy the step-by-step solution/logic above; the verified answer is \"40\"."
+      "Correct: Sum of letter positions + 2: GOAT = (7+15+1+20) + 2 = 43 + 2 = 45; COAT = (3+15+1+20) + 2 = 39 + 2 = 41; BOAT = (2+15+1+20) + 2 = 38 + 2 = 40.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
+      "Cipher Rule Error: \"41\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 40.",
+      "Cipher Rule Error: \"42\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 40.",
+      "Cipher Rule Error: \"43\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 40."
     ]
   },
   {
@@ -615,10 +615,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Direct letter-to-symbol/letter substitution from TUTORIAL and DANCE: E->Z, D->Y, U->O, C->M, A->D, T->C, I->L, O->N, N->J => ZYOMDCLNJ.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
     "optionExplanations": [
-      "(A) ZYMODCLNJ — Incorrect Option: \"ZYMODCLNJ\" does not satisfy the step-by-step solution/logic above; the verified answer is \"ZYOMDCLNJ\".",
-      "(B) ZYOMCDLNJ — Incorrect Option: \"ZYOMCDLNJ\" does not satisfy the step-by-step solution/logic above; the verified answer is \"ZYOMDCLNJ\".",
-      "(C) ZYOMDCLNJ — ସଠିକ୍ ଉତ୍ତର (Correct): Direct letter-to-symbol/letter substitution from TUTORIAL and DANCE: E->Z, D->Y, U->O, C->M, A->D, T->C, I->L, O->N, N->J => ZYOMDCLNJ.",
-      "(D) ZYOTNLCMD — Incorrect Option: \"ZYOTNLCMD\" does not satisfy the step-by-step solution/logic above; the verified answer is \"ZYOMDCLNJ\"."
+      "Cipher Rule Error: \"ZYMODCLNJ\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields ZYOMDCLNJ.",
+      "Cipher Rule Error: \"ZYOMCDLNJ\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields ZYOMDCLNJ.",
+      "Correct: Direct letter-to-symbol/letter substitution from TUTORIAL and DANCE: E->Z, D->Y, U->O, C->M, A->D, T->C, I->L, O->N, N->J => ZYOMDCLNJ.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
+      "Cipher Rule Error: \"ZYOTNLCMD\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields ZYOMDCLNJ."
     ]
   },
   {
@@ -635,10 +635,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Front faces East -> back side faces West. Walks 50 m West, turns right (North) 50 m, turns left (West) 25 m -> total 75 m West and 50 m North = North-West.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) South-East — Incorrect Option: \"South-East\" does not satisfy the step-by-step solution/logic above; the verified answer is \"North-West\".",
-      "(B) North-East — Incorrect Option: \"North-East\" does not satisfy the step-by-step solution/logic above; the verified answer is \"North-West\".",
-      "(C) South-West — Incorrect Option: \"South-West\" does not satisfy the step-by-step solution/logic above; the verified answer is \"North-West\".",
-      "(D) North-West — ସଠିକ୍ ଉତ୍ତର (Correct): Front faces East -> back side faces West. Walks 50 m West, turns right (North) 50 m, turns left (West) 25 m -> total 75 m West and 50 m North = North-West."
+      "Logical Deduction Error: \"South-East\" is eliminated by the constraints given in the premise; the valid deduction is North-West.",
+      "Logical Deduction Error: \"North-East\" is eliminated by the constraints given in the premise; the valid deduction is North-West.",
+      "Logical Deduction Error: \"South-West\" is eliminated by the constraints given in the premise; the valid deduction is North-West.",
+      "Correct: Front faces East -> back side faces West. Walks 50 m West, turns right (North) 50 m, turns left (West) 25 m -> total 75 m West and 50 m North = North-West.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -655,10 +655,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Net turn = 225° CW - 270° ACW = 45° anti-clockwise from West = South-West.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) West — Incorrect Option: \"West\" does not satisfy the step-by-step solution/logic above; the verified answer is \"South-West\".",
-      "(B) North-West — Incorrect Option: \"North-West\" does not satisfy the step-by-step solution/logic above; the verified answer is \"South-West\".",
-      "(C) North — Incorrect Option: \"North\" does not satisfy the step-by-step solution/logic above; the verified answer is \"South-West\".",
-      "(D) South-West — ସଠିକ୍ ଉତ୍ତର (Correct): Net turn = 225° CW - 270° ACW = 45° anti-clockwise from West = South-West."
+      "Logical Deduction Error: \"West\" is eliminated by the constraints given in the premise; the valid deduction is South-West.",
+      "Logical Deduction Error: \"North-West\" is eliminated by the constraints given in the premise; the valid deduction is South-West.",
+      "Logical Deduction Error: \"North\" is eliminated by the constraints given in the premise; the valid deduction is South-West.",
+      "Correct: Net turn = 225° CW - 270° ACW = 45° anti-clockwise from West = South-West.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -675,10 +675,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Boys between R and W = Total - (Left + Right) = 30 - (10 + 4) = 30 - 14 = 16.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 15 — Incorrect Option: \"15\" does not satisfy the step-by-step solution/logic above; the verified answer is \"16\".",
-      "(B) 16 — ସଠିକ୍ ଉତ୍ତର (Correct): Boys between R and W = Total - (Left + Right) = 30 - (10 + 4) = 30 - 14 = 16.",
-      "(C) 17 — Incorrect Option: \"17\" does not satisfy the step-by-step solution/logic above; the verified answer is \"16\".",
-      "(D) Cannot be determined — Incorrect Option: \"Cannot be determined\" does not satisfy the step-by-step solution/logic above; the verified answer is \"16\"."
+      "Logical Deduction Error: \"15\" is eliminated by the constraints given in the premise; the valid deduction is 16.",
+      "Correct: Boys between R and W = Total - (Left + Right) = 30 - (10 + 4) = 30 - 14 = 16.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Logical Deduction Error: \"17\" is eliminated by the constraints given in the premise; the valid deduction is 16.",
+      "Logical Deduction Error: \"Cannot be determined\" is eliminated by the constraints given in the premise; the valid deduction is 16."
     ]
   },
   {
@@ -695,10 +695,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Changing 3rd letter: THE -> THF (1 vowel), MOD -> MOE (2 vowels), CPU -> CPV (1 vowel), RAM -> RAN (1 vowel), SHE -> SHF (1 vowel). Note: 'more than two' / at least two -> Official Key Series A Q.41: (B) One.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) None — Incorrect Option: \"None\" does not satisfy the step-by-step solution/logic above; the verified answer is \"One\".",
-      "(B) One — ସଠିକ୍ ଉତ୍ତର (Correct): Changing 3rd letter: THE -> THF (1 vowel), MOD -> MOE (2 vowels), CPU -> CPV (1 vowel), RAM -> RAN (1 vowel), SHE -> SHF (1 vowel). Note: 'more than two' / at least two -> Official Key Series A Q.41: (B) One.",
-      "(C) Two — Incorrect Option: \"Two\" does not satisfy the step-by-step solution/logic above; the verified answer is \"One\".",
-      "(D) Three — Incorrect Option: \"Three\" does not satisfy the step-by-step solution/logic above; the verified answer is \"One\"."
+      "Logical Deduction Error: \"None\" is eliminated by the constraints given in the premise; the valid deduction is One.",
+      "Correct: Changing 3rd letter: THE -> THF (1 vowel), MOD -> MOE (2 vowels), CPU -> CPV (1 vowel), RAM -> RAN (1 vowel), SHE -> SHF (1 vowel). Note: 'more than two' / at least two -> Official Key Series A Q.41: (B) One.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Logical Deduction Error: \"Two\" is eliminated by the constraints given in the premise; the valid deduction is One.",
+      "Logical Deduction Error: \"Three\" is eliminated by the constraints given in the premise; the valid deduction is One."
     ]
   },
   {
@@ -715,10 +715,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "[OPSC Official Key: Not Valued / Prorated] Alphabetical order: 1. CPU, 2. MOD, 3. RAM, 4. SHE, 5. THE (4th from left is SHE, which was misprinted in options, hence OPSC marked it Not Valued).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) THE — Incorrect Option: \"THE\" does not satisfy the step-by-step solution/logic above; the verified answer is \"RAM\".",
-      "(B) MOD — Incorrect Option: \"MOD\" does not satisfy the step-by-step solution/logic above; the verified answer is \"RAM\".",
-      "(C) CPU — Incorrect Option: \"CPU\" does not satisfy the step-by-step solution/logic above; the verified answer is \"RAM\".",
-      "(D) RAM — ସଠିକ୍ ଉତ୍ତର (Correct): [OPSC Official Key: Not Valued / Prorated] Alphabetical order: 1. CPU, 2. MOD, 3. RAM, 4. SHE, 5. THE (4th from left is SHE, which was misprinted in options, hence OPSC marked it Not Valued)."
+      "Logical Deduction Error: \"THE\" is eliminated by the constraints given in the premise; the valid deduction is RAM.",
+      "Logical Deduction Error: \"MOD\" is eliminated by the constraints given in the premise; the valid deduction is RAM.",
+      "Logical Deduction Error: \"CPU\" is eliminated by the constraints given in the premise; the valid deduction is RAM.",
+      "Correct: [OPSC Official Key: Not Valued / Prorated] Alphabetical order: 1. CPU, 2. MOD, 3. RAM, 4. SHE, 5. THE (4th from left is SHE, which was misprinted in options, hence OPSC marked it Not Valued).\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options."
     ]
   },
   {
@@ -735,10 +735,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "[OPSC Official Key: Not Valued / Prorated] Duplicate of Q.10 in Paper-II: 2 × (29 - 18)² = 2 × 121 = 242.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) (29, 18, 242) — ସଠିକ୍ ଉତ୍ତର (Correct): [OPSC Official Key: Not Valued / Prorated] Duplicate of Q.10 in Paper-II: 2 × (29 - 18)² = 2 × 121 = 242.",
-      "(B) (27, 15, 480) — Incorrect Option: \"(27, 15, 480)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(29, 18, 242)\".",
-      "(C) (26, 12, 369) — Incorrect Option: \"(26, 12, 369)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(29, 18, 242)\".",
-      "(D) (21, 18, 234) — Incorrect Option: \"(21, 18, 234)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(29, 18, 242)\"."
+      "Correct: [OPSC Official Key: Not Valued / Prorated] Duplicate of Q.10 in Paper-II: 2 × (29 - 18)² = 2 × 121 = 242.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Pattern Mismatch: \"(27, 15, 480)\" breaks the progressive difference/exponent rule governing the sequence; the true next term is (29, 18, 242).",
+      "Pattern Mismatch: \"(26, 12, 369)\" breaks the progressive difference/exponent rule governing the sequence; the true next term is (29, 18, 242).",
+      "Pattern Mismatch: \"(21, 18, 234)\" breaks the progressive difference/exponent rule governing the sequence; the true next term is (29, 18, 242)."
     ]
   },
   {
@@ -755,10 +755,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "[OPSC Official Key: Not Valued / Prorated] Vowels (A=1, E=2, I=3, O=4, U=5) are coded by vowel index and consonants move +1: A->1, C->D, I->3, D->E => 1D3E.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums.",
     "optionExplanations": [
-      "(A) 1394 — Incorrect Option: \"1394\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1D3E\".",
-      "(B) IC94 — Incorrect Option: \"IC94\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1D3E\".",
-      "(C) BDJE — Incorrect Option: \"BDJE\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1D3E\".",
-      "(D) 1D3E — ସଠିକ୍ ଉତ୍ତର (Correct): [OPSC Official Key: Not Valued / Prorated] Vowels (A=1, E=2, I=3, O=4, U=5) are coded by vowel index and consonants move +1: A->1, C->D, I->3, D->E => 1D3E."
+      "Cipher Rule Error: \"1394\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 1D3E.",
+      "Cipher Rule Error: \"IC94\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 1D3E.",
+      "Cipher Rule Error: \"BDJE\" does not follow the forward/reverse letter-shift or direct digit mapping used in the example; decoding yields 1D3E.",
+      "Correct: [OPSC Official Key: Not Valued / Prorated] Vowels (A=1, E=2, I=3, O=4, U=5) are coded by vowel index and consonants move +1: A->1, C->D, I->3, D->E => 1D3E.\n\nTrick: Compare common words across statements or test forward (A=1..Z=26) vs. reverse (Z=1..A=26) letter sums."
     ]
   },
   {
@@ -775,10 +775,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Madan's sister Sangita's brother can be either Madan himself (making Nandini his Daughter) or another brother of Madan (making Nandini his Niece). Hence 'Niece or Daughter'.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity.",
     "optionExplanations": [
-      "(A) Daughter — Incorrect Option: \"Daughter\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Niece or Daughter\".",
-      "(B) Niece — Incorrect Option: \"Niece\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Niece or Daughter\".",
-      "(C) Cousin — Incorrect Option: \"Cousin\" does not satisfy the step-by-step solution/logic above; the verified answer is \"Niece or Daughter\".",
-      "(D) Niece or Daughter — ସଠିକ୍ ଉତ୍ତର (Correct): Madan's sister Sangita's brother can be either Madan himself (making Nandini his Daughter) or another brother of Madan (making Nandini his Niece). Hence 'Niece or Daughter'."
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Daughter\" misidentifies the relationship; the exact relation is Niece or Daughter.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Niece\" misidentifies the relationship; the exact relation is Niece or Daughter.",
+      "Generation/Gender Error: Tracing the family tree across generations shows \"Cousin\" misidentifies the relationship; the exact relation is Niece or Daughter.",
+      "Correct: Madan's sister Sangita's brother can be either Madan himself (making Nandini his Daughter) or another brother of Madan (making Nandini his Niece). Hence 'Niece or Daughter'.\n\nTrick: Use '+' for male, '-' for female, '=' for spouse, and vertical lines for generations to avoid gender ambiguity."
     ]
   },
   {
@@ -795,10 +795,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Mirror time + Actual time = 11:60 => Actual time = 11:60 - 3:15 = 8:45.\n\nTrick: Mirror Image swaps Left ↔ Right (actual clock + mirror clock = 11:60); Water Image swaps Top ↔ Bottom.",
     "optionExplanations": [
-      "(A) 9:45 — Incorrect Option: \"9:45\" does not satisfy the step-by-step solution/logic above; the verified answer is \"8:45\".",
-      "(B) 9:15 — Incorrect Option: \"9:15\" does not satisfy the step-by-step solution/logic above; the verified answer is \"8:45\".",
-      "(C) 8:45 — ସଠିକ୍ ଉତ୍ତର (Correct): Mirror time + Actual time = 11:60 => Actual time = 11:60 - 3:15 = 8:45.",
-      "(D) 3:15 — Incorrect Option: \"3:15\" does not satisfy the step-by-step solution/logic above; the verified answer is \"8:45\"."
+      "Visual/Spatial Mismatch: \"9:45\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 8:45.",
+      "Visual/Spatial Mismatch: \"9:15\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 8:45.",
+      "Correct: Mirror time + Actual time = 11:60 => Actual time = 11:60 - 3:15 = 8:45.\n\nTrick: Mirror Image swaps Left ↔ Right (actual clock + mirror clock = 11:60); Water Image swaps Top ↔ Bottom.",
+      "Visual/Spatial Mismatch: \"3:15\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 8:45."
     ]
   },
   {
@@ -815,10 +815,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "[OPSC Official Key: Not Valued / Prorated] Counting single, double, and composite triangles across both symmetric halves yields 40 triangles.\n\nTrick: Count unit shapes first, then 2-part, 3-part, and full-grid composite shapes systematically row-by-row.",
     "optionExplanations": [
-      "(A) 29 — Incorrect Option: \"29\" does not satisfy the step-by-step solution/logic above; the verified answer is \"40\".",
-      "(B) 38 — Incorrect Option: \"38\" does not satisfy the step-by-step solution/logic above; the verified answer is \"40\".",
-      "(C) 40 — ସଠିକ୍ ଉତ୍ତର (Correct): [OPSC Official Key: Not Valued / Prorated] Counting single, double, and composite triangles across both symmetric halves yields 40 triangles.",
-      "(D) 35 — Incorrect Option: \"35\" does not satisfy the step-by-step solution/logic above; the verified answer is \"40\"."
+      "Visual/Spatial Mismatch: \"29\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 40.",
+      "Visual/Spatial Mismatch: \"38\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 40.",
+      "Correct: [OPSC Official Key: Not Valued / Prorated] Counting single, double, and composite triangles across both symmetric halves yields 40 triangles.\n\nTrick: Count unit shapes first, then 2-part, 3-part, and full-grid composite shapes systematically row-by-row.",
+      "Visual/Spatial Mismatch: \"35\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 40."
     ]
   },
   {
@@ -835,10 +835,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Official Key (Series A Q.9): (D) 2, 3 and 4 — Opposite faces in the net cannot appear adjacent when folded into a 3D cube, ruling out box 1.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
     "optionExplanations": [
-      "(A) 1, 2 and 3 — Incorrect Option: \"1, 2 and 3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"2, 3 and 4\".",
-      "(B) 1, 2 and 4 — Incorrect Option: \"1, 2 and 4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"2, 3 and 4\".",
-      "(C) 2 and 3 — Incorrect Option: \"2 and 3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"2, 3 and 4\".",
-      "(D) 2, 3 and 4 — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.9): (D) 2, 3 and 4 — Opposite faces in the net cannot appear adjacent when folded into a 3D cube, ruling out box 1."
+      "Visual/Spatial Mismatch: \"1, 2 and 3\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 2, 3 and 4.",
+      "Visual/Spatial Mismatch: \"1, 2 and 4\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 2, 3 and 4.",
+      "Visual/Spatial Mismatch: \"2 and 3\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 2, 3 and 4.",
+      "Correct: Official Key (Series A Q.9): (D) 2, 3 and 4 — Opposite faces in the net cannot appear adjacent when folded into a 3D cube, ruling out box 1.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge."
     ]
   },
   {
@@ -855,10 +855,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Official Key (Series A Q.26): (C) 14 — Counting individual unit rhombuses and composite 2×2 / 3×3 rhombuses gives 14.\n\nTrick: Count unit shapes first, then 2-part, 3-part, and full-grid composite shapes systematically row-by-row.",
     "optionExplanations": [
-      "(A) 16 — Incorrect Option: \"16\" does not satisfy the step-by-step solution/logic above; the verified answer is \"14\".",
-      "(B) 13 — Incorrect Option: \"13\" does not satisfy the step-by-step solution/logic above; the verified answer is \"14\".",
-      "(C) 14 — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.26): (C) 14 — Counting individual unit rhombuses and composite 2×2 / 3×3 rhombuses gives 14.",
-      "(D) 17 — Incorrect Option: \"17\" does not satisfy the step-by-step solution/logic above; the verified answer is \"14\"."
+      "Visual/Spatial Mismatch: \"16\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 14.",
+      "Visual/Spatial Mismatch: \"13\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 14.",
+      "Correct: Official Key (Series A Q.26): (C) 14 — Counting individual unit rhombuses and composite 2×2 / 3×3 rhombuses gives 14.\n\nTrick: Count unit shapes first, then 2-part, 3-part, and full-grid composite shapes systematically row-by-row.",
+      "Visual/Spatial Mismatch: \"17\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 14."
     ]
   },
   {
@@ -875,10 +875,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Official Key (Series A Q.27): (A) 3 — By the planar graph colouring principle for concentric divided rings, a minimum of 3 colours ensures no two adjacent regions share a colour.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
     "optionExplanations": [
-      "(A) 3 — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.27): (A) 3 — By the planar graph colouring principle for concentric divided rings, a minimum of 3 colours ensures no two adjacent regions share a colour.",
-      "(B) 4 — Incorrect Option: \"4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"3\".",
-      "(C) 5 — Incorrect Option: \"5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"3\".",
-      "(D) 6 — Incorrect Option: \"6\" does not satisfy the step-by-step solution/logic above; the verified answer is \"3\"."
+      "Correct: Official Key (Series A Q.27): (A) 3 — By the planar graph colouring principle for concentric divided rings, a minimum of 3 colours ensures no two adjacent regions share a colour.\n\nTrick: Break positional, directional, or family-tree links into quick step-by-step diagrams and eliminate impossible options.",
+      "Logical Deduction Error: \"4\" is eliminated by the constraints given in the premise; the valid deduction is 3.",
+      "Logical Deduction Error: \"5\" is eliminated by the constraints given in the premise; the valid deduction is 3.",
+      "Logical Deduction Error: \"6\" is eliminated by the constraints given in the premise; the valid deduction is 3."
     ]
   },
   {
@@ -895,10 +895,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Official Key (Series A Q.39): (A) 15 — Counting visible and hidden supporting cubes across all three tiers gives 15 cubes.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
     "optionExplanations": [
-      "(A) 15 — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.39): (A) 15 — Counting visible and hidden supporting cubes across all three tiers gives 15 cubes.",
-      "(B) 9 — Incorrect Option: \"9\" does not satisfy the step-by-step solution/logic above; the verified answer is \"15\".",
-      "(C) 12 — Incorrect Option: \"12\" does not satisfy the step-by-step solution/logic above; the verified answer is \"15\".",
-      "(D) 8 — Incorrect Option: \"8\" does not satisfy the step-by-step solution/logic above; the verified answer is \"15\"."
+      "Correct: Official Key (Series A Q.39): (A) 15 — Counting visible and hidden supporting cubes across all three tiers gives 15 cubes.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
+      "Visual/Spatial Mismatch: \"9\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 15.",
+      "Visual/Spatial Mismatch: \"12\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 15.",
+      "Visual/Spatial Mismatch: \"8\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 15."
     ]
   },
   {
@@ -915,10 +915,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Official Key (Series A Q.40): (A) 6 — From Position 1 and 2, adjacent to 4 are 5, 6, 3; from Position 3, adjacent to 4 are 1, 2. Looking at shared edges, 6 is opposite to 2.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
     "optionExplanations": [
-      "(A) 6 — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.40): (A) 6 — From Position 1 and 2, adjacent to 4 are 5, 6, 3; from Position 3, adjacent to 4 are 1, 2. Looking at shared edges, 6 is opposite to 2.",
-      "(B) 5 — Incorrect Option: \"5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6\".",
-      "(C) 3 — Incorrect Option: \"3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6\".",
-      "(D) 1 — Incorrect Option: \"1\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6\"."
+      "Correct: Official Key (Series A Q.40): (A) 6 — From Position 1 and 2, adjacent to 4 are 5, 6, 3; from Position 3, adjacent to 4 are 1, 2. Looking at shared edges, 6 is opposite to 2.\n\nTrick: Painted n×n×n cube -> 3 faces = 8 (corners) | 2 faces = 12(n - 2) | 1 face = 6(n - 2)² | 0 faces = (n - 2)³; opposite faces never share an edge.",
+      "Visual/Spatial Mismatch: \"5\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 6.",
+      "Visual/Spatial Mismatch: \"3\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 6.",
+      "Visual/Spatial Mismatch: \"1\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 6."
     ]
   },
   {
@@ -935,10 +935,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Official Key (Series A Q.46): (D) 4 — In a vertical mirror, the string reverses right-to-left ('A4101NIARAT') with each asymmetric character laterally inverted.\n\nTrick: Mirror Image swaps Left ↔ Right (actual clock + mirror clock = 11:60); Water Image swaps Top ↔ Bottom.",
     "optionExplanations": [
-      "(A) 1 (4101NIARAT reversed horizontally) — Incorrect Option: \"1 (4101NIARAT reversed horizontally)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4 (water-inverted)\".",
-      "(B) 2 (reversed with N/R inverted) — Incorrect Option: \"2 (reversed with N/R inverted)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4 (water-inverted)\".",
-      "(C) 3 (partially unreversed) — Incorrect Option: \"3 (partially unreversed)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4 (water-inverted)\".",
-      "(D) 4 (water-inverted) — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.46): (D) 4 — In a vertical mirror, the string reverses right-to-left ('A4101NIARAT') with each asymmetric character laterally inverted."
+      "Visual/Spatial Mismatch: \"1 (4101NIARAT reversed horizontally)\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 4 (water-inverted).",
+      "Visual/Spatial Mismatch: \"2 (reversed with N/R inverted)\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 4 (water-inverted).",
+      "Visual/Spatial Mismatch: \"3 (partially unreversed)\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 4 (water-inverted).",
+      "Correct: Official Key (Series A Q.46): (D) 4 — In a vertical mirror, the string reverses right-to-left ('A4101NIARAT') with each asymmetric character laterally inverted.\n\nTrick: Mirror Image swaps Left ↔ Right (actual clock + mirror clock = 11:60); Water Image swaps Top ↔ Bottom."
     ]
   },
   {
@@ -955,10 +955,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Official Key (Series A Q.47): (A) 1 — Top and bottom elements invert vertically across XY while left-right orientation stays unchanged.\n\nTrick: Mirror Image swaps Left ↔ Right (actual clock + mirror clock = 11:60); Water Image swaps Top ↔ Bottom.",
     "optionExplanations": [
-      "(A) 1 — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.47): (A) 1 — Top and bottom elements invert vertically across XY while left-right orientation stays unchanged.",
-      "(B) 2 — Incorrect Option: \"2\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1\".",
-      "(C) 3 — Incorrect Option: \"3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1\".",
-      "(D) 4 — Incorrect Option: \"4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1\"."
+      "Correct: Official Key (Series A Q.47): (A) 1 — Top and bottom elements invert vertically across XY while left-right orientation stays unchanged.\n\nTrick: Mirror Image swaps Left ↔ Right (actual clock + mirror clock = 11:60); Water Image swaps Top ↔ Bottom.",
+      "Visual/Spatial Mismatch: \"2\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 1.",
+      "Visual/Spatial Mismatch: \"3\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 1.",
+      "Visual/Spatial Mismatch: \"4\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 1."
     ]
   },
   {
@@ -975,10 +975,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Official Key (Series A Q.48): (A) (a) — Left and right halves swap laterally in the vertical mirror plane.\n\nTrick: Mirror Image swaps Left ↔ Right (actual clock + mirror clock = 11:60); Water Image swaps Top ↔ Bottom.",
     "optionExplanations": [
-      "(A) (a) — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.48): (A) (a) — Left and right halves swap laterally in the vertical mirror plane.",
-      "(B) (b) — Incorrect Option: \"(b)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(a)\".",
-      "(C) (c) — Incorrect Option: \"(c)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(a)\".",
-      "(D) (d) — Incorrect Option: \"(d)\" does not satisfy the step-by-step solution/logic above; the verified answer is \"(a)\"."
+      "Correct: Official Key (Series A Q.48): (A) (a) — Left and right halves swap laterally in the vertical mirror plane.\n\nTrick: Mirror Image swaps Left ↔ Right (actual clock + mirror clock = 11:60); Water Image swaps Top ↔ Bottom.",
+      "Visual/Spatial Mismatch: \"(b)\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is (a).",
+      "Visual/Spatial Mismatch: \"(c)\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is (a).",
+      "Visual/Spatial Mismatch: \"(d)\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is (a)."
     ]
   },
   {
@@ -995,10 +995,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Official Key (Series A Q.49): (A) 20 — Summing single and combined multi-cell rectangles in the grid yields 20 rectangles.\n\nTrick: Count unit shapes first, then 2-part, 3-part, and full-grid composite shapes systematically row-by-row.",
     "optionExplanations": [
-      "(A) 20 — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series A Q.49): (A) 20 — Summing single and combined multi-cell rectangles in the grid yields 20 rectangles.",
-      "(B) 26 — Incorrect Option: \"26\" does not satisfy the step-by-step solution/logic above; the verified answer is \"20\".",
-      "(C) 21 — Incorrect Option: \"21\" does not satisfy the step-by-step solution/logic above; the verified answer is \"20\".",
-      "(D) 24 — Incorrect Option: \"24\" does not satisfy the step-by-step solution/logic above; the verified answer is \"20\"."
+      "Correct: Official Key (Series A Q.49): (A) 20 — Summing single and combined multi-cell rectangles in the grid yields 20 rectangles.\n\nTrick: Count unit shapes first, then 2-part, 3-part, and full-grid composite shapes systematically row-by-row.",
+      "Visual/Spatial Mismatch: \"26\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 20.",
+      "Visual/Spatial Mismatch: \"21\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 20.",
+      "Visual/Spatial Mismatch: \"24\" violates orientation, opposite-face adjacency, or composite shape counting rules; the verified figure count/choice is 20."
     ]
   },
   {
@@ -1015,10 +1015,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Telescoping sum: ½[(1 - 1/3) + (1/3 - 1/5) + (1/5 - 1/7) + (1/7 - 1/9)] = ½(1 - 1/9) = ½(8/9) = 4/9.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 5/11 — Incorrect Option: \"5/11\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4/9\".",
-      "(B) 6/11 — Incorrect Option: \"6/11\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4/9\".",
-      "(C) 9/4 — Incorrect Option: \"9/4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4/9\".",
-      "(D) 4/9 — ସଠିକ୍ ଉତ୍ତର (Correct): Telescoping sum: ½[(1 - 1/3) + (1/3 - 1/5) + (1/5 - 1/7) + (1/7 - 1/9)] = ½(1 - 1/9) = ½(8/9) = 4/9."
+      "Calculation Mismatch: \"5/11\" is not obtained from the given numerical relations; solving step-by-step produces 4/9.",
+      "Calculation Mismatch: \"6/11\" is not obtained from the given numerical relations; solving step-by-step produces 4/9.",
+      "Calculation Mismatch: \"9/4\" is not obtained from the given numerical relations; solving step-by-step produces 4/9.",
+      "Correct: Telescoping sum: ½[(1 - 1/3) + (1/3 - 1/5) + (1/5 - 1/7) + (1/7 - 1/9)] = ½(1 - 1/9) = ½(8/9) = 4/9.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution."
     ]
   },
   {
@@ -1035,10 +1035,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "LCM(6, 12) = 12. Smallest 3-digit multiple of 12 = 12 × 9 = 108.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 96 — Incorrect Option: \"96\" does not satisfy the step-by-step solution/logic above; the verified answer is \"108\".",
-      "(B) 84 — Incorrect Option: \"84\" does not satisfy the step-by-step solution/logic above; the verified answer is \"108\".",
-      "(C) 108 — ସଠିକ୍ ଉତ୍ତର (Correct): LCM(6, 12) = 12. Smallest 3-digit multiple of 12 = 12 × 9 = 108.",
-      "(D) 120 — Incorrect Option: \"120\" does not satisfy the step-by-step solution/logic above; the verified answer is \"108\"."
+      "Calculation Mismatch: \"96\" is not obtained from the given numerical relations; solving step-by-step produces 108.",
+      "Calculation Mismatch: \"84\" is not obtained from the given numerical relations; solving step-by-step produces 108.",
+      "Correct: LCM(6, 12) = 12. Smallest 3-digit multiple of 12 = 12 × 9 = 108.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"120\" is not obtained from the given numerical relations; solving step-by-step produces 108."
     ]
   },
   {
@@ -1055,10 +1055,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "HCF of fractions = HCF(numerators) / LCM(denominators) = HCF(1, 2, 3) / LCM(5, 7, 11) = 1 / 385.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 1/385 — ସଠିକ୍ ଉତ୍ତର (Correct): HCF of fractions = HCF(numerators) / LCM(denominators) = HCF(1, 2, 3) / LCM(5, 7, 11) = 1 / 385.",
-      "(B) 6 — Incorrect Option: \"6\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/385\".",
-      "(C) 1/35 — Incorrect Option: \"1/35\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/385\".",
-      "(D) 5/77 — Incorrect Option: \"5/77\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/385\"."
+      "Correct: HCF of fractions = HCF(numerators) / LCM(denominators) = HCF(1, 2, 3) / LCM(5, 7, 11) = 1 / 385.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"6\" is not obtained from the given numerical relations; solving step-by-step produces 1/385.",
+      "Calculation Mismatch: \"1/35\" is not obtained from the given numerical relations; solving step-by-step produces 1/385.",
+      "Calculation Mismatch: \"5/77\" is not obtained from the given numerical relations; solving step-by-step produces 1/385."
     ]
   },
   {
@@ -1075,10 +1075,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "3 × 165 = 495. With 2 + 4 = 6 decimal places: 0.000495 = 4.95 × 10⁻⁴.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 4.95 × 10⁻³ — Incorrect Option: \"4.95 × 10⁻³\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4.95 × 10⁻⁴\".",
-      "(B) 4.95 × 10⁻⁴ — ସଠିକ୍ ଉତ୍ତର (Correct): 3 × 165 = 495. With 2 + 4 = 6 decimal places: 0.000495 = 4.95 × 10⁻⁴.",
-      "(C) 4.95 × 10⁻⁵ — Incorrect Option: \"4.95 × 10⁻⁵\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4.95 × 10⁻⁴\".",
-      "(D) 4.95 × 10⁻⁶ — Incorrect Option: \"4.95 × 10⁻⁶\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4.95 × 10⁻⁴\"."
+      "Calculation Mismatch: \"4.95 × 10⁻³\" is not obtained from the given numerical relations; solving step-by-step produces 4.95 × 10⁻⁴.",
+      "Correct: 3 × 165 = 495. With 2 + 4 = 6 decimal places: 0.000495 = 4.95 × 10⁻⁴.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"4.95 × 10⁻⁵\" is not obtained from the given numerical relations; solving step-by-step produces 4.95 × 10⁻⁴.",
+      "Calculation Mismatch: \"4.95 × 10⁻⁶\" is not obtained from the given numerical relations; solving step-by-step produces 4.95 × 10⁻⁴."
     ]
   },
   {
@@ -1095,10 +1095,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Using (a + b)² - (a - b)² = 4ab: 4ab / ab = 4.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 532 — Incorrect Option: \"532\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4\".",
-      "(B) 1066 — Incorrect Option: \"1066\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4\".",
-      "(C) 2 — Incorrect Option: \"2\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4\".",
-      "(D) 4 — ସଠିକ୍ ଉତ୍ତର (Correct): Using (a + b)² - (a - b)² = 4ab: 4ab / ab = 4."
+      "Algebraic Mismatch: Substituting \"532\" does not satisfy the given equation/identity; simplifying the coefficients gives 4.",
+      "Algebraic Mismatch: Substituting \"1066\" does not satisfy the given equation/identity; simplifying the coefficients gives 4.",
+      "Algebraic Mismatch: Substituting \"2\" does not satisfy the given equation/identity; simplifying the coefficients gives 4.",
+      "Correct: Using (a + b)² - (a - b)² = 4ab: 4ab / ab = 4.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution."
     ]
   },
   {
@@ -1115,10 +1115,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "68/99 + 73/99 = 141/99 = 1 + 42/99 = 1.42̄ (1.424242...).\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 1.41 — Incorrect Option: \"1.41\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1.42̄ (1.42 recurring)\".",
-      "(B) 1.42̄ (1.42 recurring) — ସଠିକ୍ ଉତ୍ତର (Correct): 68/99 + 73/99 = 141/99 = 1 + 42/99 = 1.42̄ (1.424242...).",
-      "(C) 0.141̄ — Incorrect Option: \"0.141̄\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1.42̄ (1.42 recurring)\".",
-      "(D) None of these — Incorrect Option: \"None of these\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1.42̄ (1.42 recurring)\"."
+      "Calculation Mismatch: \"1.41\" is not obtained from the given numerical relations; solving step-by-step produces 1.42̄ (1.42 recurring).",
+      "Correct: 68/99 + 73/99 = 141/99 = 1 + 42/99 = 1.42̄ (1.424242...).\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"0.141̄\" is not obtained from the given numerical relations; solving step-by-step produces 1.42̄ (1.42 recurring).",
+      "Calculation Mismatch: \"None of these\" is not obtained from the given numerical relations; solving step-by-step produces 1.42̄ (1.42 recurring)."
     ]
   },
   {
@@ -1135,10 +1135,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Let third number = 100. First = 120, Second = 140. Ratio = 120 : 140 = 6 : 7.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 7 : 6 — Incorrect Option: \"7 : 6\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6 : 7\".",
-      "(B) 7 : 5 — Incorrect Option: \"7 : 5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6 : 7\".",
-      "(C) 6 : 7 — ସଠିକ୍ ଉତ୍ତର (Correct): Let third number = 100. First = 120, Second = 140. Ratio = 120 : 140 = 6 : 7.",
-      "(D) 5 : 7 — Incorrect Option: \"5 : 7\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6 : 7\"."
+      "Calculation Mismatch: \"7 : 6\" is not obtained from the given numerical relations; solving step-by-step produces 6 : 7.",
+      "Calculation Mismatch: \"7 : 5\" is not obtained from the given numerical relations; solving step-by-step produces 6 : 7.",
+      "Correct: Let third number = 100. First = 120, Second = 140. Ratio = 120 : 140 = 6 : 7.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"5 : 7\" is not obtained from the given numerical relations; solving step-by-step produces 6 : 7."
     ]
   },
   {
@@ -1155,10 +1155,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "70% of original = 140 => Original = (140 × 100) / 70 = 200 oranges.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 140 oranges — Incorrect Option: \"140 oranges\" does not satisfy the step-by-step solution/logic above; the verified answer is \"200 oranges\".",
-      "(B) 420 oranges — Incorrect Option: \"420 oranges\" does not satisfy the step-by-step solution/logic above; the verified answer is \"200 oranges\".",
-      "(C) 200 oranges — ସଠିକ୍ ଉତ୍ତର (Correct): 70% of original = 140 => Original = (140 × 100) / 70 = 200 oranges.",
-      "(D) 60 oranges — Incorrect Option: \"60 oranges\" does not satisfy the step-by-step solution/logic above; the verified answer is \"200 oranges\"."
+      "Calculation Mismatch: \"140 oranges\" is not obtained from the given numerical relations; solving step-by-step produces 200 oranges.",
+      "Calculation Mismatch: \"420 oranges\" is not obtained from the given numerical relations; solving step-by-step produces 200 oranges.",
+      "Correct: 70% of original = 140 => Original = (140 × 100) / 70 = 200 oranges.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"60 oranges\" is not obtained from the given numerical relations; solving step-by-step produces 200 oranges."
     ]
   },
   {
@@ -1175,10 +1175,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "CP of 110 oranges = Rs. 100; SP of 110 oranges = Rs. 121. Gain% = (121 - 100)% = 21%.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 11% — Incorrect Option: \"11%\" does not satisfy the step-by-step solution/logic above; the verified answer is \"21%\".",
-      "(B) 21% — ସଠିକ୍ ଉତ୍ତର (Correct): CP of 110 oranges = Rs. 100; SP of 110 oranges = Rs. 121. Gain% = (121 - 100)% = 21%.",
-      "(C) 25% — Incorrect Option: \"25%\" does not satisfy the step-by-step solution/logic above; the verified answer is \"21%\".",
-      "(D) 28% — Incorrect Option: \"28%\" does not satisfy the step-by-step solution/logic above; the verified answer is \"21%\"."
+      "Calculation Mismatch: \"11%\" is not obtained from the given numerical relations; solving step-by-step produces 21%.",
+      "Correct: CP of 110 oranges = Rs. 100; SP of 110 oranges = Rs. 121. Gain% = (121 - 100)% = 21%.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"25%\" is not obtained from the given numerical relations; solving step-by-step produces 21%.",
+      "Calculation Mismatch: \"28%\" is not obtained from the given numerical relations; solving step-by-step produces 21%."
     ]
   },
   {
@@ -1195,10 +1195,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "CI - SI for 2 years = P(R/100)² => 2.50 = P(5/100)² = P/400 => P = 2.50 × 400 = Rs. 1000.\n\nTrick: Difference between CI and SI for 2 years = P × (R / 100)².",
     "optionExplanations": [
-      "(A) 500 — Incorrect Option: \"500\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1000\".",
-      "(B) 1500 — Incorrect Option: \"1500\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1000\".",
-      "(C) 1000 — ସଠିକ୍ ଉତ୍ତର (Correct): CI - SI for 2 years = P(R/100)² => 2.50 = P(5/100)² = P/400 => P = 2.50 × 400 = Rs. 1000.",
-      "(D) None of these — Incorrect Option: \"None of these\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1000\"."
+      "Calculation Mismatch: \"500\" is not obtained from the given numerical relations; solving step-by-step produces 1000.",
+      "Calculation Mismatch: \"1500\" is not obtained from the given numerical relations; solving step-by-step produces 1000.",
+      "Correct: CI - SI for 2 years = P(R/100)² => 2.50 = P(5/100)² = P/400 => P = 2.50 × 400 = Rs. 1000.\n\nTrick: Difference between CI and SI for 2 years = P × (R / 100)².",
+      "Calculation Mismatch: \"None of these\" is not obtained from the given numerical relations; solving step-by-step produces 1000."
     ]
   },
   {
@@ -1215,10 +1215,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "[OPSC Official Key: Not Valued / Prorated] B's 10-day work = 10/15 = 2/3. Remaining 1/3 work is done by A in (1/3) × 18 = 6 days.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 5 — Incorrect Option: \"5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6\".",
-      "(B) 5½ — Incorrect Option: \"5½\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6\".",
-      "(C) 6 — ସଠିକ୍ ଉତ୍ତର (Correct): [OPSC Official Key: Not Valued / Prorated] B's 10-day work = 10/15 = 2/3. Remaining 1/3 work is done by A in (1/3) × 18 = 6 days.",
-      "(D) 8 — Incorrect Option: \"8\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6\"."
+      "Calculation Mismatch: \"5\" is not obtained from the given numerical relations; solving step-by-step produces 6.",
+      "Calculation Mismatch: \"5½\" is not obtained from the given numerical relations; solving step-by-step produces 6.",
+      "Correct: [OPSC Official Key: Not Valued / Prorated] B's 10-day work = 10/15 = 2/3. Remaining 1/3 work is done by A in (1/3) × 18 = 6 days.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"8\" is not obtained from the given numerical relations; solving step-by-step produces 6."
     ]
   },
   {
@@ -1235,10 +1235,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Speed of second train = 400 / 4 = 100 km/h. Since 8 parts = 100, 1 part = 12.5 => Speed of first train = 7 × 12.5 = 87.5 km/h.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 70 km/h — Incorrect Option: \"70 km/h\" does not satisfy the step-by-step solution/logic above; the verified answer is \"87.5 km/h\".",
-      "(B) 75 km/h — Incorrect Option: \"75 km/h\" does not satisfy the step-by-step solution/logic above; the verified answer is \"87.5 km/h\".",
-      "(C) 84 km/h — Incorrect Option: \"84 km/h\" does not satisfy the step-by-step solution/logic above; the verified answer is \"87.5 km/h\".",
-      "(D) 87.5 km/h — ସଠିକ୍ ଉତ୍ତର (Correct): Speed of second train = 400 / 4 = 100 km/h. Since 8 parts = 100, 1 part = 12.5 => Speed of first train = 7 × 12.5 = 87.5 km/h."
+      "Calculation Mismatch: \"70 km/h\" is not obtained from the given numerical relations; solving step-by-step produces 87.5 km/h.",
+      "Calculation Mismatch: \"75 km/h\" is not obtained from the given numerical relations; solving step-by-step produces 87.5 km/h.",
+      "Calculation Mismatch: \"84 km/h\" is not obtained from the given numerical relations; solving step-by-step produces 87.5 km/h.",
+      "Correct: Speed of second train = 400 / 4 = 100 km/h. Since 8 parts = 100, 1 part = 12.5 => Speed of first train = 7 × 12.5 = 87.5 km/h.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution."
     ]
   },
   {
@@ -1255,10 +1255,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "125² = 15625 => √1.5625 = 1.25.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 1.05 — Incorrect Option: \"1.05\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1.25\".",
-      "(B) 1.25 — ସଠିକ୍ ଉତ୍ତର (Correct): 125² = 15625 => √1.5625 = 1.25.",
-      "(C) 1.45 — Incorrect Option: \"1.45\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1.25\".",
-      "(D) 1.55 — Incorrect Option: \"1.55\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1.25\"."
+      "Calculation Mismatch: \"1.05\" is not obtained from the given numerical relations; solving step-by-step produces 1.25.",
+      "Correct: 125² = 15625 => √1.5625 = 1.25.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"1.45\" is not obtained from the given numerical relations; solving step-by-step produces 1.25.",
+      "Calculation Mismatch: \"1.55\" is not obtained from the given numerical relations; solving step-by-step produces 1.25."
     ]
   },
   {
@@ -1275,10 +1275,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "α + β = 12 and α - β = 4 => α = 8, β = 4 => αβ = 32. Equation: x² - (α + β)x + αβ = 0 => x² - 12x + 32 = 0.\n\nTrick: Quadratic equation from roots α, β is x² - (α + β)x + αβ = 0; Discriminant D = b² - 4ac.",
     "optionExplanations": [
-      "(A) x² - 12x + 32 = 0 — ସଠିକ୍ ଉତ୍ତର (Correct): α + β = 12 and α - β = 4 => α = 8, β = 4 => αβ = 32. Equation: x² - (α + β)x + αβ = 0 => x² - 12x + 32 = 0.",
-      "(B) x² - 12x - 32 = 0 — Incorrect Option: \"x² - 12x - 32 = 0\" does not satisfy the step-by-step solution/logic above; the verified answer is \"x² - 12x + 32 = 0\".",
-      "(C) x² + 12x + 32 = 0 — Incorrect Option: \"x² + 12x + 32 = 0\" does not satisfy the step-by-step solution/logic above; the verified answer is \"x² - 12x + 32 = 0\".",
-      "(D) x² + 12x - 32 = 0 — Incorrect Option: \"x² + 12x - 32 = 0\" does not satisfy the step-by-step solution/logic above; the verified answer is \"x² - 12x + 32 = 0\"."
+      "Correct: α + β = 12 and α - β = 4 => α = 8, β = 4 => αβ = 32. Equation: x² - (α + β)x + αβ = 0 => x² - 12x + 32 = 0.\n\nTrick: Quadratic equation from roots α, β is x² - (α + β)x + αβ = 0; Discriminant D = b² - 4ac.",
+      "Algebraic Mismatch: Substituting \"x² - 12x - 32 = 0\" does not satisfy the given equation/identity; simplifying the coefficients gives x² - 12x + 32 = 0.",
+      "Algebraic Mismatch: Substituting \"x² + 12x + 32 = 0\" does not satisfy the given equation/identity; simplifying the coefficients gives x² - 12x + 32 = 0.",
+      "Algebraic Mismatch: Substituting \"x² + 12x - 32 = 0\" does not satisfy the given equation/identity; simplifying the coefficients gives x² - 12x + 32 = 0."
     ]
   },
   {
@@ -1295,10 +1295,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "p^(5x + 3) = p⁰ => 5x + 3 = 0 => x = -3/5.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) -2/5 — Incorrect Option: \"-2/5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"-3/5\".",
-      "(B) 3/5 — Incorrect Option: \"3/5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"-3/5\".",
-      "(C) -3/5 — ସଠିକ୍ ଉତ୍ତର (Correct): p^(5x + 3) = p⁰ => 5x + 3 = 0 => x = -3/5.",
-      "(D) 2/5 — Incorrect Option: \"2/5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"-3/5\"."
+      "Calculation Mismatch: \"-2/5\" is not obtained from the given numerical relations; solving step-by-step produces -3/5.",
+      "Calculation Mismatch: \"3/5\" is not obtained from the given numerical relations; solving step-by-step produces -3/5.",
+      "Correct: p^(5x + 3) = p⁰ => 5x + 3 = 0 => x = -3/5.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"2/5\" is not obtained from the given numerical relations; solving step-by-step produces -3/5."
     ]
   },
   {
@@ -1315,10 +1315,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "6n² + 6n = 6n(n + 1). Since n(n + 1) is always even (divisible by 2), 6n(n + 1) is always divisible by 6 × 2 = 12 (and therefore by both 6 and 12).\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 6 only — Incorrect Option: \"6 only\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6 and 12 only\".",
-      "(B) 6 and 12 only — ସଠିକ୍ ଉତ୍ତର (Correct): 6n² + 6n = 6n(n + 1). Since n(n + 1) is always even (divisible by 2), 6n(n + 1) is always divisible by 6 × 2 = 12 (and therefore by both 6 and 12).",
-      "(C) 12 only — Incorrect Option: \"12 only\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6 and 12 only\".",
-      "(D) 18 only — Incorrect Option: \"18 only\" does not satisfy the step-by-step solution/logic above; the verified answer is \"6 and 12 only\"."
+      "Calculation Mismatch: \"6 only\" is not obtained from the given numerical relations; solving step-by-step produces 6 and 12 only.",
+      "Correct: 6n² + 6n = 6n(n + 1). Since n(n + 1) is always even (divisible by 2), 6n(n + 1) is always divisible by 6 × 2 = 12 (and therefore by both 6 and 12).\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"12 only\" is not obtained from the given numerical relations; solving step-by-step produces 6 and 12 only.",
+      "Calculation Mismatch: \"18 only\" is not obtained from the given numerical relations; solving step-by-step produces 6 and 12 only."
     ]
   },
   {
@@ -1335,10 +1335,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Let x/5 = y/9 = k => x = 5k, y = 9k. (5k + 5) : (9k + 9) = 5(k + 1) : 9(k + 1) = 5 : 9.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 3 : 5 — Incorrect Option: \"3 : 5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"5 : 9\".",
-      "(B) 13 : 8 — Incorrect Option: \"13 : 8\" does not satisfy the step-by-step solution/logic above; the verified answer is \"5 : 9\".",
-      "(C) 5 : 9 — ସଠିକ୍ ଉତ୍ତର (Correct): Let x/5 = y/9 = k => x = 5k, y = 9k. (5k + 5) : (9k + 9) = 5(k + 1) : 9(k + 1) = 5 : 9.",
-      "(D) 9 : 5 — Incorrect Option: \"9 : 5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"5 : 9\"."
+      "Calculation Mismatch: \"3 : 5\" is not obtained from the given numerical relations; solving step-by-step produces 5 : 9.",
+      "Calculation Mismatch: \"13 : 8\" is not obtained from the given numerical relations; solving step-by-step produces 5 : 9.",
+      "Correct: Let x/5 = y/9 = k => x = 5k, y = 9k. (5k + 5) : (9k + 9) = 5(k + 1) : 9(k + 1) = 5 : 9.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"9 : 5\" is not obtained from the given numerical relations; solving step-by-step produces 5 : 9."
     ]
   },
   {
@@ -1355,10 +1355,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "5 : 8 :: 15 : x => x = (8 × 15) / 5 = 24.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 18 — Incorrect Option: \"18\" does not satisfy the step-by-step solution/logic above; the verified answer is \"24\".",
-      "(B) 21 — Incorrect Option: \"21\" does not satisfy the step-by-step solution/logic above; the verified answer is \"24\".",
-      "(C) 19 — Incorrect Option: \"19\" does not satisfy the step-by-step solution/logic above; the verified answer is \"24\".",
-      "(D) 24 — ସଠିକ୍ ଉତ୍ତର (Correct): 5 : 8 :: 15 : x => x = (8 × 15) / 5 = 24."
+      "Calculation Mismatch: \"18\" is not obtained from the given numerical relations; solving step-by-step produces 24.",
+      "Calculation Mismatch: \"21\" is not obtained from the given numerical relations; solving step-by-step produces 24.",
+      "Calculation Mismatch: \"19\" is not obtained from the given numerical relations; solving step-by-step produces 24.",
+      "Correct: 5 : 8 :: 15 : x => x = (8 × 15) / 5 = 24.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution."
     ]
   },
   {
@@ -1375,10 +1375,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "[OPSC Official Key: Not Valued / Prorated] Comparing entries: y = -1 and x + y = 2 => x = 3 (while 3 - x = 0 also gives x = 3).\n\nTrick: For parallel/no-solution lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂, use a₁/a₂ = b₁/b₂ ≠ c₁/c₂.",
     "optionExplanations": [
-      "(A) 3, -1 — ସଠିକ୍ ଉତ୍ତର (Correct): [OPSC Official Key: Not Valued / Prorated] Comparing entries: y = -1 and x + y = 2 => x = 3 (while 3 - x = 0 also gives x = 3).",
-      "(B) -3, -1 — Incorrect Option: \"-3, -1\" does not satisfy the step-by-step solution/logic above; the verified answer is \"3, -1\".",
-      "(C) -3, 1 — Incorrect Option: \"-3, 1\" does not satisfy the step-by-step solution/logic above; the verified answer is \"3, -1\".",
-      "(D) 3, 1 — Incorrect Option: \"3, 1\" does not satisfy the step-by-step solution/logic above; the verified answer is \"3, -1\"."
+      "Correct: [OPSC Official Key: Not Valued / Prorated] Comparing entries: y = -1 and x + y = 2 => x = 3 (while 3 - x = 0 also gives x = 3).\n\nTrick: For parallel/no-solution lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂, use a₁/a₂ = b₁/b₂ ≠ c₁/c₂.",
+      "Calculation Mismatch: \"-3, -1\" is not obtained from the given numerical relations; solving step-by-step produces 3, -1.",
+      "Calculation Mismatch: \"-3, 1\" is not obtained from the given numerical relations; solving step-by-step produces 3, -1.",
+      "Calculation Mismatch: \"3, 1\" is not obtained from the given numerical relations; solving step-by-step produces 3, -1."
     ]
   },
   {
@@ -1395,10 +1395,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "2M + N = [[-2, 0], [4, 6]] + [[0, -2], [-2, 3]] = [[-2, -2], [2, 9]].\n\nTrick: For parallel/no-solution lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂, use a₁/a₂ = b₁/b₂ ≠ c₁/c₂.",
     "optionExplanations": [
-      "(A) [[-2, -2], [2, 6]] — Incorrect Option: \"[[-2, -2], [2, 6]]\" does not satisfy the step-by-step solution/logic above; the verified answer is \"[[-2, -2], [2, 9]]\".",
-      "(B) [[-2, -2], [-2, 9]] — Incorrect Option: \"[[-2, -2], [-2, 9]]\" does not satisfy the step-by-step solution/logic above; the verified answer is \"[[-2, -2], [2, 9]]\".",
-      "(C) [[-2, 2], [2, 9]] — Incorrect Option: \"[[-2, 2], [2, 9]]\" does not satisfy the step-by-step solution/logic above; the verified answer is \"[[-2, -2], [2, 9]]\".",
-      "(D) [[-2, -2], [2, 9]] — ସଠିକ୍ ଉତ୍ତର (Correct): 2M + N = [[-2, 0], [4, 6]] + [[0, -2], [-2, 3]] = [[-2, -2], [2, 9]]."
+      "Calculation Mismatch: \"[[-2, -2], [2, 6]]\" is not obtained from the given numerical relations; solving step-by-step produces [[-2, -2], [2, 9]].",
+      "Calculation Mismatch: \"[[-2, -2], [-2, 9]]\" is not obtained from the given numerical relations; solving step-by-step produces [[-2, -2], [2, 9]].",
+      "Calculation Mismatch: \"[[-2, 2], [2, 9]]\" is not obtained from the given numerical relations; solving step-by-step produces [[-2, -2], [2, 9]].",
+      "Correct: 2M + N = [[-2, 0], [4, 6]] + [[0, -2], [-2, 3]] = [[-2, -2], [2, 9]].\n\nTrick: For parallel/no-solution lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂, use a₁/a₂ = b₁/b₂ ≠ c₁/c₂."
     ]
   },
   {
@@ -1415,10 +1415,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "For no solution: a₁/a₂ = b₁/b₂ ≠ c₁/c₂ => α / 2 = 1 / (-3) => α = -2/3.\n\nTrick: For parallel/no-solution lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂, use a₁/a₂ = b₁/b₂ ≠ c₁/c₂.",
     "optionExplanations": [
-      "(A) -2/3 — ସଠିକ୍ ଉତ୍ତର (Correct): For no solution: a₁/a₂ = b₁/b₂ ≠ c₁/c₂ => α / 2 = 1 / (-3) => α = -2/3.",
-      "(B) 3/4 — Incorrect Option: \"3/4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"-2/3\".",
-      "(C) 1/5 — Incorrect Option: \"1/5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"-2/3\".",
-      "(D) 3/5 — Incorrect Option: \"3/5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"-2/3\"."
+      "Correct: For no solution: a₁/a₂ = b₁/b₂ ≠ c₁/c₂ => α / 2 = 1 / (-3) => α = -2/3.\n\nTrick: For parallel/no-solution lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂, use a₁/a₂ = b₁/b₂ ≠ c₁/c₂.",
+      "Algebraic Mismatch: Substituting \"3/4\" does not satisfy the given equation/identity; simplifying the coefficients gives -2/3.",
+      "Algebraic Mismatch: Substituting \"1/5\" does not satisfy the given equation/identity; simplifying the coefficients gives -2/3.",
+      "Algebraic Mismatch: Substituting \"3/5\" does not satisfy the given equation/identity; simplifying the coefficients gives -2/3."
     ]
   },
   {
@@ -1435,10 +1435,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Discriminant D = b² - 4ac = (-5)² - 4(3)(3) = 25 - 36 = -11.\n\nTrick: Quadratic equation from roots α, β is x² - (α + β)x + αβ = 0; Discriminant D = b² - 4ac.",
     "optionExplanations": [
-      "(A) -5 — Incorrect Option: \"-5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"-11\".",
-      "(B) 3 — Incorrect Option: \"3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"-11\".",
-      "(C) -11 — ସଠିକ୍ ଉତ୍ତର (Correct): Discriminant D = b² - 4ac = (-5)² - 4(3)(3) = 25 - 36 = -11.",
-      "(D) -1 — Incorrect Option: \"-1\" does not satisfy the step-by-step solution/logic above; the verified answer is \"-11\"."
+      "Algebraic Mismatch: Substituting \"-5\" does not satisfy the given equation/identity; simplifying the coefficients gives -11.",
+      "Algebraic Mismatch: Substituting \"3\" does not satisfy the given equation/identity; simplifying the coefficients gives -11.",
+      "Correct: Discriminant D = b² - 4ac = (-5)² - 4(3)(3) = 25 - 36 = -11.\n\nTrick: Quadratic equation from roots α, β is x² - (α + β)x + αβ = 0; Discriminant D = b² - 4ac.",
+      "Algebraic Mismatch: Substituting \"-1\" does not satisfy the given equation/identity; simplifying the coefficients gives -11."
     ]
   },
   {
@@ -1455,10 +1455,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Parallel lines (a₁/a₂ = b₁/b₂ ≠ c₁/c₂) have no common solution, so the system is inconsistent.\n\nTrick: For parallel/no-solution lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂, use a₁/a₂ = b₁/b₂ ≠ c₁/c₂.",
     "optionExplanations": [
-      "(A) The pair of linear equations is consistent — Incorrect Option: \"The pair of linear equations is consistent\" does not satisfy the step-by-step solution/logic above; the verified answer is \"The pair of linear equations is inconsistent\".",
-      "(B) The pair of linear equations is inconsistent — ସଠିକ୍ ଉତ୍ତର (Correct): Parallel lines (a₁/a₂ = b₁/b₂ ≠ c₁/c₂) have no common solution, so the system is inconsistent.",
-      "(C) The pair of linear equations is independent — Incorrect Option: \"The pair of linear equations is independent\" does not satisfy the step-by-step solution/logic above; the verified answer is \"The pair of linear equations is inconsistent\".",
-      "(D) The pair of linear equations is dependent — Incorrect Option: \"The pair of linear equations is dependent\" does not satisfy the step-by-step solution/logic above; the verified answer is \"The pair of linear equations is inconsistent\"."
+      "Algebraic Mismatch: Substituting \"The pair of linear equations is consistent\" does not satisfy the given equation/identity; simplifying the coefficients gives The pair of linear equations is inconsistent.",
+      "Correct: Parallel lines (a₁/a₂ = b₁/b₂ ≠ c₁/c₂) have no common solution, so the system is inconsistent.\n\nTrick: For parallel/no-solution lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂, use a₁/a₂ = b₁/b₂ ≠ c₁/c₂.",
+      "Algebraic Mismatch: Substituting \"The pair of linear equations is independent\" does not satisfy the given equation/identity; simplifying the coefficients gives The pair of linear equations is inconsistent.",
+      "Algebraic Mismatch: Substituting \"The pair of linear equations is dependent\" does not satisfy the given equation/identity; simplifying the coefficients gives The pair of linear equations is inconsistent."
     ]
   },
   {
@@ -1475,10 +1475,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "a + 12d = 64 and a + 6d = 34 => 6d = 30 => d = 5, a = 4. T₁₈ = 4 + 17(5) = 4 + 85 = 89.\n\nTrick: Tₙ = a + (n - 1)d | Sₙ = (n/2)[2a + (n - 1)d] | Tₙ = Sₙ - Sₙ₋₁ (and T₁ = S₁).",
     "optionExplanations": [
-      "(A) 87 — Incorrect Option: \"87\" does not satisfy the step-by-step solution/logic above; the verified answer is \"89\".",
-      "(B) 88 — Incorrect Option: \"88\" does not satisfy the step-by-step solution/logic above; the verified answer is \"89\".",
-      "(C) 89 — ସଠିକ୍ ଉତ୍ତର (Correct): a + 12d = 64 and a + 6d = 34 => 6d = 30 => d = 5, a = 4. T₁₈ = 4 + 17(5) = 4 + 85 = 89.",
-      "(D) 100 — Incorrect Option: \"100\" does not satisfy the step-by-step solution/logic above; the verified answer is \"89\"."
+      "Progression Error: \"87\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 89.",
+      "Progression Error: \"88\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 89.",
+      "Correct: a + 12d = 64 and a + 6d = 34 => 6d = 30 => d = 5, a = 4. T₁₈ = 4 + 17(5) = 4 + 85 = 89.\n\nTrick: Tₙ = a + (n - 1)d | Sₙ = (n/2)[2a + (n - 1)d] | Tₙ = Sₙ - Sₙ₋₁ (and T₁ = S₁).",
+      "Progression Error: \"100\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 89."
     ]
   },
   {
@@ -1495,10 +1495,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Tₙ = Sₙ - Sₙ₋₁ = (3n² + 5n) - [3(n-1)² + 5(n-1)] = 6n + 2. Setting 6n + 2 = 164 => 6n = 162 => n = 27th term.\n\nTrick: Tₙ = a + (n - 1)d | Sₙ = (n/2)[2a + (n - 1)d] | Tₙ = Sₙ - Sₙ₋₁ (and T₁ = S₁).",
     "optionExplanations": [
-      "(A) 26th — Incorrect Option: \"26th\" does not satisfy the step-by-step solution/logic above; the verified answer is \"27th\".",
-      "(B) 27th — ସଠିକ୍ ଉତ୍ତର (Correct): Tₙ = Sₙ - Sₙ₋₁ = (3n² + 5n) - [3(n-1)² + 5(n-1)] = 6n + 2. Setting 6n + 2 = 164 => 6n = 162 => n = 27th term.",
-      "(C) 30th — Incorrect Option: \"30th\" does not satisfy the step-by-step solution/logic above; the verified answer is \"27th\".",
-      "(D) None of these — Incorrect Option: \"None of these\" does not satisfy the step-by-step solution/logic above; the verified answer is \"27th\"."
+      "Progression Error: \"26th\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 27th.",
+      "Correct: Tₙ = Sₙ - Sₙ₋₁ = (3n² + 5n) - [3(n-1)² + 5(n-1)] = 6n + 2. Setting 6n + 2 = 164 => 6n = 162 => n = 27th term.\n\nTrick: Tₙ = a + (n - 1)d | Sₙ = (n/2)[2a + (n - 1)d] | Tₙ = Sₙ - Sₙ₋₁ (and T₁ = S₁).",
+      "Progression Error: \"30th\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 27th.",
+      "Progression Error: \"None of these\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 27th."
     ]
   },
   {
@@ -1515,10 +1515,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "First term a = S₁ = 3(1)² + 1 = 4.\n\nTrick: Tₙ = a + (n - 1)d | Sₙ = (n/2)[2a + (n - 1)d] | Tₙ = Sₙ - Sₙ₋₁ (and T₁ = S₁).",
     "optionExplanations": [
-      "(A) 2 — Incorrect Option: \"2\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4\".",
-      "(B) 3 — Incorrect Option: \"3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4\".",
-      "(C) 1 — Incorrect Option: \"1\" does not satisfy the step-by-step solution/logic above; the verified answer is \"4\".",
-      "(D) 4 — ସଠିକ୍ ଉତ୍ତର (Correct): First term a = S₁ = 3(1)² + 1 = 4."
+      "Progression Error: \"2\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 4.",
+      "Progression Error: \"3\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 4.",
+      "Progression Error: \"1\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 4.",
+      "Correct: First term a = S₁ = 3(1)² + 1 = 4.\n\nTrick: Tₙ = a + (n - 1)d | Sₙ = (n/2)[2a + (n - 1)d] | Tₙ = Sₙ - Sₙ₋₁ (and T₁ = S₁)."
     ]
   },
   {
@@ -1535,10 +1535,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "[OPSC Official Key: Not Valued / Prorated] Odd numbers from 3 to 99: 49 terms, Sum = (49/2)(3 + 99) = 49 × 51 = 2499 (none of the options matched exact 2499, hence OPSC marked it Not Valued).\n\nTrick: Tₙ = a + (n - 1)d | Sₙ = (n/2)[2a + (n - 1)d] | Tₙ = Sₙ - Sₙ₋₁ (and T₁ = S₁).",
     "optionExplanations": [
-      "(A) 2687 — Incorrect Option: \"2687\" does not satisfy the step-by-step solution/logic above; the verified answer is \"2600\".",
-      "(B) 2600 — ସଠିକ୍ ଉତ୍ତର (Correct): [OPSC Official Key: Not Valued / Prorated] Odd numbers from 3 to 99: 49 terms, Sum = (49/2)(3 + 99) = 49 × 51 = 2499 (none of the options matched exact 2499, hence OPSC marked it Not Valued).",
-      "(C) 2768 — Incorrect Option: \"2768\" does not satisfy the step-by-step solution/logic above; the verified answer is \"2600\".",
-      "(D) 2967 — Incorrect Option: \"2967\" does not satisfy the step-by-step solution/logic above; the verified answer is \"2600\"."
+      "Progression Error: \"2687\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 2600.",
+      "Correct: [OPSC Official Key: Not Valued / Prorated] Odd numbers from 3 to 99: 49 terms, Sum = (49/2)(3 + 99) = 49 × 51 = 2499 (none of the options matched exact 2499, hence OPSC marked it Not Valued).\n\nTrick: Tₙ = a + (n - 1)d | Sₙ = (n/2)[2a + (n - 1)d] | Tₙ = Sₙ - Sₙ₋₁ (and T₁ = S₁).",
+      "Progression Error: \"2768\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 2600.",
+      "Progression Error: \"2967\" fails to satisfy the common difference (d) or n-th term/sum relation of the A.P.; solving yields 2600."
     ]
   },
   {
@@ -1555,10 +1555,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Both = 475 + 200 - 500 = 175. Hindi only = 475 - 175 = 300.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 475 — Incorrect Option: \"475\" does not satisfy the step-by-step solution/logic above; the verified answer is \"300\".",
-      "(B) 300 — ସଠିକ୍ ଉତ୍ତର (Correct): Both = 475 + 200 - 500 = 175. Hindi only = 475 - 175 = 300.",
-      "(C) 175 — Incorrect Option: \"175\" does not satisfy the step-by-step solution/logic above; the verified answer is \"300\".",
-      "(D) 500 — Incorrect Option: \"500\" does not satisfy the step-by-step solution/logic above; the verified answer is \"300\"."
+      "Calculation Mismatch: \"475\" is not obtained from the given numerical relations; solving step-by-step produces 300.",
+      "Correct: Both = 475 + 200 - 500 = 175. Hindi only = 475 - 175 = 300.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"175\" is not obtained from the given numerical relations; solving step-by-step produces 300.",
+      "Calculation Mismatch: \"500\" is not obtained from the given numerical relations; solving step-by-step produces 300."
     ]
   },
   {
@@ -1575,10 +1575,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Non-boundary balls = 60 - 15 = 45. Probability = 45 / 60 = 3/4 = 0.75.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
     "optionExplanations": [
-      "(A) 0.75 — ସଠିକ୍ ଉତ୍ତର (Correct): Non-boundary balls = 60 - 15 = 45. Probability = 45 / 60 = 3/4 = 0.75.",
-      "(B) 0.15 — Incorrect Option: \"0.15\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0.75\".",
-      "(C) 0.60 — Incorrect Option: \"0.60\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0.75\".",
-      "(D) 0.18 — Incorrect Option: \"0.18\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0.75\"."
+      "Correct: Non-boundary balls = 60 - 15 = 45. Probability = 45 / 60 = 3/4 = 0.75.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
+      "Incorrect Probability: \"0.15\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 0.75.",
+      "Incorrect Probability: \"0.60\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 0.75.",
+      "Incorrect Probability: \"0.18\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 0.75."
     ]
   },
   {
@@ -1595,10 +1595,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "A non-leap year has 365 days = 52 weeks + 1 extra day. Probability that the extra day is Sunday = 1/7.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
     "optionExplanations": [
-      "(A) 2/7 — Incorrect Option: \"2/7\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/7\".",
-      "(B) 5/7 — Incorrect Option: \"5/7\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/7\".",
-      "(C) 1/7 — ସଠିକ୍ ଉତ୍ତର (Correct): A non-leap year has 365 days = 52 weeks + 1 extra day. Probability that the extra day is Sunday = 1/7.",
-      "(D) 6/7 — Incorrect Option: \"6/7\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/7\"."
+      "Incorrect Probability: \"2/7\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 1/7.",
+      "Incorrect Probability: \"5/7\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 1/7.",
+      "Correct: A non-leap year has 365 days = 52 weeks + 1 extra day. Probability that the extra day is Sunday = 1/7.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
+      "Incorrect Probability: \"6/7\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 1/7."
     ]
   },
   {
@@ -1615,10 +1615,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Primes from 1 to 25: {2, 3, 5, 7, 11, 13, 17, 19, 23} = 9 primes. Probability = 9/25.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
     "optionExplanations": [
-      "(A) 3/5 — Incorrect Option: \"3/5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"9/25\".",
-      "(B) 1/5 — Incorrect Option: \"1/5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"9/25\".",
-      "(C) 7/25 — Incorrect Option: \"7/25\" does not satisfy the step-by-step solution/logic above; the verified answer is \"9/25\".",
-      "(D) 9/25 — ସଠିକ୍ ଉତ୍ତର (Correct): Primes from 1 to 25: {2, 3, 5, 7, 11, 13, 17, 19, 23} = 9 primes. Probability = 9/25."
+      "Incorrect Probability: \"3/5\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 9/25.",
+      "Incorrect Probability: \"1/5\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 9/25.",
+      "Incorrect Probability: \"7/25\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 9/25.",
+      "Correct: Primes from 1 to 25: {2, 3, 5, 7, 11, 13, 17, 19, 23} = 9 primes. Probability = 9/25.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B)."
     ]
   },
   {
@@ -1635,10 +1635,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Multiples of 6 from 24 to 96: 24 = 6×4 and 96 = 6×16. Count = 16 - 4 + 1 = 13.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 8 — Incorrect Option: \"8\" does not satisfy the step-by-step solution/logic above; the verified answer is \"13\".",
-      "(B) 11 — Incorrect Option: \"11\" does not satisfy the step-by-step solution/logic above; the verified answer is \"13\".",
-      "(C) 13 — ସଠିକ୍ ଉତ୍ତର (Correct): Multiples of 6 from 24 to 96: 24 = 6×4 and 96 = 6×16. Count = 16 - 4 + 1 = 13.",
-      "(D) 12 — Incorrect Option: \"12\" does not satisfy the step-by-step solution/logic above; the verified answer is \"13\"."
+      "Calculation Mismatch: \"8\" is not obtained from the given numerical relations; solving step-by-step produces 13.",
+      "Calculation Mismatch: \"11\" is not obtained from the given numerical relations; solving step-by-step produces 13.",
+      "Correct: Multiples of 6 from 24 to 96: 24 = 6×4 and 96 = 6×16. Count = 16 - 4 + 1 = 13.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"12\" is not obtained from the given numerical relations; solving step-by-step produces 13."
     ]
   },
   {
@@ -1655,10 +1655,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Number of subsets in a power set = 2ⁿ = 2⁵ = 32.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 25 — Incorrect Option: \"25\" does not satisfy the step-by-step solution/logic above; the verified answer is \"32\".",
-      "(B) 32 — ସଠିକ୍ ଉତ୍ତର (Correct): Number of subsets in a power set = 2ⁿ = 2⁵ = 32.",
-      "(C) 10 — Incorrect Option: \"10\" does not satisfy the step-by-step solution/logic above; the verified answer is \"32\".",
-      "(D) None of these — Incorrect Option: \"None of these\" does not satisfy the step-by-step solution/logic above; the verified answer is \"32\"."
+      "Calculation Mismatch: \"25\" is not obtained from the given numerical relations; solving step-by-step produces 32.",
+      "Correct: Number of subsets in a power set = 2ⁿ = 2⁵ = 32.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"10\" is not obtained from the given numerical relations; solving step-by-step produces 32.",
+      "Calculation Mismatch: \"None of these\" is not obtained from the given numerical relations; solving step-by-step produces 32."
     ]
   },
   {
@@ -1675,10 +1675,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Total marbles = 3 + 4 + 2 = 9. Non-orange marbles = 3 + 4 = 7. Probability = 7/9.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
     "optionExplanations": [
-      "(A) 4/9 — Incorrect Option: \"4/9\" does not satisfy the step-by-step solution/logic above; the verified answer is \"7/9\".",
-      "(B) 7/9 — ସଠିକ୍ ଉତ୍ତର (Correct): Total marbles = 3 + 4 + 2 = 9. Non-orange marbles = 3 + 4 = 7. Probability = 7/9.",
-      "(C) 1/4 — Incorrect Option: \"1/4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"7/9\".",
-      "(D) 1/3 — Incorrect Option: \"1/3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"7/9\"."
+      "Incorrect Probability: \"4/9\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 7/9.",
+      "Correct: Total marbles = 3 + 4 + 2 = 9. Non-orange marbles = 3 + 4 = 7. Probability = 7/9.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
+      "Incorrect Probability: \"1/4\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 7/9.",
+      "Incorrect Probability: \"1/3\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 7/9."
     ]
   },
   {
@@ -1695,10 +1695,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "Total pairs (x, y) = 3 × 3 = 9. Pairs with xy < 9: (1,1), (1,4), (2,1), (2,4), (3,1) = 5 pairs. Probability = 5/9.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
     "optionExplanations": [
-      "(A) 2/3 — Incorrect Option: \"2/3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"5/9\".",
-      "(B) 5/9 — ସଠିକ୍ ଉତ୍ତର (Correct): Total pairs (x, y) = 3 × 3 = 9. Pairs with xy < 9: (1,1), (1,4), (2,1), (2,4), (3,1) = 5 pairs. Probability = 5/9.",
-      "(C) 7/9 — Incorrect Option: \"7/9\" does not satisfy the step-by-step solution/logic above; the verified answer is \"5/9\".",
-      "(D) 1/3 — Incorrect Option: \"1/3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"5/9\"."
+      "Incorrect Probability: \"2/3\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 5/9.",
+      "Correct: Total pairs (x, y) = 3 × 3 = 9. Pairs with xy < 9: (1,1), (1,4), (2,1), (2,4), (3,1) = 5 pairs. Probability = 5/9.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
+      "Incorrect Probability: \"7/9\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 5/9.",
+      "Incorrect Probability: \"1/3\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 5/9."
     ]
   },
   {
@@ -1715,10 +1715,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "tan 45° = Height / 20 => 1 = Height / 20 => Height = 20 m.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 40 m — Incorrect Option: \"40 m\" does not satisfy the step-by-step solution/logic above; the verified answer is \"20 m\".",
-      "(B) 20 m — ସଠିକ୍ ଉତ୍ତର (Correct): tan 45° = Height / 20 => 1 = Height / 20 => Height = 20 m.",
-      "(C) 30 m — Incorrect Option: \"30 m\" does not satisfy the step-by-step solution/logic above; the verified answer is \"20 m\".",
-      "(D) 25 m — Incorrect Option: \"25 m\" does not satisfy the step-by-step solution/logic above; the verified answer is \"20 m\"."
+      "Calculation Mismatch: \"40 m\" is not obtained from the given numerical relations; solving step-by-step produces 20 m.",
+      "Correct: tan 45° = Height / 20 => 1 = Height / 20 => Height = 20 m.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"30 m\" is not obtained from the given numerical relations; solving step-by-step produces 20 m.",
+      "Calculation Mismatch: \"25 m\" is not obtained from the given numerical relations; solving step-by-step produces 20 m."
     ]
   },
   {
@@ -1735,10 +1735,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Circle perimeter = 2πr; Semi-circle perimeter = πr + 2r = r(π + 2). Ratio = 2(22/7) : (22/7 + 2) = 44/7 : 36/7 = 44 : 36 = 11 : 9.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 5 : 1 — Incorrect Option: \"5 : 1\" does not satisfy the step-by-step solution/logic above; the verified answer is \"11 : 9\".",
-      "(B) 6 : 7 — Incorrect Option: \"6 : 7\" does not satisfy the step-by-step solution/logic above; the verified answer is \"11 : 9\".",
-      "(C) 11 : 9 — ସଠିକ୍ ଉତ୍ତର (Correct): Circle perimeter = 2πr; Semi-circle perimeter = πr + 2r = r(π + 2). Ratio = 2(22/7) : (22/7 + 2) = 44/7 : 36/7 = 44 : 36 = 11 : 9.",
-      "(D) 12 : 9 — Incorrect Option: \"12 : 9\" does not satisfy the step-by-step solution/logic above; the verified answer is \"11 : 9\"."
+      "Geometric Formula Error: \"5 : 1\" comes from an incorrect area/volume/perimeter substitution; evaluating with the exact dimensions gives 11 : 9.",
+      "Geometric Formula Error: \"6 : 7\" comes from an incorrect area/volume/perimeter substitution; evaluating with the exact dimensions gives 11 : 9.",
+      "Correct: Circle perimeter = 2πr; Semi-circle perimeter = πr + 2r = r(π + 2). Ratio = 2(22/7) : (22/7 + 2) = 44/7 : 36/7 = 44 : 36 = 11 : 9.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Geometric Formula Error: \"12 : 9\" comes from an incorrect area/volume/perimeter substitution; evaluating with the exact dimensions gives 11 : 9."
     ]
   },
   {
@@ -1755,10 +1755,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "[OPSC Official Key: Not Valued / Prorated] h = 2r => slant height l = √(r² + 4r²) = r√5. Base Area : TSA = πr² : πr(r + r√5) = 1 : (1 + √5) (printed as 1 : √5 in option A).\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 1 : √5 — ସଠିକ୍ ଉତ୍ତର (Correct): [OPSC Official Key: Not Valued / Prorated] h = 2r => slant height l = √(r² + 4r²) = r√5. Base Area : TSA = πr² : πr(r + r√5) = 1 : (1 + √5) (printed as 1 : √5 in option A).",
-      "(B) 2 : √3 — Incorrect Option: \"2 : √3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1 : √5\".",
-      "(C) 3 : 2 — Incorrect Option: \"3 : 2\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1 : √5\".",
-      "(D) 4 : 3 — Incorrect Option: \"4 : 3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1 : √5\"."
+      "Correct: [OPSC Official Key: Not Valued / Prorated] h = 2r => slant height l = √(r² + 4r²) = r√5. Base Area : TSA = πr² : πr(r + r√5) = 1 : (1 + √5) (printed as 1 : √5 in option A).\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Geometric Formula Error: \"2 : √3\" comes from an incorrect area/volume/perimeter substitution; evaluating with the exact dimensions gives 1 : √5.",
+      "Geometric Formula Error: \"3 : 2\" comes from an incorrect area/volume/perimeter substitution; evaluating with the exact dimensions gives 1 : √5.",
+      "Geometric Formula Error: \"4 : 3\" comes from an incorrect area/volume/perimeter substitution; evaluating with the exact dimensions gives 1 : √5."
     ]
   },
   {
@@ -1775,10 +1775,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ASPIRATION has 10 letters; vowels are A, I, A, I, O (5 vowels). Probability = 5/10 = 1/2.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
     "optionExplanations": [
-      "(A) 1/2 — ସଠିକ୍ ଉତ୍ତର (Correct): ASPIRATION has 10 letters; vowels are A, I, A, I, O (5 vowels). Probability = 5/10 = 1/2.",
-      "(B) 1/3 — Incorrect Option: \"1/3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/2\".",
-      "(C) 1/4 — Incorrect Option: \"1/4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/2\".",
-      "(D) 0 — Incorrect Option: \"0\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/2\"."
+      "Correct: ASPIRATION has 10 letters; vowels are A, I, A, I, O (5 vowels). Probability = 5/10 = 1/2.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
+      "Incorrect Probability: \"1/3\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 1/2.",
+      "Incorrect Probability: \"1/4\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 1/2.",
+      "Incorrect Probability: \"0\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 1/2."
     ]
   },
   {
@@ -1795,10 +1795,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Total outcomes = 2⁴ = 16. Favourable outcomes = ⁴C₂ = 6. Probability = 6/16 = 3/8.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
     "optionExplanations": [
-      "(A) 7/8 — Incorrect Option: \"7/8\" does not satisfy the step-by-step solution/logic above; the verified answer is \"3/8\".",
-      "(B) 5/8 — Incorrect Option: \"5/8\" does not satisfy the step-by-step solution/logic above; the verified answer is \"3/8\".",
-      "(C) 1/2 — Incorrect Option: \"1/2\" does not satisfy the step-by-step solution/logic above; the verified answer is \"3/8\".",
-      "(D) 3/8 — ସଠିକ୍ ଉତ୍ତର (Correct): Total outcomes = 2⁴ = 16. Favourable outcomes = ⁴C₂ = 6. Probability = 6/16 = 3/8."
+      "Incorrect Probability: \"7/8\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 3/8.",
+      "Incorrect Probability: \"5/8\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 3/8.",
+      "Incorrect Probability: \"1/2\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 3/8.",
+      "Correct: Total outcomes = 2⁴ = 16. Favourable outcomes = ⁴C₂ = 6. Probability = 6/16 = 3/8.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B)."
     ]
   },
   {
@@ -1815,10 +1815,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "P(A ∪ B') = P(A) + P(B') - P(A)P(B') => 0.8 = 0.3 + 0.7 P(B') => P(B') = 0.5 / 0.7 = 5/7 => P(B) = 1 - 5/7 = 2/7.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
     "optionExplanations": [
-      "(A) 2/7 — ସଠିକ୍ ଉତ୍ତର (Correct): P(A ∪ B') = P(A) + P(B') - P(A)P(B') => 0.8 = 0.3 + 0.7 P(B') => P(B') = 0.5 / 0.7 = 5/7 => P(B) = 1 - 5/7 = 2/7.",
-      "(B) 2/3 — Incorrect Option: \"2/3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"2/7\".",
-      "(C) 3/8 — Incorrect Option: \"3/8\" does not satisfy the step-by-step solution/logic above; the verified answer is \"2/7\".",
-      "(D) 1/8 — Incorrect Option: \"1/8\" does not satisfy the step-by-step solution/logic above; the verified answer is \"2/7\"."
+      "Correct: P(A ∪ B') = P(A) + P(B') - P(A)P(B') => 0.8 = 0.3 + 0.7 P(B') => P(B') = 0.5 / 0.7 = 5/7 => P(B) = 1 - 5/7 = 2/7.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
+      "Incorrect Probability: \"2/3\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 2/7.",
+      "Incorrect Probability: \"3/8\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 2/7.",
+      "Incorrect Probability: \"1/8\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 2/7."
     ]
   },
   {
@@ -1835,10 +1835,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Numbers > 3 on a dice: {4, 5, 6} = 3 outcomes out of 6. Probability = 3/6 = 1/2.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
     "optionExplanations": [
-      "(A) 1/2 — ସଠିକ୍ ଉତ୍ତର (Correct): Numbers > 3 on a dice: {4, 5, 6} = 3 outcomes out of 6. Probability = 3/6 = 1/2.",
-      "(B) 1/3 — Incorrect Option: \"1/3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/2\".",
-      "(C) 1/4 — Incorrect Option: \"1/4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/2\".",
-      "(D) 1/5 — Incorrect Option: \"1/5\" does not satisfy the step-by-step solution/logic above; the verified answer is \"1/2\"."
+      "Correct: Numbers > 3 on a dice: {4, 5, 6} = 3 outcomes out of 6. Probability = 3/6 = 1/2.\n\nTrick: P(E) = Favourable Outcomes / Total Outcomes | P(not E) = 1 - P(E) | Independent events: P(A ∪ B) = P(A) + P(B) - P(A)·P(B).",
+      "Incorrect Probability: \"1/3\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 1/2.",
+      "Incorrect Probability: \"1/4\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 1/2.",
+      "Incorrect Probability: \"1/5\" results from miscounting the sample space or favourable outcomes; computing Favourable / Total outcomes gives 1/2."
     ]
   },
   {
@@ -1855,10 +1855,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "a² - b² = 84 => (a + b)(a - b) = 84 => (a + b) × 2 = 84 => a + b = 42.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 34 — Incorrect Option: \"34\" does not satisfy the step-by-step solution/logic above; the verified answer is \"42\".",
-      "(B) 38 — Incorrect Option: \"38\" does not satisfy the step-by-step solution/logic above; the verified answer is \"42\".",
-      "(C) 42 — ସଠିକ୍ ଉତ୍ତର (Correct): a² - b² = 84 => (a + b)(a - b) = 84 => (a + b) × 2 = 84 => a + b = 42.",
-      "(D) 46 — Incorrect Option: \"46\" does not satisfy the step-by-step solution/logic above; the verified answer is \"42\"."
+      "Algebraic Mismatch: Substituting \"34\" does not satisfy the given equation/identity; simplifying the coefficients gives 42.",
+      "Algebraic Mismatch: Substituting \"38\" does not satisfy the given equation/identity; simplifying the coefficients gives 42.",
+      "Correct: a² - b² = 84 => (a + b)(a - b) = 84 => (a + b) × 2 = 84 => a + b = 42.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Algebraic Mismatch: Substituting \"46\" does not satisfy the given equation/identity; simplifying the coefficients gives 42."
     ]
   },
   {
@@ -1875,10 +1875,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "Geometric Mean = √(4 × 16) = √64 = 8.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h.",
     "optionExplanations": [
-      "(A) 2 — Incorrect Option: \"2\" does not satisfy the step-by-step solution/logic above; the verified answer is \"8\".",
-      "(B) 4 — Incorrect Option: \"4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"8\".",
-      "(C) 6 — Incorrect Option: \"6\" does not satisfy the step-by-step solution/logic above; the verified answer is \"8\".",
-      "(D) 8 — ସଠିକ୍ ଉତ୍ତର (Correct): Geometric Mean = √(4 × 16) = √64 = 8."
+      "Statistical Calculation Error: \"2\" does not match the distribution parameters; applying the exact statistical formula yields 8.",
+      "Statistical Calculation Error: \"4\" does not match the distribution parameters; applying the exact statistical formula yields 8.",
+      "Statistical Calculation Error: \"6\" does not match the distribution parameters; applying the exact statistical formula yields 8.",
+      "Correct: Geometric Mean = √(4 × 16) = √64 = 8.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h."
     ]
   },
   {
@@ -1895,10 +1895,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "Last number = (30 × 12) - [(20 × 11) + (9 × 10)] = 360 - (220 + 90) = 360 - 310 = 50.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 60 — Incorrect Option: \"60\" does not satisfy the step-by-step solution/logic above; the verified answer is \"50\".",
-      "(B) 45 — Incorrect Option: \"45\" does not satisfy the step-by-step solution/logic above; the verified answer is \"50\".",
-      "(C) 50 — ସଠିକ୍ ଉତ୍ତର (Correct): Last number = (30 × 12) - [(20 × 11) + (9 × 10)] = 360 - (220 + 90) = 360 - 310 = 50.",
-      "(D) 40 — Incorrect Option: \"40\" does not satisfy the step-by-step solution/logic above; the verified answer is \"50\"."
+      "Calculation Mismatch: \"60\" is not obtained from the given numerical relations; solving step-by-step produces 50.",
+      "Calculation Mismatch: \"45\" is not obtained from the given numerical relations; solving step-by-step produces 50.",
+      "Correct: Last number = (30 × 12) - [(20 × 11) + (9 × 10)] = 360 - (220 + 90) = 360 - 310 = 50.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"40\" is not obtained from the given numerical relations; solving step-by-step produces 50."
     ]
   },
   {
@@ -1915,10 +1915,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 2,
     "explanation": "A + B = 40, B + C = 38, C + A = 42 => 2(A + B + C) = 120 => A + B + C = 60. Since B + C = 38, A = 60 - 38 = 22.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
     "optionExplanations": [
-      "(A) 20 — Incorrect Option: \"20\" does not satisfy the step-by-step solution/logic above; the verified answer is \"22\".",
-      "(B) 24 — Incorrect Option: \"24\" does not satisfy the step-by-step solution/logic above; the verified answer is \"22\".",
-      "(C) 22 — ସଠିକ୍ ଉତ୍ତର (Correct): A + B = 40, B + C = 38, C + A = 42 => 2(A + B + C) = 120 => A + B + C = 60. Since B + C = 38, A = 60 - 38 = 22.",
-      "(D) 18 — Incorrect Option: \"18\" does not satisfy the step-by-step solution/logic above; the verified answer is \"22\"."
+      "Calculation Mismatch: \"20\" is not obtained from the given numerical relations; solving step-by-step produces 22.",
+      "Calculation Mismatch: \"24\" is not obtained from the given numerical relations; solving step-by-step produces 22.",
+      "Correct: A + B = 40, B + C = 38, C + A = 42 => 2(A + B + C) = 120 => A + B + C = 60. Since B + C = 38, A = 60 - 38 = 22.\n\nTrick: Apply standard algebraic/ratio shortcuts or verify quickly via option back-substitution.",
+      "Calculation Mismatch: \"18\" is not obtained from the given numerical relations; solving step-by-step produces 22."
     ]
   },
   {
@@ -1935,10 +1935,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "By fundamental statistical property, the algebraic sum of deviations of any dataset from its arithmetic mean is always 0.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h.",
     "optionExplanations": [
-      "(A) 0 — ସଠିକ୍ ଉତ୍ତର (Correct): By fundamental statistical property, the algebraic sum of deviations of any dataset from its arithmetic mean is always 0.",
-      "(B) 3 — Incorrect Option: \"3\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0\".",
-      "(C) 4 — Incorrect Option: \"4\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0\".",
-      "(D) 6 — Incorrect Option: \"6\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0\"."
+      "Correct: By fundamental statistical property, the algebraic sum of deviations of any dataset from its arithmetic mean is always 0.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h.",
+      "Statistical Calculation Error: \"3\" does not match the distribution parameters; applying the exact statistical formula yields 0.",
+      "Statistical Calculation Error: \"4\" does not match the distribution parameters; applying the exact statistical formula yields 0.",
+      "Statistical Calculation Error: \"6\" does not match the distribution parameters; applying the exact statistical formula yields 0."
     ]
   },
   {
@@ -1955,10 +1955,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 3,
     "explanation": "First 5 multiples of 7 are 7, 14, 21, 28, 35. Mean = middle term = 21.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h.",
     "optionExplanations": [
-      "(A) 28 — Incorrect Option: \"28\" does not satisfy the step-by-step solution/logic above; the verified answer is \"21\".",
-      "(B) 35 — Incorrect Option: \"35\" does not satisfy the step-by-step solution/logic above; the verified answer is \"21\".",
-      "(C) 14 — Incorrect Option: \"14\" does not satisfy the step-by-step solution/logic above; the verified answer is \"21\".",
-      "(D) 21 — ସଠିକ୍ ଉତ୍ତର (Correct): First 5 multiples of 7 are 7, 14, 21, 28, 35. Mean = middle term = 21."
+      "Statistical Calculation Error: \"28\" does not match the distribution parameters; applying the exact statistical formula yields 21.",
+      "Statistical Calculation Error: \"35\" does not match the distribution parameters; applying the exact statistical formula yields 21.",
+      "Statistical Calculation Error: \"14\" does not match the distribution parameters; applying the exact statistical formula yields 21.",
+      "Correct: First 5 multiples of 7 are 7, 14, 21, 28, 35. Mean = middle term = 21.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h."
     ]
   },
   {
@@ -1975,10 +1975,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 1,
     "explanation": "The algebraic sum of deviations of any set of values from their arithmetic mean is always 0.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h.",
     "optionExplanations": [
-      "(A) P - 1 — Incorrect Option: \"P - 1\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0\".",
-      "(B) 0 — ସଠିକ୍ ଉତ୍ତର (Correct): The algebraic sum of deviations of any set of values from their arithmetic mean is always 0.",
-      "(C) P — Incorrect Option: \"P\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0\".",
-      "(D) P + 1 — Incorrect Option: \"P + 1\" does not satisfy the step-by-step solution/logic above; the verified answer is \"0\"."
+      "Statistical Calculation Error: \"P - 1\" does not match the distribution parameters; applying the exact statistical formula yields 0.",
+      "Correct: The algebraic sum of deviations of any set of values from their arithmetic mean is always 0.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h.",
+      "Statistical Calculation Error: \"P\" does not match the distribution parameters; applying the exact statistical formula yields 0.",
+      "Statistical Calculation Error: \"P + 1\" does not match the distribution parameters; applying the exact statistical formula yields 0."
     ]
   },
   {
@@ -1995,10 +1995,10 @@ export const opscAso2022Paper2Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "N = 100 => N/2 = 50. Median class = 20–30 (L = 20, cf = 24, f = 36, h = 10). Median = 20 + [(50 - 24)/36] × 10 = 20 + 260/36 = 27.22.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h.",
     "optionExplanations": [
-      "(A) 27.22 — ସଠିକ୍ ଉତ୍ତର (Correct): N = 100 => N/2 = 50. Median class = 20–30 (L = 20, cf = 24, f = 36, h = 10). Median = 20 + [(50 - 24)/36] × 10 = 20 + 260/36 = 27.22.",
-      "(B) 24 — Incorrect Option: \"24\" does not satisfy the step-by-step solution/logic above; the verified answer is \"27.22\".",
-      "(C) 50 — Incorrect Option: \"50\" does not satisfy the step-by-step solution/logic above; the verified answer is \"27.22\".",
-      "(D) 36 — Incorrect Option: \"36\" does not satisfy the step-by-step solution/logic above; the verified answer is \"27.22\"."
+      "Correct: N = 100 => N/2 = 50. Median class = 20–30 (L = 20, cf = 24, f = 36, h = 10). Median = 20 + [(50 - 24)/36] × 10 = 20 + 260/36 = 27.22.\n\nTrick: Algebraic sum of deviations from arithmetic mean is always 0; Median = L + [(N/2 - cf)/f] × h.",
+      "Statistical Calculation Error: \"24\" does not match the distribution parameters; applying the exact statistical formula yields 27.22.",
+      "Statistical Calculation Error: \"50\" does not match the distribution parameters; applying the exact statistical formula yields 27.22.",
+      "Statistical Calculation Error: \"36\" does not match the distribution parameters; applying the exact statistical formula yields 27.22."
     ]
   }
 ];

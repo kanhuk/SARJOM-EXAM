@@ -18,7 +18,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) Desire — Incorrect Option: \"Desire\" is grammatically or contextually incorrect here; the verified answer is \"Wish\".",
       "(B) Approval — Incorrect Option: \"Approval\" is grammatically or contextually incorrect here; the verified answer is \"Wish\".",
       "(C) Happiness — Incorrect Option: \"Happiness\" is grammatically or contextually incorrect here; the verified answer is \"Wish\".",
-      "(D) Wish — ସଠିକ୍ ଉତ୍ତର (Correct): Optative sentences starting with 'May...' express a formal wish, prayer, or blessing."
+      "Correct: Optative sentences starting with 'May...' express a formal wish, prayer, or blessing.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -37,7 +37,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Will you lend me your scooter? — Incorrect Option: \"Will you lend me your scooter?\" is grammatically or contextually incorrect here; the verified answer is \"Would you lend me your scooter, please?\".",
       "(B) Shall I take your scooter on loan? — Incorrect Option: \"Shall I take your scooter on loan?\" is grammatically or contextually incorrect here; the verified answer is \"Would you lend me your scooter, please?\".",
-      "(C) Would you lend me your scooter, please? — ସଠିକ୍ ଉତ୍ତର (Correct): 'Would you ..., please?' is the most polite and formal way to make a request in English.",
+      "Correct: 'Would you ..., please?' is the most polite and formal way to make a request in English.\n\nTrick: Unreal present after 'wish' -> past subjunctive ('lived'); past regret after 'wish' -> 'had + V3'; 'would rather / had better' + bare V1.",
       "(D) Can you lend me your scooter, please? — Incorrect Option: \"Can you lend me your scooter, please?\" is grammatically or contextually incorrect here; the verified answer is \"Would you lend me your scooter, please?\"."
     ]
   },
@@ -57,7 +57,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) He is sleeping on for hours. — Incorrect Option: \"He is sleeping on for hours.\" is grammatically or contextually incorrect here; the verified answer is \"And he is still sleeping.\".",
       "(B) He has lost sense of time. — Incorrect Option: \"He has lost sense of time.\" is grammatically or contextually incorrect here; the verified answer is \"And he is still sleeping.\".",
-      "(C) And he is still sleeping. — ସଠିକ୍ ଉତ୍ତର (Correct): Present Perfect Continuous ('has been sleeping') denotes an action that started in the past and is still continuing at the present moment.",
+      "Correct: Present Perfect Continuous ('has been sleeping') denotes an action that started in the past and is still continuing at the present moment.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(D) And he will not wake up now. — Incorrect Option: \"And he will not wake up now.\" is grammatically or contextually incorrect here; the verified answer is \"And he is still sleeping.\"."
     ]
   },
@@ -75,7 +75,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Whom' is the object of 'to see' (you wish to see him/whom), while 'Who' is the subject of 'wishes'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) Whom, Who — ସଠିକ୍ ଉତ୍ତର (Correct): 'Whom' is the object of 'to see' (you wish to see him/whom), while 'Who' is the subject of 'wishes'.",
+      "Correct: 'Whom' is the object of 'to see' (you wish to see him/whom), while 'Who' is the subject of 'wishes'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) Who, Who — Incorrect Option: \"Who, Who\" is grammatically or contextually incorrect here; the verified answer is \"Whom, Who\".",
       "(C) Whose, Who — Incorrect Option: \"Whose, Who\" is grammatically or contextually incorrect here; the verified answer is \"Whom, Who\".",
       "(D) Who, Whom — Incorrect Option: \"Who, Whom\" is grammatically or contextually incorrect here; the verified answer is \"Whom, Who\"."
@@ -98,7 +98,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) to, for, with — Incorrect Option: \"to, for, with\" is grammatically or contextually incorrect here; the verified answer is \"for, to, to\".",
       "(B) in, to, along — Incorrect Option: \"in, to, along\" is grammatically or contextually incorrect here; the verified answer is \"for, to, to\".",
       "(C) for, with, to — Incorrect Option: \"for, with, to\" is grammatically or contextually incorrect here; the verified answer is \"for, to, to\".",
-      "(D) for, to, to — ସଠିକ୍ ଉତ୍ତର (Correct): Fixed prepositions: 'eligible for (a post)', 'apply to (an officer/authority)', and 'adjacent to'."
+      "Correct: Fixed prepositions: 'eligible for (a post)', 'apply to (an officer/authority)', and 'adjacent to'.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to."
     ]
   },
   {
@@ -116,7 +116,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "The subordinating conjunction 'while' indicates two actions occurring simultaneously ('at the same time').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) At some other time — Incorrect Option: \"At some other time\" is grammatically or contextually incorrect here; the verified answer is \"At the same time\".",
-      "(B) At the same time — ସଠିକ୍ ଉତ୍ତର (Correct): The subordinating conjunction 'while' indicates two actions occurring simultaneously ('at the same time').",
+      "Correct: The subordinating conjunction 'while' indicates two actions occurring simultaneously ('at the same time').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) At different venues — Incorrect Option: \"At different venues\" is grammatically or contextually incorrect here; the verified answer is \"At the same time\".",
       "(D) At the same venue — Incorrect Option: \"At the same venue\" is grammatically or contextually incorrect here; the verified answer is \"At the same time\"."
     ]
@@ -138,7 +138,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) Verb, adverb, adjective, noun — Incorrect Option: \"Verb, adverb, adjective, noun\" is grammatically or contextually incorrect here; the verified answer is \"Noun, verb, adverb, adjective\".",
       "(B) Noun, verb, adjective, adverb — Incorrect Option: \"Noun, verb, adjective, adverb\" is grammatically or contextually incorrect here; the verified answer is \"Noun, verb, adverb, adjective\".",
       "(C) Verb, adjective, noun, adverb — Incorrect Option: \"Verb, adjective, noun, adverb\" is grammatically or contextually incorrect here; the verified answer is \"Noun, verb, adverb, adjective\".",
-      "(D) Noun, verb, adverb, adjective — ସଠିକ୍ ଉତ୍ତର (Correct): 'the fast' = Noun; 'cannot fast' = Verb; 'ran fast' = Adverb (modifies verb); 'fast train' = Adjective (modifies noun)."
+      "Correct: 'the fast' = Noun; 'cannot fast' = Verb; 'ran fast' = Adverb (modifies verb); 'fast train' = Adjective (modifies noun).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -158,7 +158,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) My pocket was picked. — Incorrect Option: \"My pocket was picked.\" is grammatically or contextually incorrect here; the verified answer is \"My pocket has been picked.\".",
       "(B) Who has picked my pocket? — Incorrect Option: \"Who has picked my pocket?\" is grammatically or contextually incorrect here; the verified answer is \"My pocket has been picked.\".",
       "(C) Someone's pocket has been picked. — Incorrect Option: \"Someone's pocket has been picked.\" is grammatically or contextually incorrect here; the verified answer is \"My pocket has been picked.\".",
-      "(D) My pocket has been picked. — ସଠିକ୍ ଉତ୍ତର (Correct): Present Perfect Active ('has picked') changes to 'has been picked' (agent 'by someone' is omitted)."
+      "Correct: Present Perfect Active ('has picked') changes to 'has been picked' (agent 'by someone' is omitted).\n\nTrick: Passive formula: Present Perfect = has/have been + V3 (omit vague agents like 'someone')."
     ]
   },
   {
@@ -178,7 +178,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) in the recent years — Incorrect Option: \"in the recent years\" is grammatically or contextually incorrect here; the verified answer is \"in the recent past\".",
       "(B) late in the year — Incorrect Option: \"late in the year\" is grammatically or contextually incorrect here; the verified answer is \"in the recent past\".",
       "(C) later than last month — Incorrect Option: \"later than last month\" is grammatically or contextually incorrect here; the verified answer is \"in the recent past\".",
-      "(D) in the recent past — ସଠିକ୍ ଉତ୍ତର (Correct): 'Lately' means recently or in the recent past."
+      "Correct: 'Lately' means recently or in the recent past.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -197,7 +197,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Don't talk so loud. — Incorrect Option: \"Don't talk so loud.\" is grammatically or contextually incorrect here; the verified answer is \"She is naughtier.\".",
       "(B) I can bowl fast. — Incorrect Option: \"I can bowl fast.\" is grammatically or contextually incorrect here; the verified answer is \"She is naughtier.\".",
-      "(C) She is naughtier. — ସଠିକ୍ ଉତ୍ତର (Correct): Comparative adjective 'naughtier' requires 'than + object of comparison' or context; standing alone without comparison is incomplete (Official Key: C).",
+      "Correct: Comparative adjective 'naughtier' requires 'than + object of comparison' or context; standing alone without comparison is incomplete (Official Key: C).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) You can only guess. — Incorrect Option: \"You can only guess.\" is grammatically or contextually incorrect here; the verified answer is \"She is naughtier.\"."
     ]
   },
@@ -216,7 +216,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "'Ought to' expresses moral duty, social obligation, or desirability.\n\nTrick: Unreal present after 'wish' -> past subjunctive ('lived'); past regret after 'wish' -> 'had + V3'; 'would rather / had better' + bare V1.",
     "optionExplanations": [
       "(A) Compulsion and obligation — Incorrect Option: \"Compulsion and obligation\" is grammatically or contextually incorrect here; the verified answer is \"Moral obligation or desirability\".",
-      "(B) Moral obligation or desirability — ସଠିକ୍ ଉତ୍ତର (Correct): 'Ought to' expresses moral duty, social obligation, or desirability.",
+      "Correct: 'Ought to' expresses moral duty, social obligation, or desirability.\n\nTrick: Unreal present after 'wish' -> past subjunctive ('lived'); past regret after 'wish' -> 'had + V3'; 'would rather / had better' + bare V1.",
       "(C) Conscientious regard for the right — Incorrect Option: \"Conscientious regard for the right\" is grammatically or contextually incorrect here; the verified answer is \"Moral obligation or desirability\".",
       "(D) Religious commitment to good life — Incorrect Option: \"Religious commitment to good life\" is grammatically or contextually incorrect here; the verified answer is \"Moral obligation or desirability\"."
     ]
@@ -238,7 +238,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) That will be late for him certainly. — Incorrect Option: \"That will be late for him certainly.\" is grammatically or contextually incorrect here; the verified answer is \"It is certain that he will be late.\".",
       "(B) Certainly he will be late. — Incorrect Option: \"Certainly he will be late.\" is grammatically or contextually incorrect here; the verified answer is \"It is certain that he will be late.\".",
       "(C) It will be certain that is late for him. — Incorrect Option: \"It will be certain that is late for him.\" is grammatically or contextually incorrect here; the verified answer is \"It is certain that he will be late.\".",
-      "(D) It is certain that he will be late. — ସଠିକ୍ ଉତ୍ତର (Correct): A complex sentence uses a noun clause introduced by 'that': 'It is certain that he will be late.'"
+      "Correct: A complex sentence uses a noun clause introduced by 'that': 'It is certain that he will be late.'\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -257,7 +257,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) weaving — Incorrect Option: \"weaving\" is grammatically or contextually incorrect here; the verified answer is \"web\".",
       "(B) woven — Incorrect Option: \"woven\" is grammatically or contextually incorrect here; the verified answer is \"web\".",
-      "(C) web — ସଠିକ୍ ଉତ୍ତର (Correct): The primary root-derived noun from the Old English verb 'weave' is 'web' (just as speak -> speech, grieve -> grief).",
+      "Correct: The primary root-derived noun from the Old English verb 'weave' is 'web' (just as speak -> speech, grieve -> grief).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) warp — Incorrect Option: \"warp\" is grammatically or contextually incorrect here; the verified answer is \"web\"."
     ]
   },
@@ -275,7 +275,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Interrogative Present Perfect Continuous ('How long have you been waiting') asks about duration up to now.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
     "optionExplanations": [
-      "(A) have you been waiting — ସଠିକ୍ ଉତ୍ତର (Correct): Interrogative Present Perfect Continuous ('How long have you been waiting') asks about duration up to now.",
+      "Correct: Interrogative Present Perfect Continuous ('How long have you been waiting') asks about duration up to now.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(B) you wait and look — Incorrect Option: \"you wait and look\" is grammatically or contextually incorrect here; the verified answer is \"have you been waiting\".",
       "(C) you are waiting — Incorrect Option: \"you are waiting\" is grammatically or contextually incorrect here; the verified answer is \"have you been waiting\".",
       "(D) you have been waiting — Incorrect Option: \"you have been waiting\" is grammatically or contextually incorrect here; the verified answer is \"have you been waiting\"."
@@ -295,7 +295,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "The time marker 'so far' requires Present Perfect ('have had').\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
     "optionExplanations": [
-      "(A) have had — ସଠିକ୍ ଉତ୍ତର (Correct): The time marker 'so far' requires Present Perfect ('have had').",
+      "Correct: The time marker 'so far' requires Present Perfect ('have had').\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(B) have — Incorrect Option: \"have\" is grammatically or contextually incorrect here; the verified answer is \"have had\".",
       "(C) had — Incorrect Option: \"had\" is grammatically or contextually incorrect here; the verified answer is \"have had\".",
       "(D) am having — Incorrect Option: \"am having\" is grammatically or contextually incorrect here; the verified answer is \"have had\"."
@@ -317,7 +317,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Either — Incorrect Option: \"Either\" is grammatically or contextually incorrect here; the verified answer is \"Neither\".",
       "(B) Both — Incorrect Option: \"Both\" is grammatically or contextually incorrect here; the verified answer is \"Neither\".",
-      "(C) Neither — ସଠିକ୍ ଉତ୍ତର (Correct): Disappointment at both places means 'not one or the other of the two' = 'Neither' (singular verb 'was').",
+      "Correct: Disappointment at both places means 'not one or the other of the two' = 'Neither' (singular verb 'was').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) Each — Incorrect Option: \"Each\" is grammatically or contextually incorrect here; the verified answer is \"Neither\"."
     ]
   },
@@ -338,7 +338,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) What very clever officer she is. — Incorrect Option: \"What very clever officer she is.\" is grammatically or contextually incorrect here; the verified answer is \"What a clever officer she is!\".",
       "(B) What a very clever officer she is. — Incorrect Option: \"What a very clever officer she is.\" is grammatically or contextually incorrect here; the verified answer is \"What a clever officer she is!\".",
       "(C) What cleverness she has as officer! — Incorrect Option: \"What cleverness she has as officer!\" is grammatically or contextually incorrect here; the verified answer is \"What a clever officer she is!\".",
-      "(D) What a clever officer she is! — ସଠିକ୍ ଉତ୍ତର (Correct): Exclamatory transformation of 'a very + adjective + singular noun' drops 'very': 'What a clever officer she is!'"
+      "Correct: Exclamatory transformation of 'a very + adjective + singular noun' drops 'very': 'What a clever officer she is!'\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -357,7 +357,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Have I to come to office every day? — Incorrect Option: \"Have I to come to office every day?\" is grammatically or contextually incorrect here; the verified answer is \"I have known him for a long time.\".",
       "(B) It is hard to make you to understand simple things. — Incorrect Option: \"It is hard to make you to understand simple things.\" is grammatically or contextually incorrect here; the verified answer is \"I have known him for a long time.\".",
-      "(C) I have known him for a long time. — ସଠିକ୍ ଉତ୍ତର (Correct): Stative verb 'know' takes Present Perfect ('have known') with 'for a long time' (Note: 'make' takes bare infinitive; 'reply to letters').",
+      "Correct: Stative verb 'know' takes Present Perfect ('have known') with 'for a long time' (Note: 'make' takes bare infinitive; 'reply to letters').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) I must reply letters promptly. — Incorrect Option: \"I must reply letters promptly.\" is grammatically or contextually incorrect here; the verified answer is \"I have known him for a long time.\"."
     ]
   },
@@ -375,7 +375,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Antithetical parallel structure: 'finding a solution to a problem ... finding a problem to a solution'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) solution — ସଠିକ୍ ଉତ୍ତର (Correct): Antithetical parallel structure: 'finding a solution to a problem ... finding a problem to a solution'.",
+      "Correct: Antithetical parallel structure: 'finding a solution to a problem ... finding a problem to a solution'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) solving — Incorrect Option: \"solving\" is grammatically or contextually incorrect here; the verified answer is \"solution\".",
       "(C) issue — Incorrect Option: \"issue\" is grammatically or contextually incorrect here; the verified answer is \"solution\".",
       "(D) way out — Incorrect Option: \"way out\" is grammatically or contextually incorrect here; the verified answer is \"solution\"."
@@ -396,7 +396,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Modernity, Modernism, and Modern all share the root 'modern', whereas 'Moderate' comes from a different root (meaning tempered/average).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Modernity — Incorrect Option: \"Modernity\" is grammatically or contextually incorrect here; the verified answer is \"Moderate\".",
-      "(B) Moderate — ସଠିକ୍ ଉତ୍ତର (Correct): Modernity, Modernism, and Modern all share the root 'modern', whereas 'Moderate' comes from a different root (meaning tempered/average).",
+      "Correct: Modernity, Modernism, and Modern all share the root 'modern', whereas 'Moderate' comes from a different root (meaning tempered/average).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) Modernism — Incorrect Option: \"Modernism\" is grammatically or contextually incorrect here; the verified answer is \"Moderate\".",
       "(D) Modern — Incorrect Option: \"Modern\" is grammatically or contextually incorrect here; the verified answer is \"Moderate\"."
     ]
@@ -415,7 +415,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Liable to' means likely or prone to experiencing something frequently ('often flooded').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) These areas are often flooded. — ସଠିକ୍ ଉତ୍ତର (Correct): 'Liable to' means likely or prone to experiencing something frequently ('often flooded').",
+      "Correct: 'Liable to' means likely or prone to experiencing something frequently ('often flooded').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) These areas are lying low. — Incorrect Option: \"These areas are lying low.\" is grammatically or contextually incorrect here; the verified answer is \"These areas are often flooded.\".",
       "(C) These areas need protection. — Incorrect Option: \"These areas need protection.\" is grammatically or contextually incorrect here; the verified answer is \"These areas are often flooded.\".",
       "(D) The rivers flood in these areas. — Incorrect Option: \"The rivers flood in these areas.\" is grammatically or contextually incorrect here; the verified answer is \"These areas are often flooded.\"."
@@ -438,7 +438,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) I just have returned from a wedding in Balasore. — Incorrect Option: \"I just have returned from a wedding in Balasore.\" is grammatically or contextually incorrect here; the verified answer is \"I have just returned from a wedding in Balasore.\".",
       "(B) I have returned just from a wedding in Balasore. — Incorrect Option: \"I have returned just from a wedding in Balasore.\" is grammatically or contextually incorrect here; the verified answer is \"I have just returned from a wedding in Balasore.\".",
       "(C) I have returned from just a wedding in Balasore. — Incorrect Option: \"I have returned from just a wedding in Balasore.\" is grammatically or contextually incorrect here; the verified answer is \"I have just returned from a wedding in Balasore.\".",
-      "(D) I have just returned from a wedding in Balasore. — ସଠିକ୍ ଉତ୍ତର (Correct): Adverbs of indefinite time like 'just' are placed between the auxiliary ('have') and main participle ('returned')."
+      "Correct: Adverbs of indefinite time like 'just' are placed between the auxiliary ('have') and main participle ('returned').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -457,7 +457,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Just like his parents. — Incorrect Option: \"Just like his parents.\" is grammatically or contextually incorrect here; the verified answer is \"Suddenly and unexpectedly\".",
       "(B) Just like we expected. — Incorrect Option: \"Just like we expected.\" is grammatically or contextually incorrect here; the verified answer is \"Suddenly and unexpectedly\".",
-      "(C) Suddenly and unexpectedly — ସଠିକ୍ ଉତ୍ତର (Correct): 'Just like that' is an idiom meaning suddenly, casually, or without prior warning.",
+      "Correct: 'Just like that' is an idiom meaning suddenly, casually, or without prior warning.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) Predictably and wisely — Incorrect Option: \"Predictably and wisely\" is grammatically or contextually incorrect here; the verified answer is \"Suddenly and unexpectedly\"."
     ]
   },
@@ -475,7 +475,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'The exception proves the rule' means the presence of a rare exception confirms that a general rule holds true.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) The exception proves the rule. — ସଠିକ୍ ଉତ୍ତର (Correct): 'The exception proves the rule' means the presence of a rare exception confirms that a general rule holds true.",
+      "Correct: 'The exception proves the rule' means the presence of a rare exception confirms that a general rule holds true.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) The rule proves the exception. — Incorrect Option: \"The rule proves the exception.\" is grammatically or contextually incorrect here; the verified answer is \"The exception proves the rule.\".",
       "(C) Where there is a will, there is a way. — Incorrect Option: \"Where there is a will, there is a way.\" is grammatically or contextually incorrect here; the verified answer is \"The exception proves the rule.\".",
       "(D) Where there is a way, there is a will. — Incorrect Option: \"Where there is a way, there is a will.\" is grammatically or contextually incorrect here; the verified answer is \"The exception proves the rule.\"."
@@ -495,7 +495,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Take one's breath away' is a fixed idiom meaning to astonish or awe with beauty or emotion.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) away — ସଠିକ୍ ଉତ୍ତର (Correct): 'Take one's breath away' is a fixed idiom meaning to astonish or awe with beauty or emotion.",
+      "Correct: 'Take one's breath away' is a fixed idiom meaning to astonish or awe with beauty or emotion.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) on — Incorrect Option: \"on\" is grammatically or contextually incorrect here; the verified answer is \"away\".",
       "(C) off — Incorrect Option: \"off\" is grammatically or contextually incorrect here; the verified answer is \"away\".",
       "(D) after — Incorrect Option: \"after\" is grammatically or contextually incorrect here; the verified answer is \"away\"."
@@ -518,7 +518,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) Both the book we have read and the country we have visited do not exist on earth. — Incorrect Option: \"Both the book we have read and the country we have visited do not exist on earth.\" is grammatically or contextually incorrect here; the verified answer is \"Both the book we haven't read and the country we have not visited nevertheless exist.\".",
       "(B) We have read the book but the country exists even if we did not visit it. — Incorrect Option: \"We have read the book but the country exists even if we did not visit it.\" is grammatically or contextually incorrect here; the verified answer is \"Both the book we haven't read and the country we have not visited nevertheless exist.\".",
       "(C) We have neither read the book nor visited the country. — Incorrect Option: \"We have neither read the book nor visited the country.\" is grammatically or contextually incorrect here; the verified answer is \"Both the book we haven't read and the country we have not visited nevertheless exist.\".",
-      "(D) Both the book we haven't read and the country we have not visited nevertheless exist. — ସଠିକ୍ ଉତ୍ତର (Correct): Double negative ('no more non-existent') affirms that both the unread book and the unvisited country genuinely exist."
+      "Correct: Double negative ('no more non-existent') affirms that both the unread book and the unvisited country genuinely exist.\n\nTrick: Match every answer strictly to the passage's explicit claim about anti-begging laws and state apathy toward the destitute."
     ]
   },
   {
@@ -537,7 +537,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Silently — Incorrect Option: \"Silently\" is grammatically or contextually incorrect here; the verified answer is \"Fairly\".",
       "(B) Looking — Incorrect Option: \"Looking\" is grammatically or contextually incorrect here; the verified answer is \"Fairly\".",
-      "(C) Fairly — ସଠିକ୍ ଉତ୍ତର (Correct): Before gradable adjectives like 'old', 'quite' means 'fairly / moderately / to a considerable degree'.",
+      "Correct: Before gradable adjectives like 'old', 'quite' means 'fairly / moderately / to a considerable degree'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) Not very — Incorrect Option: \"Not very\" is grammatically or contextually incorrect here; the verified answer is \"Fairly\"."
     ]
   },
@@ -555,7 +555,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Standard academic usage pairs 'different' with 'from'.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
     "optionExplanations": [
-      "(A) from — ସଠିକ୍ ଉତ୍ତର (Correct): Standard academic usage pairs 'different' with 'from'.",
+      "Correct: Standard academic usage pairs 'different' with 'from'.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
       "(B) to — Incorrect Option: \"to\" is grammatically or contextually incorrect here; the verified answer is \"from\".",
       "(C) than — Incorrect Option: \"than\" is grammatically or contextually incorrect here; the verified answer is \"from\".",
       "(D) since — Incorrect Option: \"since\" is grammatically or contextually incorrect here; the verified answer is \"from\"."
@@ -578,7 +578,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) I unable to see the picture clearly. — Incorrect Option: \"I unable to see the picture clearly.\" is grammatically or contextually incorrect here; the verified answer is \"I can hardly see the picture clearly.\".",
       "(B) I cannot hardly see the picture clearly. — Incorrect Option: \"I cannot hardly see the picture clearly.\" is grammatically or contextually incorrect here; the verified answer is \"I can hardly see the picture clearly.\".",
       "(C) I cannot able to see the picture clearly. — Incorrect Option: \"I cannot able to see the picture clearly.\" is grammatically or contextually incorrect here; the verified answer is \"I can hardly see the picture clearly.\".",
-      "(D) I can hardly see the picture clearly. — ସଠିକ୍ ଉତ୍ତର (Correct): 'Hardly' is already negative ('scarcely/barely'), so it is used with 'can', never 'cannot'."
+      "Correct: 'Hardly' is already negative ('scarcely/barely'), so it is used with 'can', never 'cannot'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -597,7 +597,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Inflation is a sin, but a government hardly knows this. — Incorrect Option: \"Inflation is a sin, but a government hardly knows this.\" is grammatically or contextually incorrect here; the verified answer is \"Inflation is sinful but every government finds it inescapable.\".",
       "(B) Inflation is not a sin, but when a government practises it, it becomes sinful. — Incorrect Option: \"Inflation is not a sin, but when a government practises it, it becomes sinful.\" is grammatically or contextually incorrect here; the verified answer is \"Inflation is sinful but every government finds it inescapable.\".",
-      "(C) Inflation is sinful but every government finds it inescapable. — ସଠିକ୍ ଉତ୍ତର (Correct): Denouncing it publicly while practising it in policy implies governments view it as bad/sinful yet unavoidable ('inescapable').",
+      "Correct: Denouncing it publicly while practising it in policy implies governments view it as bad/sinful yet unavoidable ('inescapable').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) Inflation is least sinful when every government practises it. — Incorrect Option: \"Inflation is least sinful when every government practises it.\" is grammatically or contextually incorrect here; the verified answer is \"Inflation is sinful but every government finds it inescapable.\"."
     ]
   },
@@ -618,7 +618,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) Detest + ible = detestible — Incorrect Option: \"Detest + ible = detestible\" is grammatically or contextually incorrect here; the verified answer is \"Detest + able = detestable\".",
       "(B) Ditest + able = ditestable — Incorrect Option: \"Ditest + able = ditestable\" is grammatically or contextually incorrect here; the verified answer is \"Detest + able = detestable\".",
       "(C) Ditest + eable = ditesteable — Incorrect Option: \"Ditest + eable = ditesteable\" is grammatically or contextually incorrect here; the verified answer is \"Detest + able = detestable\".",
-      "(D) Detest + able = detestable — ସଠିକ୍ ଉତ୍ତର (Correct): 'Detest' + suffix '-able' forms 'detestable' without dropping or changing any letter."
+      "Correct: 'Detest' + suffix '-able' forms 'detestable' without dropping or changing any letter.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -638,7 +638,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) litter — Incorrect Option: \"litter\" is grammatically or contextually incorrect here; the verified answer is \"pack\".",
       "(B) covey — Incorrect Option: \"covey\" is grammatically or contextually incorrect here; the verified answer is \"pack\".",
       "(C) host — Incorrect Option: \"host\" is grammatically or contextually incorrect here; the verified answer is \"pack\".",
-      "(D) pack — ସଠିକ୍ ଉତ୍ତର (Correct): The collective noun for wolves or hounds is a 'pack'."
+      "Correct: The collective noun for wolves or hounds is a 'pack'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -655,7 +655,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Imply' means to suggest indirectly rather than state explicitly.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) Implies — ସଠିକ୍ ଉତ୍ତର (Correct): 'Imply' means to suggest indirectly rather than state explicitly.",
+      "Correct: 'Imply' means to suggest indirectly rather than state explicitly.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) Severe — Incorrect Option: \"Severe\" is grammatically or contextually incorrect here; the verified answer is \"Implies\".",
       "(C) Scarcity — Incorrect Option: \"Scarcity\" is grammatically or contextually incorrect here; the verified answer is \"Implies\".",
       "(D) Report — Incorrect Option: \"Report\" is grammatically or contextually incorrect here; the verified answer is \"Implies\"."
@@ -677,7 +677,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) They are playing for almost two hours. — Incorrect Option: \"They are playing for almost two hours.\" is grammatically or contextually incorrect here; the verified answer is \"They have been playing for almost two hours.\".",
       "(B) They will have played for almost two hours. — Incorrect Option: \"They will have played for almost two hours.\" is grammatically or contextually incorrect here; the verified answer is \"They have been playing for almost two hours.\".",
-      "(C) They have been playing for almost two hours. — ସଠିକ୍ ଉତ୍ତର (Correct): Present result ('are tired') caused by an action continuing up to now ('for almost two hours') requires Present Perfect Continuous ('have been playing').",
+      "Correct: Present result ('are tired') caused by an action continuing up to now ('for almost two hours') requires Present Perfect Continuous ('have been playing').\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(D) They will be playing for almost two hours. — Incorrect Option: \"They will be playing for almost two hours.\" is grammatically or contextually incorrect here; the verified answer is \"They have been playing for almost two hours.\"."
     ]
   },
@@ -697,7 +697,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Forms, democratic nations — Incorrect Option: \"Forms, democratic nations\" is grammatically or contextually incorrect here; the verified answer is \"Democratic nations, forms\".",
       "(B) Forms, democracies — Incorrect Option: \"Forms, democracies\" is grammatically or contextually incorrect here; the verified answer is \"Democratic nations, forms\".",
-      "(C) Democratic nations, forms — ସଠିକ୍ ଉତ୍ତର (Correct): Subject pronoun 'they' refers to 'Democratic nations' and object pronoun 'them' refers to 'forms'.",
+      "Correct: Subject pronoun 'they' refers to 'Democratic nations' and object pronoun 'them' refers to 'forms'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) Democratic nations, other nations — Incorrect Option: \"Democratic nations, other nations\" is grammatically or contextually incorrect here; the verified answer is \"Democratic nations, forms\"."
     ]
   },
@@ -718,7 +718,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) work more — Incorrect Option: \"work more\" is grammatically or contextually incorrect here; the verified answer is \"not work anymore\".",
       "(B) not to work more — Incorrect Option: \"not to work more\" is grammatically or contextually incorrect here; the verified answer is \"not work anymore\".",
       "(C) work anymore — Incorrect Option: \"work anymore\" is grammatically or contextually incorrect here; the verified answer is \"not work anymore\".",
-      "(D) not work anymore — ସଠିକ୍ ଉତ୍ତର (Correct): 'Would rather + not + bare infinitive (V1)' is used without 'to': 'I'd rather not work anymore.'"
+      "Correct: 'Would rather + not + bare infinitive (V1)' is used without 'to': 'I'd rather not work anymore.'\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -738,7 +738,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) till — Incorrect Option: \"till\" is grammatically or contextually incorrect here; the verified answer is \"until\".",
       "(B) before — Incorrect Option: \"before\" is grammatically or contextually incorrect here; the verified answer is \"until\".",
       "(C) unto — Incorrect Option: \"unto\" is grammatically or contextually incorrect here; the verified answer is \"until\".",
-      "(D) until — ସଠିକ୍ ଉତ୍ତର (Correct): 'Until' (or 'till') indicates continuation up to a specific point in time; 'until' is standard in formal written English (Official Key: D)."
+      "Correct: 'Until' (or 'till') indicates continuation up to a specific point in time; 'until' is standard in formal written English (Official Key: D).\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to."
     ]
   },
   {
@@ -756,7 +756,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "'A lot of' (or 'a great deal of') modifies uncountable noun 'concern' in affirmative sentences (Official Key: B).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) lots of — Incorrect Option: \"lots of\" is grammatically or contextually incorrect here; the verified answer is \"a lot of\".",
-      "(B) a lot of — ସଠିକ୍ ଉତ୍ତର (Correct): 'A lot of' (or 'a great deal of') modifies uncountable noun 'concern' in affirmative sentences (Official Key: B).",
+      "Correct: 'A lot of' (or 'a great deal of') modifies uncountable noun 'concern' in affirmative sentences (Official Key: B).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) a great deal of — Incorrect Option: \"a great deal of\" is grammatically or contextually incorrect here; the verified answer is \"a lot of\".",
       "(D) very much — Incorrect Option: \"very much\" is grammatically or contextually incorrect here; the verified answer is \"a lot of\"."
     ]
@@ -777,7 +777,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) In — Incorrect Option: \"In\" is grammatically or contextually incorrect here; the verified answer is \"At\".",
       "(B) Upon — Incorrect Option: \"Upon\" is grammatically or contextually incorrect here; the verified answer is \"At\".",
-      "(C) At — ସଠିକ୍ ଉତ୍ତର (Correct): 'At the enquiry' denotes the formal hearing/proceeding at which the statement was made (Official Key: C).",
+      "Correct: 'At the enquiry' denotes the formal hearing/proceeding at which the statement was made (Official Key: C).\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
       "(D) Since — Incorrect Option: \"Since\" is grammatically or contextually incorrect here; the verified answer is \"At\"."
     ]
   },
@@ -796,7 +796,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "The standard idiomatic collocation is 'a spare moment' (Official Key: B).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) time — Incorrect Option: \"time\" is grammatically or contextually incorrect here; the verified answer is \"moment\".",
-      "(B) moment — ସଠିକ୍ ଉତ୍ତର (Correct): The standard idiomatic collocation is 'a spare moment' (Official Key: B).",
+      "Correct: The standard idiomatic collocation is 'a spare moment' (Official Key: B).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) minute — Incorrect Option: \"minute\" is grammatically or contextually incorrect here; the verified answer is \"moment\".",
       "(D) occasion — Incorrect Option: \"occasion\" is grammatically or contextually incorrect here; the verified answer is \"moment\"."
     ]
@@ -815,7 +815,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Make a difference' is a fixed English collocation ('What difference does it make...').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) difference — ସଠିକ୍ ଉତ୍ତର (Correct): 'Make a difference' is a fixed English collocation ('What difference does it make...').",
+      "Correct: 'Make a difference' is a fixed English collocation ('What difference does it make...').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) change — Incorrect Option: \"change\" is grammatically or contextually incorrect here; the verified answer is \"difference\".",
       "(C) matter — Incorrect Option: \"matter\" is grammatically or contextually incorrect here; the verified answer is \"difference\".",
       "(D) advantage — Incorrect Option: \"advantage\" is grammatically or contextually incorrect here; the verified answer is \"difference\"."
@@ -838,7 +838,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) Bird — Incorrect Option: \"Bird\" is grammatically or contextually incorrect here; the verified answer is \"Happiness\".",
       "(B) Sky — Incorrect Option: \"Sky\" is grammatically or contextually incorrect here; the verified answer is \"Happiness\".",
       "(C) Place — Incorrect Option: \"Place\" is grammatically or contextually incorrect here; the verified answer is \"Happiness\".",
-      "(D) Happiness — ସଠିକ୍ ଉତ୍ତର (Correct): 'Happiness' is an abstract uncountable noun and has no plural form."
+      "Correct: 'Happiness' is an abstract uncountable noun and has no plural form.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -856,7 +856,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Indirect 'I' -> 'you', 'would' -> 'Will', 'that day's' -> 'today's' => \"Will you attend today's meeting?\" He said to me.\n\nTrick: Backshift tenses in indirect speech (present -> past, will/shall -> would/might, today -> that day, now -> then).",
     "optionExplanations": [
       "(A) \"Will I attend that day's meeting?\" He said to me. — Incorrect Option: \"\"Will I attend that day's meeting?\" He said to me.\" is grammatically or contextually incorrect here; the verified answer is \"\"Will you attend today's meeting?\" He said to me.\".",
-      "(B) \"Will you attend today's meeting?\" He said to me. — ସଠିକ୍ ଉତ୍ତର (Correct): Indirect 'I' -> 'you', 'would' -> 'Will', 'that day's' -> 'today's' => \"Will you attend today's meeting?\" He said to me.",
+      "Correct: Indirect 'I' -> 'you', 'would' -> 'Will', 'that day's' -> 'today's' => \"Will you attend today's meeting?\" He said to me.\n\nTrick: Backshift tenses in indirect speech (present -> past, will/shall -> would/might, today -> that day, now -> then).",
       "(C) \"Whether you are attending meeting,\" He said to me. — Incorrect Option: \"\"Whether you are attending meeting,\" He said to me.\" is grammatically or contextually incorrect here; the verified answer is \"\"Will you attend today's meeting?\" He said to me.\".",
       "(D) \"When will you attend the meeting?\" He said to me. — Incorrect Option: \"\"When will you attend the meeting?\" He said to me.\" is grammatically or contextually incorrect here; the verified answer is \"\"Will you attend today's meeting?\" He said to me.\"."
     ]
@@ -877,7 +877,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Hari is not used to the English weather. — Incorrect Option: \"Hari is not used to the English weather.\" is grammatically or contextually incorrect here; the verified answer is \"Hari is getting used as living in Odisha.\".",
       "(B) Hari is used to speaking Bangla all the time. — Incorrect Option: \"Hari is used to speaking Bangla all the time.\" is grammatically or contextually incorrect here; the verified answer is \"Hari is getting used as living in Odisha.\".",
-      "(C) Hari is getting used as living in Odisha. — ସଠିକ୍ ଉତ୍ତର (Correct): 'Get used to + V-ing' requires preposition 'to', not 'as' ('getting used to living in Odisha').",
+      "Correct: 'Get used to + V-ing' requires preposition 'to', not 'as' ('getting used to living in Odisha').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) Hari is not used to cooking his own food. — Incorrect Option: \"Hari is not used to cooking his own food.\" is grammatically or contextually incorrect here; the verified answer is \"Hari is getting used as living in Odisha.\"."
     ]
   },
@@ -897,7 +897,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) better hurry up. — Incorrect Option: \"better hurry up.\" is grammatically or contextually incorrect here; the verified answer is \"had better hurry\".",
       "(B) will get along quickly — Incorrect Option: \"will get along quickly\" is grammatically or contextually incorrect here; the verified answer is \"had better hurry\".",
-      "(C) had better hurry — ସଠିକ୍ ଉତ୍ତର (Correct): 'Had better + bare infinitive' ('had better hurry') is the correct grammatical form for urgent advice.",
+      "Correct: 'Had better + bare infinitive' ('had better hurry') is the correct grammatical form for urgent advice.\n\nTrick: Unreal present after 'wish' -> past subjunctive ('lived'); past regret after 'wish' -> 'had + V3'; 'would rather / had better' + bare V1.",
       "(D) will be delayed — Incorrect Option: \"will be delayed\" is grammatically or contextually incorrect here; the verified answer is \"had better hurry\"."
     ]
   },
@@ -917,7 +917,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) \"Are we going to the mall?\" \"If we are we'd better be prepared they don't take cash.\" We to need to pay by card or Paytm in any case we are not making any big purchases. Are we?\" — Incorrect Option: \"\"Are we going to the mall?\" \"If we are we'd better be prepared they don't take cash.\" We to need to pay by card or Paytm in any case we are not making any big purchases. Are we?\"\" is grammatically or contextually incorrect here; the verified answer is \"\"Are we going to the mall? If we are, we'd better be prepared. They don't take cash. We need to pay by card, or Paytm. In any case, we are not making any big purchases, are we?\"\".",
       "(B) \"Are we going to the mall if we are wed better be prepared they don't take cash.\" We to need to pay by card or Paytm in any case we are not making any big purchases.\" Are we?\" — Incorrect Option: \"\"Are we going to the mall if we are wed better be prepared they don't take cash.\" We to need to pay by card or Paytm in any case we are not making any big purchases.\" Are we?\"\" is grammatically or contextually incorrect here; the verified answer is \"\"Are we going to the mall? If we are, we'd better be prepared. They don't take cash. We need to pay by card, or Paytm. In any case, we are not making any big purchases, are we?\"\".",
-      "(C) \"Are we going to the mall? If we are, we'd better be prepared. They don't take cash. We need to pay by card, or Paytm. In any case, we are not making any big purchases, are we?\" — ସଠିକ୍ ଉତ୍ତର (Correct): Option (C) properly separates the initial question, conditional comma ('If we are,'), apostrophe ('we'd', 'don't'), and question tag (', are we?').",
+      "Correct: Option (C) properly separates the initial question, conditional comma ('If we are,'), apostrophe ('we'd', 'don't'), and question tag (', are we?').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) \"Are we going to the mall? If we are we'd better be prepared. They don't take cash. We need to pay by card or Paytm. In any case we are not making any big purchases, are we?\" — Incorrect Option: \"\"Are we going to the mall? If we are we'd better be prepared. They don't take cash. We need to pay by card or Paytm. In any case we are not making any big purchases, are we?\"\" is grammatically or contextually incorrect here; the verified answer is \"\"Are we going to the mall? If we are, we'd better be prepared. They don't take cash. We need to pay by card, or Paytm. In any case, we are not making any big purchases, are we?\"\"."
     ]
   },
@@ -936,7 +936,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "(iii) 'I do not expect' + (ii) 'The Government' + (i) 'to do anything' + (iv) 'in this matter' => (iii), (ii), (i), (iv).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) (iii), (iv), (ii), (i) — Incorrect Option: \"(iii), (iv), (ii), (i)\" is grammatically or contextually incorrect here; the verified answer is \"(iii), (ii), (i), (iv)\".",
-      "(B) (iii), (ii), (i), (iv) — ସଠିକ୍ ଉତ୍ତର (Correct): (iii) 'I do not expect' + (ii) 'The Government' + (i) 'to do anything' + (iv) 'in this matter' => (iii), (ii), (i), (iv).",
+      "Correct: (iii) 'I do not expect' + (ii) 'The Government' + (i) 'to do anything' + (iv) 'in this matter' => (iii), (ii), (i), (iv).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) (i), (iii), (ii), (iv) — Incorrect Option: \"(i), (iii), (ii), (iv)\" is grammatically or contextually incorrect here; the verified answer is \"(iii), (ii), (i), (iv)\".",
       "(D) (iv), (i), (ii), (iii) — Incorrect Option: \"(iv), (i), (ii), (iii)\" is grammatically or contextually incorrect here; the verified answer is \"(iii), (ii), (i), (iv)\"."
     ]
@@ -955,7 +955,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "In the 1960s, among popular singers, born in 1924 in Kotla Sultan Singh in Punjab, For almost twenty years, sought after in the Hindi film industry, In his illustrious career, honoured with the National Film Award.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
     "optionExplanations": [
-      "(A) In, among, in, in, in, For, after, in, In, with — ସଠିକ୍ ଉତ୍ତର (Correct): In the 1960s, among popular singers, born in 1924 in Kotla Sultan Singh in Punjab, For almost twenty years, sought after in the Hindi film industry, In his illustrious career, honoured with the National Film Award.",
+      "Correct: In the 1960s, among popular singers, born in 1924 in Kotla Sultan Singh in Punjab, For almost twenty years, sought after in the Hindi film industry, In his illustrious career, honoured with the National Film Award.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
       "(B) Among, in, in, in, in, after, in, In, with, for — Incorrect Option: \"Among, in, in, in, in, after, in, In, with, for\" is grammatically or contextually incorrect here; the verified answer is \"In, among, in, in, in, For, after, in, In, with\".",
       "(C) For, in, in, In, with, for, after, with, among — Incorrect Option: \"For, in, in, In, with, for, after, with, among\" is grammatically or contextually incorrect here; the verified answer is \"In, among, in, in, in, For, after, in, In, with\".",
       "(D) In, with, for, In, after, in, among, with, for — Incorrect Option: \"In, with, for, In, after, in, among, with, for\" is grammatically or contextually incorrect here; the verified answer is \"In, among, in, in, in, For, after, in, In, with\"."
@@ -976,7 +976,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Negative response using 'won't be available' directly answers 'Will you be available...?'\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Are you coming to office on Mondays and Thursdays? — Incorrect Option: \"Are you coming to office on Mondays and Thursdays?\" is grammatically or contextually incorrect here; the verified answer is \"Will you be available on Mondays and Thursdays?\".",
-      "(B) Will you be available on Mondays and Thursdays? — ସଠିକ୍ ଉତ୍ତର (Correct): Negative response using 'won't be available' directly answers 'Will you be available...?'",
+      "Correct: Negative response using 'won't be available' directly answers 'Will you be available...?'\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) Can you be available on Mondays and Thursdays? — Incorrect Option: \"Can you be available on Mondays and Thursdays?\" is grammatically or contextually incorrect here; the verified answer is \"Will you be available on Mondays and Thursdays?\".",
       "(D) How available you are on Mondays and Thursdays? — Incorrect Option: \"How available you are on Mondays and Thursdays?\" is grammatically or contextually incorrect here; the verified answer is \"Will you be available on Mondays and Thursdays?\"."
     ]
@@ -997,7 +997,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) The young man who accompanied the young child to school the mob was lynched. — Incorrect Option: \"The young man who accompanied the young child to school the mob was lynched.\" is grammatically or contextually incorrect here; the verified answer is \"The young man who accompanied the young child to school was lynched by the mob.\".",
       "(B) The young man who accompanied the young child was lynched by the school. — Incorrect Option: \"The young man who accompanied the young child was lynched by the school.\" is grammatically or contextually incorrect here; the verified answer is \"The young man who accompanied the young child to school was lynched by the mob.\".",
-      "(C) The young man who accompanied the young child to school was lynched by the mob. — ସଠିକ୍ ଉତ୍ତର (Correct): Passive transformation keeps the relative clause attached to the subject: 'The young man who accompanied the young child to school was lynched by the mob.'",
+      "Correct: Passive transformation keeps the relative clause attached to the subject: 'The young man who accompanied the young child to school was lynched by the mob.'\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) The young man lynched by the mob when accompanied young child to school. — Incorrect Option: \"The young man lynched by the mob when accompanied young child to school.\" is grammatically or contextually incorrect here; the verified answer is \"The young man who accompanied the young child to school was lynched by the mob.\"."
     ]
   },
@@ -1016,7 +1016,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Comparative 'than' with plural countable noun 'cars' requires 'fewer'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) few — Incorrect Option: \"few\" is grammatically or contextually incorrect here; the verified answer is \"fewer\".",
-      "(B) fewer — ସଠିକ୍ ଉତ୍ତର (Correct): Comparative 'than' with plural countable noun 'cars' requires 'fewer'.",
+      "Correct: Comparative 'than' with plural countable noun 'cars' requires 'fewer'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) a few — Incorrect Option: \"a few\" is grammatically or contextually incorrect here; the verified answer is \"fewer\".",
       "(D) fewest — Incorrect Option: \"fewest\" is grammatically or contextually incorrect here; the verified answer is \"fewer\"."
     ]
@@ -1035,7 +1035,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Pronoun 'Neither' (meaning neither one of the two) is singular and takes the singular verb 'was'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) was — ସଠିକ୍ ଉତ୍ତର (Correct): Pronoun 'Neither' (meaning neither one of the two) is singular and takes the singular verb 'was'.",
+      "Correct: Pronoun 'Neither' (meaning neither one of the two) is singular and takes the singular verb 'was'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) were — Incorrect Option: \"were\" is grammatically or contextually incorrect here; the verified answer is \"was\".",
       "(C) been — Incorrect Option: \"been\" is grammatically or contextually incorrect here; the verified answer is \"was\".",
       "(D) nor — Incorrect Option: \"nor\" is grammatically or contextually incorrect here; the verified answer is \"was\"."
@@ -1055,7 +1055,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Let + object + bare infinitive' ('let their students leave') replaces 'allow + object + to-infinitive'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) Most schools do not let their students leave before 4 P.M. — ସଠିକ୍ ଉତ୍ତର (Correct): 'Let + object + bare infinitive' ('let their students leave') replaces 'allow + object + to-infinitive'.",
+      "Correct: 'Let + object + bare infinitive' ('let their students leave') replaces 'allow + object + to-infinitive'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) Most schools let students stay longer than 4 P.M. — Incorrect Option: \"Most schools let students stay longer than 4 P.M.\" is grammatically or contextually incorrect here; the verified answer is \"Most schools do not let their students leave before 4 P.M.\".",
       "(C) Most students do not let their schools leave before 4 P.M. — Incorrect Option: \"Most students do not let their schools leave before 4 P.M.\" is grammatically or contextually incorrect here; the verified answer is \"Most schools do not let their students leave before 4 P.M.\".",
       "(D) Most schools do not let stay longer than 4 P.M. — Incorrect Option: \"Most schools do not let stay longer than 4 P.M.\" is grammatically or contextually incorrect here; the verified answer is \"Most schools do not let their students leave before 4 P.M.\"."
@@ -1078,7 +1078,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) Mahesh wishes that his parents lived with him in his own flat. — Incorrect Option: \"Mahesh wishes that his parents lived with him in his own flat.\" is grammatically or contextually incorrect here; the verified answer is \"Mahesh wishes that he lived with his parents in his own flat.\".",
       "(B) Mahesh wishes that his own flat for his parents' life. — Incorrect Option: \"Mahesh wishes that his own flat for his parents' life.\" is grammatically or contextually incorrect here; the verified answer is \"Mahesh wishes that he lived with his parents in his own flat.\".",
       "(C) Mahesh wishes he lived his own parents in his flat. — Incorrect Option: \"Mahesh wishes he lived his own parents in his flat.\" is grammatically or contextually incorrect here; the verified answer is \"Mahesh wishes that he lived with his parents in his own flat.\".",
-      "(D) Mahesh wishes that he lived with his parents in his own flat. — ସଠିକ୍ ଉତ୍ତର (Correct): Present unreal wish after 'wishes' uses past subjunctive ('lived'): 'Mahesh wishes that he lived with his parents in his own flat.'"
+      "Correct: Present unreal wish after 'wishes' uses past subjunctive ('lived'): 'Mahesh wishes that he lived with his parents in his own flat.'\n\nTrick: Unreal present after 'wish' -> past subjunctive ('lived'); past regret after 'wish' -> 'had + V3'; 'would rather / had better' + bare V1."
     ]
   },
   {
@@ -1097,7 +1097,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) Harish's two sons take after him. — Incorrect Option: \"Harish's two sons take after him.\" is grammatically or contextually incorrect here; the verified answer is \"Harish has taken off in a good job.\".",
       "(B) Harish cannot take on more work. — Incorrect Option: \"Harish cannot take on more work.\" is grammatically or contextually incorrect here; the verified answer is \"Harish has taken off in a good job.\".",
-      "(C) Harish has taken off in a good job. — ସଠିକ୍ ଉତ୍ତର (Correct): 'Take up a job' is the correct phrasal verb for starting a job ('take off' means depart/remove/become suddenly successful).",
+      "Correct: 'Take up a job' is the correct phrasal verb for starting a job ('take off' means depart/remove/become suddenly successful).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) Harish is taken ill and won't come. — Incorrect Option: \"Harish is taken ill and won't come.\" is grammatically or contextually incorrect here; the verified answer is \"Harish has taken off in a good job.\"."
     ]
   },
@@ -1115,7 +1115,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "In polite spoken English, 'I beg your pardon?' is used to ask someone to repeat what they just said because you didn't hear it clearly.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) the speaker hasn't quite heard what you said — ସଠିକ୍ ଉତ୍ତର (Correct): In polite spoken English, 'I beg your pardon?' is used to ask someone to repeat what they just said because you didn't hear it clearly.",
+      "Correct: In polite spoken English, 'I beg your pardon?' is used to ask someone to repeat what they just said because you didn't hear it clearly.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) the speaker hasn't quite understood what you said — Incorrect Option: \"the speaker hasn't quite understood what you said\" is grammatically or contextually incorrect here; the verified answer is \"the speaker hasn't quite heard what you said\".",
       "(C) the speaker is apologizing for some wrong he has done — Incorrect Option: \"the speaker is apologizing for some wrong he has done\" is grammatically or contextually incorrect here; the verified answer is \"the speaker hasn't quite heard what you said\".",
       "(D) the speaker has neither heard nor quite understood you — Incorrect Option: \"the speaker has neither heard nor quite understood you\" is grammatically or contextually incorrect here; the verified answer is \"the speaker hasn't quite heard what you said\"."
@@ -1135,7 +1135,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Come to the point' means to speak directly and briefly about the main issue without wasting time.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) to be brief and start talking about the matter right away — ସଠିକ୍ ଉତ୍ତର (Correct): 'Come to the point' means to speak directly and briefly about the main issue without wasting time.",
+      "Correct: 'Come to the point' means to speak directly and briefly about the main issue without wasting time.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) to beat about the bush rather than be direct — Incorrect Option: \"to beat about the bush rather than be direct\" is grammatically or contextually incorrect here; the verified answer is \"to be brief and start talking about the matter right away\".",
       "(C) to wait a little and come to him later — Incorrect Option: \"to wait a little and come to him later\" is grammatically or contextually incorrect here; the verified answer is \"to be brief and start talking about the matter right away\".",
       "(D) to be less formal and up front in discussing the matter — Incorrect Option: \"to be less formal and up front in discussing the matter\" is grammatically or contextually incorrect here; the verified answer is \"to be brief and start talking about the matter right away\"."
@@ -1156,7 +1156,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "'Asking for trouble' is an idiom meaning behaving recklessly in a way likely to cause problems.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) asking trouble to come — Incorrect Option: \"asking trouble to come\" is grammatically or contextually incorrect here; the verified answer is \"asking for trouble\".",
-      "(B) asking for trouble — ସଠିକ୍ ଉତ୍ତର (Correct): 'Asking for trouble' is an idiom meaning behaving recklessly in a way likely to cause problems.",
+      "Correct: 'Asking for trouble' is an idiom meaning behaving recklessly in a way likely to cause problems.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) ask after trouble — Incorrect Option: \"ask after trouble\" is grammatically or contextually incorrect here; the verified answer is \"asking for trouble\".",
       "(D) asking about the trouble — Incorrect Option: \"asking about the trouble\" is grammatically or contextually incorrect here; the verified answer is \"asking for trouble\"."
     ]
@@ -1176,7 +1176,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Valet parking is a service where an attendant parks and retrieves your car for you.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) you could expect an attendant to show you a parking lot — Incorrect Option: \"you could expect an attendant to show you a parking lot\" is grammatically or contextually incorrect here; the verified answer is \"you could expect an attendant to park your vehicle for you\".",
-      "(B) you could expect an attendant to park your vehicle for you — ସଠିକ୍ ଉତ୍ତର (Correct): Valet parking is a service where an attendant parks and retrieves your car for you.",
+      "Correct: Valet parking is a service where an attendant parks and retrieves your car for you.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) you could seek a valet's help in negotiating a car deal — Incorrect Option: \"you could seek a valet's help in negotiating a car deal\" is grammatically or contextually incorrect here; the verified answer is \"you could expect an attendant to park your vehicle for you\".",
       "(D) you could seek a valet's help at the parking lot — Incorrect Option: \"you could seek a valet's help at the parking lot\" is grammatically or contextually incorrect here; the verified answer is \"you could expect an attendant to park your vehicle for you\"."
     ]
@@ -1195,7 +1195,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Have you ever been to...?' is the standard Present Perfect experiential question answered by 'No, I have never been to...'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) Have you ever been to Sambalpur? — ସଠିକ୍ ଉତ୍ତର (Correct): 'Have you ever been to...?' is the standard Present Perfect experiential question answered by 'No, I have never been to...'.",
+      "Correct: 'Have you ever been to...?' is the standard Present Perfect experiential question answered by 'No, I have never been to...'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) Had you gone ever to Sambalpur? — Incorrect Option: \"Had you gone ever to Sambalpur?\" is grammatically or contextually incorrect here; the verified answer is \"Have you ever been to Sambalpur?\".",
       "(C) Are you ever going to Sambalpur? — Incorrect Option: \"Are you ever going to Sambalpur?\" is grammatically or contextually incorrect here; the verified answer is \"Have you ever been to Sambalpur?\".",
       "(D) Have you gone ever to Sambalpur? — Incorrect Option: \"Have you gone ever to Sambalpur?\" is grammatically or contextually incorrect here; the verified answer is \"Have you ever been to Sambalpur?\"."
@@ -1218,7 +1218,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) are you — Incorrect Option: \"are you\" is grammatically or contextually incorrect here; the verified answer is \"have you been\".",
       "(B) were you — Incorrect Option: \"were you\" is grammatically or contextually incorrect here; the verified answer is \"have you been\".",
       "(C) have you gone — Incorrect Option: \"have you gone\" is grammatically or contextually incorrect here; the verified answer is \"have you been\".",
-      "(D) have you been — ସଠିକ୍ ଉତ୍ତର (Correct): 'Where have you been?' asks about someone's whereabouts over a period leading up to the present."
+      "Correct: 'Where have you been?' asks about someone's whereabouts over a period leading up to the present.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3')."
     ]
   },
   {
@@ -1235,7 +1235,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Beside' = next to / at the side of; 'Besides' = in addition to / apart from.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
     "optionExplanations": [
-      "(A) beside, besides — ସଠିକ୍ ଉତ୍ତର (Correct): 'Beside' = next to / at the side of; 'Besides' = in addition to / apart from.",
+      "Correct: 'Beside' = next to / at the side of; 'Besides' = in addition to / apart from.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
       "(B) besides, beside — Incorrect Option: \"besides, beside\" is grammatically or contextually incorrect here; the verified answer is \"beside, besides\".",
       "(C) next, between — Incorrect Option: \"next, between\" is grammatically or contextually incorrect here; the verified answer is \"beside, besides\".",
       "(D) by, besides — Incorrect Option: \"by, besides\" is grammatically or contextually incorrect here; the verified answer is \"beside, besides\"."
@@ -1255,7 +1255,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Backshifting to past: 'am' -> 'was', 'today' -> 'yesterday', 'get' -> 'got', 'will' -> 'would'.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
     "optionExplanations": [
-      "(A) I was not aware of anyone applying for leave yesterday. If I got to know, I would inform you at once. — ସଠିକ୍ ଉତ୍ତର (Correct): Backshifting to past: 'am' -> 'was', 'today' -> 'yesterday', 'get' -> 'got', 'will' -> 'would'.",
+      "Correct: Backshifting to past: 'am' -> 'was', 'today' -> 'yesterday', 'get' -> 'got', 'will' -> 'would'.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(B) I did not know of anyone applying for leave yesterday. If I would get to know, I informed you at once. — Incorrect Option: \"I did not know of anyone applying for leave yesterday. If I would get to know, I informed you at once.\" is grammatically or contextually incorrect here; the verified answer is \"I was not aware of anyone applying for leave yesterday. If I got to know, I would inform you at once.\".",
       "(C) I was not aware of anyone that applied for leave yesterday. If I knew, I informed you at once yesterday. — Incorrect Option: \"I was not aware of anyone that applied for leave yesterday. If I knew, I informed you at once yesterday.\" is grammatically or contextually incorrect here; the verified answer is \"I was not aware of anyone applying for leave yesterday. If I got to know, I would inform you at once.\".",
       "(D) I did not know of anyone's applied for leave at once. If I got knowledge, I had informed you yesterday. — Incorrect Option: \"I did not know of anyone's applied for leave at once. If I got knowledge, I had informed you yesterday.\" is grammatically or contextually incorrect here; the verified answer is \"I was not aware of anyone applying for leave yesterday. If I got to know, I would inform you at once.\"."
@@ -1278,7 +1278,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) to sleep — Incorrect Option: \"to sleep\" is grammatically or contextually incorrect here; the verified answer is \"to fight\".",
       "(B) to eat — Incorrect Option: \"to eat\" is grammatically or contextually incorrect here; the verified answer is \"to fight\".",
       "(C) to beg — Incorrect Option: \"to beg\" is grammatically or contextually incorrect here; the verified answer is \"to fight\".",
-      "(D) to fight — ସଠିକ୍ ଉତ୍ତର (Correct): To 'roll up one's sleeves' is an idiom meaning to prepare for hard work or a fight."
+      "Correct: To 'roll up one's sleeves' is an idiom meaning to prepare for hard work or a fight.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -1296,7 +1296,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "'Irrefutable' means impossible to deny or disprove.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) That which cannot be reversed — Incorrect Option: \"That which cannot be reversed\" is grammatically or contextually incorrect here; the verified answer is \"That which is impossible to disprove\".",
-      "(B) That which is impossible to disprove — ସଠିକ୍ ଉତ୍ତର (Correct): 'Irrefutable' means impossible to deny or disprove.",
+      "Correct: 'Irrefutable' means impossible to deny or disprove.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) That which is impossible to disapprove — Incorrect Option: \"That which is impossible to disapprove\" is grammatically or contextually incorrect here; the verified answer is \"That which is impossible to disprove\".",
       "(D) That which cannot be faulted — Incorrect Option: \"That which cannot be faulted\" is grammatically or contextually incorrect here; the verified answer is \"That which is impossible to disprove\"."
     ]
@@ -1317,7 +1317,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) A barrier or restriction to action or advance. — Incorrect Option: \"A barrier or restriction to action or advance.\" is grammatically or contextually incorrect here; the verified answer is \"A fleshy filament growing from the mouth of a fish.\".",
       "(B) A counter in a pub where alcoholic drinks are served. — Incorrect Option: \"A counter in a pub where alcoholic drinks are served.\" is grammatically or contextually incorrect here; the verified answer is \"A fleshy filament growing from the mouth of a fish.\".",
-      "(C) A fleshy filament growing from the mouth of a fish. — ସଠିକ୍ ଉତ୍ତର (Correct): A fleshy sensory filament near a fish's mouth is called a 'barbel', not a 'bar'.",
+      "Correct: A fleshy sensory filament near a fish's mouth is called a 'barbel', not a 'bar'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) A metal strip below the clasp of a medal. — Incorrect Option: \"A metal strip below the clasp of a medal.\" is grammatically or contextually incorrect here; the verified answer is \"A fleshy filament growing from the mouth of a fish.\"."
     ]
   },
@@ -1336,7 +1336,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "The passage states: 'it is shameful that we have a law that punishes the poor for being poor... It is the best evidence of apathy'.\n\nTrick: Match every answer strictly to the passage's explicit claim about anti-begging laws and state apathy toward the destitute.",
     "optionExplanations": [
       "(A) Huge numbers of people are still poor. — Incorrect Option: \"Huge numbers of people are still poor.\" is grammatically or contextually incorrect here; the verified answer is \"Our laws punish rather than help the poor.\".",
-      "(B) Our laws punish rather than help the poor. — ସଠିକ୍ ଉତ୍ତର (Correct): The passage states: 'it is shameful that we have a law that punishes the poor for being poor... It is the best evidence of apathy'.",
+      "Correct: The passage states: 'it is shameful that we have a law that punishes the poor for being poor... It is the best evidence of apathy'.\n\nTrick: Match every answer strictly to the passage's explicit claim about anti-begging laws and state apathy toward the destitute.",
       "(C) We have no project for rehabilitation. — Incorrect Option: \"We have no project for rehabilitation.\" is grammatically or contextually incorrect here; the verified answer is \"Our laws punish rather than help the poor.\".",
       "(D) We still have anti-begging law. — Incorrect Option: \"We still have anti-begging law.\" is grammatically or contextually incorrect here; the verified answer is \"Our laws punish rather than help the poor.\"."
     ]
@@ -1355,7 +1355,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Official Key (Series B Q.68): (A) By criminalizing begging and detaining them in shelters/custody.\n\nTrick: Match every answer strictly to the passage's explicit claim about anti-begging laws and state apathy toward the destitute.",
     "optionExplanations": [
-      "(A) By criminalizing begging and detaining them in shelters. — ସଠିକ୍ ଉତ୍ତର (Correct): Official Key (Series B Q.68): (A) By criminalizing begging and detaining them in shelters/custody.",
+      "Correct: Official Key (Series B Q.68): (A) By criminalizing begging and detaining them in shelters/custody.\n\nTrick: Match every answer strictly to the passage's explicit claim about anti-begging laws and state apathy toward the destitute.",
       "(B) By decriminalized begging and enforced anti-begging. — Incorrect Option: \"By decriminalized begging and enforced anti-begging.\" is grammatically or contextually incorrect here; the verified answer is \"By criminalizing begging and detaining them in shelters.\".",
       "(C) By detaining the poor up to 10 years. — Incorrect Option: \"By detaining the poor up to 10 years.\" is grammatically or contextually incorrect here; the verified answer is \"By criminalizing begging and detaining them in shelters.\".",
       "(D) By uneven state laws punishing us. — Incorrect Option: \"By uneven state laws punishing us.\" is grammatically or contextually incorrect here; the verified answer is \"By criminalizing begging and detaining them in shelters.\"."
@@ -1375,7 +1375,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "The passage states: 'Recently, Delhi struck down the anti-begging law' (meaning it will no longer be enforced).\n\nTrick: Match every answer strictly to the passage's explicit claim about anti-begging laws and state apathy toward the destitute.",
     "optionExplanations": [
-      "(A) It has decided that the anti-begging law will no longer be enforced. — ସଠିକ୍ ଉତ୍ତର (Correct): The passage states: 'Recently, Delhi struck down the anti-begging law' (meaning it will no longer be enforced).",
+      "Correct: The passage states: 'Recently, Delhi struck down the anti-begging law' (meaning it will no longer be enforced).\n\nTrick: Match every answer strictly to the passage's explicit claim about anti-begging laws and state apathy toward the destitute.",
       "(B) It has pleaded for the repeal of law relating to begging in public. — Incorrect Option: \"It has pleaded for the repeal of law relating to begging in public.\" is grammatically or contextually incorrect here; the verified answer is \"It has decided that the anti-begging law will no longer be enforced.\".",
       "(C) It has pleaded for the restitution of law relating to begging in public. — Incorrect Option: \"It has pleaded for the restitution of law relating to begging in public.\" is grammatically or contextually incorrect here; the verified answer is \"It has decided that the anti-begging law will no longer be enforced.\".",
       "(D) It has decried the repeal of anti-begging law in all the states of India. — Incorrect Option: \"It has decried the repeal of anti-begging law in all the states of India.\" is grammatically or contextually incorrect here; the verified answer is \"It has decided that the anti-begging law will no longer be enforced.\"."
@@ -1396,7 +1396,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Criminalizing homelessness and destitution stems from the state's failure to care for and rehabilitate the destitute and homeless.\n\nTrick: Match every answer strictly to the passage's explicit claim about anti-begging laws and state apathy toward the destitute.",
     "optionExplanations": [
       "(A) The neglect of laws to punish those who ill-treat the poor. — Incorrect Option: \"The neglect of laws to punish those who ill-treat the poor.\" is grammatically or contextually incorrect here; the verified answer is \"The neglect of the destitute and the homeless in the country.\".",
-      "(B) The neglect of the destitute and the homeless in the country. — ସଠିକ୍ ଉତ୍ତର (Correct): Criminalizing homelessness and destitution stems from the state's failure to care for and rehabilitate the destitute and homeless.",
+      "Correct: Criminalizing homelessness and destitution stems from the state's failure to care for and rehabilitate the destitute and homeless.\n\nTrick: Match every answer strictly to the passage's explicit claim about anti-begging laws and state apathy toward the destitute.",
       "(C) The slowness in repealing anti-beggary law. — Incorrect Option: \"The slowness in repealing anti-beggary law.\" is grammatically or contextually incorrect here; the verified answer is \"The neglect of the destitute and the homeless in the country.\".",
       "(D) The uneven standards of social justice in the country. — Incorrect Option: \"The uneven standards of social justice in the country.\" is grammatically or contextually incorrect here; the verified answer is \"The neglect of the destitute and the homeless in the country.\"."
     ]
@@ -1415,7 +1415,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "The first 'room' is a literal physical chamber; 'room for improvement' uses 'room' metaphorically to mean scope/opportunity.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) The first refers to physical space while the second refers to the metaphorical. — ସଠିକ୍ ଉତ୍ତର (Correct): The first 'room' is a literal physical chamber; 'room for improvement' uses 'room' metaphorically to mean scope/opportunity.",
+      "Correct: The first 'room' is a literal physical chamber; 'room for improvement' uses 'room' metaphorically to mean scope/opportunity.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) Neither room is tangible or real, in a specific sense. — Incorrect Option: \"Neither room is tangible or real, in a specific sense.\" is grammatically or contextually incorrect here; the verified answer is \"The first refers to physical space while the second refers to the metaphorical.\".",
       "(C) Both rooms are large, the second larger than the first. — Incorrect Option: \"Both rooms are large, the second larger than the first.\" is grammatically or contextually incorrect here; the verified answer is \"The first refers to physical space while the second refers to the metaphorical.\".",
       "(D) The first refers to metaphorical space while the second refers to the physical. — Incorrect Option: \"The first refers to metaphorical space while the second refers to the physical.\" is grammatically or contextually incorrect here; the verified answer is \"The first refers to physical space while the second refers to the metaphorical.\"."
@@ -1435,7 +1435,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Imperative suggestions starting with 'Let's' always take the question tag 'shall we?'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) Shall we? — ସଠିକ୍ ଉତ୍ତର (Correct): Imperative suggestions starting with 'Let's' always take the question tag 'shall we?'.",
+      "Correct: Imperative suggestions starting with 'Let's' always take the question tag 'shall we?'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) Can we? — Incorrect Option: \"Can we?\" is grammatically or contextually incorrect here; the verified answer is \"Shall we?\".",
       "(C) May we? — Incorrect Option: \"May we?\" is grammatically or contextually incorrect here; the verified answer is \"Shall we?\".",
       "(D) Will we? — Incorrect Option: \"Will we?\" is grammatically or contextually incorrect here; the verified answer is \"Shall we?\"."
@@ -1457,7 +1457,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) John and Jane were two neighbours who have known each other very well. They lived in the same town. — Incorrect Option: \"John and Jane were two neighbours who have known each other very well. They lived in the same town.\" is grammatically or contextually incorrect here; the verified answer is \"John and Jane were two neighbours who knew each other very well. They lived in the same town.\".",
       "(B) John and Jane were two neighbours who had known each other very well. They were living in the same town. — Incorrect Option: \"John and Jane were two neighbours who had known each other very well. They were living in the same town.\" is grammatically or contextually incorrect here; the verified answer is \"John and Jane were two neighbours who knew each other very well. They lived in the same town.\".",
-      "(C) John and Jane were two neighbours who knew each other very well. They lived in the same town. — ସଠିକ୍ ଉତ୍ତର (Correct): Simple Present 'know' -> Simple Past 'knew', and 'live' -> 'lived'.",
+      "Correct: Simple Present 'know' -> Simple Past 'knew', and 'live' -> 'lived'.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(D) John and Jane have been two neighbours who knew each other very well. They were living in the same town. — Incorrect Option: \"John and Jane have been two neighbours who knew each other very well. They were living in the same town.\" is grammatically or contextually incorrect here; the verified answer is \"John and Jane were two neighbours who knew each other very well. They lived in the same town.\"."
     ]
   },
@@ -1477,7 +1477,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) take away — Incorrect Option: \"take away\" is grammatically or contextually incorrect here; the verified answer is \"had taken\".",
       "(B) took — Incorrect Option: \"took\" is grammatically or contextually incorrect here; the verified answer is \"had taken\".",
-      "(C) had taken — ସଠିକ୍ ଉତ୍ତର (Correct): Regret about a past omission ('should have brought an umbrella earlier') uses Past Perfect after 'wish': 'had taken'.",
+      "Correct: Regret about a past omission ('should have brought an umbrella earlier') uses Past Perfect after 'wish': 'had taken'.\n\nTrick: Unreal present after 'wish' -> past subjunctive ('lived'); past regret after 'wish' -> 'had + V3'; 'would rather / had better' + bare V1.",
       "(D) have taken — Incorrect Option: \"have taken\" is grammatically or contextually incorrect here; the verified answer is \"had taken\"."
     ]
   },
@@ -1498,7 +1498,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) Called — Incorrect Option: \"Called\" is grammatically or contextually incorrect here; the verified answer is \"Wondered\".",
       "(B) Said — Incorrect Option: \"Said\" is grammatically or contextually incorrect here; the verified answer is \"Wondered\".",
       "(C) Asked — Incorrect Option: \"Asked\" is grammatically or contextually incorrect here; the verified answer is \"Wondered\".",
-      "(D) Wondered — ସଠିକ୍ ଉତ୍ତର (Correct): Because the brother is musing aloud to himself rather than questioning a specific listener, 'Wondered' is the most fitting reporting verb."
+      "Correct: Because the brother is musing aloud to himself rather than questioning a specific listener, 'Wondered' is the most fitting reporting verb.\n\nTrick: Backshift tenses in indirect speech (present -> past, will/shall -> would/might, today -> that day, now -> then)."
     ]
   },
   {
@@ -1516,7 +1516,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Present visible evidence ('clothes are wet') resulting from a recent continuous activity uses Present Perfect Continuous ('I have been watering the garden').\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
     "optionExplanations": [
       "(A) My sister has watered the garden. — Incorrect Option: \"My sister has watered the garden.\" is grammatically or contextually incorrect here; the verified answer is \"I have been watering the garden.\".",
-      "(B) I have been watering the garden. — ସଠିକ୍ ଉତ୍ତର (Correct): Present visible evidence ('clothes are wet') resulting from a recent continuous activity uses Present Perfect Continuous ('I have been watering the garden').",
+      "Correct: Present visible evidence ('clothes are wet') resulting from a recent continuous activity uses Present Perfect Continuous ('I have been watering the garden').\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(C) I watered the garden until my sister came. — Incorrect Option: \"I watered the garden until my sister came.\" is grammatically or contextually incorrect here; the verified answer is \"I have been watering the garden.\".",
       "(D) My sister has been watering till now. — Incorrect Option: \"My sister has been watering till now.\" is grammatically or contextually incorrect here; the verified answer is \"I have been watering the garden.\"."
     ]
@@ -1538,7 +1538,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) Student's Canteen — Incorrect Option: \"Student's Canteen\" is grammatically or contextually incorrect here; the verified answer is \"Students' Canteen\".",
       "(B) A Students Canteen — Incorrect Option: \"A Students Canteen\" is grammatically or contextually incorrect here; the verified answer is \"Students' Canteen\".",
       "(C) Students Canteen — Incorrect Option: \"Students Canteen\" is grammatically or contextually incorrect here; the verified answer is \"Students' Canteen\".",
-      "(D) Students' Canteen — ସଠିକ୍ ଉତ୍ତର (Correct): Plural noun ending in -s ('Students') takes only an apostrophe after the 's': 'Students' Canteen'."
+      "Correct: Plural noun ending in -s ('Students') takes only an apostrophe after the 's': 'Students' Canteen'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -1557,7 +1557,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) at, for, towards — Incorrect Option: \"at, for, towards\" is grammatically or contextually incorrect here; the verified answer is \"in, to, for\".",
       "(B) about, at, against — Incorrect Option: \"about, at, against\" is grammatically or contextually incorrect here; the verified answer is \"in, to, for\".",
-      "(C) in, to, for — ସଠିକ୍ ଉତ୍ତର (Correct): 'in his honour', 'invited to', and 'forgive ... for'.",
+      "Correct: 'in his honour', 'invited to', and 'forgive ... for'.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
       "(D) after, on, with — Incorrect Option: \"after, on, with\" is grammatically or contextually incorrect here; the verified answer is \"in, to, for\"."
     ]
   },
@@ -1575,7 +1575,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Leaving one's workplace at the end of the day is expressed as 'go home' (after 'would' = 'I'd').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) go home — ସଠିକ୍ ଉତ୍ତର (Correct): Leaving one's workplace at the end of the day is expressed as 'go home' (after 'would' = 'I'd').",
+      "Correct: Leaving one's workplace at the end of the day is expressed as 'go home' (after 'would' = 'I'd').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) come home — Incorrect Option: \"come home\" is grammatically or contextually incorrect here; the verified answer is \"go home\".",
       "(C) arrive home — Incorrect Option: \"arrive home\" is grammatically or contextually incorrect here; the verified answer is \"go home\".",
       "(D) back to home — Incorrect Option: \"back to home\" is grammatically or contextually incorrect here; the verified answer is \"go home\"."
@@ -1596,7 +1596,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "'The dog [that] he hit' is a noun phrase acting as subject and needs a finite predicate verb such as 'yelped' to complete the sentence.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Today — Incorrect Option: \"Today\" is grammatically or contextually incorrect here; the verified answer is \"Yelped\".",
-      "(B) Yelped — ସଠିକ୍ ଉତ୍ତର (Correct): 'The dog [that] he hit' is a noun phrase acting as subject and needs a finite predicate verb such as 'yelped' to complete the sentence.",
+      "Correct: 'The dog [that] he hit' is a noun phrase acting as subject and needs a finite predicate verb such as 'yelped' to complete the sentence.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) When — Incorrect Option: \"When\" is grammatically or contextually incorrect here; the verified answer is \"Yelped\".",
       "(D) Helped — Incorrect Option: \"Helped\" is grammatically or contextually incorrect here; the verified answer is \"Yelped\"."
     ]
@@ -1615,7 +1615,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "Changing past state 'was' to future state gives 'will be'.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
     "optionExplanations": [
-      "(A) During the summer of 2019 I will be in Kolkata. — ସଠିକ୍ ଉତ୍ତର (Correct): Changing past state 'was' to future state gives 'will be'.",
+      "Correct: Changing past state 'was' to future state gives 'will be'.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(B) During the summer of 2019 will I be in Kolkata. — Incorrect Option: \"During the summer of 2019 will I be in Kolkata.\" is grammatically or contextually incorrect here; the verified answer is \"During the summer of 2019 I will be in Kolkata.\".",
       "(C) During the summer of 2019 I go to Kolkata. — Incorrect Option: \"During the summer of 2019 I go to Kolkata.\" is grammatically or contextually incorrect here; the verified answer is \"During the summer of 2019 I will be in Kolkata.\".",
       "(D) During the summer of 2019 I will go to Kolkata. — Incorrect Option: \"During the summer of 2019 I will go to Kolkata.\" is grammatically or contextually incorrect here; the verified answer is \"During the summer of 2019 I will be in Kolkata.\"."
@@ -1637,7 +1637,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) farther, farthest — Incorrect Option: \"farther, farthest\" is grammatically or contextually incorrect here; the verified answer is \"faster, fastest\".",
       "(B) more fast, most fast — Incorrect Option: \"more fast, most fast\" is grammatically or contextually incorrect here; the verified answer is \"faster, fastest\".",
-      "(C) faster, fastest — ସଠିକ୍ ଉତ୍ତର (Correct): The comparative and superlative forms of 'fast' are 'faster' and 'fastest'.",
+      "Correct: The comparative and superlative forms of 'fast' are 'faster' and 'fastest'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) further, furthest — Incorrect Option: \"further, furthest\" is grammatically or contextually incorrect here; the verified answer is \"faster, fastest\"."
     ]
   },
@@ -1656,7 +1656,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Official permission/approval is formally collocated with the verb 'grant' ('grant approval').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) allow — Incorrect Option: \"allow\" is grammatically or contextually incorrect here; the verified answer is \"grant\".",
-      "(B) grant — ସଠିକ୍ ଉତ୍ତର (Correct): Official permission/approval is formally collocated with the verb 'grant' ('grant approval').",
+      "Correct: Official permission/approval is formally collocated with the verb 'grant' ('grant approval').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) grand — Incorrect Option: \"grand\" is grammatically or contextually incorrect here; the verified answer is \"grant\".",
       "(D) deliver — Incorrect Option: \"deliver\" is grammatically or contextually incorrect here; the verified answer is \"grant\"."
     ]
@@ -1678,7 +1678,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) The top line of a page in a printed book. — Incorrect Option: \"The top line of a page in a printed book.\" is grammatically or contextually incorrect here; the verified answer is \"The title of an item in a newspaper\".",
       "(B) The first line of a paragraph in a book. — Incorrect Option: \"The first line of a paragraph in a book.\" is grammatically or contextually incorrect here; the verified answer is \"The title of an item in a newspaper\".",
       "(C) The title of a news programme on T.V. — Incorrect Option: \"The title of a news programme on T.V.\" is grammatically or contextually incorrect here; the verified answer is \"The title of an item in a newspaper\".",
-      "(D) The title of an item in a newspaper — ସଠିକ୍ ଉତ୍ତର (Correct): A headline is the heading or title printed at the top of a newspaper article."
+      "Correct: A headline is the heading or title printed at the top of a newspaper article.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -1698,7 +1698,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) We do not understand what its benefits are. — Incorrect Option: \"We do not understand what its benefits are.\" is grammatically or contextually incorrect here; the verified answer is \"The benefits of demonetization are debatable.\".",
       "(B) We do not understand what demonetization is. — Incorrect Option: \"We do not understand what demonetization is.\" is grammatically or contextually incorrect here; the verified answer is \"The benefits of demonetization are debatable.\".",
       "(C) We see the benefits of demonetization. — Incorrect Option: \"We see the benefits of demonetization.\" is grammatically or contextually incorrect here; the verified answer is \"The benefits of demonetization are debatable.\".",
-      "(D) The benefits of demonetization are debatable. — ସଠିକ୍ ଉତ୍ତର (Correct): 'Moot' means subject to debate or uncertainty ('debatable')."
+      "Correct: 'Moot' means subject to debate or uncertainty ('debatable').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -1715,7 +1715,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'submit ... to (someone)', 'for approval', and 'under no circumstance'.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
     "optionExplanations": [
-      "(A) to, for, under — ସଠିକ୍ ଉତ୍ତର (Correct): 'submit ... to (someone)', 'for approval', and 'under no circumstance'.",
+      "Correct: 'submit ... to (someone)', 'for approval', and 'under no circumstance'.\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
       "(B) for, in, upon — Incorrect Option: \"for, in, upon\" is grammatically or contextually incorrect here; the verified answer is \"to, for, under\".",
       "(C) about, for, with — Incorrect Option: \"about, for, with\" is grammatically or contextually incorrect here; the verified answer is \"to, for, under\".",
       "(D) over, without, for — Incorrect Option: \"over, without, for\" is grammatically or contextually incorrect here; the verified answer is \"to, for, under\"."
@@ -1735,7 +1735,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "According to (I-ii), Different from (II-iv), Based on (III-v), Bored by (IV-iii), Consisting of (V-i).\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
     "optionExplanations": [
-      "(A) I-ii; II-iv; III-v; IV-iii; V-i — ସଠିକ୍ ଉତ୍ତର (Correct): According to (I-ii), Different from (II-iv), Based on (III-v), Bored by (IV-iii), Consisting of (V-i).",
+      "Correct: According to (I-ii), Different from (II-iv), Based on (III-v), Bored by (IV-iii), Consisting of (V-i).\n\nTrick: Memorize fixed pairs: eligible + for | apply + to | adjacent + to | different + from | beside = next to | besides = in addition to.",
       "(B) I-i; II-ii; III-iii; IV-v; V-iv — Incorrect Option: \"I-i; II-ii; III-iii; IV-v; V-iv\" is grammatically or contextually incorrect here; the verified answer is \"I-ii; II-iv; III-v; IV-iii; V-i\".",
       "(C) I-v; II-iii; III-i; IV-ii; V-iv — Incorrect Option: \"I-v; II-iii; III-i; IV-ii; V-iv\" is grammatically or contextually incorrect here; the verified answer is \"I-ii; II-iv; III-v; IV-iii; V-i\".",
       "(D) I-ii; II-v; III-i; IV-iii; V-iv — Incorrect Option: \"I-ii; II-v; III-i; IV-iii; V-iv\" is grammatically or contextually incorrect here; the verified answer is \"I-ii; II-iv; III-v; IV-iii; V-i\"."
@@ -1756,7 +1756,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "'By this time in [future year]' takes Future Perfect: 'will have finished'.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
     "optionExplanations": [
       "(A) will be — Incorrect Option: \"will be\" is grammatically or contextually incorrect here; the verified answer is \"will have\".",
-      "(B) will have — ସଠିକ୍ ଉତ୍ତର (Correct): 'By this time in [future year]' takes Future Perfect: 'will have finished'.",
+      "Correct: 'By this time in [future year]' takes Future Perfect: 'will have finished'.\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(C) might have — Incorrect Option: \"might have\" is grammatically or contextually incorrect here; the verified answer is \"will have\".",
       "(D) may be — Incorrect Option: \"may be\" is grammatically or contextually incorrect here; the verified answer is \"will have\"."
     ]
@@ -1776,7 +1776,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Adjective 'approachable' with 'not easily' accurately preserves the meaning of 'cannot approach him easily'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) He is hard to be approachable. — Incorrect Option: \"He is hard to be approachable.\" is grammatically or contextually incorrect here; the verified answer is \"He is not easily approachable.\".",
-      "(B) He is not easily approachable. — ସଠିକ୍ ଉତ୍ତର (Correct): Adjective 'approachable' with 'not easily' accurately preserves the meaning of 'cannot approach him easily'.",
+      "Correct: Adjective 'approachable' with 'not easily' accurately preserves the meaning of 'cannot approach him easily'.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) For him to approach is not easy. — Incorrect Option: \"For him to approach is not easy.\" is grammatically or contextually incorrect here; the verified answer is \"He is not easily approachable.\".",
       "(D) He is hardly approachable. — Incorrect Option: \"He is hardly approachable.\" is grammatically or contextually incorrect here; the verified answer is \"He is not easily approachable.\"."
     ]
@@ -1797,7 +1797,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) To say sorry for his mistake — Incorrect Option: \"To say sorry for his mistake\" is grammatically or contextually incorrect here; the verified answer is \"To take back what he said\".",
       "(B) To confess the truth — Incorrect Option: \"To confess the truth\" is grammatically or contextually incorrect here; the verified answer is \"To take back what he said\".",
-      "(C) To take back what he said — ସଠିକ୍ ଉତ୍ତର (Correct): To 'eat one's words' means to retract or take back one's previous false/boastful statements.",
+      "Correct: To 'eat one's words' means to retract or take back one's previous false/boastful statements.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(D) To swear a false oath — Incorrect Option: \"To swear a false oath\" is grammatically or contextually incorrect here; the verified answer is \"To take back what he said\"."
     ]
   },
@@ -1815,7 +1815,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'None of us' takes singular verb 'wants' in formal grammar, while plural 'some of you' takes plural verb 'find' (Official Key: A).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) wants, find — ସଠିକ୍ ଉତ୍ତର (Correct): 'None of us' takes singular verb 'wants' in formal grammar, while plural 'some of you' takes plural verb 'find' (Official Key: A).",
+      "Correct: 'None of us' takes singular verb 'wants' in formal grammar, while plural 'some of you' takes plural verb 'find' (Official Key: A).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) want, finds — Incorrect Option: \"want, finds\" is grammatically or contextually incorrect here; the verified answer is \"wants, find\".",
       "(C) wanted, find — Incorrect Option: \"wanted, find\" is grammatically or contextually incorrect here; the verified answer is \"wants, find\".",
       "(D) want, found — Incorrect Option: \"want, found\" is grammatically or contextually incorrect here; the verified answer is \"wants, find\"."
@@ -1838,7 +1838,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) So — Incorrect Option: \"So\" is grammatically or contextually incorrect here; the verified answer is \"Hardly\".",
       "(B) Too — Incorrect Option: \"Too\" is grammatically or contextually incorrect here; the verified answer is \"Hardly\".",
       "(C) Precious — Incorrect Option: \"Precious\" is grammatically or contextually incorrect here; the verified answer is \"Hardly\".",
-      "(D) Hardly — ସଠିକ୍ ଉତ୍ତର (Correct): 'So little', 'too little', and 'precious little' are valid idioms, whereas 'hardly little' is ungrammatical."
+      "Correct: 'So little', 'too little', and 'precious little' are valid idioms, whereas 'hardly little' is ungrammatical.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -1856,7 +1856,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "First Conditional (If + Simple Present -> Simple Future): 'If I do not leave now, I shall miss my last bus.'\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) my last bus will not go — Incorrect Option: \"my last bus will not go\" is grammatically or contextually incorrect here; the verified answer is \"I shall miss my last bus\".",
-      "(B) I shall miss my last bus — ସଠିକ୍ ଉତ୍ତର (Correct): First Conditional (If + Simple Present -> Simple Future): 'If I do not leave now, I shall miss my last bus.'",
+      "Correct: First Conditional (If + Simple Present -> Simple Future): 'If I do not leave now, I shall miss my last bus.'\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) my last bus will miss me — Incorrect Option: \"my last bus will miss me\" is grammatically or contextually incorrect here; the verified answer is \"I shall miss my last bus\".",
       "(D) I cannot miss my last bus — Incorrect Option: \"I cannot miss my last bus\" is grammatically or contextually incorrect here; the verified answer is \"I shall miss my last bus\"."
     ]
@@ -1878,7 +1878,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) the, the, a — Incorrect Option: \"the, the, a\" is grammatically or contextually incorrect here; the verified answer is \"a, the, a\".",
       "(B) a, the, the — Incorrect Option: \"a, the, the\" is grammatically or contextually incorrect here; the verified answer is \"a, the, a\".",
       "(C) the, a, a — Incorrect Option: \"the, a, a\" is grammatically or contextually incorrect here; the verified answer is \"a, the, a\".",
-      "(D) a, the, a — ସଠିକ୍ ଉତ୍ତର (Correct): 'a cynic' (any cynic), 'the statement' (specific statement defined by 'that...'), and 'a fair degree' (fixed phrase)."
+      "Correct: 'a cynic' (any cynic), 'the statement' (specific statement defined by 'that...'), and 'a fair degree' (fixed phrase).\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -1898,7 +1898,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) numerous — Incorrect Option: \"numerous\" is grammatically or contextually incorrect here; the verified answer is \"numerical\".",
       "(B) numerological — Incorrect Option: \"numerological\" is grammatically or contextually incorrect here; the verified answer is \"numerical\".",
       "(C) numerational — Incorrect Option: \"numerational\" is grammatically or contextually incorrect here; the verified answer is \"numerical\".",
-      "(D) numerical — ସଠିକ୍ ଉତ୍ତର (Correct): 'Numerical' means relating to or skilled in working with numbers."
+      "Correct: 'Numerical' means relating to or skilled in working with numbers.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly."
     ]
   },
   {
@@ -1915,7 +1915,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "'Hoard' (verb) means to accumulate and store away goods or money secretly.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) To store secretly — ସଠିକ୍ ଉତ୍ତର (Correct): 'Hoard' (verb) means to accumulate and store away goods or money secretly.",
+      "Correct: 'Hoard' (verb) means to accumulate and store away goods or money secretly.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) To consume secretly — Incorrect Option: \"To consume secretly\" is grammatically or contextually incorrect here; the verified answer is \"To store secretly\".",
       "(C) To fasten by hooking — Incorrect Option: \"To fasten by hooking\" is grammatically or contextually incorrect here; the verified answer is \"To store secretly\".",
       "(D) To pull upwards — Incorrect Option: \"To pull upwards\" is grammatically or contextually incorrect here; the verified answer is \"To store secretly\"."
@@ -1936,7 +1936,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "Present participle 'disturbing' describes something that causes anxiety or alarm.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) distrusting — Incorrect Option: \"distrusting\" is grammatically or contextually incorrect here; the verified answer is \"disturbing\".",
-      "(B) disturbing — ସଠିକ୍ ଉତ୍ତର (Correct): Present participle 'disturbing' describes something that causes anxiety or alarm.",
+      "Correct: Present participle 'disturbing' describes something that causes anxiety or alarm.\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(C) disturbed — Incorrect Option: \"disturbed\" is grammatically or contextually incorrect here; the verified answer is \"disturbing\".",
       "(D) distasteful — Incorrect Option: \"distasteful\" is grammatically or contextually incorrect here; the verified answer is \"disturbing\"."
     ]
@@ -1955,7 +1955,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "The verb 'consider' takes a direct object + noun complement WITHOUT 'as' ('considered him a fool'), whereas 'regard' requires 'as' ('regarded him as a fool').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
-      "(A) They considered him a fool. — ସଠିକ୍ ଉତ୍ତର (Correct): The verb 'consider' takes a direct object + noun complement WITHOUT 'as' ('considered him a fool'), whereas 'regard' requires 'as' ('regarded him as a fool').",
+      "Correct: The verb 'consider' takes a direct object + noun complement WITHOUT 'as' ('considered him a fool'), whereas 'regard' requires 'as' ('regarded him as a fool').\n\nTrick: Check tense consistency, subject-verb agreement, subjunctive mood, and fixed prepositional collocations to eliminate distractors rapidly.",
       "(B) They regarded him a fool. — Incorrect Option: \"They regarded him a fool.\" is grammatically or contextually incorrect here; the verified answer is \"They considered him a fool.\".",
       "(C) They considered him as a fool. — Incorrect Option: \"They considered him as a fool.\" is grammatically or contextually incorrect here; the verified answer is \"They considered him a fool.\".",
       "(D) They regarded him as fool. — Incorrect Option: \"They regarded him as fool.\" is grammatically or contextually incorrect here; the verified answer is \"They considered him a fool.\"."
@@ -1977,7 +1977,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) has — Incorrect Option: \"has\" is grammatically or contextually incorrect here; the verified answer is \"had\".",
       "(B) was — Incorrect Option: \"was\" is grammatically or contextually incorrect here; the verified answer is \"had\".",
-      "(C) had — ସଠିକ୍ ଉତ୍ତର (Correct): Earlier of two past actions ('When I reached') takes Past Perfect ('had already begun').",
+      "Correct: Earlier of two past actions ('When I reached') takes Past Perfect ('had already begun').\n\nTrick: Ongoing action with duration ('for five hours', 'so far') -> Present Perfect / Present Perfect Continuous; earlier of two past actions -> Past Perfect ('had + V3').",
       "(D) is — Incorrect Option: \"is\" is grammatically or contextually incorrect here; the verified answer is \"had\"."
     ]
   },
@@ -1998,7 +1998,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) The girl told me that she wanted not to be forced into believing God existed, and if indeed He did not, as I asserted, she asked to be shown God, at least once, where she saw Him like she was seeing me now. — Incorrect Option: \"The girl told me that she wanted not to be forced into believing God existed, and if indeed He did not, as I asserted, she asked to be shown God, at least once, where she saw Him like she was seeing me now.\" is grammatically or contextually incorrect here; the verified answer is \"The girl explained that she did not want to be forced into believing that God existed, and if indeed He did, as I asserted, she demanded to be shown Him, at least once, where she might see Him like she saw me then.\".",
       "(B) The girl explained that she be forced not into believing that God exists, and if indeed He does, as I asserted, she demands to be shown at least once, where she would see Him like she saw me then. — Incorrect Option: \"The girl explained that she be forced not into believing that God exists, and if indeed He does, as I asserted, she demands to be shown at least once, where she would see Him like she saw me then.\" is grammatically or contextually incorrect here; the verified answer is \"The girl explained that she did not want to be forced into believing that God existed, and if indeed He did, as I asserted, she demanded to be shown Him, at least once, where she might see Him like she saw me then.\".",
       "(C) The girl told me that she did not want to be forced into believing, and that if indeed God exists, as I assert, she demanded to be shown Him, at least once, where she would see Him like she sees me now. — Incorrect Option: \"The girl told me that she did not want to be forced into believing, and that if indeed God exists, as I assert, she demanded to be shown Him, at least once, where she would see Him like she sees me now.\" is grammatically or contextually incorrect here; the verified answer is \"The girl explained that she did not want to be forced into believing that God existed, and if indeed He did, as I asserted, she demanded to be shown Him, at least once, where she might see Him like she saw me then.\".",
-      "(D) The girl explained that she did not want to be forced into believing that God existed, and if indeed He did, as I asserted, she demanded to be shown Him, at least once, where she might see Him like she saw me then. — ସଠିକ୍ ଉତ୍ତର (Correct): Full backshifting of tenses and time/place markers: 'do not want' -> 'did not want', 'exists' -> 'existed', 'assert' -> 'asserted', 'shall' -> 'might/would', 'now' -> 'then' => Option (D) (Official Key: D)."
+      "Correct: Full backshifting of tenses and time/place markers: 'do not want' -> 'did not want', 'exists' -> 'existed', 'assert' -> 'asserted', 'shall' -> 'might/would', 'now' -> 'then' => Option (D) (Official Key: D).\n\nTrick: Backshift tenses in indirect speech (present -> past, will/shall -> would/might, today -> that day, now -> then)."
     ]
   },
   {
@@ -2015,7 +2015,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ଓଡ଼ିଆ ବ୍ୟାକରଣରେ କର୍ତ୍ତା ପଦର ବଚନ (ଏକବଚନ/ବହୁବଚନ) ଓ ପୁରୁଷ ଅନୁସାରେ କ୍ରିୟା ପଦର ପରିବର୍ତ୍ତନ ଘଟେ (ଠିକ୍) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ଠିକ୍ — ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆ ବ୍ୟାକରଣରେ କର୍ତ୍ତା ପଦର ବଚନ (ଏକବଚନ/ବହୁବଚନ) ଓ ପୁରୁଷ ଅନୁସାରେ କ୍ରିୟା ପଦର ପରିବର୍ତ୍ତନ ଘଟେ (ଠିକ୍) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆ ବ୍ୟାକରଣରେ କର୍ତ୍ତା ପଦର ବଚନ (ଏକବଚନ/ବହୁବଚନ) ଓ ପୁରୁଷ ଅନୁସାରେ କ୍ରିୟା ପଦର ପରିବର୍ତ୍ତନ ଘଟେ (ଠିକ୍) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ଭୁଲ୍ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଭୁଲ୍’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଠିକ୍’ ଅଟେ ।",
       "(C) ବିଭକ୍ତିର ପରିବର୍ତ୍ତନ ଘଟେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଭକ୍ତିର ପରିବର୍ତ୍ତନ ଘଟେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଠିକ୍’ ଅଟେ ।",
       "(D) ବିଶେଷ୍ୟର ପରିବର୍ତ୍ତନ ଘଟେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷ୍ୟର ପରିବର୍ତ୍ତନ ଘଟେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଠିକ୍’ ଅଟେ ।"
@@ -2038,7 +2038,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ବିଶେଷ୍ୟର ଲିଙ୍ଗ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷ୍ୟର ଲିଙ୍ଗ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କେଉଁଟି ନୁହଁ’ ଅଟେ ।",
       "(B) ବିଶେଷଣର ଲିଙ୍ଗ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷଣର ଲିଙ୍ଗ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କେଉଁଟି ନୁହଁ’ ଅଟେ ।",
       "(C) ସର୍ବନାମର ଲିଙ୍ଗ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସର୍ବନାମର ଲିଙ୍ଗ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କେଉଁଟି ନୁହଁ’ ଅଟେ ।",
-      "(D) କେଉଁଟି ନୁହଁ — ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆ ଭାଷାରେ କର୍ତ୍ତାର ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ପଦର କୌଣସି ପରିବର୍ତ୍ତନ ଘଟେ ନାହିଁ — ତେଣୁ ‘କେଉଁଟି ନୁହଁ’ ଠିକ୍ ଉତ୍ତର ।"
+      "ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆ ଭାଷାରେ କର୍ତ୍ତାର ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ପଦର କୌଣସି ପରିବର୍ତ୍ତନ ଘଟେ ନାହିଁ — ତେଣୁ ‘କେଉଁଟି ନୁହଁ’ ଠିକ୍ ଉତ୍ତର ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2056,7 +2056,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "ବାକ୍ୟରେ ଯାହା ବିଷୟରେ କିଛି କୁହାଯାଏ (କର୍ତ୍ତା ପଦ), ତାହାକୁ ‘ଉଦ୍ଦେଶ୍ୟ’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ବିଶେଷ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଉଦ୍ଦେଶ୍ୟ’ ଅଟେ ।",
-      "(B) ଉଦ୍ଦେଶ୍ୟ — ସଠିକ୍ ଉତ୍ତର: ବାକ୍ୟରେ ଯାହା ବିଷୟରେ କିଛି କୁହାଯାଏ (କର୍ତ୍ତା ପଦ), ତାହାକୁ ‘ଉଦ୍ଦେଶ୍ୟ’ କୁହାଯାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ବାକ୍ୟରେ ଯାହା ବିଷୟରେ କିଛି କୁହାଯାଏ (କର୍ତ୍ତା ପଦ), ତାହାକୁ ‘ଉଦ୍ଦେଶ୍ୟ’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(C) ସର୍ବନାମ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସର୍ବନାମ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଉଦ୍ଦେଶ୍ୟ’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଉଦ୍ଦେଶ୍ୟ’ ଅଟେ ।"
     ]
@@ -2076,7 +2076,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "କର୍ତ୍ତା ପଦର ପୁରୁଷ ଓ ବଚନ ସହିତ କ୍ରିୟା ପଦର ଘନିଷ୍ଠ ଅନ୍ୱିତି (ସଂପର୍କ) ରହିଥାଏ — ତେଣୁ ଉକ୍ତିଟି ‘ଭୁଲ୍’ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଠିକ୍ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଠିକ୍’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଭୁଲ୍’ ଅଟେ ।",
-      "(B) ଭୁଲ୍ — ସଠିକ୍ ଉତ୍ତର: କର୍ତ୍ତା ପଦର ପୁରୁଷ ଓ ବଚନ ସହିତ କ୍ରିୟା ପଦର ଘନିଷ୍ଠ ଅନ୍ୱିତି (ସଂପର୍କ) ରହିଥାଏ — ତେଣୁ ଉକ୍ତିଟି ‘ଭୁଲ୍’ ।",
+      "ସଠିକ୍ ଉତ୍ତର: କର୍ତ୍ତା ପଦର ପୁରୁଷ ଓ ବଚନ ସହିତ କ୍ରିୟା ପଦର ଘନିଷ୍ଠ ଅନ୍ୱିତି (ସଂପର୍କ) ରହିଥାଏ — ତେଣୁ ଉକ୍ତିଟି ‘ଭୁଲ୍’ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(C) କ୍ୱଚିତ୍ ସଂପର୍କ ଘଟେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କ୍ୱଚିତ୍ ସଂପର୍କ ଘଟେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଭୁଲ୍’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଭୁଲ୍’ ଅଟେ ।"
     ]
@@ -2096,7 +2096,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "[OPSC Official Key: Not Valued / Prorated] ବାକ୍ୟରେ ଉଭୟ ବିଶେଷ୍ୟ ଓ ସର୍ବନାମ କର୍ତ୍ତା ପଦ ହୋଇପାରନ୍ତି (ଦୁଇଟି ବିକଳ୍ପ ଠିକ୍ ଥିବାରୁ OPSC ଏହାକୁ Not Valued କରିଥିଲା) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ସର୍ବନାମ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସର୍ବନାମ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଶେଷ୍ୟ’ ଅଟେ ।",
-      "(B) ବିଶେଷ୍ୟ — ସଠିକ୍ ଉତ୍ତର: [OPSC Official Key: Not Valued / Prorated] ବାକ୍ୟରେ ଉଭୟ ବିଶେଷ୍ୟ ଓ ସର୍ବନାମ କର୍ତ୍ତା ପଦ ହୋଇପାରନ୍ତି (ଦୁଇଟି ବିକଳ୍ପ ଠିକ୍ ଥିବାରୁ OPSC ଏହାକୁ Not Valued କରିଥିଲା) ।",
+      "ସଠିକ୍ ଉତ୍ତର: [OPSC Official Key: Not Valued / Prorated] ବାକ୍ୟରେ ଉଭୟ ବିଶେଷ୍ୟ ଓ ସର୍ବନାମ କର୍ତ୍ତା ପଦ ହୋଇପାରନ୍ତି (ଦୁଇଟି ବିକଳ୍ପ ଠିକ୍ ଥିବାରୁ OPSC ଏହାକୁ Not Valued କରିଥିଲା) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(C) ବିଶେଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଶେଷ୍ୟ’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଶେଷ୍ୟ’ ଅଟେ ।"
     ]
@@ -2115,7 +2115,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ଓଡ଼ିଆରେ କ୍ରିୟା ପଦ କର୍ତ୍ତାର ପୁରୁଷ (ପ୍ରଥମ, ଦ୍ୱିତୀୟ, ତୃତୀୟ) ଉପରେ ନିର୍ଭରଶୀଳ (ଠିକ୍) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ଠିକ୍ — ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆରେ କ୍ରିୟା ପଦ କର୍ତ୍ତାର ପୁରୁଷ (ପ୍ରଥମ, ଦ୍ୱିତୀୟ, ତୃତୀୟ) ଉପରେ ନିର୍ଭରଶୀଳ (ଠିକ୍) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆରେ କ୍ରିୟା ପଦ କର୍ତ୍ତାର ପୁରୁଷ (ପ୍ରଥମ, ଦ୍ୱିତୀୟ, ତୃତୀୟ) ଉପରେ ନିର୍ଭରଶୀଳ (ଠିକ୍) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ଭୁଲ୍ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଭୁଲ୍’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଠିକ୍’ ଅଟେ ।",
       "(C) ବିଶେଷ୍ୟ ନିର୍ଭରଶୀଳ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷ୍ୟ ନିର୍ଭରଶୀଳ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଠିକ୍’ ଅଟେ ।",
       "(D) ସର୍ବନାମ ନିର୍ଭରଶୀଳ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସର୍ବନାମ ନିର୍ଭରଶୀଳ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଠିକ୍’ ଅଟେ ।"
@@ -2135,7 +2135,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ଉଦ୍ଦେଶ୍ୟ (କର୍ତ୍ତା) ବିଷୟରେ ଯାହା କୁହାଯାଏ, ତାହାକୁ ‘ବିଧେୟ’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
-      "(A) ବିଧେୟ — ସଠିକ୍ ଉତ୍ତର: ଉଦ୍ଦେଶ୍ୟ (କର୍ତ୍ତା) ବିଷୟରେ ଯାହା କୁହାଯାଏ, ତାହାକୁ ‘ବିଧେୟ’ କୁହାଯାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଉଦ୍ଦେଶ୍ୟ (କର୍ତ୍ତା) ବିଷୟରେ ଯାହା କୁହାଯାଏ, ତାହାକୁ ‘ବିଧେୟ’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(B) ଉଦ୍ଦେଶ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଉଦ୍ଦେଶ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଧେୟ’ ଅଟେ ।",
       "(C) କ୍ରିୟା ବିଶେଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କ୍ରିୟା ବିଶେଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଧେୟ’ ଅଟେ ।",
       "(D) ଅବ୍ୟୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅବ୍ୟୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଧେୟ’ ଅଟେ ।"
@@ -2157,7 +2157,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଗୋଟିଏ କର୍ତ୍ତା ପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଗୋଟିଏ କର୍ତ୍ତା ପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୋଟିଏ ସମାପିକା କ୍ରିୟା ପଦ’ ଅଟେ ।",
       "(B) ଗୋଟିଏ କ୍ରିୟା ପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଗୋଟିଏ କ୍ରିୟା ପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୋଟିଏ ସମାପିକା କ୍ରିୟା ପଦ’ ଅଟେ ।",
-      "(C) ଗୋଟିଏ ସମାପିକା କ୍ରିୟା ପଦ — ସଠିକ୍ ଉତ୍ତର: ଗୋଟିଏ ମାତ୍ର ସମାପିକା କ୍ରିୟା ପଦ ଥିବା ବାକ୍ୟକୁ ‘ସରଳ ବାକ୍ୟ’ କୁହାଯାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଗୋଟିଏ ମାତ୍ର ସମାପିକା କ୍ରିୟା ପଦ ଥିବା ବାକ୍ୟକୁ ‘ସରଳ ବାକ୍ୟ’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(D) ଗୋଟିଏ ଅସମାପିକା କ୍ରିୟା ପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଗୋଟିଏ ଅସମାପିକା କ୍ରିୟା ପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୋଟିଏ ସମାପିକା କ୍ରିୟା ପଦ’ ଅଟେ ।"
     ]
   },
@@ -2176,7 +2176,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "ଓଡ଼ିଆ ଭାଷାରେ କର୍ତ୍ତା ପୁଂଲିଙ୍ଗ ବା ସ୍ତ୍ରୀଲିଙ୍ଗ ହେଲେ ମଧ୍ୟ କ୍ରିୟାପଦ ଅପରିବର୍ତ୍ତିତ ରହେ (‘ଘଟେ ନାହିଁ’) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ଘଟେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଘଟେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଘଟେ ନାହିଁ’ ଅଟେ ।",
-      "(B) ଘଟେ ନାହିଁ — ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆ ଭାଷାରେ କର୍ତ୍ତା ପୁଂଲିଙ୍ଗ ବା ସ୍ତ୍ରୀଲିଙ୍ଗ ହେଲେ ମଧ୍ୟ କ୍ରିୟାପଦ ଅପରିବର୍ତ୍ତିତ ରହେ (‘ଘଟେ ନାହିଁ’) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆ ଭାଷାରେ କର୍ତ୍ତା ପୁଂଲିଙ୍ଗ ବା ସ୍ତ୍ରୀଲିଙ୍ଗ ହେଲେ ମଧ୍ୟ କ୍ରିୟାପଦ ଅପରିବର୍ତ୍ତିତ ରହେ (‘ଘଟେ ନାହିଁ’) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ଘଟିପାରେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଘଟିପାରେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଘଟେ ନାହିଁ’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଘଟେ ନାହିଁ’ ଅଟେ ।"
     ]
@@ -2198,7 +2198,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) କର୍ତ୍ତା ପଦର ଲିଙ୍ଗ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କର୍ତ୍ତା ପଦର ଲିଙ୍ଗ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କର୍ତ୍ତା ପଦର ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
       "(B) କର୍ତ୍ତା ପଦର ବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କର୍ତ୍ତା ପଦର ବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କର୍ତ୍ତା ପଦର ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
       "(C) କର୍ତ୍ତା ପଦର ପୁରୁଷ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କର୍ତ୍ତା ପଦର ପୁରୁଷ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କର୍ତ୍ତା ପଦର ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
-      "(D) କର୍ତ୍ତା ପଦର ପୁରୁଷ ଓ ବଚନ — ସଠିକ୍ ଉତ୍ତର: ‘ପିଲାଟି’ (ତୃତୀୟ ପୁରୁଷ ଏକବଚନ) ଯୋଗୁଁ କ୍ରିୟା ‘ଯାଉଛି’ ହୋଇଛି — ଅର୍ଥାତ୍ କର୍ତ୍ତା ପଦର ପୁରୁଷ ଓ ବଚନ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ପିଲାଟି’ (ତୃତୀୟ ପୁରୁଷ ଏକବଚନ) ଯୋଗୁଁ କ୍ରିୟା ‘ଯାଉଛି’ ହୋଇଛି — ଅର୍ଥାତ୍ କର୍ତ୍ତା ପଦର ପୁରୁଷ ଓ ବଚନ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2218,7 +2218,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ମନୋଭାବ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମନୋଭାବ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମୟ’ ଅଟେ ।",
       "(B) କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମୟ’ ଅଟେ ।",
       "(C) ସ୍ଥାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସ୍ଥାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମୟ’ ଅଟେ ।",
-      "(D) ସମୟ — ସଠିକ୍ ଉତ୍ତର: କ୍ରିୟା ସଂପାଦନର ‘ସମୟ’ କୁ ବୁଝାଉଥିବା ବ୍ୟାକରଣଗତ ରୂପକୁ କାଳ କୁହାଯାଏ ।"
+      "ସଠିକ୍ ଉତ୍ତର: କ୍ରିୟା ସଂପାଦନର ‘ସମୟ’ କୁ ବୁଝାଉଥିବା ବ୍ୟାକରଣଗତ ରୂପକୁ କାଳ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2236,7 +2236,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "ଅସଂପନ୍ନ (‘ଉ’) ଓ ସଂପନ୍ନ (‘ଇ’) ଭାବ ପ୍ରକାଶ ପାଇଁ ଓଡ଼ିଆ କ୍ରିୟା ପଦରେ ଦୁଇଟି ପ୍ରତ୍ୟୟ ରହିଛି ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ଗୋଟିଏ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଗୋଟିଏ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଦୁଇଟି’ ଅଟେ ।",
-      "(B) ଦୁଇଟି — ସଠିକ୍ ଉତ୍ତର: ଅସଂପନ୍ନ (‘ଉ’) ଓ ସଂପନ୍ନ (‘ଇ’) ଭାବ ପ୍ରକାଶ ପାଇଁ ଓଡ଼ିଆ କ୍ରିୟା ପଦରେ ଦୁଇଟି ପ୍ରତ୍ୟୟ ରହିଛି ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଅସଂପନ୍ନ (‘ଉ’) ଓ ସଂପନ୍ନ (‘ଇ’) ଭାବ ପ୍ରକାଶ ପାଇଁ ଓଡ଼ିଆ କ୍ରିୟା ପଦରେ ଦୁଇଟି ପ୍ରତ୍ୟୟ ରହିଛି ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ତିନୋଟି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ତିନୋଟି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଦୁଇଟି’ ଅଟେ ।",
       "(D) ଚାରୋଟି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଚାରୋଟି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଦୁଇଟି’ ଅଟେ ।"
     ]
@@ -2255,7 +2255,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ଓଡ଼ିଆ କ୍ରିୟା ପଦ ମଧ୍ୟରେ ଆଭିମୁଖ୍ୟ ବାଚକ ପ୍ରତ୍ୟୟ (‘ଣି’, ‘ଟି’, ‘ନା’ ଇତ୍ୟାଦି) ଯୁକ୍ତ ଥାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ଯୁକ୍ତ ଥାଏ — ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆ କ୍ରିୟା ପଦ ମଧ୍ୟରେ ଆଭିମୁଖ୍ୟ ବାଚକ ପ୍ରତ୍ୟୟ (‘ଣି’, ‘ଟି’, ‘ନା’ ଇତ୍ୟାଦି) ଯୁକ୍ତ ଥାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆ କ୍ରିୟା ପଦ ମଧ୍ୟରେ ଆଭିମୁଖ୍ୟ ବାଚକ ପ୍ରତ୍ୟୟ (‘ଣି’, ‘ଟି’, ‘ନା’ ଇତ୍ୟାଦି) ଯୁକ୍ତ ଥାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ଯୁକ୍ତ ନ ଥାଏ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଯୁକ୍ତ ନ ଥାଏ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୁକ୍ତ ଥାଏ’ ଅଟେ ।",
       "(C) ଊହ୍ୟ ରହେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଊହ୍ୟ ରହେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୁକ୍ତ ଥାଏ’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୁକ୍ତ ଥାଏ’ ଅଟେ ।"
@@ -2275,7 +2275,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ମୁଁ ଖେଳେ’ — ଏହା ସାଧାରଣ ବର୍ତ୍ତମାନ କାଳ ପ୍ରଥମ ପୁରୁଷ ଏକବଚନର କ୍ରିୟା ପଦ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ଖେଳେ — ସଠିକ୍ ଉତ୍ତର: ‘ମୁଁ ଖେଳେ’ — ଏହା ସାଧାରଣ ବର୍ତ୍ତମାନ କାଳ ପ୍ରଥମ ପୁରୁଷ ଏକବଚନର କ୍ରିୟା ପଦ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ମୁଁ ଖେଳେ’ — ଏହା ସାଧାରଣ ବର୍ତ୍ତମାନ କାଳ ପ୍ରଥମ ପୁରୁଷ ଏକବଚନର କ୍ରିୟା ପଦ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ଖେଳୁଛି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖେଳୁଛି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଖେଳେ’ ଅଟେ ।",
       "(C) ଖେଳିଛି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖେଳିଛି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଖେଳେ’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଖେଳେ’ ଅଟେ ।"
@@ -2298,7 +2298,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ଖେଳିବୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖେଳିବୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଖେଳିବେ’ ଅଟେ ।",
       "(B) ଖେଳିବି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖେଳିବି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଖେଳିବେ’ ଅଟେ ।",
       "(C) ଖେଳିବ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖେଳିବ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଖେଳିବେ’ ଅଟେ ।",
-      "(D) ଖେଳିବେ — ସଠିକ୍ ଉତ୍ତର: ‘ସେମାନେ ଖେଳିବେ’ — ଏହା ସାଧାରଣ ଭବିଷ୍ୟତ କାଳ ତୃତୀୟ ପୁରୁଷ ବହୁବଚନର ରୂପ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ସେମାନେ ଖେଳିବେ’ — ଏହା ସାଧାରଣ ଭବିଷ୍ୟତ କାଳ ତୃତୀୟ ପୁରୁଷ ବହୁବଚନର ରୂପ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2316,7 +2316,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ତୁମେମାନେ ପଢ଼ିଥିଲ’ — ‘ପଢ଼ିଥିଲ’ ସଂପନ୍ନ ଅତୀତ କାଳ ଦ୍ୱିତୀୟ ପୁରୁଷ ବହୁବଚନ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ପଢ଼ୁଥିଲ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପଢ଼ୁଥିଲ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପଢ଼ିଥିଲ’ ଅଟେ ।",
-      "(B) ପଢ଼ିଥିଲ — ସଠିକ୍ ଉତ୍ତର: ‘ତୁମେମାନେ ପଢ଼ିଥିଲ’ — ‘ପଢ଼ିଥିଲ’ ସଂପନ୍ନ ଅତୀତ କାଳ ଦ୍ୱିତୀୟ ପୁରୁଷ ବହୁବଚନ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ତୁମେମାନେ ପଢ଼ିଥିଲ’ — ‘ପଢ଼ିଥିଲ’ ସଂପନ୍ନ ଅତୀତ କାଳ ଦ୍ୱିତୀୟ ପୁରୁଷ ବହୁବଚନ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ପଢ଼ିଲ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପଢ଼ିଲ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପଢ଼ିଥିଲ’ ଅଟେ ।",
       "(D) ପଢ଼ିଲୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପଢ଼ିଲୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପଢ଼ିଥିଲ’ ଅଟେ ।"
     ]
@@ -2335,7 +2335,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ମୁଁ ଶୁଣିଲି’ — ‘ଶୁଣିଲି’ ପ୍ରଥମ ପୁରୁଷ ଏକବଚନର କ୍ରିୟା ପଦ ଅଟେ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ପ୍ରଥମ ପୁରୁଷ ଏକବଚନ — ସଠିକ୍ ଉତ୍ତର: ‘ମୁଁ ଶୁଣିଲି’ — ‘ଶୁଣିଲି’ ପ୍ରଥମ ପୁରୁଷ ଏକବଚନର କ୍ରିୟା ପଦ ଅଟେ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ମୁଁ ଶୁଣିଲି’ — ‘ଶୁଣିଲି’ ପ୍ରଥମ ପୁରୁଷ ଏକବଚନର କ୍ରିୟା ପଦ ଅଟେ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ତୃତୀୟ ପୁରୁଷ ଏକବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ତୃତୀୟ ପୁରୁଷ ଏକବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରଥମ ପୁରୁଷ ଏକବଚନ’ ଅଟେ ।",
       "(C) ପ୍ରଥମ ପୁରୁଷ ବହୁବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରଥମ ପୁରୁଷ ବହୁବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରଥମ ପୁରୁଷ ଏକବଚନ’ ଅଟେ ।",
       "(D) ତୃତୀୟ ପୁରୁଷ ବହୁବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ତୃତୀୟ ପୁରୁଷ ବହୁବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରଥମ ପୁରୁଷ ଏକବଚନ’ ଅଟେ ।"
@@ -2357,7 +2357,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଗୁଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଗୁଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୁଣ ବା ଅବସ୍ଥା’ ଅଟେ ।",
       "(B) ଅବସ୍ଥା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅବସ୍ଥା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୁଣ ବା ଅବସ୍ଥା’ ଅଟେ ।",
-      "(C) ଗୁଣ ବା ଅବସ୍ଥା — ସଠିକ୍ ଉତ୍ତର: କ୍ରିୟାର ଗୁଣ ବା ଅବସ୍ଥାକୁ ବିଶେଷିତ କରୁଥିବା ପଦକୁ ‘କ୍ରିୟା ବିଶେଷଣ’ କୁହାଯାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: କ୍ରିୟାର ଗୁଣ ବା ଅବସ୍ଥାକୁ ବିଶେଷିତ କରୁଥିବା ପଦକୁ ‘କ୍ରିୟା ବିଶେଷଣ’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) ପୁରୁଷ ଓ ବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୁରୁଷ ଓ ବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୁଣ ବା ଅବସ୍ଥା’ ଅଟେ ।"
     ]
   },
@@ -2378,7 +2378,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) କାଳ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କାଳ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କାଳ, ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
       "(B) ପୁରୁଷ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୁରୁଷ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କାଳ, ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
       "(C) ବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କାଳ, ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
-      "(D) କାଳ, ପୁରୁଷ ଓ ବଚନ — ସଠିକ୍ ଉତ୍ତର: ‘ପଢ଼ୁଥିଲି’ (ମୁଁ ପଢ଼ୁଥିଲି) ରୁ ଅସଂପନ୍ନ ଅତୀତ କାଳ, ପ୍ରଥମ ପୁରୁଷ ଓ ଏକବଚନ — ତିନୋଟିଯାକ ଧାରଣା ମିଳେ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ପଢ଼ୁଥିଲି’ (ମୁଁ ପଢ଼ୁଥିଲି) ରୁ ଅସଂପନ୍ନ ଅତୀତ କାଳ, ପ୍ରଥମ ପୁରୁଷ ଓ ଏକବଚନ — ତିନୋଟିଯାକ ଧାରଣା ମିଳେ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2395,7 +2395,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ପିଟ୍ + ଉ = ପିଟୁ’ ଏଠାରେ ଅସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା ରୂପରେ ରହିଛି ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ଅସମାପିକା — ସଠିକ୍ ଉତ୍ତର: ‘ପିଟ୍ + ଉ = ପିଟୁ’ ଏଠାରେ ଅସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା ରୂପରେ ରହିଛି ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ପିଟ୍ + ଉ = ପିଟୁ’ ଏଠାରେ ଅସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା ରୂପରେ ରହିଛି ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ସମାପିକା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମାପିକା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।",
       "(C) ଦ୍ୱିତ୍ୱ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦ୍ୱିତ୍ୱ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।",
       "(D) ଯୌଗିକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଯୌଗିକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।"
@@ -2416,7 +2416,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "ଅବ୍ୟୟ ପଦ (ଯଥା: ଧୀରେ, ହଠାତ୍, ଅବିରତ) ଯୋଗେ କ୍ରିୟା ବିଶେଷଣ ଗଠିତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ବିଶେଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
-      "(B) କ୍ରିୟା ବିଶେଷଣ — ସଠିକ୍ ଉତ୍ତର: ଅବ୍ୟୟ ପଦ (ଯଥା: ଧୀରେ, ହଠାତ୍, ଅବିରତ) ଯୋଗେ କ୍ରିୟା ବିଶେଷଣ ଗଠିତ ହୁଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଅବ୍ୟୟ ପଦ (ଯଥା: ଧୀରେ, ହଠାତ୍, ଅବିରତ) ଯୋଗେ କ୍ରିୟା ବିଶେଷଣ ଗଠିତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(C) ଗୁଣବାଚକ ବିଶେଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଗୁଣବାଚକ ବିଶେଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
       "(D) ଭାବବାଚକ ବିଶେଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଭାବବାଚକ ବିଶେଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।"
     ]
@@ -2437,7 +2437,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଅତୀତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅତୀତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ଭାବ୍ୟ’ ଅଟେ ।",
       "(B) ବର୍ତ୍ତମାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବର୍ତ୍ତମାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ଭାବ୍ୟ’ ଅଟେ ।",
-      "(C) ସମ୍ଭାବ୍ୟ — ସଠିକ୍ ଉତ୍ତର: ‘ଖେଳୁଥିବ’ କ୍ରିୟାପଦଟି କାର୍ଯ୍ୟ ଚାଲୁଥିବାର ସମ୍ଭାବନା ବା ଅନୁମାନ ସୂଚାଉଥିବାରୁ ଏହା ସମ୍ଭାବ୍ୟ କାଳ ସୂଚକ (Official Key: C) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଖେଳୁଥିବ’ କ୍ରିୟାପଦଟି କାର୍ଯ୍ୟ ଚାଲୁଥିବାର ସମ୍ଭାବନା ବା ଅନୁମାନ ସୂଚାଉଥିବାରୁ ଏହା ସମ୍ଭାବ୍ୟ କାଳ ସୂଚକ (Official Key: C) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ଭାବ୍ୟ’ ଅଟେ ।"
     ]
   },
@@ -2458,7 +2458,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ସମାପିକା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମାପିକା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
       "(B) ଅସମାପିକା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅସମାପିକା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
       "(C) ବିଶେଷ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
-      "(D) କ୍ରିୟା ବିଶେଷଣ — ସଠିକ୍ ଉତ୍ତର: ‘ଉ’ ପ୍ରତ୍ୟୟର ଦ୍ୱିତ୍ୱ ପ୍ରୟୋଗ (ଯଥା: କାନ୍ଦୁକାନ୍ଦୁ, ହସୁହସୁ) ଦ୍ୱାରା କ୍ରିୟା ବିଶେଷଣ ପଦ ଗଠିତ ହୁଏ (Official Key: D) ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଉ’ ପ୍ରତ୍ୟୟର ଦ୍ୱିତ୍ୱ ପ୍ରୟୋଗ (ଯଥା: କାନ୍ଦୁକାନ୍ଦୁ, ହସୁହସୁ) ଦ୍ୱାରା କ୍ରିୟା ବିଶେଷଣ ପଦ ଗଠିତ ହୁଏ (Official Key: D) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2478,7 +2478,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ପୁରୁଷ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୁରୁଷ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
       "(B) ବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
       "(C) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
-      "(D) ପୁରୁଷ ଓ ବଚନ — ସଠିକ୍ ଉତ୍ତର: ‘ଦେଖୁଥିଲା’ ରେ ଶେଷ ‘ଆ’ ବିଭକ୍ତି ତୃତୀୟ ପୁରୁଷ ଓ ଏକବଚନ (ପୁରୁଷ ଓ ବଚନ) ସୂଚାଇଥାଏ (Official Key: D) ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଦେଖୁଥିଲା’ ରେ ଶେଷ ‘ଆ’ ବିଭକ୍ତି ତୃତୀୟ ପୁରୁଷ ଓ ଏକବଚନ (ପୁରୁଷ ଓ ବଚନ) ସୂଚାଇଥାଏ (Official Key: D) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2495,7 +2495,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ଯୌଗିକ କ୍ରିୟାରେ ପ୍ରଥମ କ୍ରିୟାଟି ସର୍ବଦା ଅସମାପିକା (ଯଥା: ଖାଇ + ଦେଲା = ଖାଇଦେଲା) ଏବଂ ଦ୍ୱିତୀୟଟି ସହାୟକ କ୍ରିୟା ହୋଇଥାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ଅସମାପିକା — ସଠିକ୍ ଉତ୍ତର: ଯୌଗିକ କ୍ରିୟାରେ ପ୍ରଥମ କ୍ରିୟାଟି ସର୍ବଦା ଅସମାପିକା (ଯଥା: ଖାଇ + ଦେଲା = ଖାଇଦେଲା) ଏବଂ ଦ୍ୱିତୀୟଟି ସହାୟକ କ୍ରିୟା ହୋଇଥାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଯୌଗିକ କ୍ରିୟାରେ ପ୍ରଥମ କ୍ରିୟାଟି ସର୍ବଦା ଅସମାପିକା (ଯଥା: ଖାଇ + ଦେଲା = ଖାଇଦେଲା) ଏବଂ ଦ୍ୱିତୀୟଟି ସହାୟକ କ୍ରିୟା ହୋଇଥାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ସମାପିକା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମାପିକା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।",
       "(C) ସକର୍ମକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସକର୍ମକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।"
@@ -2515,7 +2515,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ଝୁଲି ଝୁଲି’ ପଦଟି ‘ଚାଲେ’ କ୍ରିୟାର ରୀତି ବା ଅବସ୍ଥାକୁ ବିଶେଷିତ କରୁଥିବାରୁ ଏହା କ୍ରିୟା ବିଶେଷଣ (Official Key: A) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ଝୁଲି ଝୁଲି ଚାଲେ — ସଠିକ୍ ଉତ୍ତର: ‘ଝୁଲି ଝୁଲି’ ପଦଟି ‘ଚାଲେ’ କ୍ରିୟାର ରୀତି ବା ଅବସ୍ଥାକୁ ବିଶେଷିତ କରୁଥିବାରୁ ଏହା କ୍ରିୟା ବିଶେଷଣ (Official Key: A) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଝୁଲି ଝୁଲି’ ପଦଟି ‘ଚାଲେ’ କ୍ରିୟାର ରୀତି ବା ଅବସ୍ଥାକୁ ବିଶେଷିତ କରୁଥିବାରୁ ଏହା କ୍ରିୟା ବିଶେଷଣ (Official Key: A) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) କାନ୍ଦୁ କାନ୍ଦୁ ଗଲା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କାନ୍ଦୁ କାନ୍ଦୁ ଗଲା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଝୁଲି ଝୁଲି ଚାଲେ’ ଅଟେ ।",
       "(C) ସତ ସତିକା ଘଟଣା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସତ ସତିକା ଘଟଣା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଝୁଲି ଝୁଲି ଚାଲେ’ ଅଟେ ।",
       "(D) ଚିକି-ମିକିଆ ବାସନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଚିକି-ମିକିଆ ବାସନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଝୁଲି ଝୁଲି ଚାଲେ’ ଅଟେ ।"
@@ -2536,7 +2536,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ଣି’ ଆଭିମୁଖ୍ୟବାଚକ ପ୍ରତ୍ୟୟ କ୍ରିୟାପଦର ଶେଷରେ (ଯଥା: ଗଲାଣି, ଖାଇବଣି) ଯୁକ୍ତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ଆରମ୍ଭରେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଆରମ୍ଭରେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଶେଷରେ’ ଅଟେ ।",
-      "(B) ଶେଷରେ — ସଠିକ୍ ଉତ୍ତର: ‘ଣି’ ଆଭିମୁଖ୍ୟବାଚକ ପ୍ରତ୍ୟୟ କ୍ରିୟାପଦର ଶେଷରେ (ଯଥା: ଗଲାଣି, ଖାଇବଣି) ଯୁକ୍ତ ହୁଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଣି’ ଆଭିମୁଖ୍ୟବାଚକ ପ୍ରତ୍ୟୟ କ୍ରିୟାପଦର ଶେଷରେ (ଯଥା: ଗଲାଣି, ଖାଇବଣି) ଯୁକ୍ତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ମଝିରେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମଝିରେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଶେଷରେ’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଶେଷରେ’ ଅଟେ ।"
     ]
@@ -2558,7 +2558,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ଉଦ୍ଦେଶ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଉଦ୍ଦେଶ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟାପଦ’ ଅଟେ ।",
       "(B) ବିଧେୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଧେୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟାପଦ’ ଅଟେ ।",
       "(C) କର୍ତ୍ତାପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କର୍ତ୍ତାପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟାପଦ’ ଅଟେ ।",
-      "(D) କ୍ରିୟାପଦ — ସଠିକ୍ ଉତ୍ତର: ବାକ୍ୟରେ ‘କ୍ରିୟାପଦ’ ରୁ ହିଁ କାଳ (ଅତୀତ, ବର୍ତ୍ତମାନ, ଭବିଷ୍ୟତ) ର ସୂଚନା ମିଳିଥାଏ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ବାକ୍ୟରେ ‘କ୍ରିୟାପଦ’ ରୁ ହିଁ କାଳ (ଅତୀତ, ବର୍ତ୍ତମାନ, ଭବିଷ୍ୟତ) ର ସୂଚନା ମିଳିଥାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2577,7 +2577,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରତ୍ୟୟ’ ଅଟେ ।",
       "(B) ଅବ୍ୟୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅବ୍ୟୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରତ୍ୟୟ’ ଅଟେ ।",
-      "(C) ପ୍ରତ୍ୟୟ — ସଠିକ୍ ଉତ୍ତର: କ୍ରିୟା ପଦ ମଧ୍ୟରେ (ଯଥା: ଯାଉନଥିଲା) ବ୍ୟବହୃତ ‘ନ’ ଏକ ନାସ୍ତିବାଚକ ପ୍ରତ୍ୟୟ ।",
+      "ସଠିକ୍ ଉତ୍ତର: କ୍ରିୟା ପଦ ମଧ୍ୟରେ (ଯଥା: ଯାଉନଥିଲା) ବ୍ୟବହୃତ ‘ନ’ ଏକ ନାସ୍ତିବାଚକ ପ୍ରତ୍ୟୟ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(D) ବିଶେଷ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରତ୍ୟୟ’ ଅଟେ ।"
     ]
   },
@@ -2596,7 +2596,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "ମୂଳ ଧାତୁ ସହିତ ‘ଆ’ ଓ ‘ଆଇ’ ପ୍ରତ୍ୟୟ ଯୁକ୍ତ ହୋଇ ପ୍ରେରଣାର୍ଥକ (ଣିଜନ୍ତ) କ୍ରିୟା ଗଠିତ ହୁଏ (ଯଥା: ପଢ଼ା, ପଢ଼ାଇବା) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ‘ଇ’ ଓ ‘ଏ’ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘‘ଇ’ ଓ ‘ଏ’’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘‘ଆ’ ଓ ‘ଆଇ’’ ଅଟେ ।",
-      "(B) ‘ଆ’ ଓ ‘ଆଇ’ — ସଠିକ୍ ଉତ୍ତର: ମୂଳ ଧାତୁ ସହିତ ‘ଆ’ ଓ ‘ଆଇ’ ପ୍ରତ୍ୟୟ ଯୁକ୍ତ ହୋଇ ପ୍ରେରଣାର୍ଥକ (ଣିଜନ୍ତ) କ୍ରିୟା ଗଠିତ ହୁଏ (ଯଥା: ପଢ଼ା, ପଢ଼ାଇବା) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ମୂଳ ଧାତୁ ସହିତ ‘ଆ’ ଓ ‘ଆଇ’ ପ୍ରତ୍ୟୟ ଯୁକ୍ତ ହୋଇ ପ୍ରେରଣାର୍ଥକ (ଣିଜନ୍ତ) କ୍ରିୟା ଗଠିତ ହୁଏ (ଯଥା: ପଢ଼ା, ପଢ଼ାଇବା) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ‘ଉ’ ଓ ‘ଇ’ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘‘ଉ’ ଓ ‘ଇ’’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘‘ଆ’ ଓ ‘ଆଇ’’ ଅଟେ ।",
       "(D) ‘ଅ’ ଓ ‘ଆ’ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘‘ଅ’ ଓ ‘ଆ’’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘‘ଆ’ ଓ ‘ଆଇ’’ ଅଟେ ।"
     ]
@@ -2615,7 +2615,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ସବିକରଣ କ୍ରିୟା ପଦରେ ଧାତୁ ଓ ବିଭକ୍ତି ମଧ୍ୟରେ ଗୋଟିଏ ବିକରଣ (ଯଥା: ଇଲ୍, ଇବ୍) ଥାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
-      "(A) ଗୋଟିଏ — ସଠିକ୍ ଉତ୍ତର: ସବିକରଣ କ୍ରିୟା ପଦରେ ଧାତୁ ଓ ବିଭକ୍ତି ମଧ୍ୟରେ ଗୋଟିଏ ବିକରଣ (ଯଥା: ଇଲ୍, ଇବ୍) ଥାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ସବିକରଣ କ୍ରିୟା ପଦରେ ଧାତୁ ଓ ବିଭକ୍ତି ମଧ୍ୟରେ ଗୋଟିଏ ବିକରଣ (ଯଥା: ଇଲ୍, ଇବ୍) ଥାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(B) ଦୁଇଟି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦୁଇଟି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୋଟିଏ’ ଅଟେ ।",
       "(C) ତିନୋଟି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ତିନୋଟି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୋଟିଏ’ ଅଟେ ।",
       "(D) ପାଞ୍ଚୋଟି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପାଞ୍ଚୋଟି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୋଟିଏ’ ଅଟେ ।"
@@ -2637,7 +2637,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) କ୍ରିୟା ବିଭକ୍ତି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କ୍ରିୟା ବିଭକ୍ତି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସହାୟକ କ୍ରିୟା’ ଅଟେ ।",
       "(B) କ୍ରିୟାବାଚକ ବିଶେଷ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କ୍ରିୟାବାଚକ ବିଶେଷ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସହାୟକ କ୍ରିୟା’ ଅଟେ ।",
-      "(C) ସହାୟକ କ୍ରିୟା — ସଠିକ୍ ଉତ୍ତର: ‘ଯାଉଥିବ’ ରେ ‘ଯା’ ମୂଳ କ୍ରିୟା ଏବଂ ‘ଥା’ (ଥିବ) ସହାୟକ କ୍ରିୟା ଅଟେ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଯାଉଥିବ’ ରେ ‘ଯା’ ମୂଳ କ୍ରିୟା ଏବଂ ‘ଥା’ (ଥିବ) ସହାୟକ କ୍ରିୟା ଅଟେ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) ଅସମାପିକା କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅସମାପିକା କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସହାୟକ କ୍ରିୟା’ ଅଟେ ।"
     ]
   },
@@ -2658,7 +2658,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ପଢ଼ିବା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପଢ଼ିବା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କାଶିବା’ ଅଟେ ।",
       "(B) ଦଳିବା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦଳିବା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କାଶିବା’ ଅଟେ ।",
       "(C) ମାରିବା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମାରିବା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କାଶିବା’ ଅଟେ ।",
-      "(D) କାଶିବା — ସଠିକ୍ ଉତ୍ତର: ‘କାଶିବା’ କ୍ରିୟାର କୌଣସି କର୍ମ ନ ଥିବାରୁ ଏହା ଏକ ଅକର୍ମକ କ୍ରିୟା (ଅନ୍ୟ ତିନୋଟି ସକର୍ମକ କ୍ରିୟା) ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘କାଶିବା’ କ୍ରିୟାର କୌଣସି କର୍ମ ନ ଥିବାରୁ ଏହା ଏକ ଅକର୍ମକ କ୍ରିୟା (ଅନ୍ୟ ତିନୋଟି ସକର୍ମକ କ୍ରିୟା) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2676,7 +2676,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘କଡ଼ମଡ଼’ ଧ୍ୱନ୍ୟନୁକାରୀ ଶବ୍ଦରୁ ଗଠିତ ‘କଡ଼ମଡ଼ କଲେ’ ଏକ ଧ୍ୱନ୍ୟାତ୍ମକ କ୍ରିୟା ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ଅମିଶ୍ର କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅମିଶ୍ର କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଧ୍ୱନ୍ୟାତ୍ମକ କ୍ରିୟା’ ଅଟେ ।",
-      "(B) ଧ୍ୱନ୍ୟାତ୍ମକ କ୍ରିୟା — ସଠିକ୍ ଉତ୍ତର: ‘କଡ଼ମଡ଼’ ଧ୍ୱନ୍ୟନୁକାରୀ ଶବ୍ଦରୁ ଗଠିତ ‘କଡ଼ମଡ଼ କଲେ’ ଏକ ଧ୍ୱନ୍ୟାତ୍ମକ କ୍ରିୟା ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘କଡ଼ମଡ଼’ ଧ୍ୱନ୍ୟନୁକାରୀ ଶବ୍ଦରୁ ଗଠିତ ‘କଡ଼ମଡ଼ କଲେ’ ଏକ ଧ୍ୱନ୍ୟାତ୍ମକ କ୍ରିୟା ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ପ୍ରଯୋଜକ କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରଯୋଜକ କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଧ୍ୱନ୍ୟାତ୍ମକ କ୍ରିୟା’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଧ୍ୱନ୍ୟାତ୍ମକ କ୍ରିୟା’ ଅଟେ ।"
     ]
@@ -2696,7 +2696,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "[OPSC Official Key: Not Valued / Prorated] ‘ବସ୍ + ଇ = ବସି’ ଏକ ସଂପନ୍ନତା ସୂଚକ ଅସମାପିକା କ୍ରିୟା (‘ବସୁବସୁ’ ଅସଂପନ୍ନତା ସୂଚକ) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ବସୁବସୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବସୁବସୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବସି’ ଅଟେ ।",
-      "(B) ବସି — ସଠିକ୍ ଉତ୍ତର: [OPSC Official Key: Not Valued / Prorated] ‘ବସ୍ + ଇ = ବସି’ ଏକ ସଂପନ୍ନତା ସୂଚକ ଅସମାପିକା କ୍ରିୟା (‘ବସୁବସୁ’ ଅସଂପନ୍ନତା ସୂଚକ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: [OPSC Official Key: Not Valued / Prorated] ‘ବସ୍ + ଇ = ବସି’ ଏକ ସଂପନ୍ନତା ସୂଚକ ଅସମାପିକା କ୍ରିୟା (‘ବସୁବସୁ’ ଅସଂପନ୍ନତା ସୂଚକ) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ବସିଲା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବସିଲା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବସି’ ଅଟେ ।",
       "(D) ବସିଥିଲା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବସିଥିଲା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବସି’ ଅଟେ ।"
     ]
@@ -2718,7 +2718,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ସଂପନ୍ନସୂଚକ କ୍ରିୟାପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସଂପନ୍ନସୂଚକ କ୍ରିୟାପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
       "(B) ଧ୍ୱନ୍ୟାତ୍ମକ ଶବ୍ଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଧ୍ୱନ୍ୟାତ୍ମକ ଶବ୍ଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
       "(C) ଯୁଗ୍ମ ଶବ୍ଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଯୁଗ୍ମ ଶବ୍ଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
-      "(D) କ୍ରିୟା ବିଶେଷଣ — ସଠିକ୍ ଉତ୍ତର: ଅସମାପିକା କ୍ରିୟାର ଦ୍ୱିରୁକ୍ତି (ଯଥା: ଚାଲିଚାଲି, ହସିହସି, କାନ୍ଦୁକାନ୍ଦୁ) ଦ୍ୱାରା କ୍ରିୟା ବିଶେଷଣ ନିଷ୍ପନ୍ନ ହୁଏ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ଅସମାପିକା କ୍ରିୟାର ଦ୍ୱିରୁକ୍ତି (ଯଥା: ଚାଲିଚାଲି, ହସିହସି, କାନ୍ଦୁକାନ୍ଦୁ) ଦ୍ୱାରା କ୍ରିୟା ବିଶେଷଣ ନିଷ୍ପନ୍ନ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।"
     ]
   },
   {
@@ -2735,7 +2735,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ଗାଧୋଇ’ (ଅସମାପିକା କ୍ରିୟା) + ‘ପଡ଼ିଲା’ (ସହାୟକ କ୍ରିୟା) ମିଶି ‘ଗାଧୋଇ ପଡ଼ିଲା’ ଏକ ଯୌଗିକ କ୍ରିୟା ପଦ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ଯୌଗିକ — ସଠିକ୍ ଉତ୍ତର: ‘ଗାଧୋଇ’ (ଅସମାପିକା କ୍ରିୟା) + ‘ପଡ଼ିଲା’ (ସହାୟକ କ୍ରିୟା) ମିଶି ‘ଗାଧୋଇ ପଡ଼ିଲା’ ଏକ ଯୌଗିକ କ୍ରିୟା ପଦ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଗାଧୋଇ’ (ଅସମାପିକା କ୍ରିୟା) + ‘ପଡ଼ିଲା’ (ସହାୟକ କ୍ରିୟା) ମିଶି ‘ଗାଧୋଇ ପଡ଼ିଲା’ ଏକ ଯୌଗିକ କ୍ରିୟା ପଦ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ଏକକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଏକକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୌଗିକ’ ଅଟେ ।",
       "(C) ଅସମାପିକା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅସମାପିକା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୌଗିକ’ ଅଟେ ।",
       "(D) ସକର୍ମକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସକର୍ମକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୌଗିକ’ ଅଟେ ।"
@@ -2756,7 +2756,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ଅଛ୍’ ଧାତୁର ସମସ୍ତ କାଳରେ ରୂପ ଚଳେ ନାହିଁ (କେବଳ ବର୍ତ୍ତମାନ କାଳରେ ବ୍ୟବହୃତ) — ତେଣୁ ଏହା ଏକ ଅପୂର୍ଣ୍ଣ ରୂପ ଧାତୁ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ଯା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଯା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅଛ୍’ ଅଟେ ।",
-      "(B) ଅଛ୍ — ସଠିକ୍ ଉତ୍ତର: ‘ଅଛ୍’ ଧାତୁର ସମସ୍ତ କାଳରେ ରୂପ ଚଳେ ନାହିଁ (କେବଳ ବର୍ତ୍ତମାନ କାଳରେ ବ୍ୟବହୃତ) — ତେଣୁ ଏହା ଏକ ଅପୂର୍ଣ୍ଣ ରୂପ ଧାତୁ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଅଛ୍’ ଧାତୁର ସମସ୍ତ କାଳରେ ରୂପ ଚଳେ ନାହିଁ (କେବଳ ବର୍ତ୍ତମାନ କାଳରେ ବ୍ୟବହୃତ) — ତେଣୁ ଏହା ଏକ ଅପୂର୍ଣ୍ଣ ରୂପ ଧାତୁ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ପଢ଼ୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପଢ଼ୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅଛ୍’ ଅଟେ ।",
       "(D) ଖା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅଛ୍’ ଅଟେ ।"
     ]
@@ -2778,7 +2778,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ଇଲା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଇଲା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କହନ୍ତେ’ ଅଟେ ।",
       "(B) ଅନ୍ତେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନ୍ତେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କହନ୍ତେ’ ଅଟେ ।",
       "(C) ଦୌଡ଼ିଲା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦୌଡ଼ିଲା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କହନ୍ତେ’ ଅଟେ ।",
-      "(D) କହନ୍ତେ — ସଠିକ୍ ଉତ୍ତର: ‘କହ୍ + ଅନ୍ତେ = କହନ୍ତେ’ (ସମ୍ପନ୍ନତା ସୂଚକ) ଏକ ଅସମାପିକା କ୍ରିୟା ପଦ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘କହ୍ + ଅନ୍ତେ = କହନ୍ତେ’ (ସମ୍ପନ୍ନତା ସୂଚକ) ଏକ ଅସମାପିକା କ୍ରିୟା ପଦ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2797,7 +2797,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ନାମଧାତୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନାମଧାତୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅମିଶ୍ର’ ଅଟେ ।",
       "(B) ମିଶ୍ର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମିଶ୍ର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅମିଶ୍ର’ ଅଟେ ।",
-      "(C) ଅମିଶ୍ର — ସଠିକ୍ ଉତ୍ତର: ଗୋଟିଏ ମାତ୍ର ଧାତୁ (‘ଖା’) ରୁ ନିଷ୍ପନ୍ନ ହୋଇଥିବାରୁ ‘ଖାଇଲେ’ ଏକ ଅମିଶ୍ର କ୍ରିୟା ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଗୋଟିଏ ମାତ୍ର ଧାତୁ (‘ଖା’) ରୁ ନିଷ୍ପନ୍ନ ହୋଇଥିବାରୁ ‘ଖାଇଲେ’ ଏକ ଅମିଶ୍ର କ୍ରିୟା ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) ପ୍ରଯୋଜକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରଯୋଜକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅମିଶ୍ର’ ଅଟେ ।"
     ]
   },
@@ -2815,7 +2815,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ଯୌଗିକ କ୍ରିୟା ‘ଖାଇଦେଲା’ ରେ ‘ଖାଇ’ ମୁଖ୍ୟ ଅସମାପିକା କ୍ରିୟା ଏବଂ ‘ଦେଲା’ ସହାୟକ କ୍ରିୟା ଅଟେ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ସହାୟକ କ୍ରିୟା — ସଠିକ୍ ଉତ୍ତର: ଯୌଗିକ କ୍ରିୟା ‘ଖାଇଦେଲା’ ରେ ‘ଖାଇ’ ମୁଖ୍ୟ ଅସମାପିକା କ୍ରିୟା ଏବଂ ‘ଦେଲା’ ସହାୟକ କ୍ରିୟା ଅଟେ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଯୌଗିକ କ୍ରିୟା ‘ଖାଇଦେଲା’ ରେ ‘ଖାଇ’ ମୁଖ୍ୟ ଅସମାପିକା କ୍ରିୟା ଏବଂ ‘ଦେଲା’ ସହାୟକ କ୍ରିୟା ଅଟେ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ସାହାଯ୍ୟକାରୀ କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସାହାଯ୍ୟକାରୀ କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସହାୟକ କ୍ରିୟା’ ଅଟେ ।",
       "(C) ମିଶ୍ର କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମିଶ୍ର କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସହାୟକ କ୍ରିୟା’ ଅଟେ ।",
       "(D) ଅମିଶ୍ର କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅମିଶ୍ର କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସହାୟକ କ୍ରିୟା’ ଅଟେ ।"
@@ -2837,7 +2837,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ସରଳ କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସରଳ କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୌଗିକ କ୍ରିୟା’ ଅଟେ ।",
       "(B) ସହାୟକ କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସହାୟକ କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୌଗିକ କ୍ରିୟା’ ଅଟେ ।",
-      "(C) ଯୌଗିକ କ୍ରିୟା — ସଠିକ୍ ଉତ୍ତର: ଆଭିମୁଖ୍ୟଯୁକ୍ତ କ୍ରିୟାପଦ ସର୍ବଦା ଯୌଗିକ କ୍ରିୟା ହୋଇଥାଏ (Official Key: C) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଆଭିମୁଖ୍ୟଯୁକ୍ତ କ୍ରିୟାପଦ ସର୍ବଦା ଯୌଗିକ କ୍ରିୟା ହୋଇଥାଏ (Official Key: C) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୌଗିକ କ୍ରିୟା’ ଅଟେ ।"
     ]
   },
@@ -2858,7 +2858,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ସମାପ୍ତି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମାପ୍ତି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ଭାବ୍ୟ ସମାପ୍ତି’ ଅଟେ ।",
       "(B) ସମ୍ଭାବ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମ୍ଭାବ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ଭାବ୍ୟ ସମାପ୍ତି’ ଅଟେ ।",
       "(C) ଅନୁଜ୍ଞା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନୁଜ୍ଞା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ଭାବ୍ୟ ସମାପ୍ତି’ ଅଟେ ।",
-      "(D) ସମ୍ଭାବ୍ୟ ସମାପ୍ତି — ସଠିକ୍ ଉତ୍ତର: ଭବିଷ୍ୟତ କାଳସୂଚକ ‘ଖାଇବ’ ସହିତ ‘ଣି’ ପ୍ରତ୍ୟୟ ଯୁକ୍ତ ହୋଇ ‘ସମ୍ଭାବ୍ୟ ସମାପ୍ତି’ ଅର୍ଥ ପ୍ରକାଶ କରୁଛି (Official Key: D) ।"
+      "ସଠିକ୍ ଉତ୍ତର: ଭବିଷ୍ୟତ କାଳସୂଚକ ‘ଖାଇବ’ ସହିତ ‘ଣି’ ପ୍ରତ୍ୟୟ ଯୁକ୍ତ ହୋଇ ‘ସମ୍ଭାବ୍ୟ ସମାପ୍ତି’ ଅର୍ଥ ପ୍ରକାଶ କରୁଛି (Official Key: D) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।"
     ]
   },
   {
@@ -2876,7 +2876,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "ଧାତୁ ବା କ୍ରିୟା ପଦ ସହିତ ଯୁକ୍ତ ହେଉଥିବା ପ୍ରତ୍ୟୟକୁ ‘କ୍ରିୟା ବିଭକ୍ତି’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) କ୍ରିୟା ବିଶେଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କ୍ରିୟା ବିଶେଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଭକ୍ତି’ ଅଟେ ।",
-      "(B) କ୍ରିୟା ବିଭକ୍ତି — ସଠିକ୍ ଉତ୍ତର: ଧାତୁ ବା କ୍ରିୟା ପଦ ସହିତ ଯୁକ୍ତ ହେଉଥିବା ପ୍ରତ୍ୟୟକୁ ‘କ୍ରିୟା ବିଭକ୍ତି’ କୁହାଯାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଧାତୁ ବା କ୍ରିୟା ପଦ ସହିତ ଯୁକ୍ତ ହେଉଥିବା ପ୍ରତ୍ୟୟକୁ ‘କ୍ରିୟା ବିଭକ୍ତି’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) କୃଦନ୍ତ ପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କୃଦନ୍ତ ପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଭକ୍ତି’ ଅଟେ ।",
       "(D) ତଦ୍ଧିତ ପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ତଦ୍ଧିତ ପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଭକ୍ତି’ ଅଟେ ।"
     ]
@@ -2895,7 +2895,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ଦେଖ୍ + ଇ = ଦେଖି’ — ଦେଖିବା କାର୍ଯ୍ୟ ସରିବା ପରେ ଫେରୁଥିବାରୁ ଏହା ସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା — ସଠିକ୍ ଉତ୍ତର: ‘ଦେଖ୍ + ଇ = ଦେଖି’ — ଦେଖିବା କାର୍ଯ୍ୟ ସରିବା ପରେ ଫେରୁଥିବାରୁ ଏହା ସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଦେଖ୍ + ଇ = ଦେଖି’ — ଦେଖିବା କାର୍ଯ୍ୟ ସରିବା ପରେ ଫେରୁଥିବାରୁ ଏହା ସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ସଂପନ୍ନ ସୂଚକ ସମାପିକା କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସଂପନ୍ନ ସୂଚକ ସମାପିକା କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା’ ଅଟେ ।",
       "(C) ଅସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା’ ଅଟେ ।",
       "(D) ଅସଂପନ୍ନ ସୂଚକ ସମାପିକା କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅସଂପନ୍ନ ସୂଚକ ସମାପିକା କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସଂପନ୍ନ ସୂଚକ ଅସମାପିକା କ୍ରିୟା’ ଅଟେ ।"
@@ -2918,7 +2918,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ସମ୍ଭାବ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମ୍ଭାବ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଭବିଷ୍ୟତ’ ଅଟେ ।",
       "(B) ବର୍ତ୍ତମାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବର୍ତ୍ତମାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଭବିଷ୍ୟତ’ ଅଟେ ।",
       "(C) ଅନୁଜ୍ଞା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନୁଜ୍ଞା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଭବିଷ୍ୟତ’ ଅଟେ ।",
-      "(D) ଭବିଷ୍ୟତ — ସଠିକ୍ ଉତ୍ତର: ‘ଅଛ୍’ ଧାତୁ କେବଳ ବର୍ତ୍ତମାନ କାଳରେ ବ୍ୟବହୃତ ହୁଏ, ଭବିଷ୍ୟତ କାଳରେ ବ୍ୟବହୃତ ହୁଏ ନାହିଁ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଅଛ୍’ ଧାତୁ କେବଳ ବର୍ତ୍ତମାନ କାଳରେ ବ୍ୟବହୃତ ହୁଏ, ଭବିଷ୍ୟତ କାଳରେ ବ୍ୟବହୃତ ହୁଏ ନାହିଁ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -2938,7 +2938,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ସମାପିକା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମାପିକା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।",
       "(B) ଅକର୍ମକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅକର୍ମକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।",
       "(C) ସକର୍ମକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସକର୍ମକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।",
-      "(D) ଅସମାପିକା — ସଠିକ୍ ଉତ୍ତର: ‘ନ’ ପୂର୍ବପ୍ରତ୍ୟୟ ଭାବେ ଅସମାପିକା କ୍ରିୟା ସହିତ (ଯଥା: ନ ଖାଇ, ନ ଯାଇ, ନ ଦେଖି) ସଂଯୁକ୍ତ ହୁଏ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ନ’ ପୂର୍ବପ୍ରତ୍ୟୟ ଭାବେ ଅସମାପିକା କ୍ରିୟା ସହିତ (ଯଥା: ନ ଖାଇ, ନ ଯାଇ, ନ ଦେଖି) ସଂଯୁକ୍ତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।"
     ]
   },
   {
@@ -2957,7 +2957,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ନିଷ୍କର୍ମକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିଷ୍କର୍ମକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅକର୍ମକ’ ଅଟେ ।",
       "(B) ସକର୍ମକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସକର୍ମକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅକର୍ମକ’ ଅଟେ ।",
-      "(C) ଅକର୍ମକ — ସଠିକ୍ ଉତ୍ତର: କର୍ମ ନ ଥିବା କ୍ରିୟାକୁ ‘ଅକର୍ମକ କ୍ରିୟା’ କୁହାଯାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: କର୍ମ ନ ଥିବା କ୍ରିୟାକୁ ‘ଅକର୍ମକ କ୍ରିୟା’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) କର୍ମହୀନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କର୍ମହୀନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅକର୍ମକ’ ଅଟେ ।"
     ]
   },
@@ -2976,7 +2976,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ଖାଉନଥିବି’ କ୍ରିୟାପଦ ମଧ୍ୟରେ ‘ନ’ ଏକ ନାସ୍ତ୍ୟର୍ଥକ ପ୍ରତ୍ୟୟ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଅସ୍ତ୍ୟର୍ଥକ ପ୍ରତ୍ୟୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅସ୍ତ୍ୟର୍ଥକ ପ୍ରତ୍ୟୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନାସ୍ତ୍ୟର୍ଥକ ପ୍ରତ୍ୟୟ’ ଅଟେ ।",
-      "(B) ନାସ୍ତ୍ୟର୍ଥକ ପ୍ରତ୍ୟୟ — ସଠିକ୍ ଉତ୍ତର: ‘ଖାଉନଥିବି’ କ୍ରିୟାପଦ ମଧ୍ୟରେ ‘ନ’ ଏକ ନାସ୍ତ୍ୟର୍ଥକ ପ୍ରତ୍ୟୟ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଖାଉନଥିବି’ କ୍ରିୟାପଦ ମଧ୍ୟରେ ‘ନ’ ଏକ ନାସ୍ତ୍ୟର୍ଥକ ପ୍ରତ୍ୟୟ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(C) ଅସ୍ତ୍ୟର୍ଥକ କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅସ୍ତ୍ୟର୍ଥକ କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନାସ୍ତ୍ୟର୍ଥକ ପ୍ରତ୍ୟୟ’ ଅଟେ ।",
       "(D) ନାସ୍ତ୍ୟର୍ଥକ କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନାସ୍ତ୍ୟର୍ଥକ କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନାସ୍ତ୍ୟର୍ଥକ ପ୍ରତ୍ୟୟ’ ଅଟେ ।"
     ]
@@ -2995,7 +2995,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ବିଶେଷ୍ୟ ଓ ବିଶେଷଣ ଶବ୍ଦରୁ ନାମଧାତୁ କ୍ରିୟା ଏବଂ ତହିଁରୁ ବିଶେଷଣ ଗଠିତ ହୋଇଥାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ବିଶେଷ୍ୟ ଓ ବିଶେଷଣ — ସଠିକ୍ ଉତ୍ତର: ବିଶେଷ୍ୟ ଓ ବିଶେଷଣ ଶବ୍ଦରୁ ନାମଧାତୁ କ୍ରିୟା ଏବଂ ତହିଁରୁ ବିଶେଷଣ ଗଠିତ ହୋଇଥାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ବିଶେଷ୍ୟ ଓ ବିଶେଷଣ ଶବ୍ଦରୁ ନାମଧାତୁ କ୍ରିୟା ଏବଂ ତହିଁରୁ ବିଶେଷଣ ଗଠିତ ହୋଇଥାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ଅବ୍ୟୟ ଓ ବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅବ୍ୟୟ ଓ ବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଶେଷ୍ୟ ଓ ବିଶେଷଣ’ ଅଟେ ।",
       "(C) ଲିଙ୍ଗ ଓ ବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଲିଙ୍ଗ ଓ ବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଶେଷ୍ୟ ଓ ବିଶେଷଣ’ ଅଟେ ।",
       "(D) ବିଶେଷ୍ୟ ଓ ଅବ୍ୟୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷ୍ୟ ଓ ଅବ୍ୟୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଶେଷ୍ୟ ଓ ବିଶେଷଣ’ ଅଟେ ।"
@@ -3016,7 +3016,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "ସହାୟକ ଧାତୁ ‘ଥା’ ଅତୀତ (ଥିଲା) ଓ ଭବିଷ୍ୟତ (ଥିବ) — ଏହି ଦୁଇଟି କାଳ ନିମନ୍ତେ ପ୍ରୟୋଗ କରାଯାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ଅତୀତ ଓ ବର୍ତ୍ତମାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅତୀତ ଓ ବର୍ତ୍ତମାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତୀତ ଓ ଭବିଷ୍ୟତ’ ଅଟେ ।",
-      "(B) ଅତୀତ ଓ ଭବିଷ୍ୟତ — ସଠିକ୍ ଉତ୍ତର: ସହାୟକ ଧାତୁ ‘ଥା’ ଅତୀତ (ଥିଲା) ଓ ଭବିଷ୍ୟତ (ଥିବ) — ଏହି ଦୁଇଟି କାଳ ନିମନ୍ତେ ପ୍ରୟୋଗ କରାଯାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ସହାୟକ ଧାତୁ ‘ଥା’ ଅତୀତ (ଥିଲା) ଓ ଭବିଷ୍ୟତ (ଥିବ) — ଏହି ଦୁଇଟି କାଳ ନିମନ୍ତେ ପ୍ରୟୋଗ କରାଯାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ବର୍ତ୍ତମାନ ଓ ଭବିଷ୍ୟତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବର୍ତ୍ତମାନ ଓ ଭବିଷ୍ୟତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତୀତ ଓ ଭବିଷ୍ୟତ’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତୀତ ଓ ଭବିଷ୍ୟତ’ ଅଟେ ।"
     ]
@@ -3038,7 +3038,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ନଦୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନଦୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅଟେ’ ଅଟେ ।",
       "(B) ପାଣି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପାଣି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅଟେ’ ଅଟେ ।",
       "(C) ପବିତ୍ର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପବିତ୍ର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅଟେ’ ଅଟେ ।",
-      "(D) ଅଟେ — ସଠିକ୍ ଉତ୍ତର: ଏହି ବାକ୍ୟରେ ‘ଅଟେ’ ହେଉଛି ସମାପିକା କ୍ରିୟା ପଦ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ଏହି ବାକ୍ୟରେ ‘ଅଟେ’ ହେଉଛି ସମାପିକା କ୍ରିୟା ପଦ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -3056,7 +3056,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "ନିତ୍ୟପ୍ରବୃତ୍ତ ବା ସାଧାରଣ ଘଟଣା ବୁଝାଉଥିବାରୁ ‘ବହେ’ ସାଧାରଣ ବର୍ତ୍ତମାନ କାଳ ଅଟେ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ସାଧାରଣ ଅତୀତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସାଧାରଣ ଅତୀତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସାଧାରଣ ବର୍ତ୍ତମାନ’ ଅଟେ ।",
-      "(B) ସାଧାରଣ ବର୍ତ୍ତମାନ — ସଠିକ୍ ଉତ୍ତର: ନିତ୍ୟପ୍ରବୃତ୍ତ ବା ସାଧାରଣ ଘଟଣା ବୁଝାଉଥିବାରୁ ‘ବହେ’ ସାଧାରଣ ବର୍ତ୍ତମାନ କାଳ ଅଟେ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ନିତ୍ୟପ୍ରବୃତ୍ତ ବା ସାଧାରଣ ଘଟଣା ବୁଝାଉଥିବାରୁ ‘ବହେ’ ସାଧାରଣ ବର୍ତ୍ତମାନ କାଳ ଅଟେ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ସାଧାରଣ ଭବିଷ୍ୟତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସାଧାରଣ ଭବିଷ୍ୟତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସାଧାରଣ ବର୍ତ୍ତମାନ’ ଅଟେ ।",
       "(D) ସଂପନ୍ନ ବର୍ତ୍ତମାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସଂପନ୍ନ ବର୍ତ୍ତମାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସାଧାରଣ ବର୍ତ୍ତମାନ’ ଅଟେ ।"
     ]
@@ -3075,7 +3075,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ଅଟକ’ ବିଶେଷ୍ୟ ପଦରୁ ‘ଅଟକିବା’ ନାମଧାତୁ କ୍ରିୟା ଗଠିତ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
-      "(A) ‘ଅଟକ’ ବିଶେଷ୍ୟ — ସଠିକ୍ ଉତ୍ତର: ‘ଅଟକ’ ବିଶେଷ୍ୟ ପଦରୁ ‘ଅଟକିବା’ ନାମଧାତୁ କ୍ରିୟା ଗଠିତ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଅଟକ’ ବିଶେଷ୍ୟ ପଦରୁ ‘ଅଟକିବା’ ନାମଧାତୁ କ୍ରିୟା ଗଠିତ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(B) ‘ଅଟକ’ ବିଶେଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘‘ଅଟକ’ ବିଶେଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘‘ଅଟକ’ ବିଶେଷ୍ୟ’ ଅଟେ ।",
       "(C) ଅଟକାଇବା କ୍ରିୟା ପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅଟକାଇବା କ୍ରିୟା ପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘‘ଅଟକ’ ବିଶେଷ୍ୟ’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘‘ଅଟକ’ ବିଶେଷ୍ୟ’ ଅଟେ ।"
@@ -3097,7 +3097,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଯୌଗିକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଯୌଗିକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଏକକ’ ଅଟେ ।",
       "(B) ବିଭକ୍ତି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଭକ୍ତି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଏକକ’ ଅଟେ ।",
-      "(C) ଏକକ — ସଠିକ୍ ଉତ୍ତର: ଗୋଟିଏ ଧାତୁ ଓ ଗୋଟିଏ ବିଭକ୍ତିକୁ ନେଇ ଗଠିତ କ୍ରିୟା ପଦକୁ ‘ଏକକ’ (ସରଳ) କ୍ରିୟା ପଦ କୁହାଯାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଗୋଟିଏ ଧାତୁ ଓ ଗୋଟିଏ ବିଭକ୍ତିକୁ ନେଇ ଗଠିତ କ୍ରିୟା ପଦକୁ ‘ଏକକ’ (ସରଳ) କ୍ରିୟା ପଦ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) ସମାପିକା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମାପିକା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଏକକ’ ଅଟେ ।"
     ]
   },
@@ -3116,7 +3116,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ଇଲ୍’ ବିକରଣ/ପ୍ରତ୍ୟୟ ଅତୀତ କାଳ ସୂଚକ ଅଟେ (ଯଥା: ଗଲା, ଖାଇଲା, ପଢ଼ିଲା) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
     "optionExplanations": [
       "(A) ବର୍ତ୍ତମାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବର୍ତ୍ତମାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତୀତ’ ଅଟେ ।",
-      "(B) ଅତୀତ — ସଠିକ୍ ଉତ୍ତର: ‘ଇଲ୍’ ବିକରଣ/ପ୍ରତ୍ୟୟ ଅତୀତ କାଳ ସୂଚକ ଅଟେ (ଯଥା: ଗଲା, ଖାଇଲା, ପଢ଼ିଲା) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଇଲ୍’ ବିକରଣ/ପ୍ରତ୍ୟୟ ଅତୀତ କାଳ ସୂଚକ ଅଟେ (ଯଥା: ଗଲା, ଖାଇଲା, ପଢ଼ିଲା) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(C) ଭବିଷ୍ୟତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଭବିଷ୍ୟତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତୀତ’ ଅଟେ ।",
       "(D) ସମ୍ଭାବ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମ୍ଭାବ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତୀତ’ ଅଟେ ।"
     ]
@@ -3137,7 +3137,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ସଂପନ୍ନ ଅତୀତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସଂପନ୍ନ ଅତୀତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସଂପନ୍ନ ବର୍ତ୍ତମାନ’ ଅଟେ ।",
       "(B) ସଂପନ୍ନ ଭବିଷ୍ୟତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସଂପନ୍ନ ଭବିଷ୍ୟତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସଂପନ୍ନ ବର୍ତ୍ତମାନ’ ଅଟେ ।",
-      "(C) ସଂପନ୍ନ ବର୍ତ୍ତମାନ — ସଠିକ୍ ଉତ୍ତର: ‘ଯାଇଛନ୍ତି’ (ଯା + ଇ + ଅଛନ୍ତି) କ୍ରିୟା ପଦଟି ସଂପନ୍ନ ବର୍ତ୍ତମାନ କାଳ ରୂପ ବିଶିଷ୍ଟ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଯାଇଛନ୍ତି’ (ଯା + ଇ + ଅଛନ୍ତି) କ୍ରିୟା ପଦଟି ସଂପନ୍ନ ବର୍ତ୍ତମାନ କାଳ ରୂପ ବିଶିଷ୍ଟ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) ସାଧାରଣ ବର୍ତ୍ତମାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସାଧାରଣ ବର୍ତ୍ତମାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସଂପନ୍ନ ବର୍ତ୍ତମାନ’ ଅଟେ ।"
     ]
   },
@@ -3158,7 +3158,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ନାମ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନାମ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରେରଣାର୍ଥକ’ ଅଟେ ।",
       "(B) ଏକକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଏକକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରେରଣାର୍ଥକ’ ଅଟେ ।",
       "(C) ଯୌଗିକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଯୌଗିକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରେରଣାର୍ଥକ’ ଅଟେ ।",
-      "(D) ପ୍ରେରଣାର୍ଥକ — ସଠିକ୍ ଉତ୍ତର: ‘ଖା’ ଧାତୁରୁ ଅନ୍ୟକୁ ଖୁଆଇବା ଅର୍ଥରେ ପ୍ରେରଣାର୍ଥକ (ଣିଜନ୍ତ) ଧାତୁ ‘ଖୁଆ’ ଗଠିତ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଖା’ ଧାତୁରୁ ଅନ୍ୟକୁ ଖୁଆଇବା ଅର୍ଥରେ ପ୍ରେରଣାର୍ଥକ (ଣିଜନ୍ତ) ଧାତୁ ‘ଖୁଆ’ ଗଠିତ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -3177,7 +3177,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ନଭସ୍ୱାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନଭସ୍ୱାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମୃଗାଙ୍କ’ ଅଟେ ।",
       "(B) ନିଶାନ୍ତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିଶାନ୍ତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମୃଗାଙ୍କ’ ଅଟେ ।",
-      "(C) ମୃଗାଙ୍କ — ସଠିକ୍ ଉତ୍ତର: ‘ଚନ୍ଦ୍ର’ର ପ୍ରତିଶବ୍ଦ ‘ମୃଗାଙ୍କ’ (ନଭସ୍ୱାନ = ପବନ, ନିଶାନ୍ତ = ପ୍ରଭାତ, କୁରଙ୍ଗ = ହରିଣ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଚନ୍ଦ୍ର’ର ପ୍ରତିଶବ୍ଦ ‘ମୃଗାଙ୍କ’ (ନଭସ୍ୱାନ = ପବନ, ନିଶାନ୍ତ = ପ୍ରଭାତ, କୁରଙ୍ଗ = ହରିଣ) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(D) କୁରଙ୍ଗ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କୁରଙ୍ଗ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମୃଗାଙ୍କ’ ଅଟେ ।"
     ]
   },
@@ -3195,7 +3195,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ଦୟାଳୁ’ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ନିଷ୍ଠୁର’ (ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: A) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
     "optionExplanations": [
-      "(A) ନିଷ୍ଠୁର — ସଠିକ୍ ଉତ୍ତର: ‘ଦୟାଳୁ’ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ନିଷ୍ଠୁର’ (ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: A) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଦୟାଳୁ’ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ନିଷ୍ଠୁର’ (ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: A) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(B) କଠୋର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କଠୋର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନିଷ୍ଠୁର’ ଅଟେ ।",
       "(C) ନିର୍ଦ୍ଦୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିର୍ଦ୍ଦୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନିଷ୍ଠୁର’ ଅଟେ ।",
       "(D) କ୍ଷମା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କ୍ଷମା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନିଷ୍ଠୁର’ ଅଟେ ।"
@@ -3215,7 +3215,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ଊନବିଂଶ’ (ଊନ + ବିଂଶ) ରେ ଦୀର୍ଘ ‘ଊ’ ଏବଂ ତାଲବ୍ୟ ‘ଶ’ ବ୍ୟବହୃତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
     "optionExplanations": [
-      "(A) ଊନବିଂଶ — ସଠିକ୍ ଉତ୍ତର: ‘ଊନବିଂଶ’ (ଊନ + ବିଂଶ) ରେ ଦୀର୍ଘ ‘ଊ’ ଏବଂ ତାଲବ୍ୟ ‘ଶ’ ବ୍ୟବହୃତ ହୁଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଊନବିଂଶ’ (ଊନ + ବିଂଶ) ରେ ଦୀର୍ଘ ‘ଊ’ ଏବଂ ତାଲବ୍ୟ ‘ଶ’ ବ୍ୟବହୃତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
       "(B) ଉନବିଂଶ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଉନବିଂଶ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଊନବିଂଶ’ ଅଟେ ।",
       "(C) ଊନବିଂଷ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଊନବିଂଷ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଊନବିଂଶ’ ଅଟେ ।",
       "(D) ଉନବିଂଷ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଉନବିଂଷ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଊନବିଂଶ’ ଅଟେ ।"
@@ -3237,7 +3237,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ବର୍ତ୍ତମାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବର୍ତ୍ତମାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତୀତ’ ଅଟେ ।",
       "(B) ଭବିଷ୍ୟତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଭବିଷ୍ୟତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତୀତ’ ଅଟେ ।",
-      "(C) ଅତୀତ — ସଠିକ୍ ଉତ୍ତର: ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ (Series B Q.162): (C) ଅତୀତ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ (Series B Q.162): (C) ଅତୀତ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) ଭବିଷ୍ୟତ ଓ ଅତୀତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଭବିଷ୍ୟତ ଓ ଅତୀତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତୀତ’ ଅଟେ ।"
     ]
   },
@@ -3257,7 +3257,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ମିଶ୍ର କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମିଶ୍ର କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରେରଣାର୍ଥକ କ୍ରିୟା’ ଅଟେ ।",
       "(B) ଅମିଶ୍ର କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅମିଶ୍ର କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରେରଣାର୍ଥକ କ୍ରିୟା’ ଅଟେ ।",
-      "(C) ପ୍ରେରଣାର୍ଥକ କ୍ରିୟା — ସଠିକ୍ ଉତ୍ତର: ଅନ୍ୟ ଦ୍ୱାରା କିଛି କରାଇବା ଅର୍ଥ ପ୍ରକାଶ କରୁଥିବା କ୍ରିୟାକୁ ‘ପ୍ରେରଣାର୍ଥକ କ୍ରିୟା’ କୁହାଯାଏ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଅନ୍ୟ ଦ୍ୱାରା କିଛି କରାଇବା ଅର୍ଥ ପ୍ରକାଶ କରୁଥିବା କ୍ରିୟାକୁ ‘ପ୍ରେରଣାର୍ଥକ କ୍ରିୟା’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) ନାମ ଧାତୁ କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନାମ ଧାତୁ କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରେରଣାର୍ଥକ କ୍ରିୟା’ ଅଟେ ।"
     ]
   },
@@ -3277,7 +3277,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ସମାପିକା କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମାପିକା କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
       "(B) ଅସମାପିକା କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅସମାପିକା କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।",
-      "(C) କ୍ରିୟା ବିଶେଷଣ — ସଠିକ୍ ଉତ୍ତର: ‘ଉ’ ପ୍ରତ୍ୟୟ ଯୋଗ କରି ଦ୍ୱିତ୍ୱ କରିବା ଦ୍ୱାରା (ଯଥା: ପଢ଼ୁପଢ଼ୁ, ଖାଉଖାଉ) କ୍ରିୟା ବିଶେଷଣ ସୃଷ୍ଟି ହୁଏ (Official Key: C) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଉ’ ପ୍ରତ୍ୟୟ ଯୋଗ କରି ଦ୍ୱିତ୍ୱ କରିବା ଦ୍ୱାରା (ଯଥା: ପଢ଼ୁପଢ଼ୁ, ଖାଉଖାଉ) କ୍ରିୟା ବିଶେଷଣ ସୃଷ୍ଟି ହୁଏ (Official Key: C) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କ୍ରିୟା ବିଶେଷଣ’ ଅଟେ ।"
     ]
   },
@@ -3295,7 +3295,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ସମାପିକା କ୍ରିୟା ପରେ ‘ନାହିଁ’ ପର ପ୍ରତ୍ୟୟ ସଂଯୁକ୍ତ ହୁଏ (ଯଥା: ଗଲା ନାହିଁ, ଖାଇଲା ନାହିଁ) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
-      "(A) ନାହିଁ — ସଠିକ୍ ଉତ୍ତର: ସମାପିକା କ୍ରିୟା ପରେ ‘ନାହିଁ’ ପର ପ୍ରତ୍ୟୟ ସଂଯୁକ୍ତ ହୁଏ (ଯଥା: ଗଲା ନାହିଁ, ଖାଇଲା ନାହିଁ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ସମାପିକା କ୍ରିୟା ପରେ ‘ନାହିଁ’ ପର ପ୍ରତ୍ୟୟ ସଂଯୁକ୍ତ ହୁଏ (ଯଥା: ଗଲା ନାହିଁ, ଖାଇଲା ନାହିଁ) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଧାତୁ, ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଓ କ୍ରିୟାର କାଳ-ପୁରୁଷ-ବଚନକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
       "(B) ନୁହେଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନୁହେଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନାହିଁ’ ଅଟେ ।",
       "(C) ନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନାହିଁ’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନାହିଁ’ ଅଟେ ।"
@@ -3318,7 +3318,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ଖାଇଲା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖାଇଲା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଖାଇ ସାରିଲା’ ଅଟେ ।",
       "(B) ଖାଉଅଛି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖାଉଅଛି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଖାଇ ସାରିଲା’ ଅଟେ ।",
       "(C) ଖାଇଥିବ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖାଇଥିବ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଖାଇ ସାରିଲା’ ଅଟେ ।",
-      "(D) ଖାଇ ସାରିଲା — ସଠିକ୍ ଉତ୍ତର: ‘ଖାଇ ସାରିଲା’ ରେ ‘ସାରିଲା’ ଏକ ସାହାଯ୍ୟକାରୀ/ସହାୟକ କ୍ରିୟା ଭାବେ ବ୍ୟବହୃତ ହୋଇଛି (Official Key: D) ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଖାଇ ସାରିଲା’ ରେ ‘ସାରିଲା’ ଏକ ସାହାଯ୍ୟକାରୀ/ସହାୟକ କ୍ରିୟା ଭାବେ ବ୍ୟବହୃତ ହୋଇଛି (Official Key: D) ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।"
     ]
   },
   {
@@ -3337,7 +3337,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଯାଉଯାଉ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଯାଉଯାଉ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସନ୍ତସନ୍ତ ହେବା’ ଅଟେ ।",
       "(B) ଧରିଧରି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଧରିଧରି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସନ୍ତସନ୍ତ ହେବା’ ଅଟେ ।",
-      "(C) ସନ୍ତସନ୍ତ ହେବା — ସଠିକ୍ ଉତ୍ତର: ‘ସନ୍ତସନ୍ତ ହେବା’ ଧ୍ୱନି ବା ଅନୁଭୂତି ଅନୁକାରୀ ଶବ୍ଦରୁ ଗଠିତ ଧ୍ୱନ୍ୟନୁକାରୀ କ୍ରିୟା ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ସନ୍ତସନ୍ତ ହେବା’ ଧ୍ୱନି ବା ଅନୁଭୂତି ଅନୁକାରୀ ଶବ୍ଦରୁ ଗଠିତ ଧ୍ୱନ୍ୟନୁକାରୀ କ୍ରିୟା ।\n\nମନେ ରଖ (Trick): ଓଡ଼ିଆରେ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ, କିନ୍ତୁ ଲିଙ୍ଗ ଅନୁସାରେ କ୍ରିୟା ବଦଳେ ନାହିଁ; ‘ଅଛ୍’ ଅପୂର୍ଣ୍ଣ ଧାତୁ ଏବଂ ‘ଇ’ ସଂପନ୍ନ ଅସମାପିକା ପ୍ରତ୍ୟୟ ।",
       "(D) ଗଡ଼ାଗଡ଼ି ହେଲେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଗଡ଼ାଗଡ଼ି ହେଲେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସନ୍ତସନ୍ତ ହେବା’ ଅଟେ ।"
     ]
   },
@@ -3356,7 +3356,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "ପୁରଃ + କାର = ପୁରସ୍କାର (ଏଥିରେ ଦନ୍ତ୍ୟ ‘ସ୍କ’ ହୁଏ, ମୂର୍ଦ୍ଧନ୍ୟ ‘ଷ୍କ’ ନୁହେଁ) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
     "optionExplanations": [
       "(A) ପୁରଷ୍କାର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୁରଷ୍କାର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୁରସ୍କାର’ ଅଟେ ।",
-      "(B) ପୁରସ୍କାର — ସଠିକ୍ ଉତ୍ତର: ପୁରଃ + କାର = ପୁରସ୍କାର (ଏଥିରେ ଦନ୍ତ୍ୟ ‘ସ୍କ’ ହୁଏ, ମୂର୍ଦ୍ଧନ୍ୟ ‘ଷ୍କ’ ନୁହେଁ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ପୁରଃ + କାର = ପୁରସ୍କାର (ଏଥିରେ ଦନ୍ତ୍ୟ ‘ସ୍କ’ ହୁଏ, ମୂର୍ଦ୍ଧନ୍ୟ ‘ଷ୍କ’ ନୁହେଁ) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
       "(C) ପୁରଷ୍କାର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୁରଷ୍କାର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୁରସ୍କାର’ ଅଟେ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୁରସ୍କାର’ ଅଟେ ।"
     ]
@@ -3377,7 +3377,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଅଧିକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅଧିକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବଳକା’ ଅଟେ ।",
       "(B) ବହୁତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବହୁତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବଳକା’ ଅଟେ ।",
-      "(C) ବଳକା — ସଠିକ୍ ଉତ୍ତର: ‘ନିଅଣ୍ଟ’ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ବଳକା’ ଅଟେ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ନିଅଣ୍ଟ’ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ବଳକା’ ଅଟେ ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(D) ବେଶୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବେଶୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବଳକା’ ଅଟେ ।"
     ]
   },
@@ -3396,7 +3396,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ପୋଖରୀ’ର ପ୍ରତିଶବ୍ଦ ‘ସରସୀ’ (ନୀରଦ ଓ ଅମ୍ବୁଦ = ମେଘ, ପାବକ = ଅଗ୍ନି) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
     "optionExplanations": [
       "(A) ନୀରଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନୀରଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସରସୀ’ ଅଟେ ।",
-      "(B) ସରସୀ — ସଠିକ୍ ଉତ୍ତର: ‘ପୋଖରୀ’ର ପ୍ରତିଶବ୍ଦ ‘ସରସୀ’ (ନୀରଦ ଓ ଅମ୍ବୁଦ = ମେଘ, ପାବକ = ଅଗ୍ନି) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ପୋଖରୀ’ର ପ୍ରତିଶବ୍ଦ ‘ସରସୀ’ (ନୀରଦ ଓ ଅମ୍ବୁଦ = ମେଘ, ପାବକ = ଅଗ୍ନି) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(C) ଅମ୍ବୁଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅମ୍ବୁଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସରସୀ’ ଅଟେ ।",
       "(D) ପାବକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପାବକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସରସୀ’ ଅଟେ ।"
     ]
@@ -3417,7 +3417,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ପୁରୋହିତ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୁରୋହିତ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୌରୋହିତ୍ୟ’ ଅଟେ ।",
       "(B) ପୌରହିତ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୌରହିତ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୌରୋହିତ୍ୟ’ ଅଟେ ।",
-      "(C) ପୌରୋହିତ୍ୟ — ସଠିକ୍ ଉତ୍ତର: ପୁରୋହିତ + ଯ = ପୌରୋହିତ୍ୟ (ଆଦ୍ୟ ‘ଉ’ ର ବୃଦ୍ଧି ହୋଇ ‘ଔ’ ଏବଂ ‘ରୋ’ ଅପରିବର୍ତ୍ତିତ ରହେ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ପୁରୋହିତ + ଯ = ପୌରୋହିତ୍ୟ (ଆଦ୍ୟ ‘ଉ’ ର ବୃଦ୍ଧି ହୋଇ ‘ଔ’ ଏବଂ ‘ରୋ’ ଅପରିବର୍ତ୍ତିତ ରହେ) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
       "(D) ପୌରହିତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୌରହିତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୌରୋହିତ୍ୟ’ ଅଟେ ।"
     ]
   },
@@ -3438,7 +3438,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ବିଷର୍ଣ୍ଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଷର୍ଣ୍ଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷଣ୍ଣ’ ଅଟେ ।",
       "(B) ବିଶର୍ଣ୍ଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶର୍ଣ୍ଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷଣ୍ଣ’ ଅଟେ ।",
       "(C) ବିସଣ୍ଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିସଣ୍ଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷଣ୍ଣ’ ଅଟେ ।",
-      "(D) ବିଷଣ୍ଣ — ସଠିକ୍ ଉତ୍ତର: ବି + ସଦ୍ + ତ = ବିଷଣ୍ଣ (ଷତ୍ୱ ଓ ଣତ୍ୱ ବିଧି ଅନୁସାରେ ‘ଷ’ ଓ ‘ଣ୍ଣ’ ହୁଏ) ।"
+      "ସଠିକ୍ ଉତ୍ତର: ବି + ସଦ୍ + ତ = ବିଷଣ୍ଣ (ଷତ୍ୱ ଓ ଣତ୍ୱ ବିଧି ଅନୁସାରେ ‘ଷ’ ଓ ‘ଣ୍ଣ’ ହୁଏ) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।"
     ]
   },
   {
@@ -3458,7 +3458,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ଉତ୍ତରାୟନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଉତ୍ତରାୟନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଉତ୍ତରାୟଣ’ ଅଟେ ।",
       "(B) ଉତରାୟନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଉତରାୟନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଉତ୍ତରାୟଣ’ ଅଟେ ।",
       "(C) ଉତରାୟଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଉତରାୟଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଉତ୍ତରାୟଣ’ ଅଟେ ।",
-      "(D) ଉତ୍ତରାୟଣ — ସଠିକ୍ ଉତ୍ତର: ଉତ୍ତର + ଅୟନ = ଉତ୍ତରାୟଣ (ଣତ୍ୱ ବିଧି ଅନୁସାରେ ‘ନ’ ସ୍ଥାନରେ ‘ଣ’ ହୁଏ) ।"
+      "ସଠିକ୍ ଉତ୍ତର: ଉତ୍ତର + ଅୟନ = ଉତ୍ତରାୟଣ (ଣତ୍ୱ ବିଧି ଅନୁସାରେ ‘ନ’ ସ୍ଥାନରେ ‘ଣ’ ହୁଏ) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।"
     ]
   },
   {
@@ -3477,7 +3477,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ନିର୍ଦ୍ଧନୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିର୍ଦ୍ଧନୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନିର୍ଦ୍ଧନ’ ଅଟେ ।",
       "(B) ନିର୍ଧନୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିର୍ଧନୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନିର୍ଦ୍ଧନ’ ଅଟେ ।",
-      "(C) ନିର୍ଦ୍ଧନ — ସଠିକ୍ ଉତ୍ତର: ‘ନିର୍ଦ୍ଧନ’ (ନିଃ + ଧନ) ଶୁଦ୍ଧ ବିଶେଷଣ ରୂପ (‘ନିର୍ଦ୍ଧନୀ’ ଅଶୁଦ୍ଧ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ନିର୍ଦ୍ଧନ’ (ନିଃ + ଧନ) ଶୁଦ୍ଧ ବିଶେଷଣ ରୂପ (‘ନିର୍ଦ୍ଧନୀ’ ଅଶୁଦ୍ଧ) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
       "(D) ନିର୍ଧନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିର୍ଧନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନିର୍ଦ୍ଧନ’ ଅଟେ ।"
     ]
   },
@@ -3495,7 +3495,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "ଅ + କ୍ଷୁଣ୍ଣ = ଅକ୍ଷୁଣ୍ଣ (ହ୍ରସ୍ୱ ‘ଉ’ କାର ଏବଂ ‘ଣ୍ଣ’ ଯୁକ୍ତ ହୁଏ) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
     "optionExplanations": [
-      "(A) ଅକ୍ଷୁଣ୍ଣ — ସଠିକ୍ ଉତ୍ତର: ଅ + କ୍ଷୁଣ୍ଣ = ଅକ୍ଷୁଣ୍ଣ (ହ୍ରସ୍ୱ ‘ଉ’ କାର ଏବଂ ‘ଣ୍ଣ’ ଯୁକ୍ତ ହୁଏ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଅ + କ୍ଷୁଣ୍ଣ = ଅକ୍ଷୁଣ୍ଣ (ହ୍ରସ୍ୱ ‘ଉ’ କାର ଏବଂ ‘ଣ୍ଣ’ ଯୁକ୍ତ ହୁଏ) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
       "(B) ଅକ୍ଷୁର୍ଣ୍ଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅକ୍ଷୁର୍ଣ୍ଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅକ୍ଷୁଣ୍ଣ’ ଅଟେ ।",
       "(C) ଅକ୍ଷୂଣ୍ଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅକ୍ଷୂଣ୍ଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅକ୍ଷୁଣ୍ଣ’ ଅଟେ ।",
       "(D) ଅକ୍ଷୂନ୍ନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅକ୍ଷୂନ୍ନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅକ୍ଷୁଣ୍ଣ’ ଅଟେ ।"
@@ -3517,7 +3517,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଅରଖିତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅରଖିତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅରକ୍ଷିତ’ ଅଟେ ।",
       "(B) ଅରଖୀତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅରଖୀତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅରକ୍ଷିତ’ ଅଟେ ।",
-      "(C) ଅରକ୍ଷିତ — ସଠିକ୍ ଉତ୍ତର: ଅ + ରକ୍ଷିତ = ଅରକ୍ଷିତ (କ୍ଷିୟ ‘କ୍ଷ’ ଏବଂ ହ୍ରସ୍ୱ ‘ଇ’ କାର) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଅ + ରକ୍ଷିତ = ଅରକ୍ଷିତ (କ୍ଷିୟ ‘କ୍ଷ’ ଏବଂ ହ୍ରସ୍ୱ ‘ଇ’ କାର) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
       "(D) ଅରକ୍ଷୀତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅରକ୍ଷୀତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅରକ୍ଷିତ’ ଅଟେ ।"
     ]
   },
@@ -3537,7 +3537,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଅନୂସୂୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନୂସୂୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନସୂୟା’ ଅଟେ ।",
       "(B) ଅନୂସୁୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନୂସୁୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନସୂୟା’ ଅଟେ ।",
-      "(C) ଅନସୂୟା — ସଠିକ୍ ଉତ୍ତର: ଅନ୍ + ଅସୂୟା = ଅନସୂୟା (‘ନ’ ରେ ହ୍ରସ୍ୱ ‘ଅ’ ଏବଂ ‘ସ’ ରେ ଦୀର୍ଘ ‘ଊ’ କାର) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଅନ୍ + ଅସୂୟା = ଅନସୂୟା (‘ନ’ ରେ ହ୍ରସ୍ୱ ‘ଅ’ ଏବଂ ‘ସ’ ରେ ଦୀର୍ଘ ‘ଊ’ କାର) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
       "(D) ଅନସୁୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନସୁୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନସୂୟା’ ଅଟେ ।"
     ]
   },
@@ -3558,7 +3558,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ଅଧିନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅଧିନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅଧୀନ’ ଅଟେ ।",
       "(B) ଅଧୀନସ୍ଥ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅଧୀନସ୍ଥ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅଧୀନ’ ଅଟେ ।",
       "(C) ଅଧୁନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅଧୁନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅଧୀନ’ ଅଟେ ।",
-      "(D) ଅଧୀନ — ସଠିକ୍ ଉତ୍ତର: ଅଧି + ଇନ = ଅଧୀନ (ଦୀର୍ଘ ‘ଈ’ କାର ଏବଂ ‘ସ୍ଥ’ ପ୍ରତ୍ୟୟ ଲାଗେ ନାହିଁ) ।"
+      "ସଠିକ୍ ଉତ୍ତର: ଅଧି + ଇନ = ଅଧୀନ (ଦୀର୍ଘ ‘ଈ’ କାର ଏବଂ ‘ସ୍ଥ’ ପ୍ରତ୍ୟୟ ଲାଗେ ନାହିଁ) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।"
     ]
   },
   {
@@ -3577,7 +3577,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଅନିର୍ବାର୍ଯ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନିର୍ବାର୍ଯ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନିବାର୍ଯ୍ୟ’ ଅଟେ ।",
       "(B) ଅନୀର୍ବାର୍ଯ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନୀର୍ବାର୍ଯ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନିବାର୍ଯ୍ୟ’ ଅଟେ ।",
-      "(C) ଅନିବାର୍ଯ୍ୟ — ସଠିକ୍ ଉତ୍ତର: ଅନ୍ + ନିବାର୍ଯ୍ୟ = ଅନିବାର୍ଯ୍ୟ (ହ୍ରସ୍ୱ ‘ଇ’ କାର ଏବଂ ‘ଯ’ ରେ ରେଫ୍ ଓ ଯ-ଫଳା) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ଅନ୍ + ନିବାର୍ଯ୍ୟ = ଅନିବାର୍ଯ୍ୟ (ହ୍ରସ୍ୱ ‘ଇ’ କାର ଏବଂ ‘ଯ’ ରେ ରେଫ୍ ଓ ଯ-ଫଳା) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
       "(D) ଅନୀବାର୍ଯ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନୀବାର୍ଯ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନିବାର୍ଯ୍ୟ’ ଅଟେ ।"
     ]
   },
@@ -3597,7 +3597,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ପର୍ଯ୍ୟବେଶିତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପର୍ଯ୍ୟବେଶିତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପର୍ଯ୍ୟବସିତ’ ଅଟେ ।",
       "(B) ପର୍ଯ୍ୟବଶିତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପର୍ଯ୍ୟବଶିତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପର୍ଯ୍ୟବସିତ’ ଅଟେ ।",
-      "(C) ପର୍ଯ୍ୟବସିତ — ସଠିକ୍ ଉତ୍ତର: ପରି + ଅବ + ସିତ = ପର୍ଯ୍ୟବସିତ (ଦନ୍ତ୍ୟ ‘ସ’ ଏବଂ ହ୍ରସ୍ୱ ‘ଇ’ କାର) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ପରି + ଅବ + ସିତ = ପର୍ଯ୍ୟବସିତ (ଦନ୍ତ୍ୟ ‘ସ’ ଏବଂ ହ୍ରସ୍ୱ ‘ଇ’ କାର) ।\n\nମନେ ରଖ (Trick): ‘ଊନବିଂଶ’, ‘ପୁରସ୍କାର’, ‘ପୌରୋହିତ୍ୟ’, ‘ବିଷଣ୍ଣ’, ‘ଉତ୍ତରାୟଣ’, ‘ନିର୍ଦ୍ଧନ’, ‘ଅକ୍ଷୁଣ୍ଣ’, ‘ଅରକ୍ଷିତ’, ‘ଅନସୂୟା’, ‘ଅଧୀନ’, ‘ଅନିବାର୍ଯ୍ୟ’, ‘ପର୍ଯ୍ୟବସିତ’ — ଶୁଦ୍ଧ ବନାନ ଅଭ୍ୟାସ କରନ୍ତୁ ।",
       "(D) ପର୍ଯ୍ୟବେସିତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପର୍ଯ୍ୟବେସିତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପର୍ଯ୍ୟବସିତ’ ଅଟେ ।"
     ]
   },
@@ -3615,7 +3615,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ଅମ୍ବର’ ଓ ‘ଅନ୍ତରୀକ୍ଷ’ ଆକାଶର ପ୍ରତିଶବ୍ଦ (ଅନଳ = ଅଗ୍ନି, ଅବନୀ = ପୃଥିବୀ, ଅହିମକର = ସୂର୍ଯ୍ୟ) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
     "optionExplanations": [
-      "(A) ଅନ୍ତରୀକ୍ଷ — ସଠିକ୍ ଉତ୍ତର: ‘ଅମ୍ବର’ ଓ ‘ଅନ୍ତରୀକ୍ଷ’ ଆକାଶର ପ୍ରତିଶବ୍ଦ (ଅନଳ = ଅଗ୍ନି, ଅବନୀ = ପୃଥିବୀ, ଅହିମକର = ସୂର୍ଯ୍ୟ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଅମ୍ବର’ ଓ ‘ଅନ୍ତରୀକ୍ଷ’ ଆକାଶର ପ୍ରତିଶବ୍ଦ (ଅନଳ = ଅଗ୍ନି, ଅବନୀ = ପୃଥିବୀ, ଅହିମକର = ସୂର୍ଯ୍ୟ) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(B) ଅନଳ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନଳ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନ୍ତରୀକ୍ଷ’ ଅଟେ ।",
       "(C) ଅବନୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅବନୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନ୍ତରୀକ୍ଷ’ ଅଟେ ।",
       "(D) ଅହିମକର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅହିମକର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନ୍ତରୀକ୍ଷ’ ଅଟେ ।"
@@ -3635,7 +3635,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ଦନୁଜ’ ଓ ‘ଦାନବ’ ଅସୁର/ରାକ୍ଷସର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
     "optionExplanations": [
-      "(A) ଦାନବ — ସଠିକ୍ ଉତ୍ତର: ‘ଦନୁଜ’ ଓ ‘ଦାନବ’ ଅସୁର/ରାକ୍ଷସର ପ୍ରତିଶବ୍ଦ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଦନୁଜ’ ଓ ‘ଦାନବ’ ଅସୁର/ରାକ୍ଷସର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(B) ମାନବ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମାନବ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଦାନବ’ ଅଟେ ।",
       "(C) ଦେବତା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦେବତା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଦାନବ’ ଅଟେ ।",
       "(D) କିନ୍ନର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କିନ୍ନର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଦାନବ’ ଅଟେ ।"
@@ -3655,7 +3655,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ତନୟା’ ଓ ‘ସୁତା’ କନ୍ୟା/ଝିଅର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
     "optionExplanations": [
-      "(A) ସୁତା — ସଠିକ୍ ଉତ୍ତର: ‘ତନୟା’ ଓ ‘ସୁତା’ କନ୍ୟା/ଝିଅର ପ୍ରତିଶବ୍ଦ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ତନୟା’ ଓ ‘ସୁତା’ କନ୍ୟା/ଝିଅର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(B) ଭଗିନୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଭଗିନୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସୁତା’ ଅଟେ ।",
       "(C) ଈଷିତା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଈଷିତା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସୁତା’ ଅଟେ ।",
       "(D) ତନୁଜ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ତନୁଜ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସୁତା’ ଅଟେ ।"
@@ -3676,7 +3676,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ଜାହ୍ନବୀ’ ଓ ‘ବିଷ୍ଣୁପଦୀ’ ଗଙ୍ଗା ନଦୀର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
     "optionExplanations": [
       "(A) ବିଷ୍ଣୁପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଷ୍ଣୁପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷ୍ଣୁପଦୀ’ ଅଟେ ।",
-      "(B) ବିଷ୍ଣୁପଦୀ — ସଠିକ୍ ଉତ୍ତର: ‘ଜାହ୍ନବୀ’ ଓ ‘ବିଷ୍ଣୁପଦୀ’ ଗଙ୍ଗା ନଦୀର ପ୍ରତିଶବ୍ଦ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଜାହ୍ନବୀ’ ଓ ‘ବିଷ୍ଣୁପଦୀ’ ଗଙ୍ଗା ନଦୀର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(C) ବିଷ୍ଣୁପଦା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଷ୍ଣୁପଦା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷ୍ଣୁପଦୀ’ ଅଟେ ।",
       "(D) ବିଷ୍ଣୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଷ୍ଣୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷ୍ଣୁପଦୀ’ ଅଟେ ।"
     ]
@@ -3696,7 +3696,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ଗଣପତି’ ଓ ‘ବିନାୟକ’ ଶ୍ରୀଗଣେଶଙ୍କ ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
     "optionExplanations": [
       "(A) ରାଜା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ରାଜା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିନାୟକ’ ଅଟେ ।",
-      "(B) ବିନାୟକ — ସଠିକ୍ ଉତ୍ତର: ‘ଗଣପତି’ ଓ ‘ବିନାୟକ’ ଶ୍ରୀଗଣେଶଙ୍କ ପ୍ରତିଶବ୍ଦ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଗଣପତି’ ଓ ‘ବିନାୟକ’ ଶ୍ରୀଗଣେଶଙ୍କ ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(C) ପରମାତ୍ମା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପରମାତ୍ମା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିନାୟକ’ ଅଟେ ।",
       "(D) ଭଗୀରଥ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଭଗୀରଥ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିନାୟକ’ ଅଟେ ।"
     ]
@@ -3716,7 +3716,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ଅରଣ୍ୟ’ ଓ ‘ବିପିନ’ ବନ/ଜଙ୍ଗଲର ପ୍ରତିଶବ୍ଦ (ପାବକ = ଅଗ୍ନି, ବାସବ = ଇନ୍ଦ୍ର, କୋରକ = କଢ଼) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
     "optionExplanations": [
       "(A) ପାବକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପାବକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିପିନ’ ଅଟେ ।",
-      "(B) ବିପିନ — ସଠିକ୍ ଉତ୍ତର: ‘ଅରଣ୍ୟ’ ଓ ‘ବିପିନ’ ବନ/ଜଙ୍ଗଲର ପ୍ରତିଶବ୍ଦ (ପାବକ = ଅଗ୍ନି, ବାସବ = ଇନ୍ଦ୍ର, କୋରକ = କଢ଼) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଅରଣ୍ୟ’ ଓ ‘ବିପିନ’ ବନ/ଜଙ୍ଗଲର ପ୍ରତିଶବ୍ଦ (ପାବକ = ଅଗ୍ନି, ବାସବ = ଇନ୍ଦ୍ର, କୋରକ = କଢ଼) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(C) ବାସବ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବାସବ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିପିନ’ ଅଟେ ।",
       "(D) କୋରକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କୋରକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିପିନ’ ଅଟେ ।"
     ]
@@ -3735,7 +3735,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘କାଉ’ (କୋଇଲି ଛୁଆକୁ ପାଳନ କରୁଥିବାରୁ) ର ପ୍ରତିଶବ୍ଦ ‘ପରଭୃତ’ (କୋଇଲି = ପରଭୃତ୍) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
     "optionExplanations": [
-      "(A) ପରଭୃତ — ସଠିକ୍ ଉତ୍ତର: ‘କାଉ’ (କୋଇଲି ଛୁଆକୁ ପାଳନ କରୁଥିବାରୁ) ର ପ୍ରତିଶବ୍ଦ ‘ପରଭୃତ’ (କୋଇଲି = ପରଭୃତ୍) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘କାଉ’ (କୋଇଲି ଛୁଆକୁ ପାଳନ କରୁଥିବାରୁ) ର ପ୍ରତିଶବ୍ଦ ‘ପରଭୃତ’ (କୋଇଲି = ପରଭୃତ୍) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(B) ପୁରନ୍ଦର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୁରନ୍ଦର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପରଭୃତ’ ଅଟେ ।",
       "(C) ନଗ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନଗ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପରଭୃତ’ ଅଟେ ।",
       "(D) ଖଗ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖଗ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପରଭୃତ’ ଅଟେ ।"
@@ -3757,7 +3757,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ପୁଣ୍ଡରୀକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୁଣ୍ଡରୀକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପବମାନ’ ଅଟେ ।",
       "(B) ପାରାବାର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପାରାବାର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପବମାନ’ ଅଟେ ।",
-      "(C) ପବମାନ — ସଠିକ୍ ଉତ୍ତର: ‘ପବନ’ର ପ୍ରତିଶବ୍ଦ ‘ପବମାନ’ (ପୁଣ୍ଡରୀକ = ପଦ୍ମ, ପାରାବାର = ସମୁଦ୍ର) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ପବନ’ର ପ୍ରତିଶବ୍ଦ ‘ପବମାନ’ (ପୁଣ୍ଡରୀକ = ପଦ୍ମ, ପାରାବାର = ସମୁଦ୍ର) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(D) ଜରଗ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଜରଗ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପବମାନ’ ଅଟେ ।"
     ]
   },
@@ -3777,7 +3777,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) କପି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କପି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଫଣୀ’ ଅଟେ ।",
       "(B) ପବି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପବି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଫଣୀ’ ଅଟେ ।",
-      "(C) ଫଣୀ — ସଠିକ୍ ଉତ୍ତର: ‘ସାପ’ର ପ୍ରତିଶବ୍ଦ ‘ଫଣୀ’ (କପି = ମାଙ୍କଡ଼, ପବି = ବଜ୍ର, ଦନ୍ତୀ = ହାତୀ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ସାପ’ର ପ୍ରତିଶବ୍ଦ ‘ଫଣୀ’ (କପି = ମାଙ୍କଡ଼, ପବି = ବଜ୍ର, ଦନ୍ତୀ = ହାତୀ) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(D) ଦନ୍ତୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦନ୍ତୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଫଣୀ’ ଅଟେ ।"
     ]
   },
@@ -3797,7 +3797,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ମରୁତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମରୁତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଜୀମୂତ’ ଅଟେ ।",
       "(B) ମିଳିନ୍ଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମିଳିନ୍ଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଜୀମୂତ’ ଅଟେ ।",
-      "(C) ଜୀମୂତ — ସଠିକ୍ ଉତ୍ତର: ‘ମେଘ’ର ପ୍ରତିଶବ୍ଦ ‘ଜୀମୂତ’ (ମରୁତ = ପବନ, ମିଳିନ୍ଦ = ଭ୍ରମର, ସରିତ = ନଦୀ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ମେଘ’ର ପ୍ରତିଶବ୍ଦ ‘ଜୀମୂତ’ (ମରୁତ = ପବନ, ମିଳିନ୍ଦ = ଭ୍ରମର, ସରିତ = ନଦୀ) ।\n\nମନେ ରଖ (Trick): ମୃଗାଙ୍କ = ଚନ୍ଦ୍ର | ସରସୀ = ପୋଖରୀ | ଅମ୍ବର = ଆକାଶ | ଦନୁଜ = ଦାନବ | ତନୟା/ସୁତା = କନ୍ୟା | ଜାହ୍ନବୀ/ବିଷ୍ଣୁପଦୀ = ଗଙ୍ଗା | ବିନାୟକ = ଗଣେଶ | ବିପିନ = ଅରଣ୍ୟ | ପବମାନ = ପବନ | ଫଣୀ = ସାପ | ଜୀମୂତ = ମେଘ ।",
       "(D) ସରିତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସରିତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଜୀମୂତ’ ଅଟେ ।"
     ]
   },
@@ -3818,7 +3818,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ଦୁଃଖ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦୁଃଖ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷାଦ’ ଅଟେ ।",
       "(B) ବିହର୍ଷ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିହର୍ଷ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷାଦ’ ଅଟେ ।",
       "(C) ଶୋକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଶୋକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷାଦ’ ଅଟେ ।",
-      "(D) ବିଷାଦ — ସଠିକ୍ ଉତ୍ତର: ‘ହର୍ଷ’ (ଆନନ୍ଦ) ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ବିଷାଦ’ ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ହର୍ଷ’ (ଆନନ୍ଦ) ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ବିଷାଦ’ ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।"
     ]
   },
   {
@@ -3835,7 +3835,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "[OPSC Official Key: Not Valued / Prorated] ‘ଆର୍ଦ୍ର’ (ଓଦା) ର ବିପରୀତ ଶବ୍ଦ ‘ଶୁଷ୍କ’ ବା ‘ଅନାର୍ଦ୍ର’ ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
     "optionExplanations": [
-      "(A) ଶୁଷ୍କ — ସଠିକ୍ ଉତ୍ତର: [OPSC Official Key: Not Valued / Prorated] ‘ଆର୍ଦ୍ର’ (ଓଦା) ର ବିପରୀତ ଶବ୍ଦ ‘ଶୁଷ୍କ’ ବା ‘ଅନାର୍ଦ୍ର’ ।",
+      "ସଠିକ୍ ଉତ୍ତର: [OPSC Official Key: Not Valued / Prorated] ‘ଆର୍ଦ୍ର’ (ଓଦା) ର ବିପରୀତ ଶବ୍ଦ ‘ଶୁଷ୍କ’ ବା ‘ଅନାର୍ଦ୍ର’ ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(B) ଶୁଖିଲା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଶୁଖିଲା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଶୁଷ୍କ’ ଅଟେ ।",
       "(C) ଅନାଦ୍ର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନାଦ୍ର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଶୁଷ୍କ’ ଅଟେ ।",
       "(D) ଅନାର୍ଦ୍ର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନାର୍ଦ୍ର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଶୁଷ୍କ’ ଅଟେ ।"
@@ -3856,7 +3856,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "explanation": "‘ଅର୍ପଣ’ (ଦେବା) ର ବିପରୀତ ଶବ୍ଦ ‘ଗ୍ରହଣ’ (ନେବା) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
     "optionExplanations": [
       "(A) ନିଃର୍ପଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିଃର୍ପଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗ୍ରହଣ’ ଅଟେ ।",
-      "(B) ଗ୍ରହଣ — ସଠିକ୍ ଉତ୍ତର: ‘ଅର୍ପଣ’ (ଦେବା) ର ବିପରୀତ ଶବ୍ଦ ‘ଗ୍ରହଣ’ (ନେବା) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଅର୍ପଣ’ (ଦେବା) ର ବିପରୀତ ଶବ୍ଦ ‘ଗ୍ରହଣ’ (ନେବା) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(C) ପ୍ରତ୍ୟର୍ପଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରତ୍ୟର୍ପଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗ୍ରହଣ’ ଅଟେ ।",
       "(D) ଅନାର୍ପଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନାର୍ପଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗ୍ରହଣ’ ଅଟେ ।"
     ]
@@ -3877,7 +3877,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଅନାକର୍ଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନାକର୍ଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିକର୍ଷଣ’ ଅଟେ ।",
       "(B) ନିଃକର୍ଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିଃକର୍ଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିକର୍ଷଣ’ ଅଟେ ।",
-      "(C) ବିକର୍ଷଣ — ସଠିକ୍ ଉତ୍ତର: ‘ଆକର୍ଷଣ’ର ବିପରୀତ ଶବ୍ଦ ‘ବିକର୍ଷଣ’ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଆକର୍ଷଣ’ର ବିପରୀତ ଶବ୍ଦ ‘ବିକର୍ଷଣ’ ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(D) ନିଷ୍କର୍ଷଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିଷ୍କର୍ଷଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିକର୍ଷଣ’ ଅଟେ ।"
     ]
   },
@@ -3897,7 +3897,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ନିବୃତ୍ତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିବୃତ୍ତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନାବୃତ୍ତ’ ଅଟେ ।",
       "(B) ଅନାବୃତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନାବୃତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନାବୃତ୍ତ’ ଅଟେ ।",
-      "(C) ଅନାବୃତ୍ତ — ସଠିକ୍ ଉତ୍ତର: ‘ଆବୃତ୍ତ’ (ଘୋଡ଼ା ହୋଇଥିବା) ର ବିପରୀତ ଶବ୍ଦ ‘ଅନାବୃତ୍ତ’ (ଅନ୍ + ଆବୃତ୍ତ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଆବୃତ୍ତ’ (ଘୋଡ଼ା ହୋଇଥିବା) ର ବିପରୀତ ଶବ୍ଦ ‘ଅନାବୃତ୍ତ’ (ଅନ୍ + ଆବୃତ୍ତ) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(D) କେଉଁଟି ନୁହଁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେଉଁଟି ନୁହଁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନାବୃତ୍ତ’ ଅଟେ ।"
     ]
   },
@@ -3918,7 +3918,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
       "(A) ଅଖ୍ୟାତି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅଖ୍ୟାତି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅପଖ୍ୟାତି’ ଅଟେ ।",
       "(B) ଅନଖ୍ୟାତି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନଖ୍ୟାତି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅପଖ୍ୟାତି’ ଅଟେ ।",
       "(C) ଅଖ୍ୟାତି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅଖ୍ୟାତି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅପଖ୍ୟାତି’ ଅଟେ ।",
-      "(D) ଅପଖ୍ୟାତି — ସଠିକ୍ ଉତ୍ତର: ‘ଖ୍ୟାତି’ (ସୁନାମ) ର ବିପରୀତ ଶବ୍ଦ ‘ଅପଖ୍ୟାତି’ (ଦୁର୍ନାମ) ।"
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଖ୍ୟାତି’ (ସୁନାମ) ର ବିପରୀତ ଶବ୍ଦ ‘ଅପଖ୍ୟାତି’ (ଦୁର୍ନାମ) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।"
     ]
   },
   {
@@ -3937,7 +3937,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ଛୋଟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଛୋଟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗେଡ଼ା’ ଅଟେ ।",
       "(B) ବାଙ୍ଗରା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବାଙ୍ଗରା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗେଡ଼ା’ ଅଟେ ।",
-      "(C) ଗେଡ଼ା — ସଠିକ୍ ଉତ୍ତର: ‘ଡେଙ୍ଗା’ର ଯଥାର୍ଥ ଓଡ଼ିଆ ବିପରୀତ ଶବ୍ଦ ‘ଗେଡ଼ା’ ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଡେଙ୍ଗା’ର ଯଥାର୍ଥ ଓଡ଼ିଆ ବିପରୀତ ଶବ୍ଦ ‘ଗେଡ଼ା’ ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(D) ବାଣ୍ଟୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବାଣ୍ଟୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗେଡ଼ା’ ଅଟେ ।"
     ]
   },
@@ -3955,7 +3955,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "correctAnswer": 0,
     "explanation": "‘ଜୀବନ’ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ମରଣ’ (ଜନ୍ମ ↔ ମୃତ୍ୟୁ, ଜୀବନ ↔ ମରଣ) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
     "optionExplanations": [
-      "(A) ମରଣ — ସଠିକ୍ ଉତ୍ତର: ‘ଜୀବନ’ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ମରଣ’ (ଜନ୍ମ ↔ ମୃତ୍ୟୁ, ଜୀବନ ↔ ମରଣ) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଜୀବନ’ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ମରଣ’ (ଜନ୍ମ ↔ ମୃତ୍ୟୁ, ଜୀବନ ↔ ମରଣ) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(B) ମୃତ୍ୟୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମୃତ୍ୟୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମରଣ’ ଅଟେ ।",
       "(C) ଆଜୀବନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଆଜୀବନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମରଣ’ ଅଟେ ।",
       "(D) ନିର୍ଜୀବ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିର୍ଜୀବ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମରଣ’ ଅଟେ ।"
@@ -3977,7 +3977,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ବିଳମ୍ବ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଳମ୍ବ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମନ୍ଥର’ ଅଟେ ।",
       "(B) ଡେରି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଡେରି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମନ୍ଥର’ ଅଟେ ।",
-      "(C) ମନ୍ଥର — ସଠିକ୍ ଉତ୍ତର: ‘ଝଅଟ’ (ଶୀଘ୍ର) ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ମନ୍ଥର’ (ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: C) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଝଅଟ’ (ଶୀଘ୍ର) ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ମନ୍ଥର’ (ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: C) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(D) ଧୀର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଧୀର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମନ୍ଥର’ ଅଟେ ।"
     ]
   },
@@ -3997,7 +3997,7 @@ export const opscAso2019Paper3Questions: QuestionData[] = [
     "optionExplanations": [
       "(A) ସତ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସତ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସତିଆ’ ଅଟେ ।",
       "(B) ସତ୍ୟବାଦୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସତ୍ୟବାଦୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସତିଆ’ ଅଟେ ।",
-      "(C) ସତିଆ — ସଠିକ୍ ଉତ୍ତର: ‘ଗାଲୁଆ’ (ମିଛୁଆ) ର ଯଥାର୍ଥ ଦେଶଜ ବିପରୀତ ଶବ୍ଦ ‘ସତିଆ’ (ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: C) ।",
+      "ସଠିକ୍ ଉତ୍ତର: ‘ଗାଲୁଆ’ (ମିଛୁଆ) ର ଯଥାର୍ଥ ଦେଶଜ ବିପରୀତ ଶବ୍ଦ ‘ସତିଆ’ (ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: C) ।\n\nମନେ ରଖ (Trick): ଦୟାଳୁ ↔ ନିଷ୍ଠୁର | ନିଅଣ୍ଟ ↔ ବଳକା | ହର୍ଷ ↔ ବିଷାଦ | ଆର୍ଦ୍ର ↔ ଶୁଷ୍କ | ଅର୍ପଣ ↔ ଗ୍ରହଣ | ଆକର୍ଷଣ ↔ ବିକର୍ଷଣ | ଆବୃତ୍ତ ↔ ଅନାବୃତ୍ତ | ଖ୍ୟାତି ↔ ଅପଖ୍ୟାତି | ଡେଙ୍ଗା ↔ ଗେଡ଼ା | ଜୀବନ ↔ ମରଣ ।",
       "(D) ସତସତିକା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସତସତିକା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସତିଆ’ ଅଟେ ।"
     ]
   }
