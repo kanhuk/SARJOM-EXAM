@@ -196,30 +196,91 @@ export default function HomePage() {
     };
   }, []);
 
-  async function handleSearch(e: React.FormEvent) {
-    e.preventDefault();
-    const clean = query.trim();
+  async function executeSearch(searchTerm: string) {
+    const clean = searchTerm.trim();
     if (!clean) return;
 
     setLoading(true);
     setResult(null);
 
+    const qLower = clean.toLowerCase();
+    const builtInGuides: Record<string, string> = {
+      "odisha police si": "Odisha Police SI (Sub-Inspector): Prelims & Mains CBT papers, General Studies, Odia/English language syllabus, and previous shift PYQs are available in the workspace.",
+      "ugc net": "UGC NET (Paper 1 & Subject Papers): Teaching & Research Aptitude, Economics, Sociology, and shift-wise CBT PYQs with official answer keys are ready to practice.",
+      "opsc aso": "OPSC ASO (Assistant Section Officer): General Awareness, Reasoning & Mental Ability, Mathematics, English & Odia syllabus blueprints and past papers are available.",
+      "ossc cgl": "OSSC CGL & Specialist Posts: Prelims Arithmetic, Data Interpretation, Reasoning, Current Affairs, and Mains technical/specialist syllabus blueprints are live.",
+      "upsc cse": "UPSC Civil Services (Prelims & Mains): GS Paper I–IV, CSAT, and previous year topic-tagged questions are available in the PYQ archive.",
+    };
+
     try {
-      const res = await fetch("/api/live-notices");
-      const data = await res.json();
-      setResult(data);
+      const res = await fetch(`/api/content?q=${encodeURIComponent(clean)}`, { cache: "no-store" });
+      const data = res.ok ? await res.json() : null;
+
+      const exams = Array.isArray(data?.exams) ? data.exams : [];
+      const pyqs = Array.isArray(data?.pyqs) ? data.pyqs : [];
+      const syllabi = Array.isArray(data?.syllabi) ? data.syllabi : [];
+
+      const matchedExams = exams.filter((item: any) =>
+        JSON.stringify(item).toLowerCase().includes(qLower)
+      );
+      const matchedPyqs = pyqs.filter((item: any) =>
+        JSON.stringify(item).toLowerCase().includes(qLower)
+      );
+      const matchedSyllabi = syllabi.filter((item: any) =>
+        JSON.stringify(item).toLowerCase().includes(qLower)
+      );
+
+      const totalHits = matchedExams.length + matchedPyqs.length + matchedSyllabi.length;
+      const presetKey = Object.keys(builtInGuides).find(
+        (k) => qLower.includes(k) || k.includes(qLower)
+      );
+
+      if (totalHits > 0) {
+        const topTitles = [
+          ...matchedExams.slice(0, 2).map((x: any) => x.title || x.name),
+          ...matchedSyllabi.slice(0, 2).map((x: any) => x.title || x.examName),
+        ].filter(Boolean);
+
+        setResult({
+          found: true,
+          answer: `Found ${totalHits} verified record(s) for "${clean}" (${matchedExams.length} Exams, ${matchedSyllabi.length} Syllabi, ${matchedPyqs.length} PYQs)${topTitles.length ? ": " + topTitles.join(" • ") : "."}`,
+        });
+      } else if (presetKey) {
+        setResult({
+          found: true,
+          answer: builtInGuides[presetKey],
+        });
+      } else {
+        setResult({
+          found: false,
+          message: `No exact records matched "${clean}". Try searching OPSC ASO, Odisha Police SI, OSSC CGL, UGC NET, or UPSC CSE.`,
+        });
+      }
     } catch {
-      setResult({
-        found: false,
-        message: "Search service is currently unavailable. Please try again shortly.",
-      });
+      const presetKey = Object.keys(builtInGuides).find(
+        (k) => qLower.includes(k) || k.includes(qLower)
+      );
+      if (presetKey) {
+        setResult({ found: true, answer: builtInGuides[presetKey] });
+      } else {
+        setResult({
+          found: false,
+          message: "Unable to fetch search records right now. Use the Open PYQ Practice or Browse Syllabus buttons below.",
+        });
+      }
     } finally {
       setLoading(false);
     }
   }
 
+  async function handleSearch(e: React.FormEvent) {
+    e.preventDefault();
+    await executeSearch(query);
+  }
+
   function handlePillClick(val: string) {
     setQuery(val);
+    void executeSearch(val);
   }
 
   function getBadgeClass(cat: string) {
