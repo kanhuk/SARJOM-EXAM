@@ -22,6 +22,7 @@ type ReportRec = {
 export default function ReportedQuestionsPage() {
   const [reports, setReports] = useState<ReportRec[]>([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   async function loadReports() {
     setLoading(true);
@@ -30,6 +31,9 @@ export default function ReportedQuestionsPage() {
       const data = await res.json();
       if (data.success && Array.isArray(data.records)) {
         setReports(data.records);
+        setErrorMsg(null);
+      } else {
+        setErrorMsg(data.error || "Unable to fetch reported questions.");
       }
     } finally {
       setLoading(false);
@@ -82,6 +86,11 @@ export default function ReportedQuestionsPage() {
       </div>
 
       <div className="rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
+        {errorMsg && (
+          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800">
+            Database Warning: {errorMsg}
+          </div>
+        )}
         {loading ? (
           <p className="text-sm text-slate-500">Loading student reports...</p>
         ) : reports.length === 0 ? (
