@@ -103,7 +103,7 @@ export default function RootLayout({
                     name: "What exams are covered on SARJOM EXAM?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "SARJOM EXAM provides verified Previous Year Questions (PYQs), official syllabi, and CBT mock tests for Odisha Police SI, OPSC ASO, OSSC CGL, UGC NET, and UPSC CSE examinations.",
+                      text: "SARJOM EXAM provides verified Previous Year Questions (PYQs), official syllabi, and CBT mock tests across UPSC Exams (CSE IAS, CAPF, EPFO, IES, CDS, NDA), Odisha State Exams (OPSC OAS, ASO, Odisha Police SI, OSSC CGL), Defence Exams (NDA, CDS, AFCAT, Agniveer), SSC CGL, Banking (IBPS/SBI), Railway (RRB NTPC/Group D), Teaching Exams (UGC NET, CTET, OTET), and CUET PG Entrance.",
                     },
                   },
                   {

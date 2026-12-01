@@ -160,6 +160,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<SearchResponse | null>(null);
   const [tickerItems, setTickerItems] = useState<TickerItem[]>(initialNotices);
+  const [activeCategory, setActiveCategory] = useState<"all" | "odisha" | "upsc" | "central" | "defence_teaching">("all");
 
   useEffect(() => {
     let active = true;
@@ -360,7 +361,7 @@ export default function HomePage() {
 
         {/* HERO SECTION */}
         <header className="sarjom-hero-matrix">
-          <span className="sarjom-kicker-sm">Odisha &amp; National Competitive Exams</span>
+          <span className="sarjom-kicker-sm">UPSC, OPSC OAS, Defence, SSC, Banking, Railway &amp; CUET PG</span>
 
           <h1 className="sarjom-core-heading">
             <span className="sarjom-muted-line">Target Your Exam,</span>
@@ -554,9 +555,161 @@ export default function HomePage() {
                 Odisha &amp; Central
               </div>
               <p className="mt-0.5 text-xs text-text-secondary">
-                OPSC, OSSC, UGC NET &amp; UPSC
+                UPSC, OPSC, Defence, SSC &amp; RRB
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* EXAM CATEGORY HUB */}
+        <section aria-labelledby="exam-hub-heading" className="mt-10">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="sarjom-section-meta mb-0">
+              <span className="sarjom-kicker-sm">ALL EXAM STREAMS</span>
+              <h2 id="exam-hub-heading">Explore Exam Categories</h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Exam stream filter">
+              {[
+                { id: "all", label: "All Streams" },
+                { id: "odisha", label: "Odisha State" },
+                { id: "upsc", label: "UPSC & Civil Services" },
+                { id: "central", label: "SSC, Banking & Railway" },
+                { id: "defence_teaching", label: "Defence, Teaching & PG" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === tab.id}
+                  onClick={() => setActiveCategory(tab.id as any)}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    activeCategory === tab.id
+                      ? "bg-[#126b3d] text-white shadow-sm"
+                      : "border border-border bg-surface text-text-primary hover:border-emerald-600"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                stream: "upsc",
+                badge: "UPSC CIVIL SERVICES",
+                title: "UPSC CSE (IAS / IPS / IFS)",
+                desc: "Prelims GS Paper-I & CSAT, Mains GS I–IV, Essay blueprints, and topic-wise PYQs.",
+                syllabusHref: "/syllabus",
+                pyqHref: "/pyq?exam=UPSC+CSE",
+              },
+              {
+                stream: "upsc",
+                badge: "ALL UPSC EXAMS",
+                title: "UPSC CAPF, EPFO, IES & CMS",
+                desc: "Assistant Commandant (CAPF), EPFO EO/AO, Engineering Services, and Combined Geo-Scientist.",
+                syllabusHref: "/syllabus",
+                pyqHref: "/pyq?exam=UPSC",
+              },
+              {
+                stream: "odisha",
+                badge: "ODISHA STATE",
+                title: "OPSC OAS & ASO",
+                desc: "Odisha Civil Services (OAS) & Assistant Section Officer prelims/mains syllabi & PYQs.",
+                syllabusHref: "/syllabus/opsc-aso",
+                pyqHref: "/pyq?exam=OPSC",
+              },
+              {
+                stream: "odisha",
+                badge: "ODISHA STATE",
+                title: "Odisha Police SI & OSSC CGL",
+                desc: "Sub-Inspector CBT papers, OSSC Specialist posts blueprints, and OSSSC RI/ARI/Amin.",
+                syllabusHref: "/syllabus",
+                pyqHref: "/pyq?exam=Odisha+Police+SI",
+              },
+              {
+                stream: "defence_teaching",
+                badge: "DEFENCE EXAMS",
+                title: "NDA, CDS, AFCAT & Agniveer",
+                desc: "UPSC NDA & CDS Maths/GAT/English, IAF AFCAT, and Armed Forces CBT practice papers.",
+                syllabusHref: "/syllabus",
+                pyqHref: "/pyq?exam=Defence",
+              },
+              {
+                stream: "central",
+                badge: "SSC EXAMS",
+                title: "SSC CGL, CHSL & MTS",
+                desc: "Tier-I & Tier-II Quant, Reasoning, English & GS verified shift-wise question banks.",
+                syllabusHref: "/syllabus",
+                pyqHref: "/pyq?exam=SSC+CGL",
+              },
+              {
+                stream: "central",
+                badge: "BANKING",
+                title: "IBPS PO/Clerk & SBI Exams",
+                desc: "Prelims speed drills, Mains DI/Reasoning puzzles, and Banking Awareness sets.",
+                syllabusHref: "/syllabus",
+                pyqHref: "/pyq?exam=Banking",
+              },
+              {
+                stream: "central",
+                badge: "RAILWAY (RRB)",
+                title: "RRB NTPC, Group D & ALP",
+                desc: "CBT-1 & CBT-2 General Science, Mathematics, and official railway shift papers.",
+                syllabusHref: "/syllabus",
+                pyqHref: "/pyq?exam=Railway",
+              },
+              {
+                stream: "defence_teaching",
+                badge: "TEACHING & ENTRANCE",
+                title: "UGC NET, CTET & CUET PG",
+                desc: "NET Paper-1 & subject PYQs, Teaching Aptitude, and CUET PG domain entrance prep.",
+                syllabusHref: "/syllabus",
+                pyqHref: "/pyq?exam=UGC+NET",
+              },
+            ]
+              .filter((card) => activeCategory === "all" || card.stream === activeCategory)
+              .map((card) => (
+                <div
+                  key={card.title}
+                  className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-5 shadow-sm transition hover:border-emerald-600/50"
+                >
+                  <div>
+                    <span className="inline-block rounded-md bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                      {card.badge}
+                    </span>
+                    <h3 className="mt-2.5 text-base font-extrabold text-text-primary">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
+                      {card.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3 text-xs font-semibold">
+                    <Link
+                      href={card.syllabusHref}
+                      className="rounded-lg border border-border bg-background px-2.5 py-1.5 text-text-primary transition hover:border-emerald-600"
+                    >
+                      Syllabus
+                    </Link>
+                    <Link
+                      href={card.pyqHref}
+                      className="rounded-lg bg-[#126b3d] px-2.5 py-1.5 text-white transition hover:bg-[#059669]"
+                    >
+                      PYQ Practice
+                    </Link>
+                    <Link
+                      href="/mock-test"
+                      className="rounded-lg border border-border bg-background px-2.5 py-1.5 text-text-primary transition hover:border-emerald-600"
+                    >
+                      Mock Test
+                    </Link>
+                  </div>
+                </div>
+              ))}
           </div>
         </section>
 
@@ -623,7 +776,7 @@ export default function HomePage() {
                 </span>
               </summary>
               <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-                SARJOM EXAM provides verified Previous Year Questions (PYQs), official syllabi, and CBT mock tests for Odisha Police SI, OPSC ASO, OSSC CGL, UGC NET, and UPSC CSE examinations.
+                SARJOM EXAM provides verified Previous Year Questions (PYQs), official syllabi, and CBT mock tests across UPSC Exams (CSE IAS, CAPF, EPFO, IES, CDS, NDA), Odisha State Exams (OPSC OAS, ASO, Odisha Police SI, OSSC CGL), Defence Exams (NDA, CDS, AFCAT, Agniveer), SSC CGL, Banking (IBPS/SBI), Railway (RRB NTPC/Group D), Teaching Exams (UGC NET, CTET, OTET), and CUET PG Entrance.
               </p>
             </details>
 
