@@ -242,7 +242,7 @@ export default function HomePage() {
   const displayNotices = [...tickerItems, ...tickerItems];
 
   return (
-    <div className="sarjom-viewport">
+    <main id="main-content" className="sarjom-viewport">
       <motion.div
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -514,6 +514,6 @@ export default function HomePage() {
           </div>
         </section>
       </motion.div>
-    </div>
+    </main>
   );
 }

@@ -1,4 +1,5 @@
 ﻿import Script from "next/script";
+import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import { Inter, Roboto_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -7,7 +8,7 @@ import PyqThemeScope from "@/components/PyqThemeScope";
 import SiteDesignRuntime from "@/components/SiteDesignRuntime";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import AuthModal from "@/components/AuthModal";
+const AuthModal = dynamic(() => import("@/components/AuthModal"));
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
 
@@ -46,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${robotoMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
-            <Script id="adsense-init" strategy="afterInteractive" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028405880527185" crossOrigin="anonymous" />
+            <Script id="adsense-init" strategy="lazyOnload" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028405880527185" crossOrigin="anonymous" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
