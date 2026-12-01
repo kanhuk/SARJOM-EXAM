@@ -82,6 +82,13 @@ export default function AdminUpdatesStudioPage() {
     );
   }, [updates, search]);
 
+  function sanitizeHumanProse(text: string): string {
+    return text
+      .replace(/\s*[—–]\s*/g, ", ")
+      .replace(/\s+-\s+/g, ", ")
+      .replace(/,\s*,/g, ",");
+  }
+
   function handleSmartParseNotice() {
     const raw = rawNoticePaste.trim();
     if (!raw) return;
@@ -99,7 +106,7 @@ export default function AdminUpdatesStudioPage() {
           sections[currentKey].push(line);
         }
       }
-      const getSec = (k: string) => (sections[k] || []).join("\n").trim();
+      const getSec = (k: string) => sanitizeHumanProse((sections[k] || []).join("\n").trim());
 
       setForm((prev) => ({
         ...prev,

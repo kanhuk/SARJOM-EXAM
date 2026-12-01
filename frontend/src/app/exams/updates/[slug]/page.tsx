@@ -370,7 +370,7 @@ export default async function ExamUpdateArticlePage({ params }: PageProps) {
             <section className="mt-6 rounded-2xl border border-border bg-background/80 p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                  {article.examTag} — COMPLETE RECRUITMENT TIMELINE ({sameExamTimeline.length} UPDATES)
+                  {article.examTag}: Complete Recruitment Timeline ({sameExamTimeline.length} UPDATES)
                 </span>
               </div>
               <ol className="mt-3 space-y-2 border-l-2 border-emerald-600/40 pl-4">
