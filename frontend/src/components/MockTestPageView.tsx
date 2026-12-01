@@ -1,4 +1,6 @@
 ﻿"use client";
+import { getDistractorReason } from "../utils/distractorExplanation";
+
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Clock, Award, CheckCircle2, RotateCcw, Pause, Play, AlertCircle, X } from "lucide-react";
