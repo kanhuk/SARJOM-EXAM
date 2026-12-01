@@ -21,6 +21,8 @@ import {
 import { getAuthorById } from "@/data/authorsCatalog";
 import ArticleShareBar from "./ShareBar";
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }

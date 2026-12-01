@@ -4,3 +4,5 @@
 SARJOM_SOURCE_BACKUPS
 .env
 .env.local
+.vercel
+.env*
