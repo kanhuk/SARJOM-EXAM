@@ -449,6 +449,22 @@ function DashboardWorkspace() {
 
     async function initWorkspace() {
       const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData?.session?.access_token) {
+        try {
+          const adminCheck = await fetch("/api/admin/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ accessToken: sessionData.session.access_token }),
+            cache: "no-store",
+          });
+          if (adminCheck.ok) {
+            router.replace("/admin");
+            return;
+          }
+        } catch {
+          // Non-admin or offline check; continue to candidate dashboard
+        }
+      }
       if (!mounted) return;
 
       let currentUser = sessionData.session?.user ?? null;

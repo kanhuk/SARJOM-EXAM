@@ -50,7 +50,7 @@ export interface SiteDesignConfig {
 
 export const DEFAULT_SITE_DESIGN: SiteDesignConfig = {
   theme: {
-    presetName: "Emerald Civic (Default)",
+    presetName: "Default Theme",
     primary: "#059669",
     primaryDark: "#047857",
     accent: "#047857",
@@ -94,6 +94,18 @@ export const DEFAULT_SITE_DESIGN: SiteDesignConfig = {
 };
 
 export const THEME_PRESETS: Record<string, SiteDesignConfig["theme"]> = {
+  "Default Theme": {
+    presetName: "Default Theme",
+    primary: "#059669",
+    primaryDark: "#047857",
+    accent: "#047857",
+    bg: "#F8FAFC",
+    surface: "#FFFFFF",
+    cardRadius: "16px",
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif",
+    cardElevation: "soft",
+    sectionSpacing: "balanced",
+  },
   "Emerald Civic": {
     presetName: "Emerald Civic",
     primary: "#059669",
