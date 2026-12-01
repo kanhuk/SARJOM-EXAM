@@ -1947,16 +1947,16 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
   function handleReportSubmit() {
-
-    if (!q || !activePaper) return;
+    const targetQ = reportTargetQuestion || q;
+    if (!targetQ || !activePaper) return;
 
     const newReport: QuestionReport = {
 
       id: `rep-${Date.now()}`,
 
-      questionId: q.id,
+      questionId: targetQ.id,
 
-      questionText: q.metadata.question,
+      questionText: targetQ.metadata?.question || "",
 
       examName: activePaper.exam,
 
@@ -1989,6 +1989,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
     setReportModalOpen(false);
+    setReportTargetQuestion(null);
 
     setReportComment("");
 
@@ -5553,7 +5554,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            {reportModalOpen && q && (
+            {reportModalOpen && (reportTargetQuestion || q) && (
 
               <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm">
 

@@ -987,6 +987,18 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
     try {
       window.localStorage.setItem("sarjom_mock_reports", JSON.stringify(nextReports));
+      void fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          questionId: targetQ.id,
+          questionText: targetQ.question || `Question ${current + 1}`,
+          issueType: selectedIssueType,
+          comment: reportComment.trim(),
+          examName: activePaper.exam || "Mock Test",
+          subject: targetQ.subject || "General",
+        }),
+      }).catch(() => {});
     } catch {
       // Ignore storage errors
     }
