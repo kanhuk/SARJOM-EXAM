@@ -38,15 +38,20 @@ export default function SiteDesignRuntime() {
       if (d.theme?.primary) root.style.setProperty("--primary", d.theme.primary);
       if (d.theme?.primaryDark) root.style.setProperty("--primary-dark", d.theme.primaryDark);
       if (d.theme?.accent) root.style.setProperty("--accent", d.theme.accent);
-      if (d.theme?.bg) root.style.setProperty("--bg", d.theme.bg);
-      if (d.theme?.surface) root.style.setProperty("--surface", d.theme.surface);
+      const isDark = root.classList.contains("dark");
+      if (isDark) {
+        root.style.removeProperty("--bg");
+        root.style.removeProperty("--surface");
+        document.body.style.removeProperty("background-color");
+      } else {
+        if (d.theme?.bg) root.style.setProperty("--bg", d.theme.bg);
+        if (d.theme?.surface) root.style.setProperty("--surface", d.theme.surface);
+        if (d.theme?.bg) document.body.style.backgroundColor = d.theme.bg;
+      }
       if (d.theme?.cardRadius) root.style.setProperty("--sarjom-card-radius", d.theme.cardRadius);
       if (d.theme?.fontFamily) {
         root.style.setProperty("--font-sans", d.theme.fontFamily);
         document.body.style.fontFamily = d.theme.fontFamily;
-      }
-      if (d.theme?.bg) {
-        document.body.style.backgroundColor = d.theme.bg;
       }
 
       // Apply dynamic SEO title & meta description per route

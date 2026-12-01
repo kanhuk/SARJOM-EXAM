@@ -49,6 +49,11 @@ export function ThemeProvider({
       root.classList.toggle("light", theme === "light");
     }
     root.style.colorScheme = theme;
+    if (theme === "dark") {
+      root.style.removeProperty("--bg");
+      root.style.removeProperty("--surface");
+      document.body.style.removeProperty("background-color");
+    }
     try {
       window.localStorage.setItem("sarjom-theme", theme);
     } catch {
