@@ -84,6 +84,66 @@ async function getArticleBySlug(slug: string): Promise<ExamUpdateItem | null> {
   return localMatch;
 }
 
+async function getAllMergedUpdates(): Promise<ExamUpdateItem[]> {
+  const merged = new Map<string, ExamUpdateItem>();
+  for (const item of EXAM_UPDATES_CATALOG) {
+    merged.set(item.slug, item);
+  }
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^[\uFEFF\s]+|[\s]+$/g, "").replace(/\/+$/, "");
+  const supabaseKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "").trim();
+
+  if (supabaseUrl && supabaseKey) {
+    try {
+      const headers: Record<string, string> = { apikey: supabaseKey };
+      if (supabaseKey.startsWith("eyJ")) headers.Authorization = `Bearer ${supabaseKey}`;
+
+      const res = await fetch(`${supabaseUrl}/rest/v1/exam_updates?select=*`, {
+        headers,
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const rows = (await res.json()) as Array<Record<string, unknown>>;
+        rows.forEach((row, idx) => {
+          if (typeof row.title !== "string" || !row.title.trim()) return;
+          const slug = String(row.slug || `update-${idx}`);
+          const localMatch = merged.get(slug);
+          merged.set(slug, {
+            id: String(row.id || localMatch?.id || slug),
+            slug,
+            state: (row.state as ExamUpdateItem["state"]) || localMatch?.state || "Odisha",
+            authorId: String(row.author_id || localMatch?.authorId || "priyanshi-sahu"),
+            examTag: (row.exam_tag as ExamUpdateItem["examTag"]) || localMatch?.examTag || "OPSC ASO",
+            kind: (row.kind as ExamUpdateItem["kind"]) || localMatch?.kind || "Notification",
+            title: String(row.title),
+            shortNotice: typeof row.short_notice === "string" ? row.short_notice : localMatch?.shortNotice,
+            authorName: String(row.author_name || localMatch?.authorName || "SARJOM Editorial Desk"),
+            publishedOn: String(row.published_on || localMatch?.publishedOn || "December 2026"),
+            metaDescription: String(row.meta_description || row.summary || localMatch?.metaDescription || ""),
+            summary: String(row.summary || localMatch?.summary || ""),
+            syllabusSlug: String(row.syllabus_slug || localMatch?.syllabusSlug || "opsc-aso"),
+            pyqQuery: String(row.pyq_query || localMatch?.pyqQuery || "OPSC ASO"),
+            officialPortalLabel: String(row.official_portal_label || localMatch?.officialPortalLabel || "OPSC Official Portal"),
+            officialPortalUrl: String(row.official_portal_url || localMatch?.officialPortalUrl || "https://www.opsc.gov.in"),
+            noticeImageUrl: typeof row.notice_image_url === "string" ? row.notice_image_url : localMatch?.noticeImageUrl,
+            noticeImageCaption: typeof row.notice_image_caption === "string" ? row.notice_image_caption : localMatch?.noticeImageCaption,
+            overview: Array.isArray(row.overview) ? (row.overview as string[]) : localMatch?.overview ?? [],
+            examHighlights: Array.isArray(row.exam_highlights) ? (row.exam_highlights as string[]) : localMatch?.examHighlights ?? [],
+            patternNotes: Array.isArray(row.pattern_notes) ? (row.pattern_notes as string[]) : localMatch?.patternNotes ?? [],
+            syllabusPoints: Array.isArray(row.syllabus_points) ? (row.syllabus_points as string[]) : localMatch?.syllabusPoints ?? [],
+            preparationPlan: Array.isArray(row.preparation_plan) ? (row.preparation_plan as string[]) : localMatch?.preparationPlan ?? [],
+            faqs: Array.isArray(row.faqs) ? (row.faqs as ExamUpdateItem["faqs"]) : localMatch?.faqs ?? [],
+          });
+        });
+      }
+    } catch {
+      // Fallback to static catalog
+    }
+  }
+
+  return getLatestExamUpdatesSorted(Array.from(merged.values()));
+}
+
 export function generateStaticParams() {
   return EXAM_UPDATES_CATALOG.map((item) => ({ slug: item.slug }));
 }
@@ -139,7 +199,7 @@ export default async function ExamUpdateArticlePage({ params }: PageProps) {
     notFound();
   }
 
-  const allSorted = getLatestExamUpdatesSorted(EXAM_UPDATES_CATALOG);
+  const allSorted = await getAllMergedUpdates();
   const sameExamTimeline = allSorted.filter(
     (item) => item.examTag.toLowerCase() === article.examTag.toLowerCase()
   );
