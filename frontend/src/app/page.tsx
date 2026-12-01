@@ -6,6 +6,8 @@ import "./homepage-premium.css";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { EXAM_SYLLABUS_CATALOG } from "@/data/examSyllabusCatalog";
+import { MOCK_CATALOG } from "@/data/mockCatalog";
 import { motion, useReducedMotion } from "framer-motion";
 import { getContent } from "@/lib/api";
 
@@ -206,77 +208,72 @@ export default function HomePage() {
 
     const qLower = clean.toLowerCase();
     const builtInGuides: Record<string, string> = {
-      "odisha police si": "Odisha Police SI (Sub-Inspector): Prelims & Mains CBT papers, General Studies, Odia/English language syllabus, and previous shift PYQs are available in the workspace.",
-      "ugc net": "UGC NET (Paper 1 & Subject Papers): Teaching & Research Aptitude, Economics, Sociology, and shift-wise CBT PYQs with official answer keys are ready to practice.",
-      "opsc aso": "OPSC ASO (Assistant Section Officer): General Awareness, Reasoning & Mental Ability, Mathematics, English & Odia syllabus blueprints and past papers are available.",
-      "ossc cgl": "OSSC CGL & Specialist Posts: Prelims Arithmetic, Data Interpretation, Reasoning, Current Affairs, and Mains technical/specialist syllabus blueprints are live.",
-      "upsc cse": "UPSC Civil Services (IAS/IPS/IFS): Prelims GS Paper I & CSAT, Mains GS I–IV, Essay, and previous year topic-tagged questions are available in the PYQ archive.",
-      "upsc": "UPSC All Exams (CSE IAS, CAPF AC, EPFO EO/AO, IES/ISS, CMS, Geoscientist): Official syllabi, GS/aptitude papers, and shift-wise PYQs are live.",
-      "opsc oas": "OPSC OAS (Odisha Civil Services): Prelims GS & CSAT, Mains General Studies, Odisha-specific GK, and past year papers are ready to practice.",
-      "defence": "Defence Exams (NDA, CDS, AFCAT & Agniveer): Mathematics, General Ability Test (GAT), English, General Knowledge, and EKT practice sets are available.",
-      "cds": "UPSC CDS & NDA: Officer-entry Mathematics, English, and General Knowledge shift-wise PYQs and timed CBT mock tests are live.",
-      "afcat": "IAF AFCAT & Defence: Numerical Ability, Reasoning, Military Aptitude, English, and General Awareness practice papers are available.",
+      "odisha police si": "Odisha Police Sub-Inspector (SI): Paper I (Odia & English) & Paper II (General Studies) syllabus blueprints, full mock tests, and shift-wise PYQs are live.",
+      "ugc net": "UGC NET (Code 01 Economics & Paper 1): All 10 official units, JRF/Assistant Professor syllabus, and shift-wise CBT PYQs are ready to practice.",
+      "opsc aso": "OPSC Assistant Section Officer (ASO): Objective written exam syllabus (GA, Reasoning, Quant, English, Odia) and full/subject mock tests are live.",
+      "opsc oas": "OPSC Odisha Civil Services (OAS): Prelims (GS I & CSAT), Mains General Studies I–II, Odisha GK syllabus, and full prelims mock tests are available.",
+      "ossc cgl": "OSSC CGL Specialist (CGLRE): Preliminary General Awareness, Odisha GK, Quantitative Aptitude, Reasoning, and subject mock tests are live.",
+      "upsc cse": "UPSC Civil Services (IAS / IPS): Prelims GS Paper I (Polity, Economy, History, Geography) & Mains GS Papers I–IV + Essay blueprints are live.",
+      "upsc": "UPSC All Exams (CSE IAS/IPS, CAPF AC, EPFO EO/AO, IES/ISS, CMS, CDS, NDA): Official syllabi, GS/aptitude papers, and shift-wise PYQs are available.",
+      "defence": "Defence Exams (NDA, CDS, AFCAT & Agniveer): Mathematics, General Ability Test (GAT), English, General Knowledge, and CBT practice sets are available.",
+      "ssc cgl": "SSC CGL, CHSL & MTS: Tier-I & Tier-II Quantitative Aptitude, Reasoning, English Comprehension, and General Awareness shift-wise PYQs and CBT mocks are live.",
+      "banking": "Banking Exams (IBPS PO/Clerk, SBI PO, RRB Officer): Prelims & Mains Reasoning, Quantitative Aptitude, English, and Banking Awareness practice sets are ready.",
+      "railway": "Railway Recruitment (RRB NTPC, Group D & ALP): CBT-1 & CBT-2 Mathematics, General Intelligence, General Science, and previous shift papers are available.",
+      "cuet pg": "CUET PG Entrance: Domain-specific postgraduate entrance syllabus blueprints (Economics, Sociology, Political Science, General Paper) and past papers are live.",
+      "teaching": "Teaching Exams (UGC NET, CTET, OTET/OSSTET): Child Development & Pedagogy, Teaching Aptitude, Paper-1 & Subject-specific PYQs are available.",
     };
 
+    const syllabusList = Array.isArray(EXAM_SYLLABUS_CATALOG) ? EXAM_SYLLABUS_CATALOG : Object.values(EXAM_SYLLABUS_CATALOG || {});
+    const mockList = Array.isArray(MOCK_CATALOG) ? MOCK_CATALOG : Object.values(MOCK_CATALOG || {});
+
+    const localSyllabi = syllabusList.filter((item: any) =>
+      JSON.stringify(item).toLowerCase().includes(qLower)
+    );
+    const localMocks = mockList.filter((item: any) =>
+      JSON.stringify(item).toLowerCase().includes(qLower)
+    );
+
+    let apiRecords: any[] = [];
     try {
       const res = await fetch(`/api/content?q=${encodeURIComponent(clean)}`, { cache: "no-store" });
-      const data = res.ok ? await res.json() : null;
-
-      const exams = Array.isArray(data?.exams) ? data.exams : [];
-      const pyqs = Array.isArray(data?.pyqs) ? data.pyqs : [];
-      const syllabi = Array.isArray(data?.syllabi) ? data.syllabi : [];
-
-      const matchedExams = exams.filter((item: any) =>
-        JSON.stringify(item).toLowerCase().includes(qLower)
-      );
-      const matchedPyqs = pyqs.filter((item: any) =>
-        JSON.stringify(item).toLowerCase().includes(qLower)
-      );
-      const matchedSyllabi = syllabi.filter((item: any) =>
-        JSON.stringify(item).toLowerCase().includes(qLower)
-      );
-
-      const totalHits = matchedExams.length + matchedPyqs.length + matchedSyllabi.length;
-      const presetKey = Object.keys(builtInGuides).find(
-        (k) => qLower.includes(k) || k.includes(qLower)
-      );
-
-      if (totalHits > 0) {
-        const topTitles = [
-          ...matchedExams.slice(0, 2).map((x: any) => x.title || x.name),
-          ...matchedSyllabi.slice(0, 2).map((x: any) => x.title || x.examName),
-        ].filter(Boolean);
-
-        setResult({
-          found: true,
-          answer: `Found ${totalHits} verified record(s) for "${clean}" (${matchedExams.length} Exams, ${matchedSyllabi.length} Syllabi, ${matchedPyqs.length} PYQs)${topTitles.length ? ": " + topTitles.join(" • ") : "."}`,
-        });
-      } else if (presetKey) {
-        setResult({
-          found: true,
-          answer: builtInGuides[presetKey],
-        });
-      } else {
-        setResult({
-          found: false,
-          message: `No exact records matched "${clean}". Try searching OPSC ASO, Odisha Police SI, OSSC CGL, UGC NET, or UPSC CSE.`,
-        });
+      if (res.ok) {
+        const data = await res.json();
+        const rawRecords = Array.isArray(data?.records) ? data.records : [];
+        apiRecords = rawRecords.filter((item: any) =>
+          JSON.stringify(item).toLowerCase().includes(qLower)
+        );
       }
-    } catch {
-      const presetKey = Object.keys(builtInGuides).find(
-        (k) => qLower.includes(k) || k.includes(qLower)
-      );
-      if (presetKey) {
-        setResult({ found: true, answer: builtInGuides[presetKey] });
-      } else {
-        setResult({
-          found: false,
-          message: "Unable to fetch search records right now. Use the Open PYQ Practice or Browse Syllabus buttons below.",
-        });
-      }
-    } finally {
-      setLoading(false);
+    } catch {}
+
+    const totalHits = localSyllabi.length + localMocks.length + apiRecords.length;
+    const presetKey = Object.keys(builtInGuides).find(
+      (k) => qLower.includes(k) || k.includes(qLower)
+    );
+
+    if (totalHits > 0) {
+      const topTitles = [
+        ...localSyllabi.slice(0, 2).map((x: any) => x.title || x.name),
+        ...localMocks.slice(0, 2).map((x: any) => x.title),
+        ...apiRecords.slice(0, 2).map((x: any) => x.title),
+      ].filter(Boolean);
+
+      setResult({
+        found: true,
+        answer: `Found ${totalHits} verified item(s) for "${clean}" (${localSyllabi.length} Syllabi, ${localMocks.length} Mock Tests${apiRecords.length ? `, ${apiRecords.length} Live Records` : ""}): ${topTitles.join(" • ")}.`,
+      });
+    } else if (presetKey) {
+      setResult({
+        found: true,
+        answer: builtInGuides[presetKey],
+      });
+    } else {
+      setResult({
+        found: false,
+        message: `No exact matches found for "${clean}". Try searching OPSC ASO, OPSC OAS, Odisha Police SI, OSSC CGL, UPSC CSE, UGC NET, SSC CGL, Banking, Railway, Defence, or CUET PG.`,
+      });
     }
+
+    setLoading(false);
   }
 
   async function handleSearch(e: React.FormEvent) {
@@ -602,7 +599,7 @@ export default function HomePage() {
                 badge: "UPSC CIVIL SERVICES",
                 title: "UPSC CSE (IAS / IPS / IFS)",
                 desc: "Prelims GS Paper-I & CSAT, Mains GS I–IV, Essay blueprints, and topic-wise PYQs.",
-                syllabusHref: "/syllabus",
+                syllabusHref: "/syllabus/upsc-cse",
                 pyqHref: "/pyq?exam=UPSC+CSE",
               },
               {
@@ -618,7 +615,7 @@ export default function HomePage() {
                 badge: "ODISHA STATE",
                 title: "OPSC OAS & ASO",
                 desc: "Odisha Civil Services (OAS) & Assistant Section Officer prelims/mains syllabi & PYQs.",
-                syllabusHref: "/syllabus/opsc-aso",
+                syllabusHref: "/syllabus/opsc-ag-aso",
                 pyqHref: "/pyq?exam=OPSC",
               },
               {
@@ -626,7 +623,7 @@ export default function HomePage() {
                 badge: "ODISHA STATE",
                 title: "Odisha Police SI & OSSC CGL",
                 desc: "Sub-Inspector CBT papers, OSSC Specialist posts blueprints, and OSSSC RI/ARI/Amin.",
-                syllabusHref: "/syllabus",
+                syllabusHref: "/syllabus/odisha-police-si",
                 pyqHref: "/pyq?exam=Odisha+Police+SI",
               },
               {
@@ -666,7 +663,7 @@ export default function HomePage() {
                 badge: "TEACHING & ENTRANCE",
                 title: "UGC NET, CTET & CUET PG",
                 desc: "NET Paper-1 & subject PYQs, Teaching Aptitude, and CUET PG domain entrance prep.",
-                syllabusHref: "/syllabus",
+                syllabusHref: "/syllabus/ugc-net-econ",
                 pyqHref: "/pyq?exam=UGC+NET",
               },
             ]
