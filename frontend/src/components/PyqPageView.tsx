@@ -17,6 +17,7 @@ import { supabase } from "@/lib/supabase";
 import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Paper1";
 
 import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
+import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
 import { opscAgAso2025Paper3Questions } from "@/data/opscAgAso2025Paper3";
 
 
@@ -149,7 +150,8 @@ type QuestionReport = {
 
 const curatedCatalog: PaperCard[] = [
 
-        { id: "opsc-ag-aso-2025-p3-combined", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 3: English & Odia Language (Combined)", subject: "English and Odia Language", category: "pyq", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 178, durationMinutes: 120, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: true },
+          { id: "opsc-ag-aso-2025-p1-gs", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 1: General Awareness (Series A)", subject: "General Awareness", category: "pyq", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
+  { id: "opsc-ag-aso-2025-p3-combined", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 3: English & Odia Language (Combined)", subject: "English and Odia Language", category: "pyq", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 178, durationMinutes: 120, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: true },
   { id: "opsc-ag-aso-2025-p3-english", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 English Language Official PYQ Set (Paper 3A)", subject: "English Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
   { id: "opsc-ag-aso-2025-p3-odia", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Odia Language Official PYQ Set (Paper 3B)", subject: "Odia Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 78, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: true },
 
@@ -1463,6 +1465,22 @@ function PyqContentInner({ defaultExam, allowedExams }: { defaultExam?: string; 
 
 
   const localOdishaSiQuestions: Question[] = [
+  ...opscAgAso2025Paper1Questions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "OPSC AG ASO",
+      year: "2025",
+      paper: "Paper 1",
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
   ...opscAgAso2025Paper3Questions.map((item) => ({
     id: item.id,
     title: item.question,
