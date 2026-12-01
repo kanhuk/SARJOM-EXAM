@@ -1845,7 +1845,7 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
     "id": "opsc-aso-2022-p3-en-093",
     "subject": "English Language",
     "topic": "Reading Comprehension",
-    "question": "Passage: 'A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man. A good book may be among the best of friends...'\nWhich of the following would be the most appropriate title for the given passage?",
+    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: Which of the following would be the most appropriate title for the given passage?",
     "options": [
       "Books show the reader's character",
       "Books as man's abiding friends",
@@ -1865,7 +1865,7 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
     "id": "opsc-aso-2022-p3-en-094",
     "subject": "English Language",
     "topic": "Reading Comprehension",
-    "question": "Based on the passage: Which of the following is opposite in meaning to the word 'adversity' occurring in the passage?",
+    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: Which of the following is opposite in meaning to the word 'adversity' occurring in the passage?",
     "options": [
       "Happiness",
       "Prosperity",
@@ -1885,7 +1885,7 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
     "id": "opsc-aso-2022-p3-en-095",
     "subject": "English Language",
     "topic": "Reading Comprehension",
-    "question": "Based on the passage: The statement, \"a good book may be among best of friends,\" in the passage means that:",
+    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: The statement, \"a good book may be among best of friends,\" in the passage means that:",
     "options": [
       "There cannot be a better friend than a good book",
       "Books may be good friends, but not better than good men",
@@ -1905,7 +1905,7 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
     "id": "opsc-aso-2022-p3-en-096",
     "subject": "English Language",
     "topic": "Reading Comprehension",
-    "question": "Based on the passage: According to the passage, which of the following statements is not true?",
+    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: According to the passage, which of the following statements is not true?",
     "options": [
       "Good books as well as good men always provide the finest company.",
       "A good book never betrays us.",
@@ -1925,7 +1925,7 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
     "id": "opsc-aso-2022-p3-en-097",
     "subject": "English Language",
     "topic": "Reading Comprehension",
-    "question": "Based on the passage: According to the passage, a man may usually be known by the books he reads because:",
+    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: According to the passage, a man may usually be known by the books he reads because:",
     "options": [
       "His reading habits show that he is a scholar",
       "The books he reads affect his thinking",
