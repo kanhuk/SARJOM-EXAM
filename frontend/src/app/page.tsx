@@ -209,7 +209,12 @@ export default function HomePage() {
       "ugc net": "UGC NET (Paper 1 & Subject Papers): Teaching & Research Aptitude, Economics, Sociology, and shift-wise CBT PYQs with official answer keys are ready to practice.",
       "opsc aso": "OPSC ASO (Assistant Section Officer): General Awareness, Reasoning & Mental Ability, Mathematics, English & Odia syllabus blueprints and past papers are available.",
       "ossc cgl": "OSSC CGL & Specialist Posts: Prelims Arithmetic, Data Interpretation, Reasoning, Current Affairs, and Mains technical/specialist syllabus blueprints are live.",
-      "upsc cse": "UPSC Civil Services (Prelims & Mains): GS Paper I–IV, CSAT, and previous year topic-tagged questions are available in the PYQ archive.",
+      "upsc cse": "UPSC Civil Services (IAS/IPS/IFS): Prelims GS Paper I & CSAT, Mains GS I–IV, Essay, and previous year topic-tagged questions are available in the PYQ archive.",
+      "upsc": "UPSC All Exams (CSE IAS, CAPF AC, EPFO EO/AO, IES/ISS, CMS, Geoscientist): Official syllabi, GS/aptitude papers, and shift-wise PYQs are live.",
+      "opsc oas": "OPSC OAS (Odisha Civil Services): Prelims GS & CSAT, Mains General Studies, Odisha-specific GK, and past year papers are ready to practice.",
+      "defence": "Defence Exams (NDA, CDS, AFCAT & Agniveer): Mathematics, General Ability Test (GAT), English, General Knowledge, and EKT practice sets are available.",
+      "cds": "UPSC CDS & NDA: Officer-entry Mathematics, English, and General Knowledge shift-wise PYQs and timed CBT mock tests are live.",
+      "afcat": "IAF AFCAT & Defence: Numerical Ability, Reasoning, Military Aptitude, English, and General Awareness practice papers are available.",
     };
 
     try {
