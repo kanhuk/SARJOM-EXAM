@@ -19,6 +19,9 @@ import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Pape
 import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
 import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
 import { opscAso2022Paper1Questions } from "@/data/opscAso2022Paper1";
+import { opscAso2019Paper1Questions } from "@/data/opscAso2019Paper1";
+import { opscAso2019Paper2Questions } from "@/data/opscAso2019Paper2";
+import { opscAso2019Paper3Questions } from "@/data/opscAso2019Paper3";
 import { opscAso2022Paper2Questions } from "@/data/opscAso2022Paper2";
 import { opscAso2022Paper3Questions } from "@/data/opscAso2022Paper3";
 import { opscAgAso2025Paper2Questions } from "@/data/opscAgAso2025Paper2";
@@ -159,6 +162,14 @@ const curatedCatalog: PaperCard[] = [
   { id: "opsc-aso-2022-p2-reasoning", exam: "OPSC ASO", title: "OPSC ASO 2022 Reasoning & Mental Ability Official PYQ Set (Paper 2A)", subject: "Reasoning & Aptitude", category: "subject", year: "2022", paper: "Paper 2", shift: "27 Aug 2022 Official", questionsCount: 50, durationMinutes: 45, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
     { id: "opsc-aso-2022-p3-combined", exam: "OPSC ASO", title: "OPSC ASO 2022 Official Paper 3: English & Odia Language (Series A)", subject: "Language Core", category: "pyq", year: "2022", paper: "Paper 3", shift: "27 Aug 2022 Official", questionsCount: 200, durationMinutes: 120, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
   { id: "opsc-aso-2022-p3-english", exam: "OPSC ASO", title: "OPSC ASO 2022 English Language Official PYQ Set (Paper 3A)", subject: "English Language", category: "subject", year: "2022", paper: "Paper 3", shift: "27 Aug 2022 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
+    { id: "opsc-aso-2019-p1-gs", exam: "OPSC ASO", title: "OPSC ASO 2019 Official Paper 1: General Awareness (Series B)", subject: "General Awareness", category: "pyq", year: "2019", paper: "Paper 1", shift: "20 Jan 2019 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 65, isBilingual: false },
+    { id: "opsc-aso-2019-p2-combined", exam: "OPSC ASO", title: "OPSC ASO 2019 Official Paper 2: Reasoning & Mathematics (Series B)", subject: "Reasoning & Mathematics", category: "pyq", year: "2019", paper: "Paper 2", shift: "20 Jan 2019 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 66, isBilingual: false },
+  { id: "opsc-aso-2019-p2-reasoning", exam: "OPSC ASO", title: "OPSC ASO 2019 Reasoning & Mental Ability Official PYQ Set (Paper 2A)", subject: "Reasoning & Aptitude", category: "subject", year: "2019", paper: "Paper 2", shift: "20 Jan 2019 Official", questionsCount: 50, durationMinutes: 45, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
+    { id: "opsc-aso-2019-p3-combined", exam: "OPSC ASO", title: "OPSC ASO 2019 Official Paper 3: English & Odia Language (Series B)", subject: "Language Core", category: "pyq", year: "2019", paper: "Paper 3", shift: "20 Jan 2019 Official", questionsCount: 200, durationMinutes: 120, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 66, isBilingual: false },
+  { id: "opsc-aso-2019-p3-english", exam: "OPSC ASO", title: "OPSC ASO 2019 English Language Official PYQ Set (Paper 3A)", subject: "English Language", category: "subject", year: "2019", paper: "Paper 3", shift: "20 Jan 2019 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 65, isBilingual: false },
+  { id: "opsc-aso-2019-p3-odia", exam: "OPSC ASO", title: "OPSC ASO 2019 Odia Language Official PYQ Set (Paper 3B)", subject: "Odia Language", category: "subject", year: "2019", paper: "Paper 3", shift: "20 Jan 2019 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
+  { id: "opsc-aso-2019-p2-mathematics", exam: "OPSC ASO", title: "OPSC ASO 2019 Mathematics Official PYQ Set (Paper 2B)", subject: "Mathematics", category: "subject", year: "2019", paper: "Paper 2", shift: "20 Jan 2019 Official", questionsCount: 50, durationMinutes: 45, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 65, isBilingual: false },
+  { id: "opsc-aso-2019-p1-gs-subject", exam: "OPSC ASO", title: "OPSC ASO 2019 General Awareness Official PYQ Set (Paper 1)", subject: "General Awareness", category: "subject", year: "2019", paper: "Paper 1", shift: "20 Jan 2019 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 65, isBilingual: false },
   { id: "opsc-aso-2022-p3-odia", exam: "OPSC ASO", title: "OPSC ASO 2022 Odia Language Official PYQ Set (Paper 3B)", subject: "Odia Language", category: "subject", year: "2022", paper: "Paper 3", shift: "27 Aug 2022 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
   { id: "opsc-aso-2022-p2-mathematics", exam: "OPSC ASO", title: "OPSC ASO 2022 Mathematics Official PYQ Set (Paper 2B)", subject: "Mathematics", category: "subject", year: "2022", paper: "Paper 2", shift: "27 Aug 2022 Official", questionsCount: 50, durationMinutes: 45, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
   { id: "opsc-aso-2022-p1-gs-subject", exam: "OPSC ASO", title: "OPSC ASO 2022 General Awareness Official PYQ Set (Paper 1)", subject: "General Awareness", category: "subject", year: "2022", paper: "Paper 1", shift: "27 Aug 2022 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
@@ -1481,6 +1492,54 @@ function PyqContentInner({ defaultExam, allowedExams }: { defaultExam?: string; 
 
 
   const localOdishaSiQuestions: Question[] = [
+  ...opscAso2019Paper3Questions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "OPSC ASO",
+      year: "2019",
+      paper: "Paper 3",
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
+  ...opscAso2019Paper2Questions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "OPSC ASO",
+      year: "2019",
+      paper: "Paper 2",
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
+  ...opscAso2019Paper1Questions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "OPSC ASO",
+      year: "2019",
+      paper: "Paper 1",
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
   ...opscAso2022Paper3Questions.map((item) => ({
     id: item.id,
     title: item.question,
