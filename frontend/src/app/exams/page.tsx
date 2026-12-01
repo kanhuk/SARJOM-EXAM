@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { EXAM_UPDATES_CATALOG, getLatestExamUpdatesSorted } from "@/data/examUpdatesCatalog";
 import { motion, useReducedMotion } from "framer-motion";
 import { Search, ArrowLeft, ArrowRight, Sparkles, X, CheckCircle2 } from "lucide-react";
 
@@ -346,7 +345,6 @@ const examDirectory: ExamBlueprint[] = [
 ];
 
 export default function ExamsPage() {
-  const [selectedUpdateState, setSelectedUpdateState] = useState<"All" | "Odisha" | "Jharkhand" | "All India">("All");
   const prefersReducedMotion = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -603,102 +601,26 @@ export default function ExamsPage() {
           </div>
         </div>
 
-        {/* OFFICIAL EXAM UPDATES & GUIDES */}
-        <section className="mt-14 rounded-3xl border border-border bg-surface p-6 shadow-sm sm:p-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
-              OFFICIAL ALERTS &amp; PREPARATION GUIDES
-            </p>
-            <h2 className="mt-1 text-xl font-extrabold text-text-primary sm:text-2xl">
-              Latest Exam Notifications, Admit Cards &amp; Study Plans
+        {/* COMPACT LINK TO DEDICATED UPDATES HUB */}
+        <section className="mt-12 rounded-2xl border border-emerald-600/25 bg-surface p-5 shadow-sm sm:flex sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+              LIVE EXAM ALERTS &amp; STUDY GUIDES
+            </span>
+            <h2 className="mt-1 text-base font-extrabold text-text-primary sm:text-lg">
+              Tracking Admit Cards, Exam Dates &amp; Recruitment Notices?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-              Stay updated with verified recruitment announcements, admit card download notices, answer keys, and subject-wise preparation strategies.
+            <p className="mt-1 text-xs text-text-secondary sm:text-sm">
+              Visit our dedicated Updates Hub for verified admit card links, exam schedules, results, and preparation roadmaps.
             </p>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              {(["All", "Odisha", "Jharkhand", "All India"] as const).map((st) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() => setSelectedUpdateState(st)}
-                  className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                    selectedUpdateState === st
-                      ? "bg-[#126b3d] text-white shadow-sm"
-                      : "border border-border bg-background text-text-secondary hover:border-emerald-600 hover:text-text-primary"
-                  }`}
-                >
-                  {st}
-                </button>
-              ))}
-            </div>
           </div>
-
-          <div className="mt-7 grid gap-4 md:grid-cols-2">
-            {getLatestExamUpdatesSorted(EXAM_UPDATES_CATALOG).filter(
-              (item) => selectedUpdateState === "All" || item.state === selectedUpdateState,
-            ).map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-background p-5 transition hover:border-emerald-600/50"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-lg bg-slate-900 px-2.5 py-1 font-bold text-white">
-                        {item.state}
-                      </span>
-                      <span className="rounded-lg bg-emerald-500/10 px-2.5 py-1 font-bold text-emerald-700 dark:text-emerald-300">
-                        {item.examTag} · {item.kind}
-                      </span>
-                    </div>
-                    <span className="text-text-secondary">{item.publishedOn}</span>
-                  </div>
-                  <h3 className="mt-3 text-base font-bold text-text-primary">
-                    <Link href={`/exams/updates/${item.slug}`} className="transition hover:text-emerald-700 dark:hover:text-emerald-400">
-                      {item.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-1 text-[11px] font-medium text-text-secondary">
-                    By{" "}
-                    <Link href={`/authors/${item.authorId}`} className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
-                      {item.authorName}
-                    </Link>
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-text-secondary">
-                    {item.summary}
-                  </p>
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-2 border-t border-border/70 pt-3 text-xs font-semibold">
-                  <Link
-                    href={`/exams/updates/${item.slug}`}
-                    className="rounded-lg border border-border bg-surface px-3 py-1.5 font-bold text-emerald-700 hover:border-emerald-600 dark:text-emerald-400"
-                  >
-                    Read Full Update
-                  </Link>
-                  <Link
-                    href={`/syllabus/${item.syllabusSlug}`}
-                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-text-primary hover:border-emerald-600"
-                  >
-                    Syllabus
-                  </Link>
-                  <Link
-                    href={`/pyq?exam=${encodeURIComponent(item.pyqQuery)}`}
-                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-text-primary hover:border-emerald-600"
-                  >
-                    PYQs
-                  </Link>
-                  <Link
-                    href={`/mock-test?exam=${encodeURIComponent(item.examTag)}`}
-                    className="rounded-lg bg-[#126b3d] px-3 py-1.5 font-bold text-white hover:bg-[#059669]"
-                  >
-                    Mock Test
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <Link
+            href="/updates"
+            className="mt-4 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#126b3d] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#059669] sm:mt-0"
+          >
+            <span>Explore Updates Hub</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </section>
       </div>
 

@@ -147,33 +147,77 @@ export default function HomePage() {
   useEffect(() => {
     let active = true;
 
-    async function loadLiveNotices() {
-      try {
-        const res = await fetch("/api/live-notices", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        const rawList = Array.isArray(data?.notices) ? data.notices : [];
+    async function syncLiveUpdates() {
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+      if (!supabaseUrl || !supabaseKey) return;
 
-        const mapped: TickerItem[] = rawList.map((n: any, idx: number) => {
-          const catText = String(n.category || "Notification");
-          const upper = catText.toUpperCase();
+      try {
+        const endpoint = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/exam_updates?select=*`;
+        const res = await fetch(endpoint, {
+          headers: {
+            apikey: supabaseKey,
+            Authorization: `Bearer ${supabaseKey}`,
+          },
+        });
+        if (!res.ok) return;
+        const rows = (await res.json()) as Array<Record<string, unknown>>;
+        if (!active || !Array.isArray(rows) || rows.length === 0) return;
+
+        const merged = new Map(EXAM_UPDATES_CATALOG.map((item) => [item.slug, item]));
+        rows.forEach((r, idx) => {
+          if (typeof r.title !== "string" || !r.title.trim()) return;
+          const slug = String(r.slug || `update-${idx}`);
+          const base = merged.get(slug);
+          merged.set(slug, {
+            id: String(r.id || base?.id || slug),
+            slug,
+            state: (r.state as "Odisha" | "Jharkhand" | "All India") || base?.state || "Odisha",
+            examTag: String(r.exam_tag || base?.examTag || "OSSC"),
+            kind: (r.kind as "Admit Card" | "Notification" | "Result" | "Exam Calendar" | "Strategy Guide") || base?.kind || "Notification",
+            title: String(r.title),
+            shortNotice: typeof r.short_notice === "string" ? r.short_notice : base?.shortNotice,
+            authorId: String(r.author_id || base?.authorId || "sarjom-editorial-desk"),
+            authorName: String(r.author_name || base?.authorName || "SARJOM Editorial Desk"),
+            publishedOn: String(r.published_on || base?.publishedOn || "November 26, 2026 06:00 PM IST"),
+            metaDescription: String(r.meta_description || r.summary || base?.metaDescription || ""),
+            summary: String(r.summary || base?.summary || ""),
+            syllabusSlug: String(r.syllabus_slug || base?.syllabusSlug || "ossc-cgl"),
+            pyqQuery: String(r.pyq_query || base?.pyqQuery || ""),
+            officialPortalLabel: String(r.official_portal_label || base?.officialPortalLabel || "Official Portal"),
+            officialPortalUrl: String(r.official_portal_url || base?.officialPortalUrl || "https://sarjomexam.in"),
+            overview: Array.isArray(r.overview) ? (r.overview as string[]) : base?.overview ?? [],
+            examHighlights: Array.isArray(r.exam_highlights) ? (r.exam_highlights as string[]) : base?.examHighlights ?? [],
+            patternNotes: Array.isArray(r.pattern_notes) ? (r.pattern_notes as string[]) : base?.patternNotes ?? [],
+            syllabusPoints: Array.isArray(r.syllabus_points) ? (r.syllabus_points as string[]) : base?.syllabusPoints ?? [],
+            preparationPlan: Array.isArray(r.preparation_plan) ? (r.preparation_plan as string[]) : base?.preparationPlan ?? [],
+            faqs: Array.isArray(r.faqs) ? (r.faqs as Array<{ question: string; answer: string }>) : base?.faqs ?? [],
+          });
+        });
+
+        const sorted = getLatestExamUpdatesSorted(Array.from(merged.values()));
+        const syncedTicker: TickerItem[] = sorted.map((item) => {
+          const shortLine = item.shortNotice && item.shortNotice.trim() ? item.shortNotice.trim() : item.title;
+          const cat = mapKindToTickerCategory(item.kind);
           return {
-            id: String(n.id || `live-${idx}`),
-            title: String(n.title || "Official Notification"),
-            category: catText,
-            label: upper,
-            link: String(n.link || "/exams"),
-            source: n.source ? String(n.source) : undefined,
+            id: item.id,
+            title: shortLine,
+            category: cat,
+            label: item.kind.toUpperCase(),
+            link: `/exams/updates/${item.slug}`,
+            source: item.examTag,
           };
         });
 
-        if (active && mapped.length > 0) {
-          setTickerItems(mapped);
+        if (active && syncedTicker.length > 0) {
+          setTickerItems(syncedTicker);
         }
-      } catch {}
+      } catch {
+        // Keep initial sorted catalog notices
+      }
     }
 
-    // void loadLiveNotices();
+    void syncLiveUpdates();
     return () => {
       active = false;
     };

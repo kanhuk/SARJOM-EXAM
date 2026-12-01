@@ -13,6 +13,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/exams", label: "Exams" },
+  { href: "/updates", label: "Updates" },
   { href: "/syllabus", label: "Syllabus" },
   { href: "/pyq", label: "PYQ" },
   { href: "/mock-test", label: "Mock Test" },

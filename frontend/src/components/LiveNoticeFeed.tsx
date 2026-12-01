@@ -57,8 +57,8 @@ export default function LiveNoticeFeed({
             examTag: String(r.exam_tag || fallback?.examTag || "OSSC"),
             kind: (r.kind as ExamUpdateItem["kind"]) || fallback?.kind || "Notification",
             title: String(r.title),
-            authorId: String(r.author_id || fallback?.authorId || "kanhu-hembram"),
-            authorName: String(r.author_name || fallback?.authorName || "Sarjom Exam Admin"),
+            authorId: String(r.author_id || fallback?.authorId || "sarjom-editorial-desk"),
+            authorName: String(r.author_name || fallback?.authorName || "SARJOM Editorial Desk"),
             publishedOn: String(r.published_on || fallback?.publishedOn || "November 25, 2026 06:00 PM IST"),
             metaDescription: String(r.meta_description || r.summary || fallback?.metaDescription || ""),
             summary: String(r.summary || fallback?.summary || ""),
@@ -111,7 +111,7 @@ export default function LiveNoticeFeed({
         </div>
 
         <Link
-          href="/exams"
+          href="/updates"
           className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
         >
           <span>All Updates</span>
