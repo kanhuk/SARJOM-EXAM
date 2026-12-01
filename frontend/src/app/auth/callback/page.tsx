@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -6,80 +6,76 @@ import { supabase } from "@/lib/supabase";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
-  const [error, setError] = useState("");
+  const [status, setStatus] = useState("Completing sign in...");
 
   useEffect(() => {
     let active = true;
 
-    async function finish() {
+    async function completeAuth() {
       try {
-        const params = new URLSearchParams(window.location.search);
-        const code = params.get("code");
+        const url = new URL(window.location.href);
+        const code = url.searchParams.get("code");
+        const next = url.searchParams.get("next") || "/dashboard";
+        const errDesc = url.searchParams.get("error_description") || url.searchParams.get("error");
+
+        if (errDesc) {
+          throw new Error(decodeURIComponent(errDesc.replace(/\+/g, " ")));
+        }
 
         if (code) {
-          const { error: exchangeError } =
-            await supabase.auth.exchangeCodeForSession(code);
-          if (exchangeError) throw exchangeError;
+          const { error } = await supabase.auth.exchangeCodeForSession(code);
+          if (error) throw error;
         }
 
-        const { data, error: sessionError } = await supabase.auth.getSession();
-        if (sessionError) throw sessionError;
+        const { data, error: sessionErr } = await supabase.auth.getSession();
+        if (sessionErr) throw sessionErr;
 
-        const accessToken = data.session?.access_token;
-        if (!accessToken) {
-          throw new Error("Sign-in did not return a valid session. Please try again.");
+        if (!data.session?.access_token) {
+          // Wait briefly for hash fragment auto-detection if implicit flow was used
+          await new Promise((r) => setTimeout(r, 600));
         }
 
-        const response = await fetch("/api/admin/session", {
+        const { data: retry } = await supabase.auth.getSession();
+        if (!retry.session?.access_token) {
+          throw new Error("Session could not be established. Please try signing in again.");
+        }
+
+        // Check if this user is an admin; if not (403), proceed as regular student user
+        const adminRes = await fetch("/api/admin/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ accessToken }),
+          body: JSON.stringify({ accessToken: retry.session.access_token }),
           cache: "no-store",
-          credentials: "same-origin"
         });
 
         if (!active) return;
-
-        if (response.ok) {
+        if (adminRes.ok) {
           router.replace("/admin");
-          router.refresh();
-          return;
+        } else {
+          router.replace(next.startsWith("/") && next !== "/" ? next : "/dashboard");
         }
-
-        if (response.status === 403) {
-          router.replace("/");
-          router.refresh();
-          return;
-        }
-
-        const result = await response.json().catch(() => null);
-        throw new Error(result?.error || "Could not verify your account. Please try again.");
+        router.refresh();
       } catch (e) {
-        if (active) {
-          setError(e instanceof Error ? e.message : "Sign-in could not be completed.");
-        }
+        if (!active) return;
+        setStatus(e instanceof Error ? e.message : "Authentication failed.");
+        setTimeout(() => {
+          if (active) router.replace("/login");
+        }, 1800);
       }
     }
 
-    void finish();
-    return () => { active = false; };
+    void completeAuth();
+    return () => {
+      active = false;
+    };
   }, [router]);
 
   return (
-    <main className="mx-auto max-w-lg px-4 py-20 text-center">
-      <h1 className="text-2xl font-black">Completing sign-in</h1>
-      {error ? (
-        <div role="alert" className="mt-4 rounded-xl bg-red-50 p-4 text-red-700">
-          <p>{error}</p>
-          <a className="mt-3 inline-block font-bold underline" href="/login">
-            Return to login
-          </a>
-        </div>
-      ) : (
-        <p className="mt-3 text-slate-600">
-          Please wait while SARJOM verifies your account…
-        </p>
-      )}
+    <main className="flex min-h-[70vh] items-center justify-center px-4">
+      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" />
+        <p className="mt-4 text-sm font-semibold text-slate-800">{status}</p>
+      </div>
     </main>
   );
 }

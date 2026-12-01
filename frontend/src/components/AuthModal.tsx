@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { supabase } from "@/lib/supabase";
+import { getAuthRedirectUrl } from "@/lib/siteUrl";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
@@ -61,10 +62,10 @@ export default function AuthModal() {
     setBusy(true);
     setError("");
     try {
-      const redirectTo = `${window.location.origin}/auth/callback?next=/`;
+      const redirectTo = getAuthRedirectUrl("/dashboard");
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo },
+        options: { redirectTo, queryParams: { prompt: "select_account" } },
       });
       if (oauthError) throw oauthError;
     } catch (e) {
@@ -125,7 +126,7 @@ export default function AuthModal() {
         if (data.session) {
           setMessage("Account created successfully.");
           setOpen(false);
-          router.replace("/");
+          router.replace("/dashboard");
           router.refresh();
         } else {
           setMessage("Registration submitted. Please check your email to confirm your account if required.");
@@ -162,7 +163,7 @@ export default function AuthModal() {
       }
 
       setOpen(false);
-      router.replace("/");
+      router.replace("/dashboard");
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Authentication failed. Please check your details.");

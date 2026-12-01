@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { Eye, EyeOff, Mail, Lock, ArrowRight } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { getAuthRedirectUrl } from "@/lib/siteUrl";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -54,7 +55,7 @@ export default function LoginPage() {
         throw new Error(result?.error || "Could not verify your account. Please try again.");
       }
 
-      router.replace("/");
+      router.replace("/dashboard");
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Login failed. Check your details.");
@@ -91,7 +92,7 @@ export default function LoginPage() {
     setInfo("");
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=/` },
+      options: { redirectTo: getAuthRedirectUrl("/dashboard"), queryParams: { prompt: "select_account" } },
     });
     if (oauthError) setError(oauthError.message);
   }
