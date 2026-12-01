@@ -310,7 +310,7 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/pyq"
-              className="rounded-xl bg-[#10B981] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#059669]"
+              className="rounded-xl bg-[#126b3d] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#059669]"
             >
               Start PYQ Practice
             </Link>
@@ -343,7 +343,7 @@ export default function HomePage() {
             )}
             <button
               type="submit"
-              className="rounded-xl bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#059669]"
+              className="rounded-xl bg-[#126b3d] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#059669]"
             >
               Search
             </button>
@@ -415,7 +415,7 @@ export default function HomePage() {
                   <div className="mt-3 flex flex-wrap gap-2">
                   <Link
                     href={`/pyq?q=${encodeURIComponent(query || "Odisha")}`}
-                    className="rounded-lg bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#059669]"
+                    className="rounded-lg bg-[#126b3d] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#059669]"
                   >
                     Open PYQ Practice
                   </Link>
@@ -444,6 +444,56 @@ export default function HomePage() {
           )}
         </header>
 
+        {/* TRUST COUNTER BAR */}
+        <section aria-label="Platform highlights" className="mt-6">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-2xl border border-border bg-surface/90 px-4 py-3.5 shadow-sm backdrop-blur-sm">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                PYQ ARCHIVE
+              </div>
+              <div className="mt-1 text-base font-extrabold text-text-primary sm:text-lg">
+                Shift-Wise Papers
+              </div>
+              <p className="mt-0.5 text-xs text-text-secondary">
+                Verified questions with solutions
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-surface/90 px-4 py-3.5 shadow-sm backdrop-blur-sm">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                SYLLABUS HUB
+              </div>
+              <div className="mt-1 text-base font-extrabold text-text-primary sm:text-lg">
+                2026 Blueprints
+              </div>
+              <p className="mt-0.5 text-xs text-text-secondary">
+                Topic-by-topic official breakdown
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-surface/90 px-4 py-3.5 shadow-sm backdrop-blur-sm">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                CBT ENGINE
+              </div>
+              <div className="mt-1 text-base font-extrabold text-text-primary sm:text-lg">
+                Real Exam Timer
+              </div>
+              <p className="mt-0.5 text-xs text-text-secondary">
+                Accurate negative marking mode
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-surface/90 px-4 py-3.5 shadow-sm backdrop-blur-sm">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                EXAM ALERTS
+              </div>
+              <div className="mt-1 text-base font-extrabold text-text-primary sm:text-lg">
+                Odisha &amp; Central
+              </div>
+              <p className="mt-0.5 text-xs text-text-secondary">
+                OPSC, OSSC, UGC NET &amp; UPSC
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* ACTIVE WORKSPACES */}
         <section className="mt-8">
           <div className="sarjom-section-meta">
@@ -453,7 +503,7 @@ export default function HomePage() {
 
           <div>
             {workspaces.map((ws) => (
-              <div>
+              <div key={ws.href}>
                 <Link href={ws.href} className="sarjom-bento-tile h-full">
                   <div className="sarjom-tile-top">
                     <div className="sarjom-icon-badge">{ws.icon}</div>
@@ -488,6 +538,52 @@ export default function HomePage() {
                 <p>{item.desc}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* FREQUENTLY ASKED QUESTIONS */}
+        <section aria-labelledby="faq-heading" className="mt-12">
+          <div className="sarjom-section-meta">
+            <span className="sarjom-kicker-sm">ASPIRANT GUIDE</span>
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+          </div>
+
+          <div className="mt-4 space-y-3">
+            <details className="group rounded-2xl border border-border bg-surface px-5 py-4 transition open:border-emerald-700/40">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-text-primary sm:text-base">
+                <span>What exams are covered on SARJOM EXAM?</span>
+                <span className="font-mono text-lg font-bold text-emerald-700 transition-transform group-open:rotate-45 dark:text-emerald-400">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
+                SARJOM EXAM provides verified Previous Year Questions (PYQs), official syllabi, and CBT mock tests for Odisha Police SI, OPSC ASO, OSSC CGL, UGC NET, and UPSC CSE examinations.
+              </p>
+            </details>
+
+            <details className="group rounded-2xl border border-border bg-surface px-5 py-4 transition open:border-emerald-700/40">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-text-primary sm:text-base">
+                <span>Are previous year question papers and syllabus PDFs free to practice?</span>
+                <span className="font-mono text-lg font-bold text-emerald-700 transition-transform group-open:rotate-45 dark:text-emerald-400">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
+                Yes, candidates can browse structured exam syllabi, filter shift-wise PYQs, and attempt timed CBT mock tests directly on SARJOM EXAM.
+              </p>
+            </details>
+
+            <details className="group rounded-2xl border border-border bg-surface px-5 py-4 transition open:border-emerald-700/40">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-text-primary sm:text-base">
+                <span>Does SARJOM EXAM provide official exam notifications and admit card updates?</span>
+                <span className="font-mono text-lg font-bold text-emerald-700 transition-transform group-open:rotate-45 dark:text-emerald-400">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
+                Yes, the live exam updates feed tracks official recruitment notifications, exam schedules, admit cards, and answer keys across Odisha and Central Government exams.
+              </p>
+            </details>
           </div>
         </section>
       </div>
