@@ -254,8 +254,8 @@ function buildPracticeSetForTracks(
       kind,
       question:
         kind === "PYQ"
-          ? `[${track.examName} PYQ] Which principle best aligns with "${primaryTopic}" under ${track.subject}?`
-          : `[${track.examName} Mock] In a timed exam scenario on "${primaryTopic}", which approach gives highest accuracy?`,
+          ? `Which principle best aligns with "${primaryTopic}" under ${track.subject}?`
+          : `In a timed exam scenario on "${primaryTopic}", which approach gives highest accuracy?`,
       options: [
         "Verify statutory or conceptual baseline before eliminating exceptions",
         "Rely only on surface keywords without checking scope",
@@ -275,8 +275,8 @@ function buildPracticeSetForTracks(
       kind,
       question:
         kind === "PYQ"
-          ? `[${track.examName} PYQ] How is "${secondaryTopic}" typically tested in ${track.subject} questions?`
-          : `[${track.examName} Mock] During ${track.subject}, when should you flag "${secondaryTopic}" for review?`,
+          ? `How is "${secondaryTopic}" typically tested in ${track.subject} questions?`
+          : `During ${track.subject}, when should you flag "${secondaryTopic}" for review?`,
       options: [
         "When two options appear close and require rechecking factual nuances",
         "Before reading the question stem completely",
@@ -297,8 +297,8 @@ function buildPracticeSetForTracks(
         kind,
         question:
           kind === "PYQ"
-            ? `[${track.examName} PYQ] Which revision habit improves retention most for "${primaryTopic}"?`
-            : `[${track.examName} Mock] Which strategy protects net score on "${primaryTopic}" in ${track.examName}?`,
+            ? `Which revision habit improves retention most for "${primaryTopic}"?`
+            : `Which strategy protects net score on "${primaryTopic}" in ${track.examName}?`,
         options: [
           "Active recall plus error log review of missed PYQs",
           "Passive re-reading without testing recall",
@@ -1418,12 +1418,12 @@ function DashboardWorkspace() {
                   PYQ and Mock Test Assessment
                 </h1>
                 <p className="mt-1 text-xs text-text-secondary">
-                  Dekhein aapne kitna kiya hai, kya baaki hai, aur kaunse questions/topics chhode gaye hain.
+                  Track your attempted, pending, and skipped questions across PYQs and Mock Tests.
                 </p>
 
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <div className="rounded-2xl border border-border bg-background p-3.5">
-                    <p className="text-[11px] font-bold text-text-secondary">Kitna Kiya (Done)</p>
+                    <p className="text-[11px] font-bold text-text-secondary">Completed (Attempted)</p>
                     <p className="mt-1 text-lg font-extrabold text-emerald-600 dark:text-amber-300">
                       {assessmentSummary.doneCount}
                     </p>
@@ -1433,14 +1433,14 @@ function DashboardWorkspace() {
                   </div>
 
                   <div className="rounded-2xl border border-border bg-background p-3.5">
-                    <p className="text-[11px] font-bold text-text-secondary">Kya Baaki Hai (Remaining)</p>
+                    <p className="text-[11px] font-bold text-text-secondary">Pending (Remaining)</p>
                     <p className="mt-1 text-lg font-extrabold">{assessmentSummary.remainingCount}</p>
                     <p className="text-[11px] text-text-secondary">Unattempted items</p>
                   </div>
 
                   <div className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-3.5">
                     <p className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
-                      Kisko Chhoda Hai (Skipped)
+                      Skipped Questions
                     </p>
                     <p className="mt-1 text-lg font-extrabold text-amber-700 dark:text-amber-300">
                       {assessmentSummary.skippedCount}
@@ -1449,7 +1449,7 @@ function DashboardWorkspace() {
                   </div>
 
                   <div className="rounded-2xl border border-border bg-background p-3.5">
-                    <p className="text-[11px] font-bold text-text-secondary">Total Scoped Pool</p>
+                    <p className="text-[11px] font-bold text-text-secondary">Total Question Pool</p>
                     <p className="mt-1 text-lg font-extrabold">{assessmentSummary.total}</p>
                     <p className="text-[11px] text-text-secondary">PYQ + Mock combined</p>
                   </div>
