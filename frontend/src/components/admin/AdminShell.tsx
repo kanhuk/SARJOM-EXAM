@@ -10,6 +10,7 @@ const adminLinks = [
   { href: "/admin", label: "Dashboard", icon: "▦" },
   { href: "/admin/home-page", label: "Home Page Management", icon: "⌂" },
   { href: "/admin/exams", label: "Exams Management", icon: "◎" },
+  { href: "/admin/updates", label: "Exam Updates & Alerts", icon: "✦" },
   { href: "/admin/pyqs", label: "PYQ Management", icon: "▤" },
   { href: "/admin/mocks", label: "Mock Management", icon: "✦" },
   { href: "/admin/reported-questions", label: "Reported Questions", icon: "⚑" },
