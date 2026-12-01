@@ -11,6 +11,7 @@ const ALLOWED_TYPES = new Set([
   "answer-key",
   "result",
   "pyq",
+  "mock",
 ]);
 
 function getSupabaseServerClient() {

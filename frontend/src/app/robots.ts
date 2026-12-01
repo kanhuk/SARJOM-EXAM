@@ -6,10 +6,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/api/", "/auth/", "/site-editing"],
+        disallow: ["/admin", "/site-editing", "/api/"],
       },
     ],
     sitemap: "https://www.sarjomexam.in/sitemap.xml",
-    host: "https://www.sarjomexam.in",
   };
 }

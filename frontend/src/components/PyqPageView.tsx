@@ -1972,7 +1972,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
     try {
 
-      localStorage.setItem("sarjom_admin_reports", JSON.stringify(updated));
+      localStorage.setItem("sarjom_admin_reports", JSON.stringify(updated)); void fetch("/api/reports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(newReport) }).catch(() => {});
 
     } catch {}
 

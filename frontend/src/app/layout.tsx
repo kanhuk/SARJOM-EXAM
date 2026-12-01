@@ -4,6 +4,7 @@ import { Inter, Roboto_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/components/language/LanguageProvider";
 import PyqThemeScope from "@/components/PyqThemeScope";
+import SiteDesignRuntime from "@/components/SiteDesignRuntime";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AuthModal from "@/components/AuthModal";
@@ -45,7 +46,40 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${robotoMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
-      <Script id="adsense-init" strategy="afterInteractive" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028405880527185" crossOrigin="anonymous" />
+            <Script id="adsense-init" strategy="afterInteractive" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028405880527185" crossOrigin="anonymous" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "EducationalOrganization",
+                "@id": "https://www.sarjomexam.in/#organization",
+                name: "SARJOM EXAM",
+                alternateName: ["Sarjom Exam", "sarjomexam.in"],
+                url: "https://www.sarjomexam.in",
+                logo: {
+                  "@type": "ImageObject",
+                  url: "https://www.sarjomexam.in/brand-logo.png",
+                  width: 512,
+                  height: 512,
+                },
+                description:
+                  "Competitive exam preparation portal providing verified Previous Year Questions (PYQs), official exam syllabi, and CBT mock tests for Odisha and Central Government exams.",
+                areaServed: "IN",
+              },
+              {
+                "@type": "WebSite",
+                "@id": "https://www.sarjomexam.in/#website",
+                url: "https://www.sarjomexam.in",
+                name: "SARJOM EXAM",
+                publisher: { "@id": "https://www.sarjomexam.in/#organization" },
+              },
+            ],
+          }),
+        }}
+      />
               <div aria-hidden="true" className="ambient-orbs-layer">
           <span className="ambient-orb ambient-orb--emerald-top" />
           <span className="ambient-orb ambient-orb--blue-right" />
@@ -54,6 +88,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <PyqThemeScope />
           <LanguageProvider>
+            <SiteDesignRuntime />
             <Header />
             {children}
             <Footer />

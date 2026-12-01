@@ -4,12 +4,14 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import AdminCommandPalette from "@/components/admin/AdminCommandPalette";
 
 const adminLinks = [
   { href: "/admin", label: "Dashboard", icon: "▦" },
   { href: "/admin/home-page", label: "Home Page Management", icon: "⌂" },
   { href: "/admin/exams", label: "Exams Management", icon: "◎" },
   { href: "/admin/pyqs", label: "PYQ Management", icon: "▤" },
+  { href: "/admin/mocks", label: "Mock Management", icon: "✦" },
   { href: "/admin/reported-questions", label: "Reported Questions", icon: "⚑" },
   { href: "/admin/students-corner", label: "Students Corner", icon: "♙" },
   { href: "/admin/syllabus", label: "Syllabus Management", icon: "▧" },
@@ -223,23 +225,26 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             </Link>
           </nav>
 
-          <a
-            href="/"
-            className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#dce5dc] bg-white px-3 py-2.5 text-xs font-bold text-[#176b3c] transition hover:bg-[#edf6ef] sm:ml-0 sm:text-sm"
-          >
-            <span className="hidden sm:inline">View Website</span>
-            <span className="sm:hidden">Website</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div className="ml-auto flex shrink-0 items-center gap-2.5">
+            <AdminCommandPalette />
+            <a
+              href="/"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#dce5dc] bg-white px-3.5 py-2.5 text-xs font-bold text-[#176b3c] shadow-xs transition hover:bg-[#edf6ef] sm:text-sm"
+            >
+              <span className="hidden sm:inline">View Website</span>
+              <span className="sm:hidden">Website</span>
+              <span aria-hidden="true">↗</span>
+            </a>
 
-          <button
-            type="button"
-            onClick={signOut}
-            disabled={signingOut}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-red-200 bg-white px-3 py-2.5 text-xs font-bold text-red-600 transition hover:bg-red-50 disabled:opacity-50 sm:text-sm"
-          >
-            {signingOut ? "Signing out…" : "Logout"}
-          </button>
+            <button
+              type="button"
+              onClick={signOut}
+              disabled={signingOut}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/70 px-3.5 py-2.5 text-xs font-bold text-rose-600 shadow-xs transition hover:bg-rose-100 hover:border-rose-300 disabled:opacity-50 sm:text-sm"
+            >
+              <span>{signingOut ? "Signing out…" : "Logout"}</span>
+            </button>
+          </div>
         </div>
       </header>
 

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import "@/app/homepage-premium.css";
 import { useEffect, useMemo, useState } from "react";
@@ -30,7 +30,7 @@ function normalizeRecord(raw: Record<string, unknown>, fallbackIndex: number): E
           units: [
             {
               title: String(rawMeta?.subject || raw.category || "General Syllabus"),
-              topics: ["Core Concepts", "Key Chapters"],
+              topics: Array.isArray(rawMeta?.topics) && rawMeta.topics.length > 0 ? rawMeta.topics.map(String) : ["Core Concepts", "Key Chapters"],
             },
           ],
         },
