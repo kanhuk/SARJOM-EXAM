@@ -109,11 +109,37 @@ function normalizeRecord(raw: Record<string, unknown>, fallbackIndex: number): E
   };
 }
 
+function mapToCleanStream(item: ExamSyllabusRecord): string {
+  const hay = `${item.category} ${item.title} ${item.conductingBody} ${item.stateCode}`.toLowerCase();
+  if (/odisha|opsc|ossc|osssc|statecode.*od/i.test(hay) && !/ojee/.test(hay)) {
+    return "Odisha State Govt.";
+  }
+  if (/upsc|civil services|ias|ips|capf|epfo/.test(hay)) {
+    return "UPSC & Civil Services";
+  }
+  if (/ssc|banking|ibps|sbi|railway|rrb/.test(hay)) {
+    return "SSC, Banking & Railway";
+  }
+  if (/defence|nda|cds|afcat|agniveer|armed/.test(hay)) {
+    return "Defence & Armed Forces";
+  }
+  if (/ugc net|cuet|postgraduate|university entrance/.test(hay)) {
+    return "UGC NET & CUET PG";
+  }
+  if (/teaching|ctet|otet|osstet|b.ed|d.el.ed|kvs|nvs|teacher/.test(hay)) {
+    return "Teaching & Education";
+  }
+  if (/gate|neet|ojee|engineering|medical/.test(hay)) {
+    return "GATE, NEET & OJEE";
+  }
+  return "Other National Exams";
+}
+
 export default function SyllabusPage() {
   const [records, setRecords] = useState<ExamSyllabusRecord[]>(ALL_EXAM_SYLLABI);
   const [query, setQuery] = useState("");
   const [scopeFilter, setScopeFilter] = useState<"ALL" | "ODISHA" | "CENTRAL">("ALL");
-  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const [selectedStream, setSelectedStream] = useState<string>("ALL");
   const [selectedExamId, setSelectedExamId] = useState<string>(ALL_EXAM_SYLLABI[0]?.id || "");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -169,19 +195,28 @@ export default function SyllabusPage() {
     };
   }, []);
 
-  const categories = useMemo(() => {
-    const seen = new Set<string>();
-    const list: string[] = [];
+  const streamOptions = useMemo(() => {
+    const orderedStreams = [
+      "Odisha State Govt.",
+      "UPSC & Civil Services",
+      "SSC, Banking & Railway",
+      "Defence & Armed Forces",
+      "Teaching & Education",
+      "UGC NET & CUET PG",
+      "GATE, NEET & OJEE",
+      "Other National Exams",
+    ];
+    const counts: Record<string, number> = { ALL: records.length };
     for (const r of records) {
-      const clean = r.category?.trim();
-      if (!clean) continue;
-      const key = clean.toLowerCase();
-      if (!seen.has(key)) {
-        seen.add(key);
-        list.push(clean);
-      }
+      const s = mapToCleanStream(r);
+      counts[s] = (counts[s] || 0) + 1;
     }
-    return ["ALL", ...list];
+    return [
+      { id: "ALL", label: "All Streams", count: records.length },
+      ...orderedStreams
+        .filter((s) => (counts[s] || 0) > 0)
+        .map((s) => ({ id: s, label: s, count: counts[s] || 0 })),
+    ];
   }, [records]);
 
   const filteredRecords = useMemo(() => {
@@ -191,17 +226,14 @@ export default function SyllabusPage() {
       const isOdisha =
         item.stateCode.toUpperCase() === "ODISHA" ||
         item.stateCode.toUpperCase() === "OD" ||
-        /\bodisha\b|\bopsc\b|\bossc\b|\bosssc\b/i.test(
+        /odisha|opsc|ossc|osssc/i.test(
           `${item.title} ${item.category} ${item.conductingBody}`,
         );
 
       if (scopeFilter === "ODISHA" && !isOdisha) return false;
       if (scopeFilter === "CENTRAL" && isOdisha) return false;
 
-      if (
-        selectedCategory !== "ALL" &&
-        item.category.toLowerCase() !== selectedCategory.toLowerCase()
-      ) {
+      if (selectedStream !== "ALL" && mapToCleanStream(item) !== selectedStream) {
         return false;
       }
 
@@ -218,7 +250,7 @@ export default function SyllabusPage() {
 
       return tokenGroups.every((group) => group.some((variant) => haystack.includes(variant)));
     });
-  }, [records, query, scopeFilter, selectedCategory]);
+  }, [records, query, scopeFilter, selectedStream]);
 
   useEffect(() => {
     if (filteredRecords.length === 0) return;
@@ -236,7 +268,7 @@ export default function SyllabusPage() {
   function handleQuickTag(tag: string) {
     const isSame = query.trim().toLowerCase() === tag.toLowerCase();
     setScopeFilter("ALL");
-    setSelectedCategory("ALL");
+    setSelectedStream("ALL");
     setQuery(isSame ? "" : tag);
   }
 
@@ -245,23 +277,23 @@ export default function SyllabusPage() {
       <div className="sarjom-canvas">
         <header className="relative z-20 border-b border-border pb-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1 text-[11px] font-bold tracking-[0.16em] text-accent uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-500/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] text-emerald-700 uppercase dark:text-emerald-300">
               <BookOpen className="h-3.5 w-3.5" />
-              SARJOM SYLLABUS DIRECTORY
+              OFFICIAL EXAM CURRICULUM
             </span>
 
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">
-              Official Syllabus &amp; Curriculum
+              Complete Exam Syllabus &amp; Subject Breakdown
             </h1>
 
-            <p className="mx-auto mt-2 max-w-xl text-sm text-text-secondary">
-              Explore paper-wise exam patterns, unit breakdowns, and verified syllabus topics across State and Central examinations.
+            <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-text-secondary">
+              Explore paper-wise exam patterns, subject weightage, and detailed unit-by-unit syllabus topics for Odisha State and Central Government examinations.
             </p>
 
-            {/* Pro-Level Search Box using native site theme tokens */}
+            {/* Search Box */}
             <div className="mt-6">
-              <div className="group relative z-20 mx-auto flex w-full max-w-2xl items-center rounded-2xl border border-border bg-surface px-4 py-3 shadow-sm transition-all focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
-                <Search className="h-5 w-5 shrink-0 text-text-secondary transition-colors group-focus-within:text-accent" />
+              <div className="group relative z-20 mx-auto flex w-full max-w-2xl items-center rounded-2xl border border-border bg-surface px-4 py-3 shadow-sm transition-all focus-within:border-[#126b3d] focus-within:ring-2 focus-within:ring-[#126b3d]/15">
+                <Search className="h-5 w-5 shrink-0 text-text-secondary transition-colors group-focus-within:text-[#126b3d]" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -269,12 +301,12 @@ export default function SyllabusPage() {
                   spellCheck={false}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search exam, commission, paper, or syllabus topic..."
+                  placeholder="Search by exam name, commission, paper, or syllabus topic..."
                   aria-label="Search official syllabus"
                   className="w-full bg-transparent px-3 text-sm font-medium text-text-primary placeholder:text-text-secondary focus:outline-none"
                 />
                 {query.trim().length > 0 && (
-                  <span className="mr-2 shrink-0 rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[11px] font-bold text-accent">
+                  <span className="mr-2 shrink-0 rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                     {filteredRecords.length} found
                   </span>
                 )}
@@ -300,7 +332,7 @@ export default function SyllabusPage() {
               {/* Quick Search Suggestions */}
               <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-text-secondary">
-                  <Sparkles className="h-3 w-3 text-accent" />
+                  <Sparkles className="h-3 w-3 text-emerald-700 dark:text-emerald-400" />
                   Popular:
                 </span>
                 {QUICK_SEARCH_TAGS.map((tag) => {
@@ -310,10 +342,10 @@ export default function SyllabusPage() {
                       key={tag}
                       type="button"
                       onClick={() => handleQuickTag(tag)}
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                      className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
                         isTagActive
-                          ? "border-primary bg-primary font-semibold text-slate-950"
-                          : "border-border bg-surface text-text-secondary hover:border-text-primary hover:text-text-primary"
+                          ? "border-[#126b3d] bg-[#126b3d] text-white"
+                          : "border-border bg-surface text-text-secondary hover:border-emerald-600 hover:text-text-primary"
                       }`}
                     >
                       {tag}
@@ -324,9 +356,9 @@ export default function SyllabusPage() {
             </div>
           </div>
 
-          {/* Scope + Category Filter Bar */}
+          {/* Clean Scope + Deduplicated Stream Filter Bar */}
           <div className="mt-6 flex flex-col items-center gap-3">
-            <div className="inline-flex rounded-xl border border-border bg-surface p-1">
+            <div className="inline-flex rounded-xl border border-border bg-surface p-1 shadow-sm">
               {[
                 { id: "ALL", label: "All Examinations" },
                 { id: "ODISHA", label: "Odisha State" },
@@ -338,9 +370,9 @@ export default function SyllabusPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setScopeFilter(tab.id as "ALL" | "ODISHA" | "CENTRAL")}
-                    className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                    className={`rounded-lg px-4 py-1.5 text-xs font-bold transition ${
                       active
-                        ? "bg-text-primary text-surface"
+                        ? "bg-[#126b3d] text-white shadow-sm"
                         : "text-text-secondary hover:text-text-primary"
                     }`}
                   >
@@ -351,20 +383,27 @@ export default function SyllabusPage() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2">
-              {categories.map((cat) => {
-                const active = selectedCategory === cat;
+              {streamOptions.map((st) => {
+                const active = selectedStream === st.id;
                 return (
                   <button
-                    key={cat}
+                    key={st.id}
                     type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                    onClick={() => setSelectedStream(st.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
                       active
-                        ? "border-text-primary bg-text-primary text-surface"
-                        : "border-border bg-surface text-text-secondary hover:border-text-primary hover:text-text-primary"
+                        ? "border-[#126b3d] bg-[#126b3d] text-white shadow-sm"
+                        : "border-border bg-surface text-text-secondary hover:border-emerald-600 hover:text-text-primary"
                     }`}
                   >
-                    {cat === "ALL" ? "All Categories" : cat}
+                    <span>{st.label}</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] font-bold ${
+                        active ? "!bg-white/20 !text-white" : "bg-background text-text-secondary"
+                      }`}
+                    >
+                      {st.count}
+                    </span>
                   </button>
                 );
               })}
@@ -374,7 +413,7 @@ export default function SyllabusPage() {
 
         <section className="mt-6">
           {filteredRecords.length === 0 || !activeExam ? (
-            <div className="rounded-xl border border-border bg-surface p-10 text-center">
+            <div className="rounded-2xl border border-border bg-surface p-10 text-center">
               <h2 className="text-base font-bold text-text-primary">No matching syllabus found</h2>
               <p className="mt-1 text-sm text-text-secondary">
                 Try clearing your search query or switching back to All Examinations.
@@ -384,43 +423,49 @@ export default function SyllabusPage() {
                 onClick={() => {
                   setQuery("");
                   setScopeFilter("ALL");
-                  setSelectedCategory("ALL");
+                  setSelectedStream("ALL");
                 }}
-                className="mt-4 rounded-lg bg-text-primary px-4 py-2 text-xs font-semibold text-surface transition hover:opacity-90"
+                className="mt-4 rounded-xl bg-[#126b3d] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#059669]"
               >
                 Reset All Filters
               </button>
             </div>
           ) : (
             <div className="grid gap-6 lg:grid-cols-12">
+              {/* LEFT EXAM SELECTOR */}
               <aside className="lg:col-span-4">
-                <div className="rounded-xl border border-border bg-surface p-3">
-                  <div className="mb-2 flex items-center justify-between px-2 py-1 text-xs font-semibold text-text-secondary">
+                <div className="rounded-2xl border border-border bg-surface p-3 shadow-sm">
+                  <div className="mb-2.5 flex items-center justify-between px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-text-secondary">
                     <span>EXAMS ({filteredRecords.length})</span>
-                    <span>{selectedCategory === "ALL" ? "ALL" : selectedCategory}</span>
+                    <span>{selectedStream === "ALL" ? "ALL STREAMS" : selectedStream}</span>
                   </div>
-                  <div className="max-h-[72vh] space-y-1.5 overflow-y-auto pr-1">
+                  <div className="max-h-[74vh] space-y-2 overflow-y-auto pr-1">
                     {filteredRecords.map((item) => {
                       const isSelected = item.id === activeExam.id;
+                      const streamLabel = mapToCleanStream(item);
                       return (
                         <button
                           key={item.id}
                           type="button"
                           onClick={() => setSelectedExamId(item.id)}
-                          className={`w-full rounded-lg border px-3 py-2.5 text-left transition ${
+                          className={`w-full rounded-xl border px-3.5 py-3 text-left transition ${
                             isSelected
-                              ? "border-text-primary bg-text-primary text-surface"
-                              : "border-border bg-surface text-text-primary hover:border-text-primary"
+                              ? "border-[#126b3d] bg-[#126b3d] text-white shadow-sm"
+                              : "border-border bg-background/60 text-text-primary hover:border-emerald-600/60 hover:bg-surface"
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2 text-[11px] opacity-80">
-                            <span className="font-semibold">{item.category}</span>
-                            <span>{item.stateCode}</span>
+                          <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
+                            <span className={isSelected ? "!text-emerald-100" : "text-emerald-700 dark:text-emerald-300"}>
+                              {streamLabel}
+                            </span>
+                            <span className={isSelected ? "!text-white/80" : "text-text-secondary"}>
+                              {item.stateCode}
+                            </span>
                           </div>
-                          <div className="mt-1 text-xs font-semibold leading-snug">
+                          <div className={`mt-1 text-xs font-extrabold leading-snug ${isSelected ? "!text-white" : "text-text-primary"}`}>
                             {item.title}
                           </div>
-                          <div className="mt-0.5 truncate text-[11px] opacity-75">
+                          <div className={`mt-0.5 truncate text-[11px] ${isSelected ? "!text-white/80" : "text-text-secondary"}`}>
                             {item.conductingBody}
                           </div>
                         </button>
@@ -430,68 +475,73 @@ export default function SyllabusPage() {
                 </div>
               </aside>
 
+              {/* RIGHT SYLLABUS VIEWER */}
               <div className="lg:col-span-8">
-                <article className="rounded-xl border border-border bg-surface p-5 sm:p-6">
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
+                <article className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-xs text-text-secondary">
-                        <span className="font-semibold text-text-primary">{activeExam.category}</span>
+                        <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-300">
+                          {mapToCleanStream(activeExam)}
+                        </span>
                         <span>•</span>
-                        <span>{activeExam.stateCode}</span>
+                        <span className="font-semibold">{activeExam.stateCode}</span>
                         <span>•</span>
                         <span>{activeExam.conductingBody}</span>
                       </div>
-                      <h2 className="mt-1.5 text-xl font-bold text-text-primary sm:text-2xl">
+                      <h2 className="mt-2 text-xl font-extrabold text-text-primary sm:text-2xl">
                         {activeExam.title}
                       </h2>
-                      <p className="mt-1.5 text-sm text-text-secondary">
+                      <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
                         {activeExam.description}
                       </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
-                        href="/pyq"
-                        className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-text-primary transition hover:border-text-primary"
+                        href={`/pyq?exam=${encodeURIComponent(activeExam.pyqTopicHint || activeExam.title)}`}
+                        className="inline-flex items-center gap-1 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-text-primary transition hover:border-emerald-600"
                       >
-                        PYQ Practice
+                        Practice PYQs
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
-                        href="/mock-test"
-                        className="rounded-lg bg-primary px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:opacity-90"
+                        href={`/mock-test?exam=${encodeURIComponent(activeExam.metadata.examName || activeExam.title)}`}
+                        className="rounded-xl bg-[#126b3d] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#059669]"
                       >
-                        CBT Mock Test
+                        Attempt Mock Test
                       </Link>
                       <Link
                         href={`/syllabus/${activeExam.slug || activeExam.id}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-text-primary transition hover:border-text-primary"
+                        className="inline-flex items-center gap-1 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-text-primary transition hover:border-emerald-600"
                       >
-                        Full Syllabus Page
+                        Open Complete Syllabus
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
                   </div>
 
                   {activeExam.qualification && (
-                    <div className="mt-4 rounded-lg border border-border px-3.5 py-2.5 text-xs text-text-secondary">
-                      <span className="font-semibold text-text-primary">Eligibility: </span>
+                    <div className="mt-4 rounded-xl border border-border bg-background/70 px-4 py-2.5 text-xs text-text-secondary">
+                      <span className="font-bold text-text-primary">Eligibility Criteria: </span>
                       {activeExam.qualification}
                     </div>
                   )}
 
                   {activeExam.stages && activeExam.stages.length > 0 && (
                     <div className="mt-4">
-                      <h3 className="text-xs font-semibold tracking-wider text-text-secondary uppercase">
-                        Selection Stages
+                      <h3 className="font-mono text-[11px] font-bold tracking-wider text-text-secondary uppercase">
+                        Selection Process
                       </h3>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {activeExam.stages.map((stage) => (
-                          <span
-                            key={stage}
-                            className="rounded-md border border-border px-2.5 py-1 text-xs text-text-primary"
-                          >
-                            {stage}
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        {activeExam.stages.map((stage, idx) => (
+                          <span key={stage} className="inline-flex items-center gap-2">
+                            <span className="rounded-lg border border-border bg-background px-3 py-1 text-xs font-bold text-text-primary">
+                              {stage}
+                            </span>
+                            {idx < activeExam.stages.length - 1 && (
+                              <span className="text-text-secondary">→</span>
+                            )}
                           </span>
                         ))}
                       </div>
@@ -502,21 +552,24 @@ export default function SyllabusPage() {
                     {activeExam.metadata.papers.map((paper, pIdx) => (
                       <div
                         key={`${paper.name}-${pIdx}`}
-                        className="rounded-lg border border-border p-4"
+                        className="rounded-xl border border-border bg-background/40 p-4 sm:p-5"
                       >
-                        <h3 className="text-sm font-bold text-text-primary">{paper.name}</h3>
+                        <h3 className="text-base font-extrabold text-text-primary">{paper.name}</h3>
                         {paper.description && (
-                          <p className="mt-1 text-xs text-text-secondary">
+                          <p className="mt-1 text-xs leading-relaxed text-text-secondary">
                             {paper.description}
                           </p>
                         )}
-                        <div className="mt-3 space-y-3">
+                        <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
                           {paper.units.map((unit, uIdx) => (
-                            <div key={`${unit.title}-${uIdx}`}>
-                              <div className="text-xs font-semibold text-text-primary">
+                            <div
+                              key={`${unit.title}-${uIdx}`}
+                              className="rounded-xl border border-border bg-surface p-3.5"
+                            >
+                              <div className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
                                 {unit.title}
                               </div>
-                              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-text-secondary">
+                              <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-text-secondary">
                                 {unit.topics.map((topic, tIdx) => (
                                   <li key={`${tIdx}-${topic.slice(0, 20)}`}>{topic}</li>
                                 ))}

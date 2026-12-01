@@ -358,24 +358,37 @@ export default function ExamsPage() {
   const [userMsg, setUserMsg] = useState("");
 
   const categories = [
-    "All",
-    "Odisha State Government Exams",
-    "Teaching & Education Exams",
-    "Defence & Uniformed Services",
-    "Engineering, Technical & Medical / PSUs",
-    "UPSC & Central Civil Services",
-    "CUET PG & University Entrance",
-    "Staff Selection Commission (SSC)",
-    "Banking, Insurance & Regulatory Bodies",
-    "Railway Recruitment Board (RRB)"
+    { id: "All", label: "All Exam Streams", code: "ALL" },
+    { id: "Odisha State Government Exams", label: "Odisha State Govt.", code: "OD" },
+    { id: "Odisha State Competitive Exams", label: "OSSC Specialist", code: "OSSC" },
+    { id: "Jharkhand State Competitive Exams", label: "Jharkhand State", code: "JH" },
+    { id: "UPSC & Central Civil Services", label: "UPSC Civil Services", code: "UPSC" },
+    { id: "Staff Selection Commission (SSC)", label: "SSC Exams", code: "SSC" },
+    { id: "Banking, Insurance & Regulatory Bodies", label: "Banking & IBPS", code: "IBPS" },
+    { id: "Railway Recruitment Board (RRB)", label: "Railways (RRB)", code: "RRB" },
+    { id: "Defence & Uniformed Services", label: "Defence & Armed Forces", code: "DEF" },
+    { id: "Teaching & Education Exams", label: "Teaching & TET", code: "TET" },
+    { id: "CUET PG & University Entrance", label: "UGC NET & CUET PG", code: "NTA" },
+    { id: "Engineering, Technical & Medical / PSUs", label: "GATE, OJEE & NEET", code: "ENG" },
   ];
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: examDirectory.length };
+    for (const exam of examDirectory) {
+      counts[exam.category] = (counts[exam.category] || 0) + 1;
+    }
+    return counts;
+  }, []);
 
   const filteredExams = useMemo(() => {
     return examDirectory.filter((exam) => {
       const matchesCategory = selectedCategory === "All" || exam.category === selectedCategory;
+      const q = searchQuery.trim().toLowerCase();
       const matchesSearch =
-        exam.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        exam.conductingBody.toLowerCase().includes(searchQuery.toLowerCase());
+        !q ||
+        exam.title.toLowerCase().includes(q) ||
+        exam.conductingBody.toLowerCase().includes(q) ||
+        exam.qualification.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
   }, [selectedCategory, searchQuery]);
@@ -399,175 +412,220 @@ export default function ExamsPage() {
 
   return (
     <div className="min-h-screen bg-background pb-24 text-text-primary transition-colors">
-      <div className="relative overflow-hidden border-b border-border bg-surface/80 px-4 py-14 shadow-sm sm:py-16">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,217,165,0.12),transparent_60%)]" />
-        <div className="relative z-10 mx-auto max-w-7xl text-center">
+      {/* HERO HEADER */}
+      <div className="relative overflow-hidden border-b border-border bg-surface/85 px-4 py-12 shadow-sm sm:py-14">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(18,107,61,0.10),transparent_65%)]" />
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
           <Link
             href="/"
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 font-mono text-xs font-bold tracking-wider text-primary transition hover:bg-primary/20"
+            className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-500/10 px-4 py-1.5 font-mono text-xs font-bold tracking-wider text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>BACK TO HOME DASHBOARD</span>
+            <span>BACK TO HOME</span>
           </Link>
 
           <h1 className="text-3xl font-extrabold tracking-tight text-text-primary sm:text-5xl">
-            Examination Blueprints &amp; Master Directory
+            Competitive Exams &amp; Recruitment Directory
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
-            Explore meticulously verified exam patterns, marking schemes, historic cutoffs, and selection stages for Odisha State, Central, and National recruitment.
+          <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
+            Explore complete exam patterns, eligibility criteria, stage-wise selection processes, and syllabus details across Odisha State, Jharkhand, and All-India competitive examinations.
           </p>
 
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <div className="flex items-center gap-2 rounded-2xl border border-border bg-background px-4 py-2 shadow-sm">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-              <span className="text-xs font-semibold text-text-primary">
-                {examDirectory.length} Master Exams Tracked
+          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-border bg-background/90 px-5 py-2.5 shadow-sm">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-emerald-600" />
+              <span className="text-xs font-bold text-text-primary">
+                {examDirectory.length} Competitive Exams
               </span>
             </div>
-            <div className="flex items-center gap-2 rounded-2xl border border-border bg-background px-4 py-2 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              <span className="text-xs font-semibold text-text-primary">
-                Verified CBT Patterns &amp; PYQs
+            <span className="text-border">|</span>
+            <div className="flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
+              <span className="text-xs font-bold text-text-primary">
+                Official Pattern, Mock Tests &amp; Solved PYQs
               </span>
             </div>
           </div>
         </div>
       </div>
 
+      {/* SPLIT-RAIL EXAM EXPLORER */}
       <div className="mx-auto mt-8 max-w-7xl px-4">
-        <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4 shadow-md md:flex-row">
-          <div className="relative w-full md:w-[420px]">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-            <input
-              type="text"
-              placeholder="Search exams, boards, or bodies..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-border bg-background py-3 pl-10 pr-4 text-sm text-text-primary outline-none transition placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20"
-            />
-          </div>
-
-          <div className="flex w-full items-center gap-2 md:w-auto">
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              aria-label="Filter by exam category"
-              className="w-full cursor-pointer rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 md:w-auto"
-            >
-              {categories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredExams.length === 0 ? (
-            <div className="col-span-full rounded-2xl border border-border bg-surface py-20 text-center">
-              <p className="font-medium text-text-secondary">
-                No matching examinations found in this category.
-              </p>
-            </div>
-          ) : (
-            filteredExams.map((exam) => (
-              <motion.div
-                key={exam.id}
-                initial={{ opacity: 1, y: 0 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
-              >
-                <div className="absolute left-0 top-0 h-full w-1 bg-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                      {exam.category}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* LEFT STREAM RAIL */}
+          <aside
+            aria-label="Examination categories"
+            className="flex gap-2 overflow-x-auto pb-1 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0 xl:col-span-3"
+          >
+            {categories.map((cat) => {
+              const count = categoryCounts[cat.id] || 0;
+              if (count === 0 && cat.id !== "All") return null;
+              const isSelected = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`flex shrink-0 items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${
+                    isSelected
+                      ? "border-[#126b3d] bg-[#126b3d] text-white shadow-sm"
+                      : "border-border bg-surface text-text-primary hover:border-emerald-600/60"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-extrabold tracking-wider ${
+                        isSelected
+                          ? "!bg-white/20 !text-white"
+                          : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                      }`}
+                    >
+                      {cat.code}
                     </span>
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-lg border border-border bg-background px-2.5 py-1 text-[10px] font-bold text-primary">
-                        {exam.status}
-                      </span>
-                      <span className="text-xs font-semibold text-text-secondary">
-                        Marks: {exam.totalMarks}
-                      </span>
-                    </div>
+                    <span className="text-xs font-bold sm:text-[13px]">{cat.label}</span>
                   </div>
-
-                  <h3 className="mt-4 text-lg font-bold text-text-primary transition-colors group-hover:text-primary">
-                    {exam.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-primary">
-                    {exam.conductingBody}
-                  </p>
-
-                  <div className="mt-4 space-y-2 rounded-xl border border-border bg-background/80 p-4 text-xs">
-                    <p className="flex items-center justify-between gap-2">
-                      <span className="text-text-secondary">Eligibility:</span>
-                      <span className="text-right font-semibold text-text-primary">
-                        {exam.qualification}
-                      </span>
-                    </p>
-                    <p className="flex items-center justify-between gap-2">
-                      <span className="text-text-secondary">Selection Stages:</span>
-                      <span
-                        className="max-w-[180px] truncate text-right font-semibold text-primary"
-                        title={exam.stages.join(" → ")}
-                      >
-                        {exam.stages.join(" → ")}
-                      </span>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 grid grid-cols-3 gap-2 border-t border-border pt-4">
-                  <Link
-                    href={`/exams/details?id=${exam.id}`}
-                    className="flex items-center justify-center rounded-xl border border-border bg-background px-2.5 py-2.5 text-center text-xs font-bold text-text-primary transition hover:border-primary hover:text-primary"
+                  <span
+                    className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                      isSelected
+                        ? "!bg-black/25 !text-white"
+                        : "bg-background text-text-secondary"
+                    }`}
                   >
-                    Details
-                  </Link>
-                  <Link
-                    href={`/mock-test?exam=${encodeURIComponent(exam.title)}`}
-                    className="flex items-center justify-center rounded-xl border border-primary/40 bg-primary/10 px-2.5 py-2.5 text-center text-xs font-bold text-primary transition hover:bg-primary/15"
-                  >
-                    Mock Test
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => handlePyqClick(exam)}
-                    className="flex items-center justify-center gap-1 rounded-xl bg-primary px-2.5 py-2.5 text-center text-xs font-extrabold text-slate-950 shadow-sm transition hover:opacity-90"
-                  >
-                    <span>PYQs</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </motion.div>
-            ))
-          )}
-        </div>
-        <section className="mt-14 rounded-3xl border border-border bg-surface p-6 sm:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">
-                TODAY EXAM UPDATES AND GUIDES
-              </p>
-              <h2 className="mt-1 text-xl font-extrabold text-text-primary sm:text-2xl">
-                Odisha and Jharkhand Exam Notifications, Admit Cards and Guides
-              </h2>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </aside>
+
+          {/* RIGHT SEARCH + EXAM CARDS */}
+          <div className="lg:col-span-8 xl:col-span-9">
+            <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
+                <input
+                  type="text"
+                  placeholder="Search by exam name, conducting board, or qualification..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full rounded-xl border border-border bg-background py-2.5 pl-10 pr-4 text-sm text-text-primary outline-none transition placeholder:text-text-secondary focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15"
+                />
+              </div>
+              <div className="shrink-0 px-1 text-right font-mono text-xs font-bold text-text-secondary">
+                Showing {filteredExams.length} {filteredExams.length === 1 ? "Exam" : "Exams"}
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {filteredExams.length === 0 ? (
+                <div className="col-span-full rounded-2xl border border-border bg-surface py-16 text-center">
+                  <p className="text-sm font-semibold text-text-secondary">
+                    No matching exams found. Try another keyword or select &ldquo;All Exam Streams&rdquo;.
+                  </p>
+                </div>
+              ) : (
+                filteredExams.map((exam) => (
+                  <motion.article
+                    key={exam.id}
+                    initial={{ opacity: 1, y: 0 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600/60 hover:shadow-md"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="rounded-md bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                          {exam.status}
+                        </span>
+                        <span className="rounded-md border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] font-bold text-text-secondary">
+                          Total Marks: {exam.totalMarks}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 text-lg font-extrabold leading-snug text-text-primary transition-colors group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
+                        {exam.title}
+                      </h3>
+                      <p className="mt-1 text-xs font-semibold text-text-secondary">
+                        {exam.conductingBody}
+                      </p>
+
+                      <div className="mt-4 space-y-2.5 rounded-xl border border-border bg-background/80 p-3.5 text-xs">
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="shrink-0 text-text-secondary">Eligibility:</span>
+                          <span className="text-right font-bold text-text-primary">
+                            {exam.qualification}
+                          </span>
+                        </div>
+                        <div className="border-t border-border/60 pt-2">
+                          <span className="block text-[11px] text-text-secondary">Selection Process:</span>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                            {exam.stages.map((stage, idx) => (
+                              <span key={stage} className="inline-flex items-center gap-1.5">
+                                <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-[11px] font-bold text-text-primary">
+                                  {stage}
+                                </span>
+                                {idx < exam.stages.length - 1 && (
+                                  <span className="text-text-secondary">→</span>
+                                )}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 grid grid-cols-3 gap-2 border-t border-border pt-4">
+                      <Link
+                        href={`/exams/details?id=${exam.id}`}
+                        className="flex items-center justify-center rounded-xl border border-border bg-background px-2.5 py-2 text-center text-xs font-bold text-text-primary transition hover:border-emerald-600"
+                      >
+                        Exam Details
+                      </Link>
+                      <Link
+                        href={`/mock-test?exam=${encodeURIComponent(exam.title)}`}
+                        className="flex items-center justify-center rounded-xl border border-border bg-background px-2.5 py-2 text-center text-xs font-bold text-text-primary transition hover:border-emerald-600"
+                      >
+                        Mock Test
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handlePyqClick(exam)}
+                        className="flex items-center justify-center gap-1 rounded-xl bg-[#126b3d] px-2.5 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-[#059669]"
+                      >
+                        <span>PYQs</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </motion.article>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* OFFICIAL EXAM UPDATES & GUIDES */}
+        <section className="mt-14 rounded-3xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+              OFFICIAL ALERTS &amp; PREPARATION GUIDES
+            </p>
+            <h2 className="mt-1 text-xl font-extrabold text-text-primary sm:text-2xl">
+              Latest Exam Notifications, Admit Cards &amp; Study Plans
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              Stay updated with verified recruitment announcements, admit card download notices, answer keys, and subject-wise preparation strategies.
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
               {(["All", "Odisha", "Jharkhand", "All India"] as const).map((st) => (
                 <button
                   key={st}
                   type="button"
                   onClick={() => setSelectedUpdateState(st)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                  className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
                     selectedUpdateState === st
-                      ? "bg-primary text-slate-950"
-                      : "border border-border bg-background text-text-secondary hover:text-text-primary"
+                      ? "bg-[#126b3d] text-white shadow-sm"
+                      : "border border-border bg-background text-text-secondary hover:border-emerald-600 hover:text-text-primary"
                   }`}
                 >
                   {st}
@@ -576,13 +634,13 @@ export default function ExamsPage() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-7 grid gap-4 md:grid-cols-2">
             {getLatestExamUpdatesSorted(EXAM_UPDATES_CATALOG).filter(
               (item) => selectedUpdateState === "All" || item.state === selectedUpdateState,
             ).map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-background p-5"
+                className="flex flex-col justify-between rounded-2xl border border-border bg-background p-5 transition hover:border-emerald-600/50"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -590,24 +648,24 @@ export default function ExamsPage() {
                       <span className="rounded-lg bg-slate-900 px-2.5 py-1 font-bold text-white">
                         {item.state}
                       </span>
-                      <span className="rounded-lg bg-primary/15 px-2.5 py-1 font-bold text-primary">
+                      <span className="rounded-lg bg-emerald-500/10 px-2.5 py-1 font-bold text-emerald-700 dark:text-emerald-300">
                         {item.examTag} · {item.kind}
                       </span>
                     </div>
                     <span className="text-text-secondary">{item.publishedOn}</span>
                   </div>
                   <h3 className="mt-3 text-base font-bold text-text-primary">
-                    <Link href={`/exams/updates/${item.slug}`} className="transition hover:text-primary">
+                    <Link href={`/exams/updates/${item.slug}`} className="transition hover:text-emerald-700 dark:hover:text-emerald-400">
                       {item.title}
                     </Link>
                   </h3>
                   <p className="mt-1 text-[11px] font-medium text-text-secondary">
                     By{" "}
-                    <Link href={`/authors/${item.authorId}`} className="font-semibold text-primary hover:underline">
+                    <Link href={`/authors/${item.authorId}`} className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
                       {item.authorName}
                     </Link>
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
+                  <p className="mt-2 text-xs leading-relaxed text-text-secondary">
                     {item.summary}
                   </p>
                 </div>
@@ -615,25 +673,25 @@ export default function ExamsPage() {
                 <div className="mt-4 flex flex-wrap gap-2 border-t border-border/70 pt-3 text-xs font-semibold">
                   <Link
                     href={`/exams/updates/${item.slug}`}
-                    className="rounded-lg border border-border bg-surface px-3 py-1.5 font-bold text-primary hover:border-primary"
+                    className="rounded-lg border border-border bg-surface px-3 py-1.5 font-bold text-emerald-700 hover:border-emerald-600 dark:text-emerald-400"
                   >
                     Read Full Update
                   </Link>
                   <Link
                     href={`/syllabus/${item.syllabusSlug}`}
-                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-text-primary hover:border-primary"
+                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-text-primary hover:border-emerald-600"
                   >
                     Syllabus
                   </Link>
                   <Link
                     href={`/pyq?exam=${encodeURIComponent(item.pyqQuery)}`}
-                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-text-primary hover:border-primary"
+                    className="rounded-lg border border-border bg-surface px-3 py-1.5 text-text-primary hover:border-emerald-600"
                   >
                     PYQs
                   </Link>
                   <Link
                     href={`/mock-test?exam=${encodeURIComponent(item.examTag)}`}
-                    className="rounded-lg bg-primary px-3 py-1.5 font-bold text-slate-950"
+                    className="rounded-lg bg-[#126b3d] px-3 py-1.5 font-bold text-white hover:bg-[#059669]"
                   >
                     Mock Test
                   </Link>
@@ -657,30 +715,30 @@ export default function ExamsPage() {
             </button>
 
             <div className="mb-6 text-center">
-              <span className="rounded-full border border-warning/30 bg-warning/15 px-3 py-1 text-xs font-bold uppercase text-warning">
-                Service Notice
+              <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-bold uppercase text-amber-700 dark:text-amber-300">
+                Paper Update Alert
               </span>
               <h3 className="mt-3 text-xl font-extrabold text-text-primary">
-                PYQ Practice Not Available
+                Previous Papers Coming Soon
               </h3>
               <p className="mt-1 text-xs text-text-secondary">
-                Verified PYQ sets for <strong className="text-primary">{selectedExamTitle}</strong> are currently under preparation by our academic team.
+                Solved question papers for <strong className="text-emerald-700 dark:text-emerald-400">{selectedExamTitle}</strong> are being prepared by our academic team.
               </p>
             </div>
 
             {requestSubmitted ? (
-              <div className="space-y-2 rounded-xl border border-primary/30 bg-primary/10 p-4 text-center">
-                <p className="flex items-center justify-center gap-1.5 text-sm font-bold text-primary">
+              <div className="space-y-2 rounded-xl border border-emerald-600/30 bg-emerald-500/10 p-4 text-center">
+                <p className="flex items-center justify-center gap-1.5 text-sm font-bold text-emerald-700 dark:text-emerald-400">
                   <CheckCircle2 className="h-4 w-4" />
-                  <span>Request Received Successfully</span>
+                  <span>Notification Set Successfully</span>
                 </p>
                 <p className="text-xs text-text-secondary">
-                  We will notify you at <strong className="text-text-primary">{userEmail}</strong> as soon as the test papers are published.
+                  We will alert you at <strong className="text-text-primary">{userEmail}</strong> as soon as these papers are published.
                 </p>
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="mt-3 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-slate-950"
+                  className="mt-3 rounded-xl bg-[#126b3d] px-4 py-2 text-xs font-bold text-white"
                 >
                   Close Window
                 </button>
@@ -694,29 +752,29 @@ export default function ExamsPage() {
                   <input
                     type="email"
                     required
-                    placeholder="aspirant@exam.com"
+                    placeholder="aspirant@example.com"
                     value={userEmail}
                     onChange={(e) => setUserEmail(e.target.value)}
-                    className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-text-primary outline-none focus:border-primary"
+                    className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-text-primary outline-none focus:border-emerald-600"
                   />
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-text-secondary">
-                    Drop a Request / Specific Paper Needed
+                    Which Year or Shift Paper Do You Need?
                   </label>
                   <textarea
                     rows={3}
-                    placeholder="E.g., Please add 2023 and 2024 question sets..."
+                    placeholder="E.g., Please upload 2023 and 2024 solved papers..."
                     value={userMsg}
                     onChange={(e) => setUserMsg(e.target.value)}
-                    className="w-full resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-text-primary outline-none focus:border-primary"
+                    className="w-full resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-text-primary outline-none focus:border-emerald-600"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary py-3 text-xs font-bold text-slate-950 shadow-sm transition hover:opacity-90"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#126b3d] py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#059669]"
                 >
-                  <span>Submit Priority Request</span>
+                  <span>Notify Me When Available</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </form>

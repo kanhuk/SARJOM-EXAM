@@ -90,17 +90,17 @@ const initialNotices: TickerItem[] = getLatestExamUpdatesSorted(EXAM_UPDATES_CAT
 
 const popularCoreExams = [
   "Odisha Police SI",
-  "UGC NET",
   "OPSC ASO",
   "UPSC CSE",
-  "OSSC CGL",
+  "SSC CGL",
+  "UGC NET",
 ];
 
 const workspaces = [
   {
     idx: "01",
     title: "Exam Directory",
-    desc: "Official notifications, eligibility standards, and examination calendar timelines across national and state bodies.",
+    desc: "Latest recruitment notifications, eligibility criteria, and official exam calendars for Odisha and Central Government exams.",
     href: "/exams",
     action: "Explore exams",
     icon: (
@@ -112,7 +112,7 @@ const workspaces = [
   {
     idx: "02",
     title: "Syllabus Explorer",
-    desc: "Stage-wise topic breakdowns, official unit structures, and structured subject weightage trees.",
+    desc: "Detailed subject-wise syllabus, exam pattern, and topic weightage so you know exactly what to study.",
     href: "/syllabus",
     action: "Browse syllabus",
     icon: (
@@ -124,7 +124,7 @@ const workspaces = [
   {
     idx: "03",
     title: "Study Center",
-    desc: "Verified previous year question papers, timed examination modes, and instant answer evaluations.",
+    desc: "Real previous year question papers and timed practice tests with instant answers and detailed solutions.",
     href: "/pyq",
     action: "Start practice",
     icon: (
@@ -135,34 +135,14 @@ const workspaces = [
   },
 ];
 
-const plannedWorkspaces = [
-  {
-    status: "COMING SOON",
-    statusClass: "status-planned",
-    title: "Question Pattern Analytics",
-    desc: "Historical unit weightage and recurring topic density across recent examination cycles.",
-  },
-  {
-    status: "COMING SOON",
-    statusClass: "status-dev",
-    title: "Sectional Practice Tests",
-    desc: "Unit-wise timed modules with real-time accuracy calculation and step-by-step explanations.",
-  },
-  {
-    status: "COMING SOON",
-    statusClass: "status-dev",
-    title: "Structured Revision Queue",
-    desc: "Automated schedule designed to systematically revise high-yield syllabus units before exam day.",
-  },
-];
-
 export default function HomePage() {
   const prefersReducedMotion = useReducedMotion();
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<SearchResponse | null>(null);
   const [tickerItems, setTickerItems] = useState<TickerItem[]>(initialNotices);
-  const [activeCategory, setActiveCategory] = useState<"all" | "odisha" | "upsc" | "central" | "defence_teaching">("all");
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [hubFilter, setHubFilter] = useState<string>("");
 
   useEffect(() => {
     let active = true;
@@ -370,7 +350,7 @@ export default function HomePage() {
           </h1>
 
           <p className="sarjom-descriptor">
-            Verified official syllabus blueprints, timed CBT previous year papers, and timely recruitment updates in one calm, focused study workspace.
+            Complete official syllabus, authentic previous year question papers, and full-length mock tests with timely exam alerts—built for serious aspirants.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -445,7 +425,7 @@ export default function HomePage() {
               UGC NET Dec 2026 PYQs
             </Link>
             <Link
-              href="/syllabus/opsc-aso"
+              href="/syllabus/opsc-ag-aso"
               className="rounded-lg border border-border bg-surface px-3 py-1 font-semibold text-text-primary transition hover:border-primary"
             >
               OPSC ASO Syllabus
@@ -455,7 +435,7 @@ export default function HomePage() {
           {loading && (
             <div className="mt-5 flex items-center gap-2 font-mono text-xs text-text-secondary">
               <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-primary" />
-              <span>Searching verified records...</span>
+              <span>Finding matching exams and papers...</span>
             </div>
           )}
 
@@ -512,214 +492,317 @@ export default function HomePage() {
 
         {/* TRUST COUNTER BAR */}
         <section aria-label="Platform highlights" className="mt-6">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-border bg-surface/90 px-4 py-3.5 shadow-sm backdrop-blur-sm">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                PYQ ARCHIVE
-              </div>
-              <div className="mt-1 text-base font-extrabold text-text-primary sm:text-lg">
-                Shift-Wise Papers
-              </div>
-              <p className="mt-0.5 text-xs text-text-secondary">
-                Verified questions with solutions
-              </p>
+          <div className="grid grid-cols-2 divide-y divide-border rounded-2xl border border-border bg-surface/90 shadow-sm sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            <div className="px-4 py-3 text-center">
+              <div className="text-sm font-extrabold text-text-primary sm:text-base">8+ Exam Streams</div>
+              <p className="mt-0.5 text-[11px] text-text-secondary">Odisha State &amp; All-India Boards</p>
             </div>
-            <div className="rounded-2xl border border-border bg-surface/90 px-4 py-3.5 shadow-sm backdrop-blur-sm">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                SYLLABUS HUB
-              </div>
-              <div className="mt-1 text-base font-extrabold text-text-primary sm:text-lg">
-                2026 Blueprints
-              </div>
-              <p className="mt-0.5 text-xs text-text-secondary">
-                Topic-by-topic official breakdown
-              </p>
+            <div className="px-4 py-3 text-center">
+              <div className="text-sm font-extrabold text-text-primary sm:text-base">2026 Syllabus</div>
+              <p className="mt-0.5 text-[11px] text-text-secondary">Stage-wise updated topic trees</p>
             </div>
-            <div className="rounded-2xl border border-border bg-surface/90 px-4 py-3.5 shadow-sm backdrop-blur-sm">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                CBT ENGINE
-              </div>
-              <div className="mt-1 text-base font-extrabold text-text-primary sm:text-lg">
-                Real Exam Timer
-              </div>
-              <p className="mt-0.5 text-xs text-text-secondary">
-                Accurate negative marking mode
-              </p>
+            <div className="px-4 py-3 text-center">
+              <div className="text-sm font-extrabold text-text-primary sm:text-base">Shift-Wise PYQs</div>
+              <p className="mt-0.5 text-[11px] text-text-secondary">Authentic solved question papers</p>
             </div>
-            <div className="rounded-2xl border border-border bg-surface/90 px-4 py-3.5 shadow-sm backdrop-blur-sm">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                EXAM ALERTS
-              </div>
-              <div className="mt-1 text-base font-extrabold text-text-primary sm:text-lg">
-                Odisha &amp; Central
-              </div>
-              <p className="mt-0.5 text-xs text-text-secondary">
-                UPSC, OPSC, Defence, SSC &amp; RRB
-              </p>
+            <div className="px-4 py-3 text-center">
+              <div className="text-sm font-extrabold text-text-primary sm:text-base">Real Exam Timer</div>
+              <p className="mt-0.5 text-[11px] text-text-secondary">Negative marking &amp; rank analysis</p>
             </div>
           </div>
         </section>
 
         {/* EXAM CATEGORY HUB */}
         <section aria-labelledby="exam-hub-heading" className="mt-10">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="sarjom-section-meta mb-0">
-              <span className="sarjom-kicker-sm">ALL EXAM STREAMS</span>
-              <h2 id="exam-hub-heading">Explore Exam Categories</h2>
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <div className="sarjom-section-meta mb-0 text-center">
+              <span className="sarjom-kicker-sm">CHOOSE YOUR TARGET EXAM</span>
+              <h2 id="exam-hub-heading">Prepare for State & National Competitive Exams</h2>
+              <p className="mt-2.5 text-center text-sm leading-relaxed text-text-secondary">
+                Every competitive exam demands a focused strategy tailored to its pattern and syllabus. Choose your exam stream below to explore the latest syllabus, solve actual previous year papers, and take full-length mock tests.
+              </p>
             </div>
-
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Exam stream filter">
-              {[
-                { id: "all", label: "All Streams" },
-                { id: "odisha", label: "Odisha State" },
-                { id: "upsc", label: "UPSC & Civil Services" },
-                { id: "central", label: "SSC, Banking & Railway" },
-                { id: "defence_teaching", label: "Defence, Teaching & PG" },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategory === tab.id}
-                  onClick={() => setActiveCategory(tab.id as any)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                    activeCategory === tab.id
-                      ? "bg-[#126b3d] text-white shadow-sm"
-                      : "border border-border bg-surface text-text-primary hover:border-emerald-600"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            <Link
+              href="/exams"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 transition hover:underline dark:text-emerald-400"
+            >
+              <span>View Full Exam Directory</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                stream: "upsc",
-                badge: "UPSC CIVIL SERVICES",
-                title: "UPSC CSE (IAS / IPS / IFS)",
-                desc: "Prelims GS Paper-I & CSAT, Mains GS I–IV, Essay blueprints, and topic-wise PYQs.",
-                syllabusHref: "/syllabus/upsc-cse",
-                pyqHref: "/pyq?exam=UPSC+CSE",
-              },
-              {
-                stream: "upsc",
-                badge: "ALL UPSC EXAMS",
-                title: "UPSC CAPF, EPFO, IES & CMS",
-                desc: "Assistant Commandant (CAPF), EPFO EO/AO, Engineering Services, and Combined Geo-Scientist.",
-                syllabusHref: "/syllabus",
-                pyqHref: "/pyq?exam=UPSC",
-              },
-              {
-                stream: "odisha",
-                badge: "ODISHA STATE",
-                title: "OPSC OAS & ASO",
-                desc: "Odisha Civil Services (OAS) & Assistant Section Officer prelims/mains syllabi & PYQs.",
-                syllabusHref: "/syllabus/opsc-ag-aso",
-                pyqHref: "/pyq?exam=OPSC",
-              },
-              {
-                stream: "odisha",
-                badge: "ODISHA STATE",
-                title: "Odisha Police SI & OSSC CGL",
-                desc: "Sub-Inspector CBT papers, OSSC Specialist posts blueprints, and OSSSC RI/ARI/Amin.",
-                syllabusHref: "/syllabus/odisha-police-si",
-                pyqHref: "/pyq?exam=Odisha+Police+SI",
-              },
-              {
-                stream: "defence_teaching",
-                badge: "DEFENCE EXAMS",
-                title: "NDA, CDS, AFCAT & Agniveer",
-                desc: "UPSC NDA & CDS Maths/GAT/English, IAF AFCAT, and Armed Forces CBT practice papers.",
-                syllabusHref: "/syllabus",
-                pyqHref: "/pyq?exam=Defence",
-              },
-              {
-                stream: "central",
-                badge: "SSC EXAMS",
-                title: "SSC CGL, CHSL & MTS",
-                desc: "Tier-I & Tier-II Quant, Reasoning, English & GS verified shift-wise question banks.",
-                syllabusHref: "/syllabus",
-                pyqHref: "/pyq?exam=SSC+CGL",
-              },
-              {
-                stream: "central",
-                badge: "BANKING",
-                title: "IBPS PO/Clerk & SBI Exams",
-                desc: "Prelims speed drills, Mains DI/Reasoning puzzles, and Banking Awareness sets.",
-                syllabusHref: "/syllabus",
-                pyqHref: "/pyq?exam=Banking",
-              },
-              {
-                stream: "central",
-                badge: "RAILWAY (RRB)",
-                title: "RRB NTPC, Group D & ALP",
-                desc: "CBT-1 & CBT-2 General Science, Mathematics, and official railway shift papers.",
-                syllabusHref: "/syllabus",
-                pyqHref: "/pyq?exam=Railway",
-              },
-              {
-                stream: "defence_teaching",
-                badge: "TEACHING & ENTRANCE",
-                title: "UGC NET, CTET & CUET PG",
-                desc: "NET Paper-1 & subject PYQs, Teaching Aptitude, and CUET PG domain entrance prep.",
-                syllabusHref: "/syllabus/ugc-net-econ",
-                pyqHref: "/pyq?exam=UGC+NET",
-              },
-            ]
-              .filter((card) => activeCategory === "all" || card.stream === activeCategory)
-              .map((card) => (
-                <div
-                  key={card.title}
-                  className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-5 shadow-sm transition hover:border-emerald-600/50"
-                >
-                  <div>
-                    <span className="inline-block rounded-md bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                      {card.badge}
+          <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {/* LEFT MASTER STREAM RAIL */}
+            <aside
+              aria-label="Exam streams"
+              className="flex gap-2 overflow-x-auto pb-1 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0 xl:col-span-3"
+            >
+              {[
+                { id: "all", label: "All Exam Streams", code: "ALL", count: 14 },
+                { id: "odisha", label: "Odisha State Govt.", code: "OD", count: 3 },
+                { id: "upsc", label: "UPSC & Civil Services", code: "UPSC", count: 2 },
+                { id: "ssc", label: "SSC Exams", code: "SSC", count: 2 },
+                { id: "banking", label: "Banking & Insurance", code: "IBPS", count: 2 },
+                { id: "railway", label: "Railways (RRB)", code: "RRB", count: 1 },
+                { id: "defence", label: "Defence & Police", code: "DEF", count: 2 },
+                { id: "teaching", label: "Teaching & CUET PG", code: "NTA", count: 2 },
+              ].map((stream) => {
+                const isSelected = activeCategory === stream.id;
+                return (
+                  <button
+                    key={stream.id}
+                    type="button"
+                    onClick={() => setActiveCategory(stream.id)}
+                    className={`flex shrink-0 items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${
+                      isSelected
+                        ? "border-[#126b3d] bg-[#126b3d] text-white shadow-sm"
+                        : "border-border bg-surface text-text-primary hover:border-emerald-600/60"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-extrabold tracking-wider ${
+                          isSelected
+                            ? "!bg-white/20 !text-white"
+                            : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                        }`}
+                      >
+                        {stream.code}
+                      </span>
+                      <span className="text-xs font-bold sm:text-[13px]">{stream.label}</span>
+                    </div>
+                    <span
+                      className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                        isSelected
+                          ? "!bg-black/25 !text-white"
+                          : "bg-background text-text-secondary"
+                      }`}
+                    >
+                      {stream.count}
                     </span>
-                    <h3 className="mt-2.5 text-base font-extrabold text-text-primary">
-                      {card.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
-                      {card.desc}
-                    </p>
-                  </div>
+                  </button>
+                );
+              })}
+            </aside>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3 text-xs font-semibold">
-                    <Link
-                      href={card.syllabusHref}
-                      className="rounded-lg border border-border bg-background px-2.5 py-1.5 text-text-primary transition hover:border-emerald-600"
-                    >
-                      Syllabus
-                    </Link>
-                    <Link
-                      href={card.pyqHref}
-                      className="rounded-lg bg-[#126b3d] px-2.5 py-1.5 text-white transition hover:bg-[#059669]"
-                    >
-                      PYQ Practice
-                    </Link>
-                    <Link
-                      href="/mock-test"
-                      className="rounded-lg border border-border bg-background px-2.5 py-1.5 text-text-primary transition hover:border-emerald-600"
-                    >
-                      Mock Test
-                    </Link>
-                  </div>
+            {/* RIGHT EXAM CARDS WORKSPACE */}
+            <div className="lg:col-span-8 xl:col-span-9">
+              <div className="mb-3.5 flex flex-col gap-2.5 rounded-2xl border border-border bg-surface/80 p-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-2 px-1">
+                  <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+                    Syllabus • Previous Papers • Mock Tests
+                  </span>
                 </div>
-              ))}
+                <input
+                  type="search"
+                  value={hubFilter}
+                  onChange={(e) => setHubFilter(e.target.value)}
+                  placeholder="Filter exam (OAS, CGL, NET)..."
+                  aria-label="Filter exam cards"
+                  className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-text-primary placeholder:text-text-secondary focus:border-emerald-600 focus:outline-none sm:w-52"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {[
+                  {
+                    stream: "odisha",
+                    board: "OPSC",
+                    status: "2026 Updated",
+                    title: "OPSC OAS (Civil Services)",
+                    stages: "Prelims (GS & CSAT) • Mains • Interview",
+                    syllabusHref: "/syllabus/opsc-ocs",
+                    pyqHref: "/pyq?exam=OPSC+OAS",
+                  },
+                  {
+                    stream: "odisha",
+                    board: "OPSC",
+                    status: "2026 Updated",
+                    title: "OPSC ASO (Secretariat)",
+                    stages: "Written CBT • Skill Test • Document Verification",
+                    syllabusHref: "/syllabus/opsc-ag-aso",
+                    pyqHref: "/pyq?exam=OPSC+ASO",
+                  },
+                  {
+                    stream: "odisha",
+                    board: "OSSC / OSSSC",
+                    status: "Latest Pattern",
+                    title: "OSSC CGL & OSSSC RI/ARI",
+                    stages: "Prelims • Mains Specialist • Computer Test",
+                    syllabusHref: "/syllabus/ossc-cgl-specialist",
+                    pyqHref: "/pyq?exam=OSSC+CGL",
+                  },
+                  {
+                    stream: "upsc",
+                    board: "UPSC",
+                    status: "Prelims & Mains",
+                    title: "UPSC CSE (IAS / IPS / IFS)",
+                    stages: "Prelims GS & CSAT • Mains GS I–IV • Essay",
+                    syllabusHref: "/syllabus/upsc-cse",
+                    pyqHref: "/pyq?exam=UPSC+CSE",
+                  },
+                  {
+                    stream: "upsc",
+                    board: "UPSC ALLIED",
+                    status: "Papers Available",
+                    title: "UPSC CAPF, EPFO, IES & CMS",
+                    stages: "Assistant Commandant • EO/AO • Engineering & Geo",
+                    syllabusHref: "/syllabus",
+                    pyqHref: "/pyq?exam=UPSC",
+                  },
+                  {
+                    stream: "ssc",
+                    board: "SSC",
+                    status: "All Shifts Added",
+                    title: "SSC CGL & Selection Post",
+                    stages: "Tier-I Qualifying • Tier-II Quant, Reasoning, GS, Eng",
+                    syllabusHref: "/syllabus",
+                    pyqHref: "/pyq?exam=SSC+CGL",
+                  },
+                  {
+                    stream: "ssc",
+                    board: "SSC",
+                    status: "Practice Live",
+                    title: "SSC CHSL, MTS & CPO",
+                    stages: "Computer Based Exam • Descriptive / PET",
+                    syllabusHref: "/syllabus",
+                    pyqHref: "/pyq?exam=SSC",
+                  },
+                  {
+                    stream: "banking",
+                    board: "IBPS / SBI",
+                    status: "Prelims & Mains",
+                    title: "IBPS PO, Clerk & SBI PO",
+                    stages: "Prelims Sectional Timer • Mains DI & Banking GA",
+                    syllabusHref: "/syllabus",
+                    pyqHref: "/pyq?exam=Banking",
+                  },
+                  {
+                    stream: "banking",
+                    board: "RRB / RBI",
+                    status: "Updated Series",
+                    title: "IBPS RRB Officer & RBI Grade B",
+                    stages: "Prelims • Mains • Financial & Economic Issues",
+                    syllabusHref: "/syllabus",
+                    pyqHref: "/pyq?exam=IBPS+RRB",
+                  },
+                  {
+                    stream: "railway",
+                    board: "RRB",
+                    status: "All Shifts Added",
+                    title: "RRB NTPC, Group D & ALP",
+                    stages: "CBT-1 • CBT-2 • General Science & Mathematics",
+                    syllabusHref: "/syllabus",
+                    pyqHref: "/pyq?exam=Railway",
+                  },
+                  {
+                    stream: "defence",
+                    board: "OPRB / STATE",
+                    status: "Complete Series",
+                    title: "Odisha Police SI & Constable",
+                    stages: "Paper-I Odia/English • Paper-II General Studies",
+                    syllabusHref: "/syllabus/odisha-police-si",
+                    pyqHref: "/pyq?exam=Odisha+Police+SI",
+                  },
+                  {
+                    stream: "defence",
+                    board: "UPSC / IAF",
+                    status: "Papers Available",
+                    title: "NDA, CDS, AFCAT & Agniveer",
+                    stages: "Maths • General Ability (GAT) • English • AFSB/SSB",
+                    syllabusHref: "/syllabus",
+                    pyqHref: "/pyq?exam=Defence",
+                  },
+                  {
+                    stream: "teaching",
+                    board: "NTA UGC",
+                    status: "Paper 1 & 2",
+                    title: "UGC NET (JRF & Asst. Professor)",
+                    stages: "Paper-1 Teaching/Research • Paper-2 Subject CBT",
+                    syllabusHref: "/syllabus/ugc-net-econ",
+                    pyqHref: "/pyq?exam=UGC+NET",
+                  },
+                  {
+                    stream: "teaching",
+                    board: "NTA / TET",
+                    status: "2026 Admissions",
+                    title: "CUET PG, CTET & OTET/OSSTET",
+                    stages: "PG Domain Entrance • Child Pedagogy & Subject",
+                    syllabusHref: "/syllabus",
+                    pyqHref: "/pyq?exam=CUET+PG",
+                  },
+                ]
+                  .filter((card) => activeCategory === "all" || card.stream === activeCategory)
+                  .filter((card) => {
+                    if (!hubFilter.trim()) return true;
+                    const q = hubFilter.toLowerCase();
+                    return (
+                      card.title.toLowerCase().includes(q) ||
+                      card.board.toLowerCase().includes(q) ||
+                      card.stages.toLowerCase().includes(q)
+                    );
+                  })
+                  .map((card) => (
+                    <article
+                      key={card.title}
+                      className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-600/60"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                            {card.board}
+                          </span>
+                          <span className="font-mono text-[10px] font-semibold text-text-secondary">
+                            ● {card.status}
+                          </span>
+                        </div>
+                        <h3 className="mt-2.5 text-[15px] font-extrabold leading-snug text-text-primary group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
+                          {card.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-text-secondary">
+                          {card.stages}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-3 gap-1.5 border-t border-border pt-3 text-center text-[11px] font-bold">
+                        <Link
+                          href={card.syllabusHref}
+                          className="rounded-lg border border-border bg-background py-1.5 text-text-primary transition hover:border-emerald-600"
+                        >
+                          Syllabus
+                        </Link>
+                        <Link
+                          href={card.pyqHref}
+                          className="rounded-lg bg-[#126b3d] py-1.5 text-white transition hover:bg-[#059669]"
+                        >
+                          PYQs
+                        </Link>
+                        <Link
+                          href="/mock-test"
+                          className="rounded-lg border border-border bg-background py-1.5 text-text-primary transition hover:border-emerald-600"
+                        >
+                          Mock
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* ACTIVE WORKSPACES */}
         <section className="mt-8">
-          <div className="sarjom-section-meta">
-            <span className="sarjom-kicker-sm">START PREPARING</span>
-            <h2>Active Workspaces</h2>
+          <div className="sarjom-section-meta mx-auto max-w-3xl text-center">
+            <span className="sarjom-kicker-sm">HOW TO PREPARE</span>
+            <h2>Your Complete Preparation Toolkit</h2>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              Cracking competitive exams becomes much simpler when your preparation follows a clear path. Check official exam dates and eligibility, master the exact syllabus topic by topic, and sharpen your speed with real previous year papers.
+            </p>
           </div>
 
-          <div>
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
             {workspaces.map((ws) => (
               <div key={ws.href}>
                 <Link href={ws.href} className="sarjom-bento-tile h-full">
@@ -739,29 +822,69 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ROADMAP SECTION */}
-        <section className="mt-12">
-          <div className="sarjom-section-meta">
-            <span className="sarjom-kicker-sm">THE ROAD AHEAD</span>
-            <h2>Upcoming Modules</h2>
+        {/* PREPARATION METHODOLOGY GUIDE */}
+        <section aria-labelledby="methodology-heading" className="mt-12 rounded-2xl border border-border bg-surface/85 p-6 shadow-sm sm:p-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="sarjom-kicker-sm">WHY SARJOM EXAM</span>
+            <h2 id="methodology-heading" className="mt-1 text-xl font-extrabold text-text-primary sm:text-2xl">
+              Everything You Need to Crack Your Next Exam
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-[15px]">
+              Aspirants often waste valuable time searching across scattered websites for updated syllabi, reliable previous year papers, and authentic exam updates. SARJOM EXAM brings everything together in one clean, focused platform—covering Odisha State exams (OPSC OAS, ASO, Odisha Police SI, OSSC CGL) along with UPSC, SSC, Banking, Railways, Defence, Teaching, and CUET PG.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-[15px]">
+              Practicing on a real exam-like test interface with negative marking and live timers builds the speed, accuracy, and confidence needed on exam day. Whether you are revising a specific topic or taking a full-length mock test, every resource here is crafted to help you score higher.
+            </p>
+          </div>
+        </section>
+
+        {/* LATEST EXAM NOTIFICATIONS FEED */}
+        <section aria-labelledby="latest-updates-heading" className="mt-12">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="sarjom-kicker-sm">OFFICIAL ALERTS &amp; DEADLINES</span>
+            <h2 id="latest-updates-heading">Latest Exam Notifications &amp; Updates</h2>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              Track verified recruitment notices, admit card releases, exam schedules, and result announcements across State and Central boards.
+            </p>
           </div>
 
-          <div className="sarjom-roadmap-grid">
-            {plannedWorkspaces.map((item) => (
-              <div key={item.title} className="sarjom-roadmap-card">
-                <span className={`sarjom-status-pill ${item.statusClass}`}>
-                  {item.status}
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
+          <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            {tickerItems.slice(0, 3).map((notice) => {
+              const palette = getNoticeCategoryColors(notice.label);
+              return (
+                <Link
+                  key={`card-${notice.id}`}
+                  href={notice.link}
+                  className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-600/60"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${palette.badgeStyle}`}>
+                        {notice.label}
+                      </span>
+                      {notice.source && (
+                        <span className="font-mono text-[10px] font-semibold text-text-secondary">
+                          {notice.source}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-text-primary group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
+                      {notice.title}
+                    </h3>
+                  </div>
+                  <div className="mt-3 flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    <span>Read official update</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
         {/* FREQUENTLY ASKED QUESTIONS */}
         <section aria-labelledby="faq-heading" className="mt-12">
-          <div className="sarjom-section-meta">
+          <div className="sarjom-section-meta mx-auto max-w-2xl text-center">
             <span className="sarjom-kicker-sm">ASPIRANT GUIDE</span>
             <h2 id="faq-heading">Frequently Asked Questions</h2>
           </div>
@@ -775,7 +898,7 @@ export default function HomePage() {
                 </span>
               </summary>
               <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-                SARJOM EXAM provides verified Previous Year Questions (PYQs), official syllabi, and CBT mock tests across UPSC Exams (CSE IAS, CAPF, EPFO, IES, CDS, NDA), Odisha State Exams (OPSC OAS, ASO, Odisha Police SI, OSSC CGL), Defence Exams (NDA, CDS, AFCAT, Agniveer), SSC CGL, Banking (IBPS/SBI), Railway (RRB NTPC/Group D), Teaching Exams (UGC NET, CTET, OTET), and CUET PG Entrance.
+                SARJOM EXAM offers authentic Previous Year Question Papers (PYQs), updated syllabi, and full-length mock tests for UPSC (CSE IAS, CAPF, EPFO, IES, CDS, NDA), Odisha State Exams (OPSC OAS, ASO, Odisha Police SI, OSSC CGL), Defence (NDA, CDS, AFCAT, Agniveer), SSC CGL, Banking (IBPS & SBI), Railways (RRB NTPC & Group D), Teaching (UGC NET, CTET, OTET), and CUET PG Entrance.
               </p>
             </details>
 
@@ -787,7 +910,7 @@ export default function HomePage() {
                 </span>
               </summary>
               <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-                Yes, candidates can browse structured exam syllabi, filter shift-wise PYQs, and attempt timed CBT mock tests directly on SARJOM EXAM.
+                Yes, aspirants can explore complete exam syllabi, practice shift-wise previous year question papers, and take timed online mock tests directly on SARJOM EXAM.
               </p>
             </details>
 
