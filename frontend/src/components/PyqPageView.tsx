@@ -3426,7 +3426,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 <span className="font-bold text-slate-400 mr-2 uppercase text-[11px]">FILTER BY YEAR:</span>
 
-                {["All", "2023", "2019", "2018"].map((yr) => (
+                {["All", "2025", "2024", "2023", "2019", "2018"].map((yr) => (
 
                   <button
 
