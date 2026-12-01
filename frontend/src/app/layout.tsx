@@ -94,6 +94,47 @@ export default function RootLayout({
                 name: "SARJOM EXAM",
                 publisher: { "@id": "https://www.sarjomexam.in/#organization" },
               },
+              {
+                "@type": "FAQPage",
+                "@id": "https://www.sarjomexam.in/#faq",
+                mainEntity: [
+                  {
+                    "@type": "Question",
+                    name: "What exams are covered on SARJOM EXAM?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "SARJOM EXAM provides verified Previous Year Questions (PYQs), official syllabi, and CBT mock tests for Odisha Police SI, OPSC ASO, OSSC CGL, UGC NET, and UPSC CSE examinations.",
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: "Are previous year question papers and syllabus PDFs free to practice?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "Yes, candidates can browse structured exam syllabi, filter shift-wise PYQs, and attempt timed CBT mock tests directly on SARJOM EXAM.",
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: "Does SARJOM EXAM provide official exam notifications and admit card updates?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "Yes, the live exam updates feed tracks official recruitment notifications, exam schedules, admit cards, and answer keys across Odisha and Central Government exams.",
+                    },
+                  },
+                ],
+              },
+              {
+                "@type": "ItemList",
+                "@id": "https://www.sarjomexam.in/#workspaces",
+                name: "SARJOM EXAM Preparation Modules",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Exam Directory", url: "https://www.sarjomexam.in/exams" },
+                  { "@type": "ListItem", position: 2, name: "Syllabus Explorer", url: "https://www.sarjomexam.in/syllabus" },
+                  { "@type": "ListItem", position: 3, name: "PYQ Practice Archive", url: "https://www.sarjomexam.in/pyq" },
+                  { "@type": "ListItem", position: 4, name: "CBT Mock Tests", url: "https://www.sarjomexam.in/mock-test" },
+                ],
+              },
             ],
           }),
         }}
