@@ -473,6 +473,7 @@ function DashboardWorkspace() {
           const adminCheck = await fetch("/api/admin/session", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
             body: JSON.stringify({ accessToken: sessionData.session.access_token }),
             cache: "no-store",
           });

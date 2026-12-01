@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -19,6 +19,34 @@ export default function LoginPage() {
   const [resetBusy, setResetBusy] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    async function checkExistingSession() {
+      const { data } = await supabase.auth.getSession();
+      const token = data?.session?.access_token;
+      if (!token || !active) return;
+      try {
+        const res = await fetch("/api/admin/session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ accessToken: token }),
+          cache: "no-store",
+        });
+        if (!active) return;
+        if (res.ok) {
+          router.replace("/admin");
+        } else if (res.status === 403) {
+          router.replace("/dashboard");
+        }
+      } catch {}
+    }
+    void checkExistingSession();
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,6 +68,7 @@ export default function LoginPage() {
       const response = await fetch("/api/admin/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify({ accessToken: data.session.access_token }),
         cache: "no-store",
       });
@@ -92,7 +121,7 @@ export default function LoginPage() {
     setInfo("");
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: getAuthRedirectUrl("/dashboard"), queryParams: { prompt: "select_account" } },
+      options: { redirectTo: getAuthRedirectUrl("/login"), queryParams: { prompt: "select_account" } },
     });
     if (oauthError) setError(oauthError.message);
   }
