@@ -47,7 +47,24 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${robotoMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
-            <Script id="adsense-init" strategy="lazyOnload" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028405880527185" crossOrigin="anonymous" />
+            <Script id="adsense-init" strategy="afterInteractive">{`
+  (function(){
+    var loaded = false;
+    function loadAds(){
+      if(loaded) return;
+      loaded = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028405880527185";
+      document.head.appendChild(s);
+    }
+    ["scroll","mousemove","touchstart","keydown"].forEach(function(evt){
+      window.addEventListener(evt, loadAds, { once: true, passive: true });
+    });
+    setTimeout(loadAds, 4500);
+  })();
+`}</Script>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
