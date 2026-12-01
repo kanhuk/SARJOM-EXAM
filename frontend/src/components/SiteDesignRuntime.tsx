@@ -35,7 +35,7 @@ export default function SiteDesignRuntime() {
   const applyDesignTokens = useCallback(
     (d: SiteDesignConfig) => {
       const root = document.documentElement;
-      if (d.theme?.primary) root.style.setProperty("--primary", d.theme.primary);
+      if (d.theme?.primary) root.style.setProperty("--primary", d.theme.primary.toLowerCase() === "#16804a" ? "#126b3d" : d.theme.primary);
       if (d.theme?.primaryDark) root.style.setProperty("--primary-dark", d.theme.primaryDark);
       if (d.theme?.accent) root.style.setProperty("--accent", d.theme.accent);
       const isDark = root.classList.contains("dark");

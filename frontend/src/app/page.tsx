@@ -243,12 +243,7 @@ export default function HomePage() {
 
   return (
     <main id="main-content" className="sarjom-viewport">
-      <motion.div
-        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.28 }}
-        className="sarjom-canvas"
-      >
+      <div>
         {/* LIVE NOTICES CONTINUOUS MARQUEE STRIP */}
         <div className="sarjom-live-rail mb-6">
           <div className="sarjom-live-label" aria-label="Notification">
@@ -456,27 +451,9 @@ export default function HomePage() {
             <h2>Active Workspaces</h2>
           </div>
 
-          <motion.div
-            initial={prefersReducedMotion ? "visible" : "hidden"}
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: {
-                transition: {
-                  staggerChildren: prefersReducedMotion ? 0 : 0.07,
-                },
-              },
-            }}
-            className="sarjom-bento-trio"
-          >
+          <div>
             {workspaces.map((ws) => (
-              <motion.div
-                key={ws.idx}
-                variants={{
-                  hidden: prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 },
-                  visible: { opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.25 } },
-                }}
-              >
+              <div>
                 <Link href={ws.href} className="sarjom-bento-tile h-full">
                   <div className="sarjom-tile-top">
                     <div className="sarjom-icon-badge">{ws.icon}</div>
@@ -489,9 +466,9 @@ export default function HomePage() {
                     <span className="sarjom-arrow">→</span>
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </section>
 
         {/* ROADMAP SECTION */}
@@ -513,7 +490,7 @@ export default function HomePage() {
             ))}
           </div>
         </section>
-      </motion.div>
+      </div>
     </main>
   );
 }

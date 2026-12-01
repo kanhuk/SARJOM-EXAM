@@ -247,7 +247,7 @@ div[class*="nextjs-toast"] {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #047857;
+  color: #065f46;
   text-transform: uppercase;
 }
 
@@ -297,7 +297,7 @@ div[class*="nextjs-toast"] {
 }
 
 .sarjom-electric-text span.highlight-accent {
-  color: #047857;
+  color: #065f46;
 }
 
 .dark .sarjom-electric-text span.highlight-accent {
@@ -431,7 +431,7 @@ div[class*="nextjs-toast"] {
 .sarjom-speed-pill:hover {
   background: #ECFDF5;
   border-color: rgba(5, 150, 105, 0.45);
-  color: #047857;
+  color: #065f46;
   transform: translateY(-1px);
 }
 
@@ -527,7 +527,7 @@ div[class*="nextjs-toast"] {
   border-radius: 9999px;
   background: rgba(209, 250, 229, 0.65);
   border: 1px solid rgba(16, 185, 129, 0.18);
-  color: #047857;
+  color: #065f46;
 }
 
 .dark .sarjom-icon-badge {
@@ -573,7 +573,7 @@ div[class*="nextjs-toast"] {
   gap: 0.4rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #047857;
+  color: #065f46;
 }
 
 .dark .sarjom-tile-footer {
@@ -689,7 +689,7 @@ div[class*="nextjs-toast"] {
 .sarjom-live-track > a:hover {
   background: #ECFDF5;
   border-color: rgba(5, 150, 105, 0.45);
-  color: #047857;
+  color: #065f46;
 }
 
 .dark .sarjom-live-track > a,
