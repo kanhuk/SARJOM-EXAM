@@ -152,13 +152,9 @@ const curatedCatalog: PaperCard[] = [
         { id: "opsc-ag-aso-2025-p3-combined", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 3: English & Odia Language (Combined)", subject: "English and Odia Language", category: "pyq", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 178, durationMinutes: 120, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: true },
   { id: "opsc-ag-aso-2025-p3-english", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 English Language Official PYQ Set (Paper 3A)", subject: "English Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
   { id: "opsc-ag-aso-2025-p3-odia", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Odia Language Official PYQ Set (Paper 3B)", subject: "Odia Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 78, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: true },
-      { id: "opsc-ag-aso-pyq-1", exam: "OPSC AG ASO", title: "OPSC AG ASO Official General Awareness & Odisha GK Paper", subject: "General Awareness", category: "pyq", year: "2024", paper: "Paper 1", shift: "Morning Session", questionsCount: 10, durationMinutes: 15, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: true },
 
-  { id: "opsc-ag-aso-subj-1", exam: "OPSC AG ASO", title: "OPSC AG ASO Reasoning & Mental Ability Drill", subject: "Reasoning & Aptitude", category: "subject", year: "2025", paper: "Paper 2", shift: "Practice Set", questionsCount: 10, durationMinutes: 15, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: true },
 
-  { id: "opsc-ag-aso-topic-1", exam: "OPSC AG ASO", title: "Odisha History, Culture & Polity High-Yield Drill", subject: "Odisha Studies", category: "topic", year: "2025", paper: "Topic Drill", shift: "Instant", questionsCount: 10, durationMinutes: 12, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: true, topicTag: "Odisha History" },
 
-{ id: "opsc-ag-aso-ga-1", exam: "OPSC AG ASO", title: "OPSC AG ASO General Awareness and Odisha GK Practice Set", subject: "General Awareness", category: "subject", year: "2025", paper: "Paper 1", shift: "Practice Set", questionsCount: 25, durationMinutes: 30, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: true, topicTag: "Odisha GK" },
 
 // 2023 PAPERS
 
