@@ -16,6 +16,7 @@ type LeaderboardRow = {
 
 type LiveRankResponse = {
   success: boolean;
+  attemptNumber?: number;
   scope: ExamRankScope;
   rank: number;
   totalCandidates: number;
@@ -54,7 +55,7 @@ export default function LiveRankPanel({
   const submittedKeyRef = useRef<string>("");
 
   useEffect(() => {
-    const attemptKey = `${paperId}:${netScore}:${timeSeconds}`;
+    const attemptKey = `sarjom_rank_${paperId}_${netScore}_${timeSeconds}`;
     if (submittedKeyRef.current === attemptKey) return;
     submittedKeyRef.current = attemptKey;
 
@@ -63,18 +64,38 @@ export default function LiveRankPanel({
     async function submitAndFetchRank() {
       setLoading(true);
       try {
+        let clientAttemptId = attemptKey;
+        try {
+          const existingId = window.sessionStorage.getItem(attemptKey);
+          if (existingId) {
+            clientAttemptId = existingId;
+          } else {
+            clientAttemptId = `${attemptKey}_${Date.now()}`;
+            window.sessionStorage.setItem(attemptKey, clientAttemptId);
+          }
+        } catch {}
+
         const { data: authData } = await supabase.auth.getUser();
         const user = authData?.user;
+        const rawEmailName = user?.email
+          ? user.email
+              .split("@")[0]
+              .replace(/[._+0-9-]+/g, " ")
+              .trim()
+              .replace(/\b\w/g, (c) => c.toUpperCase())
+          : "";
         const metaName =
           (user?.user_metadata?.full_name as string | undefined) ||
           (user?.user_metadata?.name as string | undefined) ||
-          user?.email?.split("@")[0] ||
-          "Guest Aspirant";
+          rawEmailName ||
+          "Aspirant";
 
         const res = await fetch("/api/mock-attempts", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            clientAttemptId,
+            mode: "MOCK",
             paperId,
             paperTitle,
             exam,
@@ -123,7 +144,7 @@ export default function LiveRankPanel({
             }`}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
-            {scope.badgeText}
+            {scope.badgeText}{data?.attemptNumber ? ` · ATTEMPT #${data.attemptNumber}` : ""}
           </span>
           <h3 className="mt-2 text-xl font-extrabold text-white">
             Live {scope.rankLabel} &amp; Percentile

@@ -1880,6 +1880,16 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
       }
 
+      if (Array.isArray(meta.sarjom_bookmarks) && meta.sarjom_bookmarks.length > 0) {
+        setBookmarkedIds((prev) => {
+          const mergedBm = Array.from(new Set([...prev, ...(meta.sarjom_bookmarks as string[])]));
+          try {
+            localStorage.setItem("sarjom_my_bookmarks", JSON.stringify(mergedBm));
+          } catch {}
+          return mergedBm;
+        });
+      }
+
       if (Array.isArray(meta.sarjom_mistakes_history) && meta.sarjom_mistakes_history.length > 0) {
 
         setMistakesHistory((prev) => {
@@ -2826,7 +2836,15 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-      if (newRecords.length > 0) {
+      const masteredIds = new Set<string>();
+      activeQuestions.forEach((item) => {
+        const userChoice = answers[item.id];
+        if (userChoice !== undefined && userChoice === item.metadata.answerIndex) {
+          masteredIds.add(item.id);
+        }
+      });
+
+      if (newRecords.length > 0 || masteredIds.size > 0) {
 
         setMistakesHistory((prev) => {
 

@@ -382,6 +382,25 @@ function DashboardWorkspace() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [examSearch, setExamSearch] = useState("");
   const [savingExams, setSavingExams] = useState(false);
+  const [realAttempts, setRealAttempts] = useState<
+    Array<{
+      id: string;
+      mode: "MOCK" | "PYQ";
+      attemptNumber: number;
+      paperId: string;
+      paperTitle: string;
+      exam: string;
+      netScore: number;
+      maxMarks: number;
+      accuracy: number;
+      rank: number;
+      totalCandidates: number;
+      percentile: number;
+      submittedAt: string;
+    }>
+  >([]);
+  const [savedBookmarksCount, setSavedBookmarksCount] = useState(0);
+  const [savedMistakesCount, setSavedMistakesCount] = useState(0);
 
   // PYQ & Mock interactive state
   const [pyqIndex, setPyqIndex] = useState(0);
@@ -549,6 +568,24 @@ function DashboardWorkspace() {
       }
 
       setSelectedExamIds(loadedIds);
+
+      const metaBm = Array.isArray(currentUser.user_metadata?.sarjom_bookmarks)
+        ? currentUser.user_metadata.sarjom_bookmarks.length
+        : 0;
+      const metaMistakes = Array.isArray(currentUser.user_metadata?.sarjom_mistakes_history)
+        ? currentUser.user_metadata.sarjom_mistakes_history.length
+        : 0;
+      setSavedBookmarksCount(metaBm);
+      setSavedMistakesCount(metaMistakes);
+
+      fetch(`/api/mock-attempts?userId=${encodeURIComponent(currentUser.id)}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((payload) => {
+          if (mounted && payload?.success && Array.isArray(payload.attempts)) {
+            setRealAttempts(payload.attempts);
+          }
+        })
+        .catch(() => {});
 
       try {
         window.localStorage.setItem(
@@ -1081,6 +1118,137 @@ function DashboardWorkspace() {
 
           {activeTab === "overview" && (
             <>
+            {/* REAL CANDIDATE PERFORMANCE, ATTEMPT-WISE RANK & REVISION SUITE */}
+            <div className="mb-6 space-y-5">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+                <Link
+                  href="/pyq"
+                  className="rounded-2xl border border-rose-500/25 bg-gradient-to-br from-rose-500/10 to-surface p-4 transition hover:border-rose-500/50"
+                >
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-rose-400">
+                    My Bookmarks
+                  </p>
+                  <p className="mt-1 text-2xl font-black text-text-primary">{savedBookmarksCount} Saved</p>
+                  <p className="mt-0.5 text-xs text-text-secondary">Pinned tricky PYQs synced to cloud</p>
+                </Link>
+
+                <Link
+                  href="/pyq"
+                  className="rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/10 to-surface p-4 transition hover:border-violet-500/50"
+                >
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-violet-400">
+                    Mistakes Notebook
+                  </p>
+                  <p className="mt-1 text-2xl font-black text-text-primary">{savedMistakesCount} To Fix</p>
+                  <p className="mt-0.5 text-xs text-text-secondary">Auto-logged wrong answers for SmartQuiz</p>
+                </Link>
+
+                <Link
+                  href="/pyq"
+                  className="rounded-2xl border border-sky-500/25 bg-gradient-to-br from-sky-500/10 to-surface p-4 transition hover:border-sky-500/50"
+                >
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-400">
+                    Memory Heatmap
+                  </p>
+                  <p className="mt-1 text-2xl font-black text-text-primary">
+                    {realAttempts.length > 0
+                      ? `${Math.round(realAttempts.reduce((s, a) => s + a.accuracy, 0) / realAttempts.length)}% Avg`
+                      : "Ready"}
+                  </p>
+                  <p className="mt-0.5 text-xs text-text-secondary">Topic-level strong &amp; weak zone tracker</p>
+                </Link>
+
+                <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/15 to-surface p-4">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                    Tests &amp; PYQs Completed
+                  </p>
+                  <p className="mt-1 text-2xl font-black text-text-primary">{realAttempts.length} Attempts</p>
+                  <p className="mt-0.5 text-xs text-text-secondary">
+                    {realAttempts.length > 0
+                      ? `Best Rank: #${Math.min(...realAttempts.map((a) => a.rank))}`
+                      : "Submit a PYQ or Mock to unlock rank"}
+                  </p>
+                </div>
+              </div>
+
+              {realAttempts.length > 0 && (
+                <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+                    <div>
+                      <h3 className="text-base font-extrabold text-text-primary">
+                        Attempt-Wise Performance &amp; Live Rank History
+                      </h3>
+                      <p className="text-xs text-text-secondary">
+                        Persistent cloud record of every PYQ and Mock Test attempt with real-time rank
+                      </p>
+                    </div>
+                    <Link
+                      href="/pyq"
+                      className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+                    >
+                      + Practice More PYQs
+                    </Link>
+                  </div>
+
+                  <div className="mt-3 overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead className="border-b border-border text-[11px] uppercase text-text-secondary">
+                        <tr>
+                          <th className="py-2.5 pr-3">Paper / Exam</th>
+                          <th className="px-3 py-2.5">Mode</th>
+                          <th className="px-3 py-2.5">Attempt</th>
+                          <th className="px-3 py-2.5">Score</th>
+                          <th className="px-3 py-2.5">Accuracy</th>
+                          <th className="px-3 py-2.5">Live Rank</th>
+                          <th className="pl-3 py-2.5">Date</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border/70">
+                        {realAttempts.slice(0, 12).map((att) => (
+                          <tr key={att.id} className="hover:bg-background/60">
+                            <td className="py-2.5 pr-3 font-bold text-text-primary">
+                              {att.paperTitle}
+                              <span className="ml-1.5 text-[11px] font-normal text-text-secondary">
+                                ({att.exam})
+                              </span>
+                            </td>
+                            <td className="px-3 py-2.5">
+                              <span
+                                className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold ${
+                                  att.mode === "PYQ"
+                                    ? "bg-sky-500/15 text-sky-400"
+                                    : "bg-amber-500/15 text-amber-400"
+                                }`}
+                              >
+                                {att.mode}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2.5 font-mono font-bold text-text-primary">
+                              #{att.attemptNumber}
+                            </td>
+                            <td className="px-3 py-2.5 font-mono font-bold text-emerald-400">
+                              {att.netScore.toFixed(2)} / {att.maxMarks}
+                            </td>
+                            <td className="px-3 py-2.5 font-mono">{att.accuracy}%</td>
+                            <td className="px-3 py-2.5 font-mono font-extrabold text-amber-400">
+                              #{att.rank} / {att.totalCandidates} ({att.percentile}%ile)
+                            </td>
+                            <td className="pl-3 py-2.5 text-text-secondary">
+                              {new Date(att.submittedAt).toLocaleDateString("en-IN", {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                              })}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </div>
+
               <div className="relative overflow-hidden rounded-3xl border border-emerald-500/25 bg-gradient-to-r from-[#0e2920] via-[#13382c] to-[#1d4c3b] p-6 text-white shadow-lg sm:p-8 dark:border-amber-400/20">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div className="min-w-0 flex-1">
