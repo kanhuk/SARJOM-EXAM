@@ -65,16 +65,19 @@ export const EXAM_UPDATES_CATALOG: ExamUpdateItem[] = [
       "Exam Timing: 10:00 AM to 11:30 AM (90 Minutes)"
     ],
     patternNotes: [
-      "The Preliminary Examination consists of one objective multiple choice paper covering Civil Engineering subjects.",
-      "Total duration of the Prelims paper is 1 hour 30 minutes from 10:00 AM to 11:30 AM.",
-      "Candidates must carefully verify negative marking rules and OMR or CBT instructions printed on the Admission Certificate before starting the test."
+      "Paper I (General Awareness): 100 Questions for 100 Marks (Duration: 1 Hour 30 Minutes).",
+      "Paper II (Test of Reasoning and Mental Ability 50 Questions / 50 Marks + Mathematics 10th Standard Level 50 Questions / 50 Marks): Total 100 Questions for 100 Marks (Duration: 1 Hour 30 Minutes).",
+      "Paper III (Language: English 100 Questions / 100 Marks + Odia 100 Questions / 100 Marks): Total 200 Questions for 200 Marks (Duration: 2 Hours).",
+      "Paper IV (Skill Test in Computer Application Practical): 50 Marks (Duration: 1 Hour, Qualifying in nature for candidates shortlisted after the written test).",
+      "All written subjects (Papers I, II, III) are Multiple Choice Type carrying 1 mark per question with 0.25 negative marking for each wrong answer. Questions are set in English except the Odia language paper."
     ],
     syllabusPoints: [
-      "Strength of Materials, Structural Analysis, and Design of Concrete and Steel Structures",
-      "Soil Mechanics, Foundation Engineering, and Geotechnical Engineering",
-      "Fluid Mechanics, Open Channel Flow, Hydrology, and Water Resources Engineering",
-      "Environmental Engineering, Water Supply, and Wastewater Treatment",
-      "Highway Engineering, Surveying, Construction Planning, and Building Materials"
+      "Paper I General Awareness (100 Marks): (a) Current National events, (b) Current International events, (c) History of British Rules in India and Freedom Struggle, (d) Indian Constitution, (e) Salient features of World Physical Geography, (f) Physical Geography of India & Odisha, (g) Governance, Transparency & Accountability, e-governance, Role of Civil Service in democracy, Indian Economy and issues relating to Planning, Growth, Development and Employment, Poverty Alleviation, Resource Mobilisation and Inflation, (h) Defence & Indian Armed Forces, (i) Scientific Inventions and use of Science in everyday life, Environmental, Ecology, Biodiversity & Climate change, (j) Important National & International Institutions, Organizations and fora.",
+      "Paper II (A) Test of Reasoning & Mental Ability (50 Marks): Verbal (Number Series, Alphabet Series, Direction Sense, Coding-decoding, Number Ranking, Arithmetic Reasoning, Problem of Age Calculation) and Non-Verbal (Non-verbal series, Mirror Images, Cubes & Dice, Grouping Identical Figures, Embedded figures).",
+      "Paper II (B) Mathematics 10th Standard Level (50 Marks): Arithmetic, Algebra, Mensuration (2D & 3D), Statistics & Probability.",
+      "Paper III (A) English Language (100 Marks): Grammar (Verb, Preposition, Adverb, Subject Verb Agreement, Error Correction / Recognition, Tenses, Fill in the Blanks with Articles, Vocabulary, Synonyms, Antonyms), Comprehension, and Sentence Rearrangement.",
+      "Paper III (B) ଓଡିଆ / Odia Language (100 Marks): ବ୍ୟାକରଣ (କ୍ରିୟା, ଭ୍ରମ ସଂଶୋଧନ/ଚିହ୍ନଟ, କାଳ: ଅତୀତ/ବର୍ତ୍ତମାନ/ଭବିଷ୍ୟତ, ଭାଷାଜ୍ଞାନ ପରୀକ୍ଷା: ପ୍ରତିଶବ୍ଦ, ବିପରୀତ ଅର୍ଥବୋଧକ ଶବ୍ଦ, କ୍ରିୟା ବିଶେଷଣ, କର୍ଷା-କ୍ରିୟା ସମ୍ୱନ୍ଧ), ଅନୁଛେଦ, ଏବଂ ବାକ୍ୟ ପୁନର୍ବିନ୍ୟାସ.",
+      "Paper IV Skill Test in Computer Application Practical (50 Marks, Qualifying): Windows, MS Office (Word, Excel, Power Point), MS Access, and Usage of Internet Services."
     ],
     preparationPlan: [
       "Download and print two clear copies of the OPSC AEE (Civil) Admission Certificate immediately and verify name, roll number, photograph, and venue address.",
