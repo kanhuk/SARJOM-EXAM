@@ -18,6 +18,7 @@ import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Pape
 
 import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
 import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
+import { opscAso2022Paper1Questions } from "@/data/opscAso2022Paper1";
 import { opscAgAso2025Paper2Questions } from "@/data/opscAgAso2025Paper2";
 import { opscAgAso2025Paper3Questions } from "@/data/opscAgAso2025Paper3";
 
@@ -151,7 +152,9 @@ type QuestionReport = {
 
 const curatedCatalog: PaperCard[] = [
 
-          { id: "opsc-ag-aso-2025-p1-gs", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 1: General Awareness (Series A)", subject: "General Awareness", category: "pyq", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
+            { id: "opsc-aso-2022-p1-gs", exam: "OPSC ASO", title: "OPSC ASO 2022 Official Paper 1: General Awareness (Series A)", subject: "General Awareness", category: "pyq", year: "2022", paper: "Paper 1", shift: "27 Aug 2022 Official", questionsCount: 101, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
+  { id: "opsc-aso-2022-p1-gs-subject", exam: "OPSC ASO", title: "OPSC ASO 2022 General Awareness Official PYQ Set (Paper 1)", subject: "General Awareness", category: "subject", year: "2022", paper: "Paper 1", shift: "27 Aug 2022 Official", questionsCount: 101, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
+  { id: "opsc-ag-aso-2025-p1-gs", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 1: General Awareness (Series A)", subject: "General Awareness", category: "pyq", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
   { id: "opsc-ag-aso-2025-p1-gs-subject", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 General Awareness Official PYQ Set (Paper 1)", subject: "General Awareness", category: "subject", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
     { id: "opsc-ag-aso-2025-p2-combined", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 2: Reasoning & Mathematics (Series D)", subject: "Reasoning & Mathematics", category: "pyq", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 85, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
   { id: "opsc-ag-aso-2025-p2-reasoning", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Reasoning & Mental Ability Official PYQ Set (Paper 2A)", subject: "Reasoning & Aptitude", category: "subject", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 35, durationMinutes: 40, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
@@ -1470,6 +1473,22 @@ function PyqContentInner({ defaultExam, allowedExams }: { defaultExam?: string; 
 
 
   const localOdishaSiQuestions: Question[] = [
+  ...opscAso2022Paper1Questions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "OPSC ASO",
+      year: "2022",
+      paper: "Paper 1",
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
   ...opscAgAso2025Paper2Questions.map((item) => ({
     id: item.id,
     title: item.question,
@@ -3461,7 +3480,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 <span className="font-bold text-slate-400 mr-2 uppercase text-[11px]">FILTER BY YEAR:</span>
 
-                {["All", "2025", "2024", "2023", "2019", "2018"].map((yr) => (
+                {["All", "2025", "2024", "2023", "2022", "2019", "2018"].map((yr) => (
 
                   <button
 
