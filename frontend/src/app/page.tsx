@@ -665,7 +665,7 @@ export default function HomePage() {
                     status: "2026 Updated",
                     title: "OPSC ASO (Secretariat)",
                     stages: "Written CBT • Skill Test • Document Verification",
-                    syllabusHref: "/syllabus/opsc-ag-aso",
+                    syllabusHref: "/syllabus/opsc-aso",
                     pyqHref: "/pyq?exam=OPSC+ASO",
                   },
                   {

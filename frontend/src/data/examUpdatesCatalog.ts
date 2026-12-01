@@ -163,7 +163,7 @@ export const EXAM_UPDATES_CATALOG: ExamUpdateItem[] = [
     publishedOn: "November 25, 2026 06:00 PM IST",
     metaDescription: "OPSC Assistant Section Officer (ASO) Recruitment 2026 notification for 340 vacancies, online application last date 30 November 2026, written exam date 17 January 2027, eligibility, and syllabus.",
     summary: "Online applications for 340 OPSC Assistant Section Officer Group B posts close on 30 November 2026, with the written examination scheduled for 17 January 2027.",
-    syllabusSlug: "opsc-ag-aso",
+    syllabusSlug: "opsc-aso",
     pyqQuery: "OPSC ASO",
     officialPortalLabel: "OPSC Official Portal",
     officialPortalUrl: "https://www.opsc.gov.in",
