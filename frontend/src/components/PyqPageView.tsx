@@ -5980,7 +5980,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
               </div>
 
-              <h1 className="text-3xl font-black text-white mt-1">Session summary</h1>
+              <h1 className="w-full text-center text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white my-2">Session Summary</h1>
 
               <p className="font-mono text-xs text-text-secondary mt-0.5 min-h-[2.5rem] leading-snug">
 
