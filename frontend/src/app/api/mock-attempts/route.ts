@@ -111,7 +111,7 @@ export async function GET(request: NextRequest) {
   const { data, error } = await supabase
     .from("content")
     .select("id, title, metadata, created_at")
-    .eq("content_type", "mock_attempt")
+    .eq("content_type", "mock_attempt").contains("metadata", { paperId })
     .order("created_at", { ascending: false })
     .limit(500);
 
@@ -200,7 +200,7 @@ export async function POST(request: NextRequest) {
     const { data: allData } = await supabase
       .from("content")
       .select("id, title, metadata, created_at")
-      .eq("content_type", "mock_attempt")
+      .eq("content_type", "mock_attempt").contains("metadata", { paperId })
       .order("created_at", { ascending: false })
       .limit(500);
 
