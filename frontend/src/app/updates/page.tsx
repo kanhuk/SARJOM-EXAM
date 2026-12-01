@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Search,
@@ -16,6 +16,7 @@ import {
   EXAM_UPDATES_CATALOG,
   getLatestExamUpdatesSorted,
   type ExamStateGroup,
+  type ExamUpdateItem,
   type ExamUpdateKind,
 } from "@/data/examUpdatesCatalog";
 
@@ -29,7 +30,24 @@ const UPDATE_KINDS: Array<{ id: "ALL" | ExamUpdateKind; label: string; code: str
 ];
 
 export default function ExamUpdatesHubPage() {
-  const allSorted = useMemo(() => getLatestExamUpdatesSorted(EXAM_UPDATES_CATALOG), []);
+  const [liveItems, setLiveItems] = useState<ExamUpdateItem[]>(() => getLatestExamUpdatesSorted(EXAM_UPDATES_CATALOG));
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/updates", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data?.success && Array.isArray(data.updates) && data.updates.length > 0) {
+          setLiveItems(data.updates);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allSorted = useMemo(() => getLatestExamUpdatesSorted(liveItems), [liveItems]);
   const [selectedKind, setSelectedKind] = useState<"ALL" | ExamUpdateKind>("ALL");
   const [selectedState, setSelectedState] = useState<"All" | ExamStateGroup>("All");
   const [searchQuery, setSearchQuery] = useState("");

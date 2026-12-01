@@ -605,10 +605,20 @@ export const EXAM_UPDATES_CATALOG: ExamUpdateItem[] = [
   }
 ];
 
-export function parsePublishedTimestamp(publishedOn: string): number {
-  const cleaned = publishedOn.replace(/\bIST\b/gi, "").trim();
-  const parsed = Date.parse(cleaned);
-  return Number.isNaN(parsed) ? 0 : parsed;
+export function parsePublishedTimestamp(publishedOn?: string): number {
+  if (!publishedOn) return 0;
+  const raw = publishedOn.trim();
+  // Handle ISO YYYY-MM-DD
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+    const t = Date.parse(raw + "T23:59:59+05:30");
+    return Number.isNaN(t) ? 0 : t;
+  }
+  // Strip trailing IST and parse "Month DD, YYYY HH:MM AM/PM"
+  const cleaned = raw.replace(/\s+IST$/i, "").trim();
+  const parsed = Date.parse(cleaned + " GMT+0530");
+  if (!Number.isNaN(parsed)) return parsed;
+  const fallback = Date.parse(cleaned);
+  return Number.isNaN(fallback) ? Date.now() : fallback;
 }
 
 export function getLatestExamUpdatesSorted(items: ExamUpdateItem[] = EXAM_UPDATES_CATALOG): ExamUpdateItem[] {
