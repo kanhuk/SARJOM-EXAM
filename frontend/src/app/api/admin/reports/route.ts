@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
   if (!url || !key) return NextResponse.json({ success: false, error: "Database unavailable." }, { status: 500 });
 
   const res = await fetch(
-    `${url}/rest/v1/content?content_type=eq.question_report&select=*&order=updated_at.desc&limit=200`,
+    `${url}/rest/v1/content?content_type=eq.question_report&select=*&order=created_at.desc&limit=200`,
     { headers, cache: "no-store" }
   );
 
@@ -65,7 +65,7 @@ export async function PATCH(request: NextRequest) {
   const res = await fetch(`${url}/rest/v1/content?id=eq.${encodeURIComponent(id)}`, {
     method: "PATCH",
     headers,
-    body: JSON.stringify({ status, updated_at: new Date().toISOString(), metadata: nextMeta }),
+    body: JSON.stringify({ status, metadata: nextMeta }),
   });
 
   if (!res.ok) {

@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
       description: comment || issueType,
       category: "REPORT",
       status: "pending",
-      updated_at: now,
+      created_at: now,
       metadata: {
         questionId,
         questionText,
