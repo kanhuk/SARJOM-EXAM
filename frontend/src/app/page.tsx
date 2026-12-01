@@ -6,8 +6,8 @@ import "./homepage-premium.css";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { EXAM_SYLLABUS_CATALOG } from "@/data/examSyllabusCatalog";
-import { MOCK_CATALOG } from "@/data/mockCatalog";
+import * as syllabusMod from "@/data/examSyllabusCatalog";
+import * as mockMod from "@/data/mockCatalog";
 import { motion, useReducedMotion } from "framer-motion";
 import { getContent } from "@/lib/api";
 
@@ -223,8 +223,10 @@ export default function HomePage() {
       "teaching": "Teaching Exams (UGC NET, CTET, OTET/OSSTET): Child Development & Pedagogy, Teaching Aptitude, Paper-1 & Subject-specific PYQs are available.",
     };
 
-    const syllabusList = Array.isArray(EXAM_SYLLABUS_CATALOG) ? EXAM_SYLLABUS_CATALOG : Object.values(EXAM_SYLLABUS_CATALOG || {});
-    const mockList = Array.isArray(MOCK_CATALOG) ? MOCK_CATALOG : Object.values(MOCK_CATALOG || {});
+    const rawSyl = Object.values(syllabusMod).find((v) => Array.isArray(v) || (v && typeof v === "object"));
+    const syllabusList = Array.isArray(rawSyl) ? rawSyl : Object.values(rawSyl || {});
+    const rawMock = Object.values(mockMod).find((v) => Array.isArray(v) || (v && typeof v === "object"));
+    const mockList = Array.isArray(rawMock) ? rawMock : Object.values(rawMock || {});
 
     const localSyllabi = syllabusList.filter((item: any) =>
       JSON.stringify(item).toLowerCase().includes(qLower)
