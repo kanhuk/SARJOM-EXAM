@@ -18,6 +18,7 @@ import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Pape
 
 import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
 import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
+import { opscAgAso2025Paper2Questions } from "@/data/opscAgAso2025Paper2";
 import { opscAgAso2025Paper3Questions } from "@/data/opscAgAso2025Paper3";
 
 
@@ -152,6 +153,9 @@ const curatedCatalog: PaperCard[] = [
 
           { id: "opsc-ag-aso-2025-p1-gs", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 1: General Awareness (Series A)", subject: "General Awareness", category: "pyq", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
   { id: "opsc-ag-aso-2025-p1-gs-subject", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 General Awareness Official PYQ Set (Paper 1)", subject: "General Awareness", category: "subject", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
+    { id: "opsc-ag-aso-2025-p2-combined", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 2: Reasoning & Mathematics (Series D)", subject: "Reasoning & Mathematics", category: "pyq", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 85, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
+  { id: "opsc-ag-aso-2025-p2-reasoning", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Reasoning & Mental Ability Official PYQ Set (Paper 2A)", subject: "Reasoning & Aptitude", category: "subject", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 35, durationMinutes: 40, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
+  { id: "opsc-ag-aso-2025-p2-mathematics", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Mathematics Official PYQ Set (Paper 2B)", subject: "Mathematics", category: "subject", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 50, durationMinutes: 50, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
   { id: "opsc-ag-aso-2025-p3-combined", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 3: English & Odia Language (Combined)", subject: "English and Odia Language", category: "pyq", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 178, durationMinutes: 120, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: true },
   { id: "opsc-ag-aso-2025-p3-english", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 English Language Official PYQ Set (Paper 3A)", subject: "English Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
   { id: "opsc-ag-aso-2025-p3-odia", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Odia Language Official PYQ Set (Paper 3B)", subject: "Odia Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 78, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: true },
@@ -1466,6 +1470,22 @@ function PyqContentInner({ defaultExam, allowedExams }: { defaultExam?: string; 
 
 
   const localOdishaSiQuestions: Question[] = [
+  ...opscAgAso2025Paper2Questions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "OPSC AG ASO",
+      year: "2025",
+      paper: "Paper 2",
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
   ...opscAgAso2025Paper1Questions.map((item) => ({
     id: item.id,
     title: item.question,
