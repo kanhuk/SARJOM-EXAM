@@ -125,7 +125,7 @@ export default function SiteEditingPage() {
         </div>
       )}
 
-      <section className="rounded-3xl border border-[#dce8dd] bg-white p-6 shadow-sm sm:p-8">
+      <section className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-6">
           <div>
             <p className="text-base font-extrabold text-[#193326]">1-Click Brand Theme Switcher</p>

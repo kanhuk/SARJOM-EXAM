@@ -80,14 +80,20 @@ export default function AdminHealthBackupPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[.16em] text-[#16804a]">Platform Maintenance</p>
-        <h1 className="mt-1 text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">
-          Content Health & Database Backup
-        </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Scan question quality, auto-fill missing 4-option explanations, and export or restore full database backups.
-        </p>
+      <div className="space-y-4">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">
+            Content Health &amp; Database Backup
+          </h1>
+          <p className="mt-1.5 text-sm text-slate-600">
+            Scan question quality, auto-fill missing 4-option explanations, and export or restore full database backups.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-start gap-2 border-b border-[#dce8dd] pb-3">
+          <span className="rounded-xl bg-[#176b3c] px-4 py-2 text-xs font-bold text-white shadow-xs">
+            Quality Auto-Fixer &amp; JSON Backup
+          </span>
+        </div>
       </div>
 
       {msg && (

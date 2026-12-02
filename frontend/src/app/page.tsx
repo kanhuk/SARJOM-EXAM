@@ -143,6 +143,30 @@ export default function HomePage() {
   const [tickerItems, setTickerItems] = useState<TickerItem[]>(initialNotices);
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [hubFilter, setHubFilter] = useState<string>("");
+  const [siteConfig, setSiteConfig] = useState<{
+    announcementEnabled?: boolean;
+    announcementBadge?: string;
+    announcementText?: string;
+    announcementLink?: string;
+    featuredExamTag?: string;
+    heroKicker?: string;
+    heroSubtitle?: string;
+    primaryCtaLabel?: string;
+    primaryCtaLink?: string;
+    priorityLinks?: Array<{ label: string; href: string }>;
+    showNoticeTicker?: boolean;
+    showPriorityStrip?: boolean;
+    showTrustCounters?: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    fetch("/api/site-config", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.success && d.config) setSiteConfig(d.config);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -334,6 +358,26 @@ export default function HomePage() {
   return (
     <main id="main-content" className="sarjom-viewport">
       <div>
+        {/* PINNED ADMIN ANNOUNCEMENT BANNER */}
+        {siteConfig?.announcementEnabled && siteConfig?.announcementText && (
+          <div className="mb-3 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-center text-xs sm:text-sm">
+            <span className="rounded-md bg-[#126b3d] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+              {siteConfig.announcementBadge || "LIVE"}
+            </span>
+            <Link
+              href={siteConfig.announcementLink || "/pyq"}
+              className="font-bold text-emerald-950 hover:underline dark:text-emerald-100"
+            >
+              {siteConfig.announcementText} →
+            </Link>
+            {siteConfig.featuredExamTag && (
+              <span className="rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-900 dark:text-amber-200">
+                ★ {siteConfig.featuredExamTag}
+              </span>
+            )}
+          </div>
+        )}
+
         {/* LIVE NOTICES CONTINUOUS MARQUEE STRIP */}
         <div className="sarjom-live-rail mb-6">
           <div className="sarjom-live-label" aria-label="Notification">
@@ -384,7 +428,7 @@ export default function HomePage() {
 
         {/* HERO SECTION */}
         <header className="sarjom-hero-matrix">
-          <span className="sarjom-kicker-sm">UPSC, OPSC OAS, Defence, SSC, Banking, Railway &amp; CUET PG</span>
+          <span className="sarjom-kicker-sm">{siteConfig?.heroKicker || "UPSC, OPSC OAS, Defence, SSC, Banking, Railway & CUET PG"}</span>
 
           <h1 className="sarjom-core-heading">
             <span className="sarjom-muted-line">Target Your Exam,</span>
@@ -393,16 +437,14 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <p className="sarjom-descriptor">
-            Complete official syllabus, authentic previous year question papers, and full-length mock tests with timely exam alerts—built for serious aspirants.
-          </p>
+          <p className="sarjom-descriptor">{siteConfig?.heroSubtitle || "Complete official syllabus, authentic previous year question papers, and full-length mock tests with timely exam alerts—built for serious aspirants."}</p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/pyq"
+              href={siteConfig?.primaryCtaLink || "/pyq"}
               className="rounded-xl bg-[#126b3d] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#059669]"
             >
-              Start PYQ Practice
+              {siteConfig?.primaryCtaLabel || "Start PYQ Practice"}
             </Link>
             <Link
               href="/syllabus"

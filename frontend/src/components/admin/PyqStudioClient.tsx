@@ -1,7 +1,19 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { parseRawExamText } from "@/lib/rawQuestionParser";
+import SubjectTopicBankView from "@/components/admin/SubjectTopicBankView";
+import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Paper1";
+import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
+import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
+import { opscAgAso2025Paper2Questions } from "@/data/opscAgAso2025Paper2";
+import { opscAgAso2025Paper3Questions } from "@/data/opscAgAso2025Paper3";
+import { opscAso2022Paper1Questions } from "@/data/opscAso2022Paper1";
+import { opscAso2022Paper2Questions } from "@/data/opscAso2022Paper2";
+import { opscAso2022Paper3Questions } from "@/data/opscAso2022Paper3";
+import { opscAso2019Paper1Questions } from "@/data/opscAso2019Paper1";
+import { opscAso2019Paper2Questions } from "@/data/opscAso2019Paper2";
+import { opscAso2019Paper3Questions } from "@/data/opscAso2019Paper3";
 
 type SavedPyqRecord = {
   id: string;
@@ -24,7 +36,23 @@ type SavedPyqRecord = {
   };
 };
 
-const EMPTY_FORM = {
+type FormState = {
+  id: string;
+  examName: string;
+  year: string;
+  paper: string;
+  subject: string;
+  topic: string;
+  question: string;
+  question_or: string;
+  options: string[];
+  options_or: string[];
+  answerIndex: number;
+  explanation: string;
+  optionExplanations: string[];
+};
+
+const EMPTY_FORM: FormState = {
   id: "",
   examName: "OPSC ASO",
   year: "2022",
@@ -42,14 +70,82 @@ const EMPTY_FORM = {
 
 const PAGE_SIZE = 25;
 
+function getLocalCatalogFallback(): SavedPyqRecord[] {
+  const pack = (list: any[], examName: string, year: string, paper: string): SavedPyqRecord[] =>
+    list.map((q) => ({
+      id: String(q.id),
+      title: String(q.question || ""),
+      source: "catalog",
+      metadata: {
+        question: String(q.question || ""),
+        ...(q.question_or ? { question_or: String(q.question_or) } : {}),
+        options: Array.isArray(q.options) ? q.options : [],
+        ...(Array.isArray(q.options_or) ? { options_or: q.options_or } : {}),
+        answerIndex: Number(q.answerIndex ?? q.correctAnswer ?? 0),
+        examName,
+        year,
+        paper,
+        subject: String(q.subject || "General"),
+        topic: String(q.topic || "General"),
+        explanation: String(q.explanation || ""),
+        optionExplanations: Array.isArray(q.optionExplanations) ? q.optionExplanations : [],
+      },
+    }));
+
+  return [
+    ...pack(opscAso2022Paper1Questions, "OPSC ASO", "2022", "Paper 1"),
+    ...pack(opscAso2022Paper2Questions, "OPSC ASO", "2022", "Paper 2"),
+    ...pack(opscAso2022Paper3Questions, "OPSC ASO", "2022", "Paper 3"),
+    ...pack(opscAso2019Paper1Questions, "OPSC ASO", "2019", "Paper 1"),
+    ...pack(opscAso2019Paper2Questions, "OPSC ASO", "2019", "Paper 2"),
+    ...pack(opscAso2019Paper3Questions, "OPSC ASO", "2019", "Paper 3"),
+    ...pack(opscAgAso2025Paper1Questions, "OPSC AG ASO", "2025", "Paper 1"),
+    ...pack(opscAgAso2025Paper2Questions, "OPSC AG ASO", "2025", "Paper 2"),
+    ...pack(opscAgAso2025Paper3Questions, "OPSC AG ASO", "2025", "Paper 3"),
+    ...pack(odishaPoliceSi2023Paper1Questions, "Odisha Police SI", "2023", "Paper 1"),
+    ...pack(odishaPoliceSi2023Paper2Questions, "Odisha Police SI", "2023", "Paper 2"),
+  ];
+}
+
+function recordToForm(rec: SavedPyqRecord): FormState {
+  const m = rec.metadata || {};
+  const opts = Array.isArray(m.options) && m.options.length === 4 ? [...m.options] : ["", "", "", ""];
+  const optsOr =
+    Array.isArray(m.options_or) && m.options_or.length === 4 ? [...m.options_or] : ["", "", "", ""];
+  const optExps =
+    Array.isArray(m.optionExplanations) && m.optionExplanations.length === 4
+      ? [...m.optionExplanations]
+      : ["", "", "", ""];
+
+  return {
+    id: rec.id,
+    examName: m.examName || "OPSC ASO",
+    year: m.year || "2022",
+    paper: m.paper || "Paper 1",
+    subject: m.subject || "General Awareness",
+    topic: m.topic || "General",
+    question: m.question || rec.title || "",
+    question_or: m.question_or || "",
+    options: opts,
+    options_or: optsOr,
+    answerIndex: typeof m.answerIndex === "number" ? m.answerIndex : 0,
+    explanation: m.explanation || "",
+    optionExplanations: optExps,
+  };
+}
+
 export default function PyqStudioClient() {
-  const [activeTab, setActiveTab] = useState<"manage" | "single" | "bulk">("manage");
-  const [form, setForm] = useState(EMPTY_FORM);
+  const [activeTab, setActiveTab] = useState<"manage" | "topic-bank" | "single" | "bulk">("manage");
+  const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  const [originalSnapshot, setOriginalSnapshot] = useState<string>(JSON.stringify(EMPTY_FORM));
   const [showBilingualFields, setShowBilingualFields] = useState(false);
   const [showLivePreview, setShowLivePreview] = useState(true);
+  const [previewTheme, setPreviewTheme] = useState<"light" | "dark">("light");
+  const [previewLang, setPreviewLang] = useState<"en" | "or">("en");
+
   const [bulkJson, setBulkJson] = useState("");
   const [rawExamText, setRawExamText] = useState("");
-  const [records, setRecords] = useState<SavedPyqRecord[]>([]);
+  const [records, setRecords] = useState<SavedPyqRecord[]>(() => getLocalCatalogFallback());
 
   // Pro-Advance Filter & Pagination State
   const [search, setSearch] = useState("");
@@ -64,22 +160,54 @@ export default function PyqStudioClient() {
   const [saving, setSaving] = useState(false);
   const [banner, setBanner] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
-  async function loadRecords() {
+  const isDirty = useMemo(() => JSON.stringify(form) !== originalSnapshot, [form, originalSnapshot]);
+
+  // Quality readiness check
+  const qualityStatus = useMemo(() => {
+    const checks = [
+      Boolean(form.question.trim()),
+      form.options.every((o) => Boolean(o.trim())),
+      Boolean(form.explanation.trim()),
+      form.optionExplanations.every((e) => Boolean(e.trim())),
+    ];
+    const passed = checks.filter(Boolean).length;
+    return {
+      score: Math.round((passed / checks.length) * 100),
+      missingCount: checks.length - passed,
+    };
+  }, [form]);
+
+  const loadRecords = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/pyqs", { cache: "no-store" });
+      const res = await fetch("/api/admin/pyqs", { cache: "no-store", credentials: "include" });
       const data = await res.json();
-      if (data.success && Array.isArray(data.records)) {
+      if (data.success && Array.isArray(data.records) && data.records.length > 0) {
         setRecords(data.records);
         return data.records as SavedPyqRecord[];
       }
+      const fallback = getLocalCatalogFallback();
+      setRecords(fallback);
+      return fallback;
     } catch {
-      // ignore
+      const fallback = getLocalCatalogFallback();
+      setRecords(fallback);
+      return fallback;
     } finally {
       setLoading(false);
     }
-    return [];
-  }
+  }, []);
+
+  const startEdit = useCallback((rec: SavedPyqRecord) => {
+    const nextForm = recordToForm(rec);
+    const hasOdia = Boolean(nextForm.question_or || nextForm.options_or.some((x) => x.trim()));
+    setShowBilingualFields(hasOdia);
+    setPreviewLang("en");
+    setForm(nextForm);
+    setOriginalSnapshot(JSON.stringify(nextForm));
+    setActiveTab("single");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   useEffect(() => {
     void loadRecords().then((loaded) => {
@@ -92,9 +220,8 @@ export default function PyqStudioClient() {
         }
       }
     });
-  }, []);
+  }, [loadRecords, startEdit]);
 
-  // Reset pagination whenever filters change
   useEffect(() => {
     setPage(1);
   }, [search, examFilter, yearFilter, paperFilter, subjectFilter, auditFilter]);
@@ -121,172 +248,28 @@ export default function PyqStudioClient() {
     });
   }
 
-  async function handleSingleSave(e: React.FormEvent) {
-    e.preventDefault();
-    setSaving(true);
-    setBanner(null);
+  function swapOptions(idxA: number, idxB: number) {
+    setForm((prev) => {
+      const nextOpts = [...prev.options];
+      const nextOptsOr = [...prev.options_or];
+      const nextExps = [...prev.optionExplanations];
 
-    try {
-      const res = await fetch("/api/admin/pyqs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Failed to save question.");
-      }
+      [nextOpts[idxA], nextOpts[idxB]] = [nextOpts[idxB], nextOpts[idxA]];
+      [nextOptsOr[idxA], nextOptsOr[idxB]] = [nextOptsOr[idxB], nextOptsOr[idxA]];
+      [nextExps[idxA], nextExps[idxB]] = [nextExps[idxB], nextExps[idxA]];
 
-      const wasEditing = Boolean(form.id);
-      setBanner({
-        type: "ok",
-        text: wasEditing
-          ? `Question "${form.id}" updated and synced live to student PYQ bank!`
-          : "New question with all 4 option explanations published live!",
-      });
+      let nextAns = prev.answerIndex;
+      if (prev.answerIndex === idxA) nextAns = idxB;
+      else if (prev.answerIndex === idxB) nextAns = idxA;
 
-      const savedId = (data.records?.[0]?.id as string) || form.id;
-      const updatedRecords = await loadRecords();
-
-      if (wasEditing) {
-        // Keep user on Manage tab if they came from existing PYQ edit, or stay updated
-        setForm(EMPTY_FORM);
-        setShowBilingualFields(false);
-        setActiveTab("manage");
-        if (savedId && updatedRecords.length > 0) {
-          setSearch(savedId);
-        }
-      } else {
-        setForm({
-          ...EMPTY_FORM,
-          examName: form.examName,
-          year: form.year,
-          paper: form.paper,
-          subject: form.subject,
-          topic: form.topic,
-        });
-      }
-    } catch (err) {
-      setBanner({
-        type: "err",
-        text: err instanceof Error ? err.message : "Could not save question.",
-      });
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function handleBulkImport() {
-    setSaving(true);
-    setBanner(null);
-
-    try {
-      const parsed = JSON.parse(bulkJson);
-      const items = Array.isArray(parsed) ? parsed : [parsed];
-      const res = await fetch("/api/admin/pyqs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Bulk import failed.");
-      }
-
-      setBanner({
-        type: "ok",
-        text: `${data.count} questions imported and published live!`,
-      });
-      setBulkJson("");
-      await loadRecords();
-    } catch (err) {
-      setBanner({
-        type: "err",
-        text: err instanceof Error ? err.message : "Invalid JSON format.",
-      });
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  function startEdit(rec: SavedPyqRecord) {
-    const m = rec.metadata || {};
-    const opts = Array.isArray(m.options) && m.options.length === 4 ? [...m.options] : ["", "", "", ""];
-    const optsOr =
-      Array.isArray(m.options_or) && m.options_or.length === 4 ? [...m.options_or] : ["", "", "", ""];
-    const optExps =
-      Array.isArray(m.optionExplanations) && m.optionExplanations.length === 4
-        ? [...m.optionExplanations]
-        : ["", "", "", ""];
-
-    const hasOdia = Boolean(m.question_or || optsOr.some((x) => x.trim()));
-    setShowBilingualFields(hasOdia);
-
-    setForm({
-      id: rec.id,
-      examName: m.examName || "OPSC ASO",
-      year: m.year || "2022",
-      paper: m.paper || "Paper 1",
-      subject: m.subject || "General Awareness",
-      topic: m.topic || "General",
-      question: m.question || rec.title || "",
-      question_or: m.question_or || "",
-      options: opts,
-      options_or: optsOr,
-      answerIndex: typeof m.answerIndex === "number" ? m.answerIndex : 0,
-      explanation: m.explanation || "",
-      optionExplanations: optExps,
+      return {
+        ...prev,
+        options: nextOpts,
+        options_or: nextOptsOr,
+        optionExplanations: nextExps,
+        answerIndex: nextAns,
+      };
     });
-    setActiveTab("single");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function duplicateToNew(rec: SavedPyqRecord) {
-    const m = rec.metadata || {};
-    const opts = Array.isArray(m.options) && m.options.length === 4 ? [...m.options] : ["", "", "", ""];
-    const optsOr =
-      Array.isArray(m.options_or) && m.options_or.length === 4 ? [...m.options_or] : ["", "", "", ""];
-    const optExps =
-      Array.isArray(m.optionExplanations) && m.optionExplanations.length === 4
-        ? [...m.optionExplanations]
-        : ["", "", "", ""];
-
-    setShowBilingualFields(Boolean(m.question_or || optsOr.some((x) => x.trim())));
-    setForm({
-      id: "",
-      examName: m.examName || "OPSC ASO",
-      year: m.year || "2022",
-      paper: m.paper || "Paper 1",
-      subject: m.subject || "General Awareness",
-      topic: m.topic || "General",
-      question: m.question || rec.title || "",
-      question_or: m.question_or || "",
-      options: opts,
-      options_or: optsOr,
-      answerIndex: typeof m.answerIndex === "number" ? m.answerIndex : 0,
-      explanation: m.explanation || "",
-      optionExplanations: optExps,
-    });
-    setActiveTab("single");
-    setBanner({
-      type: "ok",
-      text: "Cloned question into a new draft. Modify and click 'Save & Publish Live' to add as a new item.",
-    });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  async function handleDelete(id: string) {
-    if (!confirm("Delete/Reset this question from live database?")) return;
-    try {
-      const res = await fetch(`/api/admin/pyqs?id=${encodeURIComponent(id)}`, { method: "DELETE" });
-      const data = await res.json();
-      if (data.success) {
-        await loadRecords();
-        setBanner({ type: "ok", text: "Database record removed (catalog items revert to default if applicable)." });
-      }
-    } catch {
-      setBanner({ type: "err", text: "Delete failed." });
-    }
   }
 
   // Dynamic Filter Dropdown Options
@@ -346,38 +329,197 @@ export default function PyqStudioClient() {
     });
   }, [records, search, examFilter, yearFilter, paperFilter, subjectFilter, auditFilter]);
 
+  const currentEditIndex = useMemo(() => {
+    if (!form.id) return -1;
+    return filteredRecords.findIndex((r) => r.id === form.id);
+  }, [form.id, filteredRecords]);
+
+  const saveQuestion = useCallback(
+    async (advanceToNext: boolean) => {
+      setSaving(true);
+      setBanner(null);
+
+      try {
+        const res = await fetch("/api/admin/pyqs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(form),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || "Failed to save question.");
+        }
+
+        const wasEditing = Boolean(form.id);
+        const savedId = (data.records?.[0]?.id as string) || form.id;
+        setOriginalSnapshot(JSON.stringify(form));
+
+        const updatedList = await loadRecords();
+
+        if (wasEditing && advanceToNext) {
+          const nextRec =
+            currentEditIndex >= 0 && currentEditIndex < filteredRecords.length - 1
+              ? updatedList.find((r) => r.id === filteredRecords[currentEditIndex + 1].id) ||
+                filteredRecords[currentEditIndex + 1]
+              : null;
+
+          if (nextRec) {
+            startEdit(nextRec);
+            setBanner({
+              type: "ok",
+              text: `Saved "${savedId}" live! Loaded next question (${nextRec.id}).`,
+            });
+            return;
+          }
+        }
+
+        if (wasEditing) {
+          setBanner({
+            type: "ok",
+            text: `Question "${savedId}" saved & synced live to student PYQ bank!`,
+          });
+        } else {
+          setBanner({
+            type: "ok",
+            text: "New question with all 4 option explanations published live!",
+          });
+          const resetNew: FormState = {
+            ...EMPTY_FORM,
+            examName: form.examName,
+            year: form.year,
+            paper: form.paper,
+            subject: form.subject,
+            topic: form.topic,
+          };
+          setForm(resetNew);
+          setOriginalSnapshot(JSON.stringify(resetNew));
+        }
+      } catch (err) {
+        setBanner({
+          type: "err",
+          text: err instanceof Error ? err.message : "Could not save question.",
+        });
+      } finally {
+        setSaving(false);
+      }
+    },
+    [form, loadRecords, currentEditIndex, filteredRecords, startEdit]
+  );
+
+  // Keyboard shortcut: Ctrl+S / Cmd+S to save while in editor
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && activeTab === "single") {
+        e.preventDefault();
+        if (!saving) void saveQuestion(false);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeTab, saving, saveQuestion]);
+
+  async function handleSingleSave(e: React.FormEvent) {
+    e.preventDefault();
+    await saveQuestion(false);
+  }
+
+  async function handleBulkImport() {
+    setSaving(true);
+    setBanner(null);
+
+    try {
+      const parsed = JSON.parse(bulkJson);
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      const res = await fetch("/api/admin/pyqs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ items }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Bulk import failed.");
+      }
+
+      setBanner({
+        type: "ok",
+        text: `${data.count} questions imported and published live!`,
+      });
+      setBulkJson("");
+      await loadRecords();
+    } catch (err) {
+      setBanner({
+        type: "err",
+        text: err instanceof Error ? err.message : "Invalid JSON format.",
+      });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function duplicateToNew(rec: SavedPyqRecord) {
+    const cloned = { ...recordToForm(rec), id: "" };
+    setShowBilingualFields(Boolean(cloned.question_or || cloned.options_or.some((x) => x.trim())));
+    setForm(cloned);
+    setOriginalSnapshot(JSON.stringify(EMPTY_FORM));
+    setActiveTab("single");
+    setBanner({
+      type: "ok",
+      text: "Cloned question into a new draft. Modify and click 'Save & Publish New PYQ'.",
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function handleDelete(id: string) {
+    if (!confirm("Delete/Reset this question from live database?")) return;
+    try {
+      const res = await fetch(`/api/admin/pyqs?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (data.success) {
+        await loadRecords();
+        setBanner({ type: "ok", text: "Database override removed." });
+      }
+    } catch {
+      setBanner({ type: "err", text: "Delete failed." });
+    }
+  }
+
   const totalPages = Math.max(1, Math.ceil(filteredRecords.length / PAGE_SIZE));
   const paginatedRecords = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
     return filteredRecords.slice(start, start + PAGE_SIZE);
   }, [filteredRecords, page]);
 
-  // Previous/Next question navigation while editing an existing PYQ
-  const currentEditIndex = useMemo(() => {
-    if (!form.id) return -1;
-    return filteredRecords.findIndex((r) => r.id === form.id);
-  }, [form.id, filteredRecords]);
+  const activePreviewQuestion =
+    previewLang === "or" && form.question_or.trim() ? form.question_or : form.question;
+  const activePreviewOptions =
+    previewLang === "or" && form.options_or.some((o) => o.trim()) ? form.options_or : form.options;
 
   return (
     <div className="space-y-6">
-      {/* Top Studio Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[.16em] text-[#16804a]">Smart Question Studio</p>
-          <h1 className="mt-1 text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">
+      {/* Top Studio Header — Centered Heading + Left-Aligned Feature Tabs Below */}
+      <div className="space-y-4">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">
             PYQ Management Studio
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Search, audit, edit any existing PYQ across all exams & years, or publish new bilingual questions with 4-option explanations.
+          <p className="mt-1.5 text-sm text-slate-600">
+            Search, audit, edit any existing PYQ across all exams &amp; years, or publish new bilingual questions with 4-option explanations.
           </p>
         </div>
 
-        <div className="flex flex-wrap rounded-xl border border-[#dce8dd] bg-white p-1 shadow-xs">
+        <div className="flex flex-wrap items-center justify-start gap-2 border-b border-[#dce8dd] pb-3">
           <button
             type="button"
             onClick={() => setActiveTab("manage")}
-            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition ${
-              activeTab === "manage" ? "bg-[#176b3c] text-white shadow-xs" : "text-slate-600 hover:text-slate-900"
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === "manage"
+                ? "bg-[#176b3c] text-white shadow-xs"
+                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
             }`}
           >
             Existing PYQ Bank ({records.length})
@@ -385,23 +527,54 @@ export default function PyqStudioClient() {
           <button
             type="button"
             onClick={() => {
-              if (!form.id) setForm(EMPTY_FORM);
+              setForm(EMPTY_FORM);
+              setOriginalSnapshot(JSON.stringify(EMPTY_FORM));
+              setShowBilingualFields(false);
               setActiveTab("single");
             }}
-            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition ${
-              activeTab === "single" ? "bg-[#176b3c] text-white shadow-xs" : "text-slate-600 hover:text-slate-900"
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === "single" && !form.id
+                ? "bg-[#176b3c] text-white shadow-xs"
+                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
             }`}
           >
-            {form.id ? "Editing Existing PYQ" : "+ Add New PYQ"}
+            + Add New PYQ
           </button>
+
+          {form.id && (
+            <button
+              type="button"
+              onClick={() => setActiveTab("single")}
+              className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                activeTab === "single" && Boolean(form.id)
+                  ? "bg-amber-600 text-white shadow-xs"
+                  : "border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
+              }`}
+            >
+              ✎ Editing: {form.id}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setActiveTab("bulk")}
-            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition ${
-              activeTab === "bulk" ? "bg-[#176b3c] text-white shadow-xs" : "text-slate-600 hover:text-slate-900"
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === "bulk"
+                ? "bg-[#176b3c] text-white shadow-xs"
+                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
             }`}
           >
             Bulk Paste JSON
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("topic-bank")}
+            className={`ml-8 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === "topic-bank"
+                ? "bg-[#176b3c] text-white shadow-xs"
+                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+            }`}
+          >
+            Subject &amp; Topic Bank
           </button>
         </div>
       </div>
@@ -426,9 +599,12 @@ export default function PyqStudioClient() {
       )}
 
       {/* TAB 1: EXISTING PYQ BANK & FULL FILTER/SEARCH */}
+      {activeTab === "topic-bank" && (
+        <SubjectTopicBankView records={records} onEditRecord={startEdit} />
+      )}
+
       {activeTab === "manage" && (
         <div className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6">
-          {/* Multi-Faceted Filter Bar */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             <div className="lg:col-span-2">
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -508,7 +684,6 @@ export default function PyqStudioClient() {
             </div>
           </div>
 
-          {/* Quality Audit Pills + Refresh / Reset */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {(
@@ -566,7 +741,6 @@ export default function PyqStudioClient() {
             </div>
           </div>
 
-          {/* Results Summary Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>
               Showing <strong className="text-slate-800">{paginatedRecords.length}</strong> of{" "}
@@ -631,7 +805,7 @@ export default function PyqStudioClient() {
                           <strong className="text-emerald-700">Key ({ansLetter}):</strong> {ansText}
                         </span>
                         {m.explanation && (
-                          <span className="truncate max-w-xl text-slate-500">
+                          <span className="max-w-xl truncate text-slate-500">
                             <strong>Exp:</strong> {m.explanation}
                           </span>
                         )}
@@ -670,7 +844,6 @@ export default function PyqStudioClient() {
             </div>
           )}
 
-          {/* Pagination Controls */}
           {totalPages > 1 && (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
               <button
@@ -718,153 +891,190 @@ export default function PyqStudioClient() {
         </div>
       )}
 
-      {/* TAB 2: FULL QUESTION EDITOR (EXISTING + NEW) WITH LIVE STUDENT PREVIEW */}
+      {/* TAB 2: PRO-ADVANCE FULL QUESTION EDITOR + HIGH-CONTRAST LIVE PREVIEW */}
       {activeTab === "single" && (
         <div className="grid gap-6 lg:grid-cols-12">
           <form
             onSubmit={handleSingleSave}
-            className={`space-y-5 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7 ${
+            className={`space-y-5 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6 ${
               showLivePreview ? "lg:col-span-7" : "lg:col-span-12"
             }`}
           >
-            {/* Active Edit Context Bar */}
+            {/* Top Status & Quick Navigation Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 {form.id ? (
                   <>
                     <span className="rounded bg-amber-100 px-2 py-0.5 font-bold text-amber-900">
-                      EDITING EXISTING PYQ
+                      EDITING PYQ
                     </span>
                     <span className="font-mono font-semibold text-slate-700">{form.id}</span>
                   </>
                 ) : (
                   <span className="rounded bg-emerald-100 px-2 py-0.5 font-bold text-emerald-900">
-                    CREATING NEW PYQ
+                    NEW PYQ DRAFT
+                  </span>
+                )}
+
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                    qualityStatus.score === 100
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-amber-100 text-amber-800"
+                  }`}
+                >
+                  Quality: {qualityStatus.score}%
+                </span>
+
+                {isDirty && (
+                  <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
+                    ● Unsaved Changes
                   </span>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {form.id && currentEditIndex > 0 && (
                   <button
                     type="button"
                     onClick={() => startEdit(filteredRecords[currentEditIndex - 1])}
-                    className="rounded border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100"
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100"
                   >
-                    ← Prev Q
+                    ← Prev
                   </button>
                 )}
                 {form.id && currentEditIndex >= 0 && currentEditIndex < filteredRecords.length - 1 && (
                   <button
                     type="button"
                     onClick={() => startEdit(filteredRecords[currentEditIndex + 1])}
-                    className="rounded border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100"
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100"
                   >
-                    Next Q →
+                    Next →
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => setShowBilingualFields((v) => !v)}
-                  className={`rounded border px-2.5 py-1 font-bold ${
+                  className={`rounded-lg border px-2.5 py-1 font-bold ${
                     showBilingualFields
                       ? "border-indigo-300 bg-indigo-50 text-indigo-800"
-                      : "border-slate-300 bg-white text-slate-700"
+                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
                   }`}
                 >
-                  {showBilingualFields ? "Hide Odia Fields" : "+ Bilingual Odia Fields"}
+                  {showBilingualFields ? "Hide Odia" : "+ Bilingual Odia"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowLivePreview((v) => !v)}
-                  className="rounded border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100"
+                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100"
                 >
-                  {showLivePreview ? "Hide Preview" : "Show Live Preview"}
+                  {showLivePreview ? "Hide Preview" : "Live Preview"}
                 </button>
-                {form.id && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setForm(EMPTY_FORM);
-                      setShowBilingualFields(false);
-                    }}
-                    className="font-bold text-rose-700 underline hover:text-rose-900"
-                  >
-                    Cancel Edit
-                  </button>
-                )}
               </div>
             </div>
 
-            {/* Metadata Grid */}
-            <div className="grid gap-3 sm:grid-cols-5">
-              <div>
-                <label className="block text-xs font-bold text-slate-700">Exam Name</label>
-                <input
-                  type="text"
-                  value={form.examName}
-                  onChange={(e) => setForm({ ...form, examName: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  placeholder="OPSC ASO"
-                  required
-                />
+            {/* Clean 2-Row Metadata Grid (No Truncated Text!) */}
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/50 p-3.5">
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    Exam Name
+                  </label>
+                  <input
+                    type="text"
+                    list="exam-suggestions"
+                    value={form.examName}
+                    onChange={(e) => setForm({ ...form, examName: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                    placeholder="OPSC ASO"
+                    required
+                  />
+                  <datalist id="exam-suggestions">
+                    {filterOptions.exams.map((ex) => (
+                      <option key={ex} value={ex} />
+                    ))}
+                  </datalist>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    Exam Year
+                  </label>
+                  <input
+                    type="text"
+                    value={form.year}
+                    onChange={(e) => setForm({ ...form, year: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                    placeholder="2022"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    Paper / Shift
+                  </label>
+                  <input
+                    type="text"
+                    value={form.paper}
+                    onChange={(e) => setForm({ ...form, paper: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                    placeholder="Paper 1"
+                    required
+                  />
+                </div>
               </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700">Year</label>
-                <input
-                  type="text"
-                  value={form.year}
-                  onChange={(e) => setForm({ ...form, year: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  placeholder="2022"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700">Paper</label>
-                <input
-                  type="text"
-                  value={form.paper}
-                  onChange={(e) => setForm({ ...form, paper: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  placeholder="Paper 1"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700">Subject</label>
-                <input
-                  type="text"
-                  value={form.subject}
-                  onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  placeholder="General Awareness"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700">Topic</label>
-                <input
-                  type="text"
-                  value={form.topic}
-                  onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  placeholder="Indian Polity"
-                  required
-                />
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    Subject
+                  </label>
+                  <input
+                    type="text"
+                    list="subject-suggestions"
+                    value={form.subject}
+                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                    placeholder="General Awareness"
+                    required
+                  />
+                  <datalist id="subject-suggestions">
+                    {filterOptions.subjects.map((sub) => (
+                      <option key={sub} value={sub} />
+                    ))}
+                  </datalist>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    Topic / Chapter
+                  </label>
+                  <input
+                    type="text"
+                    value={form.topic}
+                    onChange={(e) => setForm({ ...form, topic: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                    placeholder="Indian Economy & Current Affairs"
+                    required
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Question Statement (English + Optional Odia) */}
+            {/* Question Statement */}
             <div>
-              <label className="block text-xs font-bold text-slate-700">
-                Question Statement (Supports Multi-Line Passage + Question)
-              </label>
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-bold text-slate-700">
+                  Question Statement (Supports Multi-Line Passage + Question)
+                </label>
+                <span className="text-[11px] text-slate-400">{form.question.length} chars</span>
+              </div>
               <textarea
                 rows={4}
                 value={form.question}
                 onChange={(e) => setForm({ ...form, question: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm leading-relaxed text-slate-900 focus:border-[#176b3c] focus:outline-none"
                 placeholder="Enter complete question text (or passage followed by Question: ...)..."
                 required
               />
@@ -879,31 +1089,31 @@ export default function PyqStudioClient() {
                   rows={3}
                   value={form.question_or}
                   onChange={(e) => setForm({ ...form, question_or: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm text-slate-900"
                   placeholder="ଓଡ଼ିଆ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ..."
                 />
               </div>
             )}
 
-            {/* Main Verified Explanation */}
+            {/* Verified Main Explanation */}
             <div>
               <label className="block text-xs font-bold text-slate-700">
-                Verified Main Explanation (Displayed in Solution Card)
+                Verified Main Explanation (Shown in Solution Card)
               </label>
               <textarea
                 rows={3}
                 value={form.explanation}
                 onChange={(e) => setForm({ ...form, explanation: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm leading-relaxed text-slate-900 focus:border-[#176b3c] focus:outline-none"
                 placeholder="Explain the exact rule, formula, or historical/constitutional fact..."
               />
             </div>
 
-            {/* All 4 Options + Option-by-Option Distractor Explanations */}
+            {/* All 4 Options + Individual Option Distractor Explanations + Reorder Arrows */}
             <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Options (A–D) & Individual Option Explanations
+                  Options (A–D) &amp; Individual Option Explanations
                 </p>
                 <button
                   type="button"
@@ -920,17 +1130,20 @@ export default function PyqStudioClient() {
                 return (
                   <div
                     key={letter}
-                    className={`space-y-2 rounded-xl border p-3 ${
-                      isCorrect ? "border-emerald-400 bg-emerald-50/60" : "border-slate-200 bg-white"
+                    className={`space-y-2 rounded-xl border p-3.5 transition ${
+                      isCorrect
+                        ? "border-emerald-500 bg-emerald-50/70 shadow-2xs"
+                        : "border-slate-200 bg-white"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-slate-800">
+                    <div className="flex items-center gap-2.5">
+                      <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-xs font-bold text-slate-800">
                         <input
                           type="radio"
                           name="correctOption"
                           checked={isCorrect}
                           onChange={() => setForm({ ...form, answerIndex: idx })}
+                          className="accent-[#176b3c]"
                         />
                         <span>
                           Option {letter} {isCorrect ? "✓ (Official Key)" : ""}
@@ -944,10 +1157,32 @@ export default function PyqStudioClient() {
                           nextOpts[idx] = e.target.value;
                           setForm({ ...form, options: nextOpts });
                         }}
-                        className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                        className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-900"
                         placeholder={`Enter Option ${letter} text...`}
                         required
                       />
+                      <div className="flex shrink-0 items-center gap-1">
+                        {idx > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => swapOptions(idx, idx - 1)}
+                            title="Move option up"
+                            className="rounded border border-slate-200 bg-slate-50 px-1.5 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200"
+                          >
+                            ↑
+                          </button>
+                        )}
+                        {idx < 3 && (
+                          <button
+                            type="button"
+                            onClick={() => swapOptions(idx, idx + 1)}
+                            title="Move option down"
+                            className="rounded border border-slate-200 bg-slate-50 px-1.5 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200"
+                          >
+                            ↓
+                          </button>
+                        )}
+                      </div>
                     </div>
 
                     {showBilingualFields && (
@@ -959,7 +1194,7 @@ export default function PyqStudioClient() {
                           nextOr[idx] = e.target.value;
                           setForm({ ...form, options_or: nextOr });
                         }}
-                        className="w-full rounded-lg border border-indigo-200 bg-indigo-50/30 px-3 py-1.5 text-xs text-slate-800"
+                        className="w-full rounded-lg border border-indigo-200 bg-indigo-50/30 px-3 py-1.5 text-xs text-slate-900"
                         placeholder={`ଓଡ଼ିଆ ବିକଳ୍ପ ${letter} (Optional)...`}
                       />
                     )}
@@ -972,7 +1207,7 @@ export default function PyqStudioClient() {
                         nextExp[idx] = e.target.value;
                         setForm({ ...form, optionExplanations: nextExp });
                       }}
-                      className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-700"
+                      className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs leading-relaxed text-slate-800 focus:border-[#176b3c] focus:bg-white focus:outline-none"
                       placeholder={
                         isCorrect
                           ? `Why Option ${letter} is correct...`
@@ -984,67 +1219,159 @@ export default function PyqStudioClient() {
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => setActiveTab("manage")}
-                className="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
-              >
-                ← Back to Existing PYQ Bank
-              </button>
-              <button
-                type="submit"
-                disabled={saving}
-                className="rounded-xl bg-[#176b3c] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#135731] disabled:opacity-50"
-              >
-                {saving
-                  ? "Syncing Live..."
-                  : form.id
-                  ? "Save Changes & Publish Live"
-                  : "Save & Publish New PYQ"}
-              </button>
+            {/* Action Footer Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("manage")}
+                  className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                >
+                  ← Back to Bank
+                </button>
+                {isDirty && (
+                  <button
+                    type="button"
+                    onClick={() => setForm(JSON.parse(originalSnapshot))}
+                    className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100"
+                  >
+                    Reset Changes
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="submit"
+                  disabled={saving}
+                  title="Shortcut: Ctrl + S"
+                  className="rounded-xl border border-[#176b3c] bg-white px-4 py-2 text-xs font-bold text-[#176b3c] transition hover:bg-[#f0f7f1] disabled:opacity-50"
+                >
+                  {saving ? "Syncing..." : form.id ? "Save Live (Ctrl+S)" : "Save & Publish"}
+                </button>
+
+                {form.id && currentEditIndex >= 0 && currentEditIndex < filteredRecords.length - 1 && (
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => void saveQuestion(true)}
+                    className="rounded-xl bg-[#176b3c] px-5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#135731] disabled:opacity-50"
+                  >
+                    {saving ? "Saving..." : "Save & Next Question →"}
+                  </button>
+                )}
+              </div>
             </div>
           </form>
 
-          {/* LIVE STUDENT SOLUTION PREVIEW PANEL */}
+          {/* HIGH-CONTRAST LIVE STUDENT SOLUTION PREVIEW PANEL (LIGHT + DARK TOGGLE) */}
           {showLivePreview && (
             <div className="lg:col-span-5">
-              <div className="sticky top-6 space-y-4 rounded-2xl border border-slate-800 bg-[#0d131f] p-5 text-slate-100 shadow-lg">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                    Live Student Solution Preview
+              <div
+                className={`sticky top-6 space-y-4 rounded-2xl border p-5 shadow-md transition ${
+                  previewTheme === "dark"
+                    ? "border-slate-800 bg-[#0d131f] text-slate-100"
+                    : "border-[#dce8dd] bg-white text-slate-900"
+                }`}
+              >
+                {/* Preview Top Controls */}
+                <div
+                  className={`flex flex-wrap items-center justify-between gap-2 border-b pb-3 ${
+                    previewTheme === "dark" ? "border-slate-800" : "border-slate-200"
+                  }`}
+                >
+                  <span
+                    className={`text-[11px] font-extrabold uppercase tracking-wider ${
+                      previewTheme === "dark" ? "text-emerald-400" : "text-[#176b3c]"
+                    }`}
+                  >
+                    Live Student Preview
                   </span>
-                  <span className="rounded bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
+
+                  <div className="flex items-center gap-1.5">
+                    {(form.question_or.trim() || form.options_or.some((o) => o.trim())) && (
+                      <button
+                        type="button"
+                        onClick={() => setPreviewLang((l) => (l === "en" ? "or" : "en"))}
+                        className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${
+                          previewTheme === "dark"
+                            ? "border-indigo-500/40 bg-indigo-950/60 text-indigo-300"
+                            : "border-indigo-200 bg-indigo-50 text-indigo-800"
+                        }`}
+                      >
+                        {previewLang === "en" ? "EN → ଓଡ଼ିଆ" : "ଓଡ଼ିଆ → EN"}
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTheme((t) => (t === "light" ? "dark" : "light"))}
+                      className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${
+                        previewTheme === "dark"
+                          ? "border-slate-700 bg-slate-800 text-slate-200"
+                          : "border-slate-300 bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      {previewTheme === "light" ? "☀ Light View" : "☾ Dark View"}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Exam / Subject Tag */}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className={previewTheme === "dark" ? "text-slate-400" : "text-slate-600"}>
+                    {form.subject} · <strong className="font-semibold">{form.topic}</strong>
+                  </span>
+                  <span
+                    className={`rounded px-2 py-0.5 text-[11px] font-bold ${
+                      previewTheme === "dark"
+                        ? "bg-slate-800 text-slate-300"
+                        : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
                     {form.examName} · {form.year} · {form.paper}
                   </span>
                 </div>
 
-                <div className="text-xs text-slate-400">
-                  {form.subject} • <span className="text-slate-300">{form.topic}</span>
+                {/* Question Text */}
+                <div
+                  className={`whitespace-pre-line text-sm font-bold leading-relaxed ${
+                    previewTheme === "dark" ? "text-white" : "text-slate-900"
+                  }`}
+                >
+                  {activePreviewQuestion.trim() || "Your question preview will appear here as you type..."}
                 </div>
 
-                <div className="whitespace-pre-line text-sm font-semibold leading-relaxed text-white">
-                  {form.question.trim() || "Your question preview will appear here as you type..."}
-                </div>
-
+                {/* 4 Options Preview */}
                 <div className="space-y-2">
                   {[0, 1, 2, 3].map((idx) => {
                     const letter = String.fromCharCode(65 + idx);
                     const isCorrect = form.answerIndex === idx;
+                    const optLabel = activePreviewOptions[idx]?.trim() || `Option ${letter}`;
                     return (
                       <div
                         key={letter}
-                        className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs ${
+                        className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
                           isCorrect
-                            ? "border-emerald-500/60 bg-emerald-950/50 text-emerald-200 font-semibold"
-                            : "border-slate-800 bg-slate-900/60 text-slate-300"
+                            ? previewTheme === "dark"
+                              ? "border-emerald-500/70 bg-emerald-950/60 font-bold text-emerald-200"
+                              : "border-emerald-600 bg-emerald-50 font-bold text-emerald-950"
+                            : previewTheme === "dark"
+                            ? "border-slate-800 bg-slate-900/70 text-slate-300"
+                            : "border-slate-200 bg-slate-50/70 text-slate-800"
                         }`}
                       >
                         <span>
-                          {letter}. {form.options[idx]?.trim() || `Option ${letter}`}
+                          {letter}. {optLabel}
                         </span>
                         {isCorrect && (
-                          <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                          <span
+                            className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-extrabold ${
+                              previewTheme === "dark"
+                                ? "bg-emerald-500/20 text-emerald-300"
+                                : "bg-emerald-600 text-white"
+                            }`}
+                          >
                             Official Key
                           </span>
                         )}
@@ -1053,15 +1380,43 @@ export default function PyqStudioClient() {
                   })}
                 </div>
 
-                <div className="rounded-xl border border-emerald-800/50 bg-emerald-950/30 p-3.5 text-xs">
-                  <p className="font-bold text-emerald-400">Verified Explanation:</p>
-                  <p className="mt-1 whitespace-pre-line leading-relaxed text-slate-200">
+                {/* High-Contrast Verified Explanation Box */}
+                <div
+                  className={`rounded-xl border p-3.5 text-xs ${
+                    previewTheme === "dark"
+                      ? "border-emerald-700/60 bg-emerald-950/40"
+                      : "border-emerald-300 bg-[#edf8f1]"
+                  }`}
+                >
+                  <p
+                    className={`font-extrabold ${
+                      previewTheme === "dark" ? "text-emerald-400" : "text-[#145c34]"
+                    }`}
+                  >
+                    Verified Explanation:
+                  </p>
+                  <p
+                    className={`mt-1 whitespace-pre-line leading-relaxed ${
+                      previewTheme === "dark" ? "text-slate-100" : "text-slate-900"
+                    }`}
+                  >
                     {form.explanation.trim() || "Add a verified explanation to preview it here."}
                   </p>
                 </div>
 
-                <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 text-xs">
-                  <p className="font-bold uppercase tracking-wider text-slate-400">
+                {/* High-Contrast Distractor Breakdown Box */}
+                <div
+                  className={`space-y-2.5 rounded-xl border p-3.5 text-xs ${
+                    previewTheme === "dark"
+                      ? "border-slate-800 bg-slate-900/80"
+                      : "border-slate-200 bg-slate-50"
+                  }`}
+                >
+                  <p
+                    className={`font-extrabold uppercase tracking-wider ${
+                      previewTheme === "dark" ? "text-slate-300" : "text-slate-700"
+                    }`}
+                  >
                     WHY OTHER OPTIONS ARE INCORRECT (3)
                   </p>
                   {[0, 1, 2, 3]
@@ -1069,11 +1424,24 @@ export default function PyqStudioClient() {
                     .map((idx) => {
                       const letter = String.fromCharCode(65 + idx);
                       return (
-                        <div key={letter} className="border-t border-slate-800/80 pt-2">
-                          <p className="font-bold text-slate-200">
+                        <div
+                          key={letter}
+                          className={`border-t pt-2 ${
+                            previewTheme === "dark" ? "border-slate-800" : "border-slate-200"
+                          }`}
+                        >
+                          <p
+                            className={`font-bold ${
+                              previewTheme === "dark" ? "text-slate-100" : "text-slate-900"
+                            }`}
+                          >
                             Option {letter}: {form.options[idx]?.trim() || `Option ${letter}`}
                           </p>
-                          <p className="mt-0.5 text-slate-400">
+                          <p
+                            className={`mt-0.5 leading-relaxed ${
+                              previewTheme === "dark" ? "text-slate-300" : "text-slate-700"
+                            }`}
+                          >
                             {form.optionExplanations[idx]?.trim() ||
                               "Enter specific distractor reasoning for this option."}
                           </p>
@@ -1129,7 +1497,7 @@ export default function PyqStudioClient() {
               placeholder={"1. Which article deals with Supreme Court original jurisdiction?\n(A) Article 124 (B) Article 131 (C) Article 136 (D) Article 143\nAns: B\nExp: Article 131 grants original jurisdiction in federal disputes."}
             />
           </div>
-          <p className="text-sm font-bold text-[#193326]">Step 2: Review Structured JSON & Publish</p>
+          <p className="text-sm font-bold text-[#193326]">Step 2: Review Structured JSON &amp; Publish</p>
           <textarea
             rows={12}
             value={bulkJson}

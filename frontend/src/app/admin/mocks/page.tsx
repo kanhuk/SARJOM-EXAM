@@ -159,12 +159,32 @@ export default function MockManagementPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[.16em] text-[#16804a]">Dedicated Mock Workspace</p>
-        <h1 className="mt-1 text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">Mock Management</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Create new CBT Mock Test sets or edit any existing mock paper smartly—completely separate from PYQs.
-        </p>
+      <div className="space-y-4">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">Mock Management</h1>
+          <p className="mt-1.5 text-sm text-slate-600">
+            Create new CBT Mock Test sets or edit any existing mock paper smartly—completely separate from PYQs.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-start gap-2 border-b border-[#dce8dd] pb-3">
+          <button
+            type="button"
+            onClick={() => {
+              resetForm();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="rounded-xl bg-[#176b3c] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#135731]"
+          >
+            + Create New Mock Set
+          </button>
+          <button
+            type="button"
+            onClick={() => void loadMocks()}
+            className="rounded-xl border border-[#dce8dd] bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+          >
+            Refresh Mock Bank
+          </button>
+        </div>
       </div>
 
       {msg && (

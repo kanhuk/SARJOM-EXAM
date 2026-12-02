@@ -2,6 +2,32 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { ALL_EXAM_SYLLABI } from "@/data/examSyllabusCatalog";
+import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Paper1";
+import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
+import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
+import { opscAgAso2025Paper2Questions } from "@/data/opscAgAso2025Paper2";
+import { opscAgAso2025Paper3Questions } from "@/data/opscAgAso2025Paper3";
+import { opscAso2022Paper1Questions } from "@/data/opscAso2022Paper1";
+import { opscAso2022Paper2Questions } from "@/data/opscAso2022Paper2";
+import { opscAso2022Paper3Questions } from "@/data/opscAso2022Paper3";
+import { opscAso2019Paper1Questions } from "@/data/opscAso2019Paper1";
+import { opscAso2019Paper2Questions } from "@/data/opscAso2019Paper2";
+import { opscAso2019Paper3Questions } from "@/data/opscAso2019Paper3";
+
+const REAL_CATALOG_PYQ_COUNT = new Set([
+  ...opscAso2022Paper1Questions.map((q) => String(q.id)),
+  ...opscAso2022Paper2Questions.map((q) => String(q.id)),
+  ...opscAso2022Paper3Questions.map((q) => String(q.id)),
+  ...opscAso2019Paper1Questions.map((q) => String(q.id)),
+  ...opscAso2019Paper2Questions.map((q) => String(q.id)),
+  ...opscAso2019Paper3Questions.map((q) => String(q.id)),
+  ...opscAgAso2025Paper1Questions.map((q) => String(q.id)),
+  ...opscAgAso2025Paper2Questions.map((q) => String(q.id)),
+  ...opscAgAso2025Paper3Questions.map((q) => String(q.id)),
+  ...odishaPoliceSi2023Paper1Questions.map((q) => String(q.id)),
+  ...odishaPoliceSi2023Paper2Questions.map((q) => String(q.id)),
+]).size;
 import { fetchWithInstantCache } from "@/lib/sarjomCache";
 
 export default function AdminPage() {
@@ -12,19 +38,29 @@ export default function AdminPage() {
     pendingReports: number;
     totalSyllabi: number;
     totalExams: number;
-  } | null>(null);
+  }>({
+    totalPyqs: REAL_CATALOG_PYQ_COUNT,
+    dbPyqs: 0,
+    dbMocks: 0,
+    pendingReports: 0,
+    totalSyllabi: ALL_EXAM_SYLLABI.length,
+    totalExams: ALL_EXAM_SYLLABI.length,
+  });
 
   useEffect(() => {
-    void fetchWithInstantCache<{ success?: boolean; stats?: typeof stats }>(
-      "admin-dashboard-stats",
-      () => fetch("/api/admin/stats").then((r) => r.json()),
-      30_000,
-      (fresh) => {
-        if (fresh?.success && fresh.stats) setStats(fresh.stats);
-      }
-    )
+    try {
+      localStorage.removeItem("sarjom_cache_admin-dashboard-stats");
+      localStorage.removeItem("sarjom_cache_admin-dashboard-stats-v2");
+    } catch {}
+    fetch(`/api/admin/stats?t=${Date.now()}`, { cache: "no-store", credentials: "include" })
+      .then((r) => r.json())
       .then((d) => {
-        if (d?.success && d.stats) setStats(d.stats);
+        if (d?.success && d.stats) {
+          setStats((prev) => ({
+            ...d.stats,
+            totalPyqs: Math.max(REAL_CATALOG_PYQ_COUNT, Number(d.stats.totalPyqs || 0)),
+          }));
+        }
       })
       .catch(() => {});
   }, []);
@@ -35,7 +71,7 @@ export default function AdminPage() {
       description: "Manage verified Previous Year Questions with 4 option-by-option explanations (PYQ archive only).",
       href: "/admin/pyqs",
       icon: "▤",
-      badge: stats ? `${stats.totalPyqs} PYQs` : "PYQ Track",
+      badge: `${stats.totalPyqs.toLocaleString("en-IN")} PYQs`,
       accent: "from-emerald-500 to-teal-600",
     },
     {
@@ -43,7 +79,7 @@ export default function AdminPage() {
       description: "Create and publish dedicated CBT Mock Test sets completely separate from PYQs.",
       href: "/admin/mocks",
       icon: "✦",
-      badge: stats ? `${stats.dbMocks} Custom Mocks` : "Mock Track",
+      badge: stats ? `${stats.dbMocks} Mock Sets` : "Loading Mocks...",
       accent: "from-teal-500 to-cyan-600",
     },
     {
@@ -110,51 +146,35 @@ export default function AdminPage() {
         </p>
       </section>
 
-      <section className="rounded-3xl border border-[#dce8dd] bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
-          <div>
-            <p className="text-base font-extrabold text-[#193326]">Workspace Overview</p>
-            <p className="mt-0.5 text-xs text-slate-500">Select a dedicated module below to manage live platform content.</p>
-          </div>
-          <Link
-            href="/site-editing"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#176b3c] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#135731]"
-          >
-            <span>Open Visual Site Editor</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {groups.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e0e9e1] bg-gradient-to-b from-white to-[#f9fcf9] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9ec8a7] hover:shadow-md"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#dce8dd] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9ec8a7] hover:shadow-md"
             >
               <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${item.accent} opacity-75 transition-opacity group-hover:opacity-100`} />
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#eaf5ed] text-lg font-bold text-[#176b3c] ring-1 ring-[#d3e8d8] transition group-hover:bg-[#176b3c] group-hover:text-white">
+                <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#eaf5ed] text-base font-bold text-[#176b3c] ring-1 ring-[#d3e8d8] transition group-hover:bg-[#176b3c] group-hover:text-white">
                     {item.icon}
                   </span>
-                  <span className="rounded-full border border-[#d6e8da] bg-[#f1f9f3] px-3 py-1 text-[11px] font-bold text-[#176b3c]">
+                  <h2 className="px-1 text-center text-base font-extrabold leading-snug text-[#193326] group-hover:text-[#176b3c]">
+                    {item.title}
+                  </h2>
+                  <span className="rounded-full border border-[#d6e8da] bg-[#f1f9f3] px-2.5 py-1 text-[11px] font-bold text-[#176b3c] whitespace-nowrap">
                     {item.badge}
                   </span>
                 </div>
-                <h2 className="mt-5 text-base font-extrabold text-[#193326] group-hover:text-[#176b3c]">
-                  {item.title}
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
+                <p className="mt-3.5 text-center text-sm leading-6 text-slate-600">{item.description}</p>
               </div>
-              <div className="mt-5 flex items-center gap-1.5 border-t border-slate-100 pt-3.5 text-xs font-extrabold uppercase tracking-wider text-[#176b3c]">
+              <div className="mt-5 flex items-center justify-center gap-1.5 border-t border-slate-100 pt-3.5 text-xs font-extrabold uppercase tracking-wider text-[#176b3c]">
                 <span>Open Workspace</span>
                 <span className="transition-transform group-hover:translate-x-1">→</span>
               </div>
             </Link>
           ))}
-        </div>
-      </section>
+        </section>
     </div>
   );
 }

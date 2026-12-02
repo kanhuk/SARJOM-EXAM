@@ -14,13 +14,27 @@ export default function WorkspacePage({
 }: Props) {
   return (
     <div className="space-y-7">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[.16em] text-[#16804a]">{eyebrow}</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-[#193326] sm:text-4xl">{title}</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{description}</p>
+      <div className="space-y-4">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">{title}</h1>
+          <p className="mt-1.5 text-sm leading-6 text-slate-600">{description}</p>
+        </div>
+        {links.length > 0 && (
+          <div className="flex flex-wrap items-center justify-start gap-2 border-b border-[#dce8dd] pb-3">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="rounded-xl border border-[#dce8dd] bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+              >
+                {link.label} →
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
 
-      <section className="rounded-2xl border border-[#dfe8df] bg-white p-5 shadow-sm sm:p-7">
+      <section className="rounded-2xl border border-[#dce8dd] bg-white p-5 shadow-xs sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-bold">Workspace status</h2>
           <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">{status}</span>

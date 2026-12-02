@@ -49,6 +49,7 @@ export default function AdminUpdatesStudioPage() {
   const [search, setSearch] = useState("");
   const [rawNoticePaste, setRawNoticePaste] = useState("");
   const [form, setForm] = useState(EMPTY_FORM);
+  const [activeTab, setActiveTab] = useState<"publish" | "list">("publish");
   const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   async function fetchUpdates() {
@@ -176,6 +177,7 @@ export default function AdminUpdatesStudioPage() {
   }
 
   function handleEditItem(item: AdminUpdateRow) {
+    setActiveTab("publish");
     setForm({
       id: item.id,
       slug: item.slug,
@@ -247,6 +249,7 @@ export default function AdminUpdatesStudioPage() {
         setForm(EMPTY_FORM);
         setRawNoticePaste("");
         await fetchUpdates();
+        setActiveTab("list");
       }
     } catch {
       setStatusMsg({ type: "err", text: "Network error while publishing update." });
@@ -274,29 +277,40 @@ export default function AdminUpdatesStudioPage() {
   }
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#dfe8df] bg-white p-6 shadow-xs">
-        <div>
-          <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#16804a]">
-            LIVE PUBLISHING STUDIO
-          </span>
-          <h1 className="mt-1 text-2xl font-black text-[#193326] sm:text-3xl">
-            Exam Updates, Admit Cards &amp; Guides Manager
+    <div className="space-y-6">
+      <div className="space-y-4">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">
+            Exam Updates &amp; Alerts
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Publish notifications, admit cards, exam dates, results, or study plans directly—automatically synced to the Homepage Live Notice Ticker, Updates Hub, and Exam Lifecycle Timeline.
+          <p className="mt-1.5 text-sm text-slate-600">
+            Publish notifications, admit cards, exam calendars, results, and study guides live across the portal.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <Link
-            href="/updates"
-            target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#dce5dc] bg-white px-4 py-2.5 text-xs font-bold text-[#176b3c] hover:bg-[#edf6ef]"
+        <div className="flex flex-wrap items-center justify-start gap-2 border-b border-[#dce8dd] pb-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab("publish")}
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === "publish"
+                ? "bg-[#176b3c] text-white shadow-xs"
+                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+            }`}
           >
-            <span>Open Live Updates Hub</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
+            {form.slug ? "Edit Exam Update" : "+ Publish Update"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("list")}
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === "list"
+                ? "bg-[#176b3c] text-white shadow-xs"
+                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+            }`}
+          >
+            Published Updates ({updates.length})
+          </button>
         </div>
       </div>
 
@@ -317,10 +331,8 @@ export default function AdminUpdatesStudioPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-8 xl:grid-cols-12">
-        {/* LEFT: QUICK PUBLISHER FORM (7 COLS) */}
-        <div className="space-y-6 xl:col-span-7">
-          {/* SMART PASTE BOX */}
+      {activeTab === "publish" ? (
+        <div className="space-y-6">
           <div className="rounded-2xl border border-[#dce7dd] bg-white p-5 shadow-xs">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#16804a]">
@@ -344,7 +356,6 @@ export default function AdminUpdatesStudioPage() {
             />
           </div>
 
-          {/* MAIN STRUCTURED FORM */}
           <form
             onSubmit={handleSubmit}
             className="space-y-5 rounded-2xl border border-[#dfe8df] bg-white p-6 shadow-xs"
@@ -358,7 +369,7 @@ export default function AdminUpdatesStudioPage() {
                 <button
                   type="button"
                   onClick={() => setForm(EMPTY_FORM)}
-                  className="text-xs font-bold text-slate-500 hover:text-slate-800"
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
                 >
                   + Switch to New Post
                 </button>
@@ -584,44 +595,51 @@ export default function AdminUpdatesStudioPage() {
             </button>
           </form>
         </div>
-
-        {/* RIGHT: PUBLISHED UPDATES LIST (5 COLS) */}
-        <div className="xl:col-span-5">
-          <div className="rounded-2xl border border-[#dfe8df] bg-white p-5 shadow-xs">
-            <div className="flex items-center justify-between gap-2">
+      ) : (
+        <div className="rounded-2xl border border-[#dfe8df] bg-white p-5 shadow-xs sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
               <h2 className="text-base font-extrabold text-[#193326]">
-                Published Updates ({updates.length})
+                Published Updates ({filteredList.length})
               </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                All live notices, admit cards, and exam calendars synced with homepage ticker.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Filter by exam, state, or type..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-56 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-800 outline-none focus:border-[#176b3c] focus:bg-white"
+                />
+              </div>
               <button
                 type="button"
                 onClick={() => void fetchUpdates()}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Refresh</span>
               </button>
             </div>
+          </div>
 
-            <div className="relative mt-3">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Filter updates by exam, state, or type..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-800 outline-none focus:border-[#176b3c] focus:bg-white"
-              />
-            </div>
-
-            <div className="mt-4 max-h-[78vh] space-y-3 overflow-y-auto pr-1">
-              {loading ? (
-                <p className="py-8 text-center text-xs text-slate-500">Loading updates...</p>
-              ) : (
-                filteredList.map((item) => (
-                  <div
-                    key={item.slug}
-                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 transition hover:border-[#176b3c]/50"
-                  >
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {loading ? (
+              <p className="col-span-full py-8 text-center text-xs text-slate-500">Loading updates...</p>
+            ) : filteredList.length === 0 ? (
+              <p className="col-span-full py-8 text-center text-xs text-slate-500">No updates match your filter.</p>
+            ) : (
+              filteredList.map((item) => (
+                <div
+                  key={item.slug}
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-[#fafcfa] p-4 transition hover:border-[#176b3c]/50"
+                >
+                  <div>
                     <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-bold uppercase">
                       <span className="rounded bg-emerald-100 px-2 py-0.5 text-[#176b3c]">
                         {item.state} · {item.examTag} · {item.kind}
@@ -630,46 +648,47 @@ export default function AdminUpdatesStudioPage() {
                         {item.source === "supabase" ? "LIVE DB" : "CATALOG"}
                       </span>
                     </div>
-                    <h3 className="mt-1.5 text-xs font-extrabold leading-snug text-slate-900">
+                    <h3 className="mt-2 text-sm font-extrabold leading-snug text-slate-900">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500">
                       By {item.authorName} · {item.publishedOn}
                     </p>
-                    <div className="mt-2.5 flex items-center gap-2 border-t border-slate-200/80 pt-2 text-[11px] font-bold">
+                  </div>
+
+                  <div className="mt-3 flex items-center gap-2 border-t border-slate-200/80 pt-2.5 text-xs font-bold">
+                    <button
+                      type="button"
+                      onClick={() => handleEditItem(item)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-[#176b3c] hover:bg-[#176b3c] hover:text-white"
+                    >
+                      <Pencil className="h-3 w-3" />
+                      <span>Edit / Clone</span>
+                    </button>
+                    <Link
+                      href={`/exams/updates/${item.slug}`}
+                      target="_blank"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50"
+                    >
+                      <span>View Live</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </Link>
+                    {item.source === "supabase" && (
                       <button
                         type="button"
-                        onClick={() => handleEditItem(item)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-slate-700 hover:border-[#176b3c] hover:text-[#176b3c]"
+                        onClick={() => void handleDelete(item.slug)}
+                        className="ml-auto inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-rose-600 hover:bg-rose-50"
                       >
-                        <Pencil className="h-3 w-3" />
-                        <span>Edit / Clone</span>
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
-                      <Link
-                        href={`/exams/updates/${item.slug}`}
-                        target="_blank"
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[#176b3c] hover:bg-emerald-50"
-                      >
-                        <span>View</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </Link>
-                      {item.source === "supabase" && (
-                        <button
-                          type="button"
-                          onClick={() => void handleDelete(item.slug)}
-                          className="ml-auto inline-flex items-center gap-1 rounded-lg px-2 py-1 text-rose-600 hover:bg-rose-50"
-                        >
-                          <Trash2 className="h-3 w-3" />
-                        </button>
-                      )}
-                    </div>
+                    )}
                   </div>
-                ))
-              )}
-            </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

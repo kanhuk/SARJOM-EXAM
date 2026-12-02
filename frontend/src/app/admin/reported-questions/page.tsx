@@ -199,39 +199,36 @@ export default function ReportedQuestionsPage() {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[.16em] text-[#16804a]">Candidate Feedback Inbox</p>
-          <h1 className="mt-1 text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">Reported Questions</h1>
-          <p className="mt-1 text-sm text-slate-600">
+      <div className="space-y-4">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">Reported Questions</h1>
+          <p className="mt-1.5 text-sm text-slate-600">
             Inspect reported Mock &amp; PYQ questions directly, fix answer keys or options in one click, and auto-resolve.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href="/admin/mocks"
-            className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
-          >
-            Mock Studio
-          </Link>
-          <Link
-            href="/admin/pyqs"
-            className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
-          >
-            PYQ Studio
-          </Link>
-          <button
-            type="button"
-            onClick={() => void loadReports()}
-            className="rounded-xl bg-[#176b3c] px-4 py-2 text-xs font-bold text-white hover:bg-[#135731]"
-          >
-            Refresh
-          </button>
-        </div>
       </div>
 
-      {/* FILTER TABS */}
-      <div className="flex flex-wrap items-center gap-2">
+      {/* UNIFIED LEFT-TO-RIGHT TOOLBAR & FILTER TABS */}
+      <div className="flex flex-wrap items-center justify-start gap-2 border-b border-[#dce8dd] pb-3">
+        <Link
+          href="/admin/pyqs"
+          className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+        >
+          PYQ Studio
+        </Link>
+        <Link
+          href="/admin/mocks"
+          className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+        >
+          Mock Studio
+        </Link>
+        <button
+          type="button"
+          onClick={() => void loadReports()}
+          className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+        >
+          Refresh Inbox
+        </button>
         <button
           type="button"
           onClick={() => setFilterTab("all")}

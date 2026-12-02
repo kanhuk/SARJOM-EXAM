@@ -69,12 +69,26 @@ export default function SyllabusAdminPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[.16em] text-[#16804a]">Curriculum Studio</p>
-        <h1 className="mt-1 text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">Syllabus Management</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Add or publish new exam syllabi and topic lists directly to the live platform without touching code.
-        </p>
+      <div className="space-y-4">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">Syllabus Management</h1>
+          <p className="mt-1.5 text-sm text-slate-600">
+            Add or publish new exam syllabi and topic lists directly to the live platform without touching code.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-start gap-2 border-b border-[#dce8dd] pb-3">
+          <span className="rounded-xl bg-[#176b3c] px-4 py-2 text-xs font-bold text-white shadow-xs">
+            + Publish New Syllabus
+          </span>
+          <a
+            href="/syllabus"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-xl border border-[#dce8dd] bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+          >
+            View Live Syllabus Page ↗
+          </a>
+        </div>
       </div>
 
       {msg && (
