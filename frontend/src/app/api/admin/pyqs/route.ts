@@ -1,15 +1,24 @@
-﻿import { randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { isValidAdminSession } from "@/lib/admin-session";
 import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Paper1";
 import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
+import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
+import { opscAgAso2025Paper2Questions } from "@/data/opscAgAso2025Paper2";
+import { opscAgAso2025Paper3Questions } from "@/data/opscAgAso2025Paper3";
+import { opscAso2022Paper1Questions } from "@/data/opscAso2022Paper1";
+import { opscAso2022Paper2Questions } from "@/data/opscAso2022Paper2";
+import { opscAso2022Paper3Questions } from "@/data/opscAso2022Paper3";
+import { opscAso2019Paper1Questions } from "@/data/opscAso2019Paper1";
+import { opscAso2019Paper2Questions } from "@/data/opscAso2019Paper2";
+import { opscAso2019Paper3Questions } from "@/data/opscAso2019Paper3";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 function getSupabase() {
-  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^[\uFEFF\s]+|[\s]+$/g, ""));
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^[\uFEFF\s]+|[\s]+$/g, "");
   const key =
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
@@ -30,26 +39,28 @@ function buildFallbackOptionExplanations(
   return options.map((opt, idx) => {
     const cleanOpt = (opt || "").trim();
     if (idx === answerIndex) {
-      return cleanExp || `Correct answer: Option ${correctLetter} ("${cleanOpt}").`;
+      return cleanExp || `Correct: Option ${correctLetter} ("${cleanOpt}") is the verified answer.`;
     }
-    if (cleanExp) {
-      const lowerExp = cleanExp.charAt(0).toLowerCase() + cleanExp.slice(1);
-      return `Incorrect choice (${cleanOpt}): ${lowerExp}`;
-    }
-    return `Incorrect choice (${cleanOpt}): the verified answer is Option ${correctLetter} ("${correctOpt}").`;
+    return `Incorrect: "${cleanOpt}" does not satisfy the factual or analytical criteria here; Option ${correctLetter} ("${correctOpt}") is correct.`;
   });
 }
 
 function normalizeQuestionPayload(raw: Record<string, unknown>) {
   const question = typeof raw.question === "string" ? raw.question.trim() : "";
+  const question_or = typeof raw.question_or === "string" && raw.question_or.trim() ? raw.question_or.trim() : undefined;
   const options = Array.isArray(raw.options)
     ? raw.options.map((o) => String(o ?? "").trim())
     : [];
+  const rawOptionsOr = Array.isArray(raw.options_or)
+    ? raw.options_or.map((o) => String(o ?? "").trim())
+    : [];
+  const options_or = rawOptionsOr.length === 4 && rawOptionsOr.some((o) => o) ? rawOptionsOr : undefined;
+
   const answerIndex = Number(raw.answerIndex ?? raw.correctAnswer ?? 0);
-  const examName = typeof raw.examName === "string" && raw.examName.trim() ? raw.examName.trim() : "Odisha Police SI";
-  const year = typeof raw.year === "string" && raw.year.trim() ? raw.year.trim() : "2024";
+  const examName = typeof raw.examName === "string" && raw.examName.trim() ? raw.examName.trim() : "OPSC ASO";
+  const year = typeof raw.year === "string" && raw.year.trim() ? raw.year.trim() : "2022";
   const paper = typeof raw.paper === "string" && raw.paper.trim() ? raw.paper.trim() : "Paper 1";
-  const subject = typeof raw.subject === "string" && raw.subject.trim() ? raw.subject.trim() : "General Studies";
+  const subject = typeof raw.subject === "string" && raw.subject.trim() ? raw.subject.trim() : "General Awareness";
   const topic = typeof raw.topic === "string" && raw.topic.trim() ? raw.topic.trim() : "General";
   const explanation = typeof raw.explanation === "string" ? raw.explanation.trim() : "";
 
@@ -70,7 +81,9 @@ function normalizeQuestionPayload(raw: Record<string, unknown>) {
 
   return {
     question,
+    ...(question_or ? { question_or } : {}),
     options,
+    ...(options_or ? { options_or } : {}),
     answerIndex,
     examName,
     year,
@@ -80,6 +93,33 @@ function normalizeQuestionPayload(raw: Record<string, unknown>) {
     explanation,
     optionExplanations,
   };
+}
+
+function mapCatalogSet(
+  list: Array<Record<string, unknown>>,
+  examName: string,
+  year: string,
+  paper: string
+) {
+  return list.map((q) => ({
+    id: String(q.id),
+    title: String(q.question || ""),
+    source: "catalog",
+    metadata: {
+      question: String(q.question || ""),
+      ...(q.question_or ? { question_or: String(q.question_or) } : {}),
+      options: Array.isArray(q.options) ? q.options : [],
+      ...(Array.isArray(q.options_or) ? { options_or: q.options_or } : {}),
+      answerIndex: Number(q.answerIndex ?? q.correctAnswer ?? 0),
+      examName,
+      year,
+      paper,
+      subject: String(q.subject || "General"),
+      topic: String(q.topic || "General"),
+      explanation: String(q.explanation || ""),
+      optionExplanations: Array.isArray(q.optionExplanations) ? q.optionExplanations : [],
+    },
+  }));
 }
 
 export async function GET(request: NextRequest) {
@@ -92,58 +132,42 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ success: false, error: "Supabase credentials missing." }, { status: 500 });
   }
 
-  const { data, error } = await supabase
-    .from("content")
-    .select("*")
-    .eq("content_type", "pyq")
-    .order("updated_at", { ascending: false })
-    .limit(200);
+  // Fetch all PYQ rows from Supabase (paginated in batches of 1000 so nothing is truncated)
+  const dbRecords: Array<Record<string, unknown>> = [];
+  for (let from = 0; from < 4000; from += 1000) {
+    const { data, error } = await supabase
+      .from("content")
+      .select("id,title,updated_at,metadata")
+      .eq("content_type", "pyq")
+      .order("updated_at", { ascending: false })
+      .range(from, from + 999);
 
-  if (error) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    if (error) {
+      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    }
+    if (!data || data.length === 0) break;
+    dbRecords.push(...data);
+    if (data.length < 1000) break;
   }
 
-  const dbRecords = data ?? [];
-  const dbIds = new Set(dbRecords.map((r: { id: string }) => r.id));
+  const dbIds = new Set(dbRecords.map((r) => String(r.id)));
 
-  const staticRecords = [
-    ...odishaPoliceSi2023Paper1Questions.map((q) => ({
-      id: q.id,
-      title: q.question,
-      source: "catalog",
-      metadata: {
-        question: q.question,
-        options: q.options,
-        answerIndex: Number((q as unknown as Record<string, unknown>).answerIndex ?? q.correctAnswer ?? 0),
-        examName: "Odisha Police SI",
-        year: "2023",
-        paper: "Paper 1",
-        subject: q.subject,
-        topic: q.topic,
-        explanation: q.explanation,
-        optionExplanations: q.optionExplanations ?? [],
-      },
-    })),
-    ...odishaPoliceSi2023Paper2Questions.map((q) => ({
-      id: q.id,
-      title: q.question,
-      source: "catalog",
-      metadata: {
-        question: q.question,
-        options: q.options,
-        answerIndex: Number((q as unknown as Record<string, unknown>).answerIndex ?? q.correctAnswer ?? 0),
-        examName: "Odisha Police SI",
-        year: "2023",
-        paper: "Paper 2",
-        subject: q.subject,
-        topic: q.topic,
-        explanation: q.explanation,
-        optionExplanations: q.optionExplanations ?? [],
-      },
-    })),
+  const allCatalogRecords = [
+    ...mapCatalogSet(opscAso2022Paper1Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2022", "Paper 1"),
+    ...mapCatalogSet(opscAso2022Paper2Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2022", "Paper 2"),
+    ...mapCatalogSet(opscAso2022Paper3Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2022", "Paper 3"),
+    ...mapCatalogSet(opscAso2019Paper1Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2019", "Paper 1"),
+    ...mapCatalogSet(opscAso2019Paper2Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2019", "Paper 2"),
+    ...mapCatalogSet(opscAso2019Paper3Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2019", "Paper 3"),
+    ...mapCatalogSet(opscAgAso2025Paper1Questions as unknown as Array<Record<string, unknown>>, "OPSC AG ASO", "2025", "Paper 1"),
+    ...mapCatalogSet(opscAgAso2025Paper2Questions as unknown as Array<Record<string, unknown>>, "OPSC AG ASO", "2025", "Paper 2"),
+    ...mapCatalogSet(opscAgAso2025Paper3Questions as unknown as Array<Record<string, unknown>>, "OPSC AG ASO", "2025", "Paper 3"),
+    ...mapCatalogSet(odishaPoliceSi2023Paper1Questions as unknown as Array<Record<string, unknown>>, "Odisha Police SI", "2023", "Paper 1"),
+    ...mapCatalogSet(odishaPoliceSi2023Paper2Questions as unknown as Array<Record<string, unknown>>, "Odisha Police SI", "2023", "Paper 2"),
   ].filter((item) => !dbIds.has(item.id));
 
-  return NextResponse.json({ success: true, records: [...dbRecords, ...staticRecords] }, { status: 200 });
+  const taggedDb = dbRecords.map((r) => ({ ...r, source: "database" }));
+  return NextResponse.json({ success: true, records: [...taggedDb, ...allCatalogRecords] }, { status: 200 });
 }
 
 export async function POST(request: NextRequest) {
