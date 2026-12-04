@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { findSyllabusByParam } from "@/lib/syllabusSeo";
 
 export async function generateMetadata({
@@ -11,7 +11,7 @@ export async function generateMetadata({
 
   if (!item) {
     return {
-      title: "Exam Syllabus",
+      title: "Exam Syllabus & Pattern | SARJOM EXAM",
       description:
         "Official exam syllabus breakdown, selection stages, and subject structure on SARJOM EXAM.",
       alternates: {
@@ -21,14 +21,20 @@ export async function generateMetadata({
   }
 
   const canonicalSlug = item.slug || item.id;
-  const title = `${item.title} Syllabus & Exam Pattern`;
-  const description =
-    item.description ||
-    `${item.title} (${item.conductingBody}) syllabus, papers, topics, and selection stages on SARJOM EXAM.`;
+  const cleanTitle = item.title.replace(/\s*[—–-]\s*Syllabus\s*$/i, "").trim();
+  const title = `${cleanTitle} Syllabus 2026 & Exam Pattern — Download PDF | SARJOM EXAM`;
+  const description = `Complete ${item.title} (${item.conductingBody}) syllabus, paper-wise exam pattern, negative marking, selection stages (${item.stages.join(" → ")}), and printable PDF checklist.`;
 
   return {
     title,
     description,
+    keywords: [
+      `${item.title} syllabus`,
+      `${item.title} exam pattern`,
+      `${item.title} syllabus PDF`,
+      `${item.conductingBody} syllabus`,
+      "SARJOM EXAM",
+    ],
     alternates: {
       canonical: `/syllabus/${encodeURIComponent(canonicalSlug)}`,
     },

@@ -480,32 +480,30 @@ export default async function ExamUpdateArticlePage({ params }: PageProps) {
             </section>
           )}
 
-          {/* SECTION 4: SUBJECT-WISE SYLLABUS */}
-          {article.syllabusPoints.length > 0 && (
-            <section id="syllabus" className="mt-8 scroll-mt-24 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
-                <h2 className="text-xl font-extrabold text-text-primary">
-                  Important Syllabus Topics
+          {/* SECTION 4: DEDICATED SYLLABUS & PROGRESS CHECKLIST LINK (ZERO DUPLICATION) */}
+          <section id="syllabus" className="mt-8 scroll-mt-24 rounded-2xl border border-[#cde3d2] bg-[#f3faf5] p-5 dark:border-emerald-900/50 dark:bg-emerald-950/30">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e3f4e8] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#176b3c] dark:bg-emerald-950 dark:text-emerald-300">
+                  <BookOpen className="h-3 w-3" />
+                  Official Curriculum &amp; Checklist
+                </span>
+                <h2 className="mt-2 text-lg font-extrabold text-text-primary">
+                  {article.examTag} Complete Unit-Wise Syllabus &amp; PDF
                 </h2>
-                <Link
-                  href={`/syllabus/${article.syllabusSlug}`}
-                  className="text-xs font-bold text-emerald-700 hover:underline dark:text-emerald-400"
-                >
-                  Open Complete Unit-Wise Syllabus →
-                </Link>
+                <p className="mt-1 text-xs leading-relaxed text-text-secondary sm:text-sm">
+                  Track your topic-by-topic preparation progress, check the paper-wise marking scheme, and save an official A4 syllabus checklist.
+                </p>
               </div>
-              <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {article.syllabusPoints.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="rounded-xl border border-border bg-background/70 p-3.5 text-xs font-medium leading-relaxed text-text-primary sm:text-sm"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+              <Link
+                href={`/syllabus/${encodeURIComponent(article.syllabusSlug)}`}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#176b3c] px-4 py-3 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#125530]"
+              >
+                <span>Open Syllabus &amp; Tracker</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </section>
 
           {/* SECTION 5: STEP-BY-STEP PREPARATION & EXAM DAY GUIDE */}
           {article.preparationPlan.length > 0 && (

@@ -1,14 +1,35 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { ALL_EXAM_SYLLABI } from "@/data/examSyllabusCatalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.sarjomexam.in";
   const now = new Date();
-  const routes = ["", "/pyq", "/mock-test", "/syllabus", "/exams", "/about", "/contact", "/privacy"];
 
-  return routes.map((route) => ({
-    url: `${base}${route}`,
-    lastModified: now,
-    changeFrequency: route === "" || route === "/pyq" || route === "/mock-test" ? "daily" : "weekly",
-    priority: route === "" ? 1.0 : route === "/pyq" || route === "/mock-test" ? 0.9 : 0.7,
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${base}`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: `${base}/syllabus`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${base}/pyq`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${base}/mock-test`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${base}/exams`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${base}/updates`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+  ];
+
+  const syllabusRoutes: MetadataRoute.Sitemap = ALL_EXAM_SYLLABI.map((item) => ({
+    url: `${base}/syllabus/${encodeURIComponent(item.slug || item.id)}`,
+    lastModified: item.updatedAt ? new Date(item.updatedAt) : now,
+    changeFrequency: "weekly",
+    priority: 0.9,
   }));
+
+  const examBlueprintRoutes: MetadataRoute.Sitemap = ALL_EXAM_SYLLABI.map((item) => ({
+    url: `${base}/exams/${encodeURIComponent(item.slug || item.id)}`,
+    lastModified: item.updatedAt ? new Date(item.updatedAt) : now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...syllabusRoutes, ...examBlueprintRoutes];
 }

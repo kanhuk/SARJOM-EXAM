@@ -1,9 +1,19 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { Search, ArrowLeft, ArrowRight, Sparkles, X, CheckCircle2 } from "lucide-react";
+import {
+  Search,
+  ArrowRight,
+  X,
+  CheckCircle2,
+  Filter,
+} from "lucide-react";
+import {
+  EXAM_UPDATES_CATALOG,
+  getLatestExamUpdatesSorted,
+  type ExamUpdateItem,
+} from "@/data/examUpdatesCatalog";
 
 type ExamBlueprint = {
   id: string;
@@ -44,14 +54,14 @@ const examDirectory: ExamBlueprint[] = [
     hasPyq: true
   },{
     id: "ossc-cgl-specialist",
-    title: "OSSC CGL Specialist 2025 (Exam: 30/11/2026)",
+    title: "OSSC CGL Specialist (CGLRE)",
     category: "Odisha State Competitive Exams",
     conductingBody: "Odisha Staff Selection Commission (OSSC)",
     officialPortal: "https://ossc.gov.in/Public/Pages/Login.aspx",
     qualification: "Graduation / Specialist Qualification",
     totalMarks: 150,
-    status: "Admit Card Out • Exam 30/11/2026",
-    stages: ["Preliminary Exam (30/11/2026)", "Main Examination", "Document Verification"],
+    status: "Selection Cycle Active",
+    stages: ["Preliminary Exam", "Main Examination", "Document Verification"],
     hasPyq: true
   },
   {
@@ -163,6 +173,42 @@ const examDirectory: ExamBlueprint[] = [
     hasPyq: false
   },
   {
+    id: "osssc-ri-ari-amin",
+    title: "OSSSC Revenue Inspector, ARI, Amin & ICDS Supervisor",
+    category: "Odisha State Government Exams",
+    conductingBody: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)",
+    officialPortal: "https://osssc.gov.in",
+    qualification: "Graduation / +2 with Computer Knowledge",
+    totalMarks: 180,
+    status: "Recruitment Active",
+    stages: ["Preliminary Exam", "Main Written Exam", "Computer Skill Test"],
+    hasPyq: true
+  },
+  {
+    id: "osssc-forest-guard-forester",
+    title: "OSSSC Forest Guard, Forester & Livestock Inspector",
+    category: "Odisha State Government Exams",
+    conductingBody: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)",
+    officialPortal: "https://osssc.gov.in",
+    qualification: "10th / +2 Science Pass",
+    totalMarks: 150,
+    status: "Selection Active",
+    stages: ["Written CBT Exam", "Physical Standard (PSM)", "Physical Efficiency (PET)"],
+    hasPyq: true
+  },
+  {
+    id: "osssc-peo-ja",
+    title: "OSSSC Panchayat Executive Officer (PEO) & Junior Assistant",
+    category: "Odisha State Government Exams",
+    conductingBody: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)",
+    officialPortal: "https://osssc.gov.in",
+    qualification: "Higher Secondary (+2) with Computer Knowledge",
+    totalMarks: 180,
+    status: "Calendar Active",
+    stages: ["Written Exam", "Computer Skill Test", "Document Verification"],
+    hasPyq: true
+  },
+  {
     id: "odisha-junior-regular-teacher",
     title: "Odisha Junior & Regular Teacher Recruitment",
     category: "Teaching & Education Exams",
@@ -235,8 +281,20 @@ const examDirectory: ExamBlueprint[] = [
     hasPyq: false
   },
   {
+    id: "opsc-aso",
+    title: "OPSC ASO (Assistant Section Officer)",
+    category: "Odisha State Government Exams",
+    conductingBody: "Odisha Public Service Commission (OPSC)",
+    officialPortal: "https://opsc.gov.in",
+    qualification: "Bachelor Degree with Computer Knowledge",
+    totalMarks: 400,
+    status: "Calendar Active",
+    stages: ["Written Exam (Paper I, II & III)", "Computer Skill Test", "Document Verification"],
+    hasPyq: true
+  },
+  {
     id: "opsc-ag-aso",
-    title: "OPSC Assistant Section Officer (Advocate General)",
+    title: "OPSC AG ASO (Advocate General Office)",
     category: "Odisha State Government Exams",
     conductingBody: "Odisha Public Service Commission (OPSC)",
     officialPortal: "https://opsc.gov.in",
@@ -319,6 +377,90 @@ const examDirectory: ExamBlueprint[] = [
     hasPyq: true
   },
   {
+    id: "ssc-chsl",
+    title: "SSC Combined Higher Secondary Level (SSC CHSL)",
+    category: "Staff Selection Commission (SSC)",
+    conductingBody: "Staff Selection Commission (SSC)",
+    officialPortal: "https://ssc.gov.in",
+    qualification: "12th Class (10+2) Pass",
+    totalMarks: 360,
+    status: "Tier-I Active",
+    stages: ["Tier-I CBT", "Tier-II CBT", "Typing / Skill Test"],
+    hasPyq: true
+  },
+  {
+    id: "ssc-mts-havaldar",
+    title: "SSC Multi-Tasking Staff & Havaldar (SSC MTS)",
+    category: "Staff Selection Commission (SSC)",
+    conductingBody: "Staff Selection Commission (SSC)",
+    officialPortal: "https://ssc.gov.in",
+    qualification: "Matriculation (10th Pass)",
+    totalMarks: 150,
+    status: "Cycle Active",
+    stages: ["Session I & II CBT", "PET / PST (Havaldar)"],
+    hasPyq: true
+  },
+  {
+    id: "ssc-cpo",
+    title: "SSC Sub-Inspector in Delhi Police & CAPFs (SSC CPO)",
+    category: "Staff Selection Commission (SSC)",
+    conductingBody: "Staff Selection Commission (SSC)",
+    officialPortal: "https://ssc.gov.in",
+    qualification: "Bachelor Degree",
+    totalMarks: 400,
+    status: "Tier-I Active",
+    stages: ["Paper I CBT", "PST / PET", "Paper II English CBT"],
+    hasPyq: true
+  },
+  {
+    id: "ssc-gd",
+    title: "SSC Constable (GD) in CAPFs, SSF & Assam Rifles",
+    category: "Staff Selection Commission (SSC)",
+    conductingBody: "Staff Selection Commission (SSC)",
+    officialPortal: "https://ssc.gov.in",
+    qualification: "Matriculation (10th Pass)",
+    totalMarks: 160,
+    status: "Recruitment Active",
+    stages: ["CBT Exam (160 Marks)", "PET / PST", "Medical Exam"],
+    hasPyq: true
+  },
+  {
+    id: "sbi-po",
+    title: "SBI Probationary Officer (SBI PO)",
+    category: "Banking, Insurance & Regulatory Bodies",
+    conductingBody: "State Bank of India (SBI)",
+    officialPortal: "https://sbi.co.in/web/careers",
+    qualification: "Graduation in any discipline",
+    totalMarks: 250,
+    status: "Cycle Active",
+    stages: ["Prelims", "Mains (Obj + Desc)", "Interview & Group Exercises"],
+    hasPyq: true
+  },
+  {
+    id: "ibps-clerk",
+    title: "IBPS Clerk (Customer Service Associate)",
+    category: "Banking, Insurance & Regulatory Bodies",
+    conductingBody: "Institute of Banking Personnel Selection (IBPS)",
+    officialPortal: "https://ibps.in",
+    qualification: "Graduation with Local Language",
+    totalMarks: 200,
+    status: "Cycle Active",
+    stages: ["Prelims", "Mains CBT", "Language Proficiency Test"],
+    hasPyq: true
+  },
+  {
+    id: "rbi-grade-b",
+    title: "RBI Grade B Officer (General)",
+    category: "Banking, Insurance & Regulatory Bodies",
+    conductingBody: "Reserve Bank of India (RBI)",
+    officialPortal: "https://opportunities.rbi.org.in",
+    qualification: "Graduation with 60% Marks",
+    totalMarks: 375,
+    status: "Notification Active",
+    stages: ["Phase I CBT", "Phase II (ESI, English & FM)", "Interview"],
+    hasPyq: true
+  },
+  {
     id: "ibps-po",
     title: "IBPS PO / Management Trainee",
     category: "Banking, Insurance & Regulatory Bodies",
@@ -329,6 +471,18 @@ const examDirectory: ExamBlueprint[] = [
     status: "Mains Active",
     stages: ["Prelims", "Mains", "Interview"],
     hasPyq: false
+  },
+  {
+    id: "rrb-group-d",
+    title: "RRB Level 1 (Group D) Recruitment",
+    category: "Railway Recruitment Board (RRB)",
+    conductingBody: "Railway Recruitment Boards (RRBs)",
+    officialPortal: "https://rrbcdg.gov.in",
+    qualification: "10th Pass / ITI (NCVT)",
+    totalMarks: 100,
+    status: "Recruitment Active",
+    stages: ["Computer Based Test (CBT)", "Physical Efficiency Test (PET)", "Document Verification"],
+    hasPyq: true
   },
   {
     id: "rrb-ntpc",
@@ -344,9 +498,97 @@ const examDirectory: ExamBlueprint[] = [
   }
 ];
 
+const STREAM_OPTIONS = [
+  { id: "All", label: "All Exam Streams" },
+  { id: "Odisha State Government Exams", label: "Odisha State Govt." },
+  { id: "Odisha State Competitive Exams", label: "OSSC Specialist" },
+  { id: "Jharkhand State Competitive Exams", label: "Jharkhand State" },
+  { id: "UPSC & Central Civil Services", label: "UPSC Civil Services" },
+  { id: "Staff Selection Commission (SSC)", label: "SSC Exams" },
+  { id: "Banking, Insurance & Regulatory Bodies", label: "Banking & IBPS" },
+  { id: "Railway Recruitment Board (RRB)", label: "Railways (RRB)" },
+  { id: "Defence & Uniformed Services", label: "Defence & Armed Forces" },
+  { id: "Teaching & Education Exams", label: "Teaching & TET" },
+  { id: "CUET PG & University Entrance", label: "UGC NET & CUET PG" },
+  { id: "Engineering, Technical & Medical / PSUs", label: "GATE, OJEE & NEET" },
+];
+
+const SHORT_STREAM_TAG: Record<string, string> = {
+  "Odisha State Government Exams": "STATE GOVT.",
+  "Odisha State Competitive Exams": "OSSC SPECIALIST",
+  "Jharkhand State Competitive Exams": "STATE GOVT.",
+  "UPSC & Central Civil Services": "UPSC",
+  "Staff Selection Commission (SSC)": "SSC",
+  "Banking, Insurance & Regulatory Bodies": "BANKING & IBPS",
+  "Railway Recruitment Board (RRB)": "RAILWAYS (RRB)",
+  "Defence & Uniformed Services": "DEFENCE",
+  "Teaching & Education Exams": "TEACHING & TET",
+  "CUET PG & University Entrance": "NTA / UGC NET",
+  "Engineering, Technical & Medical / PSUs": "TECHNICAL & ENTRANCE",
+};
+
+function findLiveUpdateForExam(exam: ExamBlueprint, updates: ExamUpdateItem[]): ExamUpdateItem | null {
+  const idSlug = exam.id.toLowerCase();
+  const cleanTitle = exam.title.replace(/\s*\(Exam:\s*[^)]+\)/i, "").toLowerCase();
+
+  for (const u of updates) {
+    const uSlug = (u.syllabusSlug || u.slug || "").toLowerCase();
+    const uTag = (u.examTag || "").toLowerCase();
+    const uTitle = (u.title || "").toLowerCase();
+
+    if (uSlug && (uSlug === idSlug || uSlug.includes(idSlug) || idSlug.includes(uSlug))) {
+      return u;
+    }
+    if (idSlug === "opsc-ag-aso" && (uTag.includes("opsc aso") || uTitle.includes("opsc aso"))) {
+      return u;
+    }
+    if (idSlug === "ossc-cgl-specialist" && uTitle.includes("cglre specialist")) {
+      return u;
+    }
+    if (uTag.length >= 4 && cleanTitle.includes(uTag)) {
+      return u;
+    }
+  }
+  return null;
+}
+
+function formatLiveStatusBadge(kind: ExamUpdateItem["kind"]): string {
+  switch (kind) {
+    case "Admit Card":
+      return "LIVE · ADMIT CARD OUT";
+    case "Notification":
+      return "LIVE · NOTIFICATION OUT";
+    case "Exam Calendar":
+      return "LIVE · EXAM DATE OUT";
+    case "Result":
+      return "LIVE · RESULT OUT";
+    default:
+      return "NEW STUDY GUIDE";
+  }
+}
+
 export default function ExamsPage() {
-  const prefersReducedMotion = useReducedMotion();
+  const [liveUpdates, setLiveUpdates] = useState<ExamUpdateItem[]>(() =>
+    getLatestExamUpdatesSorted(EXAM_UPDATES_CATALOG),
+  );
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/updates", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data?.success && Array.isArray(data.updates) && data.updates.length > 0) {
+          setLiveUpdates(getLatestExamUpdatesSorted(data.updates));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedScope, setSelectedScope] = useState<"ALL" | "ODISHA" | "JHARKHAND" | "CENTRAL">("ALL");
   const [searchQuery, setSearchQuery] = useState("");
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -354,21 +596,6 @@ export default function ExamsPage() {
   const [requestSubmitted, setRequestSubmitted] = useState(false);
   const [userEmail, setUserEmail] = useState("");
   const [userMsg, setUserMsg] = useState("");
-
-  const categories = [
-    { id: "All", label: "All Exam Streams", code: "ALL" },
-    { id: "Odisha State Government Exams", label: "Odisha State Govt.", code: "OD" },
-    { id: "Odisha State Competitive Exams", label: "OSSC Specialist", code: "OSSC" },
-    { id: "Jharkhand State Competitive Exams", label: "Jharkhand State", code: "JH" },
-    { id: "UPSC & Central Civil Services", label: "UPSC Civil Services", code: "UPSC" },
-    { id: "Staff Selection Commission (SSC)", label: "SSC Exams", code: "SSC" },
-    { id: "Banking, Insurance & Regulatory Bodies", label: "Banking & IBPS", code: "IBPS" },
-    { id: "Railway Recruitment Board (RRB)", label: "Railways (RRB)", code: "RRB" },
-    { id: "Defence & Uniformed Services", label: "Defence & Armed Forces", code: "DEF" },
-    { id: "Teaching & Education Exams", label: "Teaching & TET", code: "TET" },
-    { id: "CUET PG & University Entrance", label: "UGC NET & CUET PG", code: "NTA" },
-    { id: "Engineering, Technical & Medical / PSUs", label: "GATE, OJEE & NEET", code: "ENG" },
-  ];
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { All: examDirectory.length };
@@ -379,17 +606,39 @@ export default function ExamsPage() {
   }, []);
 
   const filteredExams = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return examDirectory.filter((exam) => {
-      const matchesCategory = selectedCategory === "All" || exam.category === selectedCategory;
-      const q = searchQuery.trim().toLowerCase();
-      const matchesSearch =
-        !q ||
+      if (selectedCategory !== "All" && exam.category !== selectedCategory) return false;
+
+      if (selectedScope === "ODISHA") {
+        const isOdisha = /odisha|opsc|ossc|osssc|ousssc|ojee/i.test(
+          `${exam.title} ${exam.category} ${exam.conductingBody}`,
+        );
+        if (!isOdisha) return false;
+      } else if (selectedScope === "JHARKHAND") {
+        const isJh = /jharkhand|jssc|jpsc/i.test(
+          `${exam.title} ${exam.category} ${exam.conductingBody}`,
+        );
+        if (!isJh) return false;
+      } else if (selectedScope === "CENTRAL") {
+        const isRegional = /odisha|opsc|ossc|osssc|ousssc|ojee|jharkhand|jssc|jpsc/i.test(
+          `${exam.title} ${exam.category} ${exam.conductingBody}`,
+        );
+        if (isRegional) return false;
+      }
+
+      if (!q) return true;
+      return (
         exam.title.toLowerCase().includes(q) ||
         exam.conductingBody.toLowerCase().includes(q) ||
-        exam.qualification.toLowerCase().includes(q);
-      return matchesCategory && matchesSearch;
+        exam.qualification.toLowerCase().includes(q) ||
+        exam.category.toLowerCase().includes(q)
+      );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, selectedScope, searchQuery]);
+
+  const hasActiveFilter =
+    selectedCategory !== "All" || selectedScope !== "ALL" || searchQuery.trim().length > 0;
 
   const handlePyqClick = (exam: ExamBlueprint) => {
     if (exam.hasPyq) {
@@ -410,199 +659,241 @@ export default function ExamsPage() {
 
   return (
     <div className="min-h-screen bg-background pb-24 text-text-primary transition-colors">
-      {/* HERO HEADER */}
-      <div className="relative overflow-hidden border-b border-border bg-surface/85 px-4 py-12 shadow-sm sm:py-14">
+      {/* HERO HEADER (CLEAN, NO EXTRA PILL) */}
+      <div className="relative overflow-hidden border-b border-border bg-surface/85 px-4 py-10 shadow-xs sm:py-12">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(18,107,61,0.10),transparent_65%)]" />
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <Link
-            href="/"
-            className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-500/10 px-4 py-1.5 font-mono text-xs font-bold tracking-wider text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>BACK TO HOME</span>
-          </Link>
-
-          <h1 className="text-3xl font-extrabold tracking-tight text-text-primary sm:text-5xl">
-            Competitive Exams &amp; Recruitment Directory
+        <div className="relative z-10 mx-auto max-w-6xl text-center">
+          <h1 className="text-2xl font-black tracking-tight text-text-primary sm:text-4xl lg:text-[40px]">
+            Competitive Exams Directory &amp; Cut-Offs
           </h1>
-          <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
-            Explore complete exam patterns, eligibility criteria, stage-wise selection processes, and syllabus details across Odisha State, Jharkhand, and All-India competitive examinations.
+          <p className="mx-auto mt-3 max-w-5xl text-sm leading-relaxed text-text-secondary sm:text-[15px] lg:whitespace-nowrap">
+            Check eligibility criteria, selection stages, category cut-offs, and direct links to syllabus trackers, PYQs, and mock tests.
           </p>
 
-          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-border bg-background/90 px-5 py-2.5 shadow-sm">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-600" />
-              <span className="text-xs font-bold text-text-primary">
-                {examDirectory.length} Competitive Exams
-              </span>
-            </div>
-            <span className="text-border">|</span>
-            <div className="flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span className="text-xs font-bold text-text-primary">
-                Official Pattern, Mock Tests &amp; Solved PYQs
-              </span>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* SPLIT-RAIL EXAM EXPLORER */}
-      <div className="mx-auto mt-8 max-w-7xl px-4">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* LEFT STREAM RAIL */}
-          <aside
-            aria-label="Examination categories"
-            className="flex gap-2 overflow-x-auto pb-1 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0 xl:col-span-3"
-          >
-            {categories.map((cat) => {
-              const count = categoryCounts[cat.id] || 0;
-              if (count === 0 && cat.id !== "All") return null;
-              const isSelected = selectedCategory === cat.id;
-              return (
+      {/* UNIFIED FILTER TOOLBAR + 3-COLUMN GRID */}
+      <main className="mx-auto max-w-7xl px-4 pt-7 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-xs">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            {/* Search Input */}
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-text-secondary" />
+              <input
+                type="text"
+                placeholder="Search by exam name, conducting board, or qualification..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full rounded-xl border border-border bg-background py-2.5 pr-9 pl-10 text-xs font-medium text-text-primary outline-none transition focus:border-[#126b3d] sm:text-sm"
+              />
+              {searchQuery && (
                 <button
-                  key={cat.id}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`flex shrink-0 items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${
-                    isSelected
-                      ? "border-[#126b3d] bg-[#126b3d] text-white shadow-sm"
-                      : "border-border bg-surface text-text-primary hover:border-emerald-600/60"
-                  }`}
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-text-secondary hover:bg-surface hover:text-text-primary"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-extrabold tracking-wider ${
-                        isSelected
-                          ? "!bg-white/20 !text-white"
-                          : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                      }`}
-                    >
-                      {cat.code}
-                    </span>
-                    <span className="text-xs font-bold sm:text-[13px]">{cat.label}</span>
-                  </div>
-                  <span
-                    className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
-                      isSelected
-                        ? "!bg-black/25 !text-white"
-                        : "bg-background text-text-secondary"
-                    }`}
-                  >
-                    {count}
-                  </span>
+                  <X className="h-3.5 w-3.5" />
                 </button>
-              );
-            })}
-          </aside>
-
-          {/* RIGHT SEARCH + EXAM CARDS */}
-          <div className="lg:col-span-8 xl:col-span-9">
-            <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-                <input
-                  type="text"
-                  placeholder="Search by exam name, conducting board, or qualification..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-background py-2.5 pl-10 pr-4 text-sm text-text-primary outline-none transition placeholder:text-text-secondary focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15"
-                />
-              </div>
-              <div className="shrink-0 px-1 text-right font-mono text-xs font-bold text-text-secondary">
-                Showing {filteredExams.length} {filteredExams.length === 1 ? "Exam" : "Exams"}
-              </div>
+              )}
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-              {filteredExams.length === 0 ? (
-                <div className="col-span-full rounded-2xl border border-border bg-surface py-16 text-center">
-                  <p className="text-sm font-semibold text-text-secondary">
-                    No matching exams found. Try another keyword or select &ldquo;All Exam Streams&rdquo;.
-                  </p>
-                </div>
-              ) : (
-                filteredExams.map((exam) => (
-                  <motion.article
-                    key={exam.id}
-                    initial={{ opacity: 1, y: 0 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600/60 hover:shadow-md"
+            {/* Stream Category Dropdown */}
+            <div className="relative sm:w-64 lg:w-64">
+              <Filter className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#126b3d] dark:text-emerald-400" />
+              <select
+                aria-label="Filter by exam stream"
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full cursor-pointer appearance-none rounded-xl border border-border bg-background py-2.5 pr-8 pl-9 text-xs font-extrabold text-text-primary outline-none transition focus:border-[#126b3d]"
+              >
+                {STREAM_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.label} ({categoryCounts[opt.id] || 0})
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[10px] font-bold text-text-secondary">
+                ▼
+              </span>
+            </div>
+
+            {/* Scope Filter Pills */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { id: "ALL", label: "All" },
+                { id: "ODISHA", label: "Odisha" },
+                { id: "JHARKHAND", label: "Jharkhand" },
+                { id: "CENTRAL", label: "All India" },
+              ].map((sc) => {
+                const active = selectedScope === sc.id;
+                return (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    onClick={() =>
+                      setSelectedScope(sc.id as "ALL" | "ODISHA" | "JHARKHAND" | "CENTRAL")
+                    }
+                    className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+                      active
+                        ? "bg-[#126b3d] text-white shadow-2xs"
+                        : "border border-border bg-background text-text-secondary hover:border-emerald-600 hover:text-text-primary"
+                    }`}
                   >
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
+                    {sc.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+{hasActiveFilter && (
+            <div className="mt-2.5 flex justify-end border-t border-border/70 pt-2 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("All");
+                  setSelectedScope("ALL");
+                  setSearchQuery("");
+                }}
+                className="font-bold text-[#126b3d] hover:underline dark:text-emerald-400"
+              >
+                Reset Filters
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* 3-COLUMN EXAM CARDS */}
+        {filteredExams.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-border bg-surface py-16 text-center">
+            <p className="text-sm font-semibold text-text-secondary">
+              No matching exams found. Try another keyword or reset filters.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {filteredExams.map((exam) => {
+              const cleanTitle = exam.title.replace(/\s*\(Exam:\s*[^)]+\)/i, "").trim();
+              const matchedUpdate = findLiveUpdateForExam(exam, liveUpdates);
+              const streamBadge = SHORT_STREAM_TAG[exam.category] || "COMPETITIVE EXAM";
+
+              return (
+                <article
+                  key={exam.id}
+                  className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-5 shadow-2xs transition hover:-translate-y-0.5 hover:border-emerald-600/60 hover:shadow-md"
+                >
+                  <div className="flex flex-1 flex-col">
+                    {/* Top Row: Real Live Update Pill (ONLY if live update exists) OR Clean Stream Tag */}
+                    <div className="flex items-center justify-between gap-2">
+                      {matchedUpdate ? (
+                        <Link
+                          href={`/exams/updates/${encodeURIComponent(matchedUpdate.slug)}`}
+                          title={matchedUpdate.title}
+                          className="inline-flex items-center gap-1.5 rounded-md bg-[#126b3d] px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-white transition hover:bg-[#0e5731]"
+                        >
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />
+                          <span>{formatLiveStatusBadge(matchedUpdate.kind)}</span>
+                        </Link>
+                      ) : (
                         <span className="rounded-md bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                          {exam.status}
+                          {streamBadge}
                         </span>
-                        <span className="rounded-md border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] font-bold text-text-secondary">
-                          Total Marks: {exam.totalMarks}
-                        </span>
-                      </div>
+                      )}
 
-                      <h3 className="mt-3 text-lg font-extrabold leading-snug text-text-primary transition-colors group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
-                        {exam.title}
-                      </h3>
-                      <p className="mt-1 text-xs font-semibold text-text-secondary">
-                        {exam.conductingBody}
-                      </p>
-
-                      <div className="mt-4 space-y-2.5 rounded-xl border border-border bg-background/80 p-3.5 text-xs">
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="shrink-0 text-text-secondary">Eligibility:</span>
-                          <span className="text-right font-bold text-text-primary">
-                            {exam.qualification}
-                          </span>
-                        </div>
-                        <div className="border-t border-border/60 pt-2">
-                          <span className="block text-[11px] text-text-secondary">Selection Process:</span>
-                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                            {exam.stages.map((stage, idx) => (
-                              <span key={stage} className="inline-flex items-center gap-1.5">
-                                <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-[11px] font-bold text-text-primary">
-                                  {stage}
-                                </span>
-                                {idx < exam.stages.length - 1 && (
-                                  <span className="text-text-secondary">→</span>
-                                )}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
+                      <span className="shrink-0 rounded-md border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] font-bold text-text-secondary">
+                        {exam.totalMarks} Marks
+                      </span>
                     </div>
 
-                    <div className="mt-5 grid grid-cols-3 gap-2 border-t border-border pt-4">
+                    <div className="mt-3 min-h-[64px]">
+                      <h2 className="line-clamp-2 text-base font-extrabold leading-snug text-text-primary transition-colors group-hover:text-[#126b3d] dark:group-hover:text-emerald-400">
+                        <Link href={`/exams/details?id=${encodeURIComponent(exam.id)}`}>
+                          {cleanTitle}
+                        </Link>
+                      </h2>
+                      <p className="mt-1 truncate text-xs font-semibold text-text-secondary">
+                        {exam.conductingBody}
+                      </p>
+                    </div>
+
+                    <div className="mt-3.5 flex flex-1 flex-col justify-between space-y-3 rounded-xl border border-border bg-background/80 p-3.5 text-xs">
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-text-secondary">
+                          Minimum Eligibility
+                        </span>
+                        <p
+                          title={exam.qualification}
+                          className="mt-0.5 truncate font-bold text-text-primary"
+                        >
+                          {exam.qualification}
+                        </p>
+                      </div>
+
+                      <div className="border-t border-border/60 pt-2.5">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-text-secondary">
+                          Selection Process
+                        </span>
+                        <ol className="mt-1.5 space-y-1">
+                          {exam.stages.map((stage, idx) => (
+                            <li
+                              key={stage}
+                              className="flex items-center gap-2 text-[11px] font-bold text-text-primary"
+                            >
+                              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#126b3d]/15 font-mono text-[10px] font-extrabold text-[#126b3d] dark:text-emerald-300">
+                                {idx + 1}
+                              </span>
+                              <span className="truncate">
+                                {stage.replace(/\s*\(30\/11\/2026\)/, "")}
+                              </span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Clean Zero-Overflow Action Footer */}
+                  <div className="mt-5 space-y-2 border-t border-border pt-3.5">
+                    <Link
+                      href={`/exams/details?id=${encodeURIComponent(exam.id)}`}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#126b3d] px-3.5 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0e5731]"
+                    >
+                      <span>View Cut-Offs &amp; Pattern</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+
+                    <div className="grid grid-cols-3 gap-1.5">
                       <Link
-                        href={`/exams/details?id=${exam.id}`}
-                        className="flex items-center justify-center rounded-xl border border-border bg-background px-2.5 py-2 text-center text-xs font-bold text-text-primary transition hover:border-emerald-600"
+                        href={`/syllabus/${encodeURIComponent(exam.id)}`}
+                        className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:border-emerald-600 hover:text-[#126b3d]"
                       >
-                        Exam Details
-                      </Link>
-                      <Link
-                        href={`/mock-test?exam=${encodeURIComponent(exam.title)}`}
-                        className="flex items-center justify-center rounded-xl border border-border bg-background px-2.5 py-2 text-center text-xs font-bold text-text-primary transition hover:border-emerald-600"
-                      >
-                        Mock Test
+                        Syllabus
                       </Link>
                       <button
                         type="button"
                         onClick={() => handlePyqClick(exam)}
-                        className="flex items-center justify-center gap-1 rounded-xl bg-[#126b3d] px-2.5 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-[#059669]"
+                        className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:border-emerald-600 hover:text-[#126b3d]"
                       >
-                        <span>PYQs</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        PYQs
                       </button>
+                      <Link
+                        href={`/mock-test?exam=${encodeURIComponent(cleanTitle)}`}
+                        className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:border-emerald-600 hover:text-[#126b3d]"
+                      >
+                        Mock Test
+                      </Link>
                     </div>
-                  </motion.article>
-                ))
-              )}
-            </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </div>
+        )}
 
         {/* COMPACT LINK TO DEDICATED UPDATES HUB */}
-        <section className="mt-12 rounded-2xl border border-emerald-600/25 bg-surface p-5 shadow-sm sm:flex sm:items-center sm:justify-between sm:p-6">
+        <section className="mt-12 rounded-2xl border border-emerald-600/25 bg-surface p-5 shadow-xs sm:flex sm:items-center sm:justify-between sm:p-6">
           <div>
             <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
               LIVE EXAM ALERTS &amp; STUDY GUIDES
@@ -616,13 +907,13 @@ export default function ExamsPage() {
           </div>
           <Link
             href="/updates"
-            className="mt-4 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#126b3d] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#059669] sm:mt-0"
+            className="mt-4 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#126b3d] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#059669] sm:mt-0"
           >
             <span>Explore Updates Hub</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </section>
-      </div>
+      </main>
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm">
@@ -644,7 +935,11 @@ export default function ExamsPage() {
                 Previous Papers Coming Soon
               </h3>
               <p className="mt-1 text-xs text-text-secondary">
-                Solved question papers for <strong className="text-emerald-700 dark:text-emerald-400">{selectedExamTitle}</strong> are being prepared by our academic team.
+                Solved question papers for{" "}
+                <strong className="text-emerald-700 dark:text-emerald-400">
+                  {selectedExamTitle}
+                </strong>{" "}
+                are being prepared by our academic team.
               </p>
             </div>
 
@@ -655,7 +950,8 @@ export default function ExamsPage() {
                   <span>Notification Set Successfully</span>
                 </p>
                 <p className="text-xs text-text-secondary">
-                  We will alert you at <strong className="text-text-primary">{userEmail}</strong> as soon as these papers are published.
+                  We will alert you at <strong className="text-text-primary">{userEmail}</strong> as
+                  soon as these papers are published.
                 </p>
                 <button
                   type="button"
@@ -694,7 +990,7 @@ export default function ExamsPage() {
                 </div>
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#126b3d] py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#059669]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#126b3d] py-3 text-xs font-bold text-white shadow-xs transition hover:bg-[#059669]"
                 >
                   <span>Notify Me When Available</span>
                   <ArrowRight className="h-3.5 w-3.5" />
