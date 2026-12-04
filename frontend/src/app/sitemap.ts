@@ -1,3 +1,4 @@
+import { TOOL_SEO_CATALOG } from "@/data/toolSeoCatalog";
 import type { MetadataRoute } from "next";
 import { ALL_EXAM_SYLLABI } from "@/data/examSyllabusCatalog";
 
@@ -32,5 +33,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...syllabusRoutes, ...examBlueprintRoutes];
+  
+  const toolSeoUrls = TOOL_SEO_CATALOG.map((tool) => ({
+    url: `https://www.sarjomexam.in/tools/${tool.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+  }));
+
+  return [
+    ...toolSeoUrls,...staticRoutes, ...syllabusRoutes, ...examBlueprintRoutes];
 }

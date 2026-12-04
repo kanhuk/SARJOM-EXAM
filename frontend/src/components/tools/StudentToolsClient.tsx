@@ -97,7 +97,7 @@ const EXAM_AGE_RULES: ExamAgeRule[] = [
   {
     id: "odisha-police-si",
     name: "Odisha Police SI",
-    board: "OPRB / OSSC",
+    board: "OUSSSC",
     minAge: 21,
     maxUr: 25,
     sebcRelax: 5,
@@ -300,8 +300,8 @@ function makeMathPrompt() {
   return { q: `${a} + ${b} = ?`, ans: a + b };
 }
 
-export function StudentToolsClient() {
-  const [activeTab, setActiveTab] = useState<ToolTab>("age");
+export function StudentToolsClient({ initialTab }: { initialTab?: string } = {}) {
+  const [activeTab, setActiveTab] = useState<ToolTab>((initialTab as ToolTab) || "age");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
