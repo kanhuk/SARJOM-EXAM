@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/mock-test`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${base}/exams`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${base}/updates`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${base}/tools`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
@@ -25,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const examBlueprintRoutes: MetadataRoute.Sitemap = ALL_EXAM_SYLLABI.map((item) => ({
-    url: `${base}/exams/${encodeURIComponent(item.slug || item.id)}`,
+    url: `${base}/exams/blueprint/${encodeURIComponent(item.slug || item.id)}`,
     lastModified: item.updatedAt ? new Date(item.updatedAt) : now,
     changeFrequency: "weekly",
     priority: 0.9,

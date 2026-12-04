@@ -18,6 +18,7 @@ import {
   ChevronsUpDown,
 } from "lucide-react";
 import type { ExamSyllabusRecord } from "@/data/examSyllabusCatalog";
+import { StickyQuickActionDock } from "./StickyQuickActionDock";
 
 function normalizeExamHeading(rawTitle: string): string {
   return rawTitle
@@ -540,6 +541,8 @@ export function SyllabusInteractiveClient({ record }: { record: ExamSyllabusReco
           })}
         </div>
       </div>
+    
+      <StickyQuickActionDock examTitle={cleanExamTitle} examId={record.id} progressPct={allTopicKeys.length > 0 ? Math.round((completedSet.size / allTopicKeys.length) * 100) : 0} showProgress />
     </div>
   );
 }

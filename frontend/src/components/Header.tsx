@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Menu, X, ChevronDown, LogOut, ShieldCheck } from "lucide-react";
+import { Menu, X, ChevronDown, LogOut, ShieldCheck, Search } from "lucide-react";
 import type { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -17,6 +17,7 @@ const navItems = [
   { href: "/syllabus", label: "Syllabus" },
   { href: "/pyq", label: "PYQ" },
   { href: "/mock-test", label: "Mock Test" },
+  { href: "/tools", label: "Tools" },
 ];
 
 function formatCandidateName(user: User | null): string {
@@ -225,7 +226,20 @@ export function Header() {
         </nav>
 
         <div className="flex items-center justify-self-end gap-2">
-          <ThemeToggle />
+          <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("sarjom:open-search"))}
+              aria-label="Search exams (Ctrl + K)"
+              title="Search exams (Ctrl + K)"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-bold text-text-secondary transition-colors hover:border-[#176b3c] hover:text-[#176b3c]"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span className="hidden lg:inline">Search</span>
+              <kbd className="hidden rounded bg-slate-100 px-1 py-0.5 text-[10px] font-extrabold text-slate-500 dark:bg-slate-800 dark:text-slate-300 xl:inline">
+                Ctrl K
+              </kbd>
+            </button>
+            <ThemeToggle />
 
           {!checking && !user && (
             <button

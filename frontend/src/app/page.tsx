@@ -10,6 +10,9 @@ import * as syllabusMod from "@/data/examSyllabusCatalog";
 import * as mockMod from "@/data/mockCatalog";
 import { motion, useReducedMotion } from "framer-motion";
 import { getContent } from "@/lib/api";
+import { HomepageLiveSandbox } from "@/components/HomepageLiveSandbox";
+import { StickyPrepStack } from "@/components/StickyPrepStack";
+import { CategoryExamStack } from "@/components/CategoryExamStack";
 
 type SearchResponse = {
   success?: boolean;
@@ -454,70 +457,6 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <form onSubmit={handleSearch} className="sarjom-omni-bar">
-            <span className="sarjom-search-icon">⌕</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search exam name, syllabus topic, or question paper..."
-              className="sarjom-omni-field"
-              aria-label="Search examinations and papers"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                className="font-mono text-xs text-text-secondary transition hover:text-text-primary"
-              >
-                Clear
-              </button>
-            )}
-            <button
-              type="submit"
-              className="rounded-xl bg-[#126b3d] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#059669]"
-            >
-              Search
-            </button>
-          </form>
-
-          <div className="sarjom-quick-strip">
-            <span className="sarjom-strip-head">POPULAR:</span>
-            {popularCoreExams.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => handlePillClick(item)}
-                className="sarjom-speed-pill"
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-text-secondary">
-              Priority Focus:
-            </span>
-            <Link
-              href="/exams/details?id=ossc-cgl-specialist"
-              className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
-            >
-              OSSC CGL Specialist Blueprint
-            </Link>
-            <Link
-              href="/pyq?exam=UGC+NET"
-              className="rounded-lg border border-border bg-surface px-3 py-1 font-semibold text-text-primary transition hover:border-primary"
-            >
-              UGC NET Dec 2026 PYQs
-            </Link>
-            <Link
-              href="/syllabus/opsc-ag-aso"
-              className="rounded-lg border border-border bg-surface px-3 py-1 font-semibold text-text-primary transition hover:border-primary"
-            >
-              OPSC ASO Syllabus
-            </Link>
-          </div>
-
           {loading && (
             <div className="mt-5 flex items-center gap-2 font-mono text-xs text-text-secondary">
               <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-primary" />
@@ -577,396 +516,86 @@ export default function HomePage() {
         </header>
 
         {/* TRUST COUNTER BAR */}
-        <section aria-label="Platform highlights" className="mt-6">
-          <div className="grid grid-cols-2 divide-y divide-border rounded-2xl border border-border bg-surface/90 shadow-sm sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            <div className="px-4 py-3 text-center">
-              <div className="text-sm font-extrabold text-text-primary sm:text-base">8+ Exam Streams</div>
-              <p className="mt-0.5 text-[11px] text-text-secondary">Odisha State &amp; All-India Boards</p>
-            </div>
-            <div className="px-4 py-3 text-center">
-              <div className="text-sm font-extrabold text-text-primary sm:text-base">2026 Syllabus</div>
-              <p className="mt-0.5 text-[11px] text-text-secondary">Stage-wise updated topic trees</p>
-            </div>
-            <div className="px-4 py-3 text-center">
-              <div className="text-sm font-extrabold text-text-primary sm:text-base">Shift-Wise PYQs</div>
-              <p className="mt-0.5 text-[11px] text-text-secondary">Authentic solved question papers</p>
-            </div>
-            <div className="px-4 py-3 text-center">
-              <div className="text-sm font-extrabold text-text-primary sm:text-base">Real Exam Timer</div>
-              <p className="mt-0.5 text-[11px] text-text-secondary">Negative marking &amp; rank analysis</p>
-            </div>
-          </div>
-        </section>
+        <CategoryExamStack />
 
-        {/* EXAM CATEGORY HUB */}
-        <section aria-labelledby="exam-hub-heading" className="mt-10">
-          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <div className="sarjom-section-meta mb-0 text-center">
-              <span className="sarjom-kicker-sm">CHOOSE YOUR TARGET EXAM</span>
-              <h2 id="exam-hub-heading">Prepare for State & National Competitive Exams</h2>
-              <p className="mt-2.5 text-center text-sm leading-relaxed text-text-secondary">
-                Every competitive exam demands a focused strategy tailored to its pattern and syllabus. Choose your exam stream below to explore the latest syllabus, solve actual previous year papers, and take full-length mock tests.
-              </p>
-            </div>
-            <Link
-              href="/exams"
-              className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 transition hover:underline dark:text-emerald-400"
-            >
-              <span>View Full Exam Directory</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+        {/* ACTIVE WORKSPACES — BOOK-PAGE STICKY STACKING CARDS */}
+        <StickyPrepStack />
 
-          <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {/* LEFT MASTER STREAM RAIL */}
-            <aside
-              aria-label="Exam streams"
-              className="flex gap-2 overflow-x-auto pb-1 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0 xl:col-span-3"
-            >
-              {[
-                { id: "all", label: "All Exam Streams", code: "ALL", count: 14 },
-                { id: "odisha", label: "Odisha State Govt.", code: "OD", count: 3 },
-                { id: "upsc", label: "UPSC & Civil Services", code: "UPSC", count: 2 },
-                { id: "ssc", label: "SSC Exams", code: "SSC", count: 2 },
-                { id: "banking", label: "Banking & Insurance", code: "IBPS", count: 2 },
-                { id: "railway", label: "Railways (RRB)", code: "RRB", count: 1 },
-                { id: "defence", label: "Defence & Police", code: "DEF", count: 2 },
-                { id: "teaching", label: "Teaching & CUET PG", code: "NTA", count: 2 },
-              ].map((stream) => {
-                const isSelected = activeCategory === stream.id;
-                return (
-                  <button
-                    key={stream.id}
-                    type="button"
-                    onClick={() => setActiveCategory(stream.id)}
-                    className={`flex shrink-0 items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${
-                      isSelected
-                        ? "border-[#126b3d] bg-[#126b3d] text-white shadow-sm"
-                        : "border-border bg-surface text-text-primary hover:border-emerald-600/60"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-extrabold tracking-wider ${
-                          isSelected
-                            ? "!bg-white/20 !text-white"
-                            : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                        }`}
-                      >
-                        {stream.code}
-                      </span>
-                      <span className="text-xs font-bold sm:text-[13px]">{stream.label}</span>
-                    </div>
-                    <span
-                      className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
-                        isSelected
-                          ? "!bg-black/25 !text-white"
-                          : "bg-background text-text-secondary"
-                      }`}
-                    >
-                      {stream.count}
+        
+
+        
+
+        
+
+        {/* LATEST EXAM NOTIFICATIONS FEED — COMPACT BULLETIN STRIP */}
+        <section aria-labelledby="latest-updates-heading" className="mt-10">
+          <div className="rounded-3xl border border-[#c5dfcc] bg-white p-4 shadow-sm dark:border-emerald-900/70 dark:bg-[#0d1c16] sm:p-5">
+            {/* Header Row */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+              <div className="flex items-center gap-2.5">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#176b3c]" />
+                </span>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#176b3c] dark:text-emerald-400">
+                      LIVE BULLETIN
                     </span>
-                  </button>
-                );
-              })}
-            </aside>
-
-            {/* RIGHT EXAM CARDS WORKSPACE */}
-            <div className="lg:col-span-8 xl:col-span-9">
-              <div className="mb-3.5 flex flex-col gap-2.5 rounded-2xl border border-border bg-surface/80 p-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-2 px-1">
-                  <span className="h-2 w-2 rounded-full bg-emerald-600" />
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-text-secondary">
-                    Syllabus • Previous Papers • Mock Tests
-                  </span>
+                    <h2 id="latest-updates-heading" className="text-base font-black tracking-tight text-slate-900 dark:text-white sm:text-lg">
+                      Latest Exam Updates &amp; Notices
+                    </h2>
+                  </div>
                 </div>
-                <input
-                  type="search"
-                  value={hubFilter}
-                  onChange={(e) => setHubFilter(e.target.value)}
-                  placeholder="Filter exam (OAS, CGL, NET)..."
-                  aria-label="Filter exam cards"
-                  className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-text-primary placeholder:text-text-secondary focus:border-emerald-600 focus:outline-none sm:w-52"
-                />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {[
-                  {
-                    stream: "odisha",
-                    board: "OPSC",
-                    status: "2026 Updated",
-                    title: "OPSC OAS (Civil Services)",
-                    stages: "Prelims (GS & CSAT) • Mains • Interview",
-                    syllabusHref: "/syllabus/opsc-ocs",
-                    pyqHref: "/pyq?exam=OPSC+OAS",
-                  },
-                  {
-                    stream: "odisha",
-                    board: "OPSC",
-                    status: "2026 Updated",
-                    title: "OPSC ASO (Secretariat)",
-                    stages: "Written CBT • Skill Test • Document Verification",
-                    syllabusHref: "/syllabus/opsc-aso",
-                    pyqHref: "/pyq?exam=OPSC+ASO",
-                  },
-                  {
-                    stream: "odisha",
-                    board: "OSSC / OSSSC",
-                    status: "Latest Pattern",
-                    title: "OSSC CGL & OSSSC RI/ARI",
-                    stages: "Prelims • Mains Specialist • Computer Test",
-                    syllabusHref: "/syllabus/ossc-cgl-specialist",
-                    pyqHref: "/pyq?exam=OSSC+CGL",
-                  },
-                  {
-                    stream: "upsc",
-                    board: "UPSC",
-                    status: "Prelims & Mains",
-                    title: "UPSC CSE (IAS / IPS / IFS)",
-                    stages: "Prelims GS & CSAT • Mains GS I–IV • Essay",
-                    syllabusHref: "/syllabus/upsc-cse",
-                    pyqHref: "/pyq?exam=UPSC+CSE",
-                  },
-                  {
-                    stream: "upsc",
-                    board: "UPSC ALLIED",
-                    status: "Papers Available",
-                    title: "UPSC CAPF, EPFO, IES & CMS",
-                    stages: "Assistant Commandant • EO/AO • Engineering & Geo",
-                    syllabusHref: "/syllabus",
-                    pyqHref: "/pyq?exam=UPSC",
-                  },
-                  {
-                    stream: "ssc",
-                    board: "SSC",
-                    status: "All Shifts Added",
-                    title: "SSC CGL & Selection Post",
-                    stages: "Tier-I Qualifying • Tier-II Quant, Reasoning, GS, Eng",
-                    syllabusHref: "/syllabus",
-                    pyqHref: "/pyq?exam=SSC+CGL",
-                  },
-                  {
-                    stream: "ssc",
-                    board: "SSC",
-                    status: "Practice Live",
-                    title: "SSC CHSL, MTS & CPO",
-                    stages: "Computer Based Exam • Descriptive / PET",
-                    syllabusHref: "/syllabus",
-                    pyqHref: "/pyq?exam=SSC",
-                  },
-                  {
-                    stream: "banking",
-                    board: "IBPS / SBI",
-                    status: "Prelims & Mains",
-                    title: "IBPS PO, Clerk & SBI PO",
-                    stages: "Prelims Sectional Timer • Mains DI & Banking GA",
-                    syllabusHref: "/syllabus",
-                    pyqHref: "/pyq?exam=Banking",
-                  },
-                  {
-                    stream: "banking",
-                    board: "RRB / RBI",
-                    status: "Updated Series",
-                    title: "IBPS RRB Officer & RBI Grade B",
-                    stages: "Prelims • Mains • Financial & Economic Issues",
-                    syllabusHref: "/syllabus",
-                    pyqHref: "/pyq?exam=IBPS+RRB",
-                  },
-                  {
-                    stream: "railway",
-                    board: "RRB",
-                    status: "All Shifts Added",
-                    title: "RRB NTPC, Group D & ALP",
-                    stages: "CBT-1 • CBT-2 • General Science & Mathematics",
-                    syllabusHref: "/syllabus",
-                    pyqHref: "/pyq?exam=Railway",
-                  },
-                  {
-                    stream: "defence",
-                    board: "OPRB / STATE",
-                    status: "Complete Series",
-                    title: "Odisha Police SI & Constable",
-                    stages: "Paper-I Odia/English • Paper-II General Studies",
-                    syllabusHref: "/syllabus/odisha-police-si",
-                    pyqHref: "/pyq?exam=Odisha+Police+SI",
-                  },
-                  {
-                    stream: "defence",
-                    board: "UPSC / IAF",
-                    status: "Papers Available",
-                    title: "NDA, CDS, AFCAT & Agniveer",
-                    stages: "Maths • General Ability (GAT) • English • AFSB/SSB",
-                    syllabusHref: "/syllabus",
-                    pyqHref: "/pyq?exam=Defence",
-                  },
-                  {
-                    stream: "teaching",
-                    board: "NTA UGC",
-                    status: "Paper 1 & 2",
-                    title: "UGC NET (JRF & Asst. Professor)",
-                    stages: "Paper-1 Teaching/Research • Paper-2 Subject CBT",
-                    syllabusHref: "/syllabus/ugc-net-econ",
-                    pyqHref: "/pyq?exam=UGC+NET",
-                  },
-                  {
-                    stream: "teaching",
-                    board: "NTA / TET",
-                    status: "2026 Admissions",
-                    title: "CUET PG, CTET & OTET/OSSTET",
-                    stages: "PG Domain Entrance • Child Pedagogy & Subject",
-                    syllabusHref: "/syllabus",
-                    pyqHref: "/pyq?exam=CUET+PG",
-                  },
-                ]
-                  .filter((card) => activeCategory === "all" || card.stream === activeCategory)
-                  .filter((card) => {
-                    if (!hubFilter.trim()) return true;
-                    const q = hubFilter.toLowerCase();
-                    return (
-                      card.title.toLowerCase().includes(q) ||
-                      card.board.toLowerCase().includes(q) ||
-                      card.stages.toLowerCase().includes(q)
-                    );
-                  })
-                  .map((card) => (
-                    <article
-                      key={card.title}
-                      className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-600/60"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                            {card.board}
-                          </span>
-                          <span className="font-mono text-[10px] font-semibold text-text-secondary">
-                            ● {card.status}
-                          </span>
-                        </div>
-                        <h3 className="mt-2.5 text-[15px] font-extrabold leading-snug text-text-primary group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
-                          {card.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-text-secondary">
-                          {card.stages}
-                        </p>
-                      </div>
-
-                      <div className="mt-4 grid grid-cols-3 gap-1.5 border-t border-border pt-3 text-center text-[11px] font-bold">
-                        <Link
-                          href={card.syllabusHref}
-                          className="rounded-lg border border-border bg-background py-1.5 text-text-primary transition hover:border-emerald-600"
-                        >
-                          Syllabus
-                        </Link>
-                        <Link
-                          href={card.pyqHref}
-                          className="rounded-lg bg-[#126b3d] py-1.5 text-white transition hover:bg-[#059669]"
-                        >
-                          PYQs
-                        </Link>
-                        <Link
-                          href="/mock-test"
-                          className="rounded-lg border border-border bg-background py-1.5 text-text-primary transition hover:border-emerald-600"
-                        >
-                          Mock
-                        </Link>
-                      </div>
-                    </article>
-                  ))}
-              </div>
+              <Link
+                href="/exams/updates"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#c5dfcc] bg-[#f4faf5] px-3.5 py-1 font-mono text-[11px] font-extrabold text-[#176b3c] transition hover:bg-[#176b3c] hover:text-white dark:border-emerald-800/70 dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-700 dark:hover:text-white"
+              >
+                <span>All Updates ({tickerItems.length})</span>
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
-          </div>
-        </section>
 
-        {/* ACTIVE WORKSPACES */}
-        <section className="mt-8">
-          <div className="sarjom-section-meta mx-auto max-w-3xl text-center">
-            <span className="sarjom-kicker-sm">HOW TO PREPARE</span>
-            <h2>Your Complete Preparation Toolkit</h2>
-            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-              Cracking competitive exams becomes much simpler when your preparation follows a clear path. Check official exam dates and eligibility, master the exact syllabus topic by topic, and sharpen your speed with real previous year papers.
-            </p>
-          </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {workspaces.map((ws) => (
-              <div key={ws.href}>
-                <Link href={ws.href} className="sarjom-bento-tile h-full">
-                  <div className="sarjom-tile-top">
-                    <div className="sarjom-icon-badge">{ws.icon}</div>
-                    <span className="sarjom-tile-num">{ws.idx}</span>
-                  </div>
-                  <h3>{ws.title}</h3>
-                  <p>{ws.desc}</p>
-                  <div className="sarjom-tile-footer">
-                    <span>{ws.action}</span>
-                    <span className="sarjom-arrow">→</span>
-                  </div>
-                </Link>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* PREPARATION METHODOLOGY GUIDE */}
-        <section aria-labelledby="methodology-heading" className="mt-12 rounded-2xl border border-border bg-surface/85 p-6 shadow-sm sm:p-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="sarjom-kicker-sm">WHY SARJOM EXAM</span>
-            <h2 id="methodology-heading" className="mt-1 text-xl font-extrabold text-text-primary sm:text-2xl">
-              Everything You Need to Crack Your Next Exam
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-[15px]">
-              Aspirants often waste valuable time searching across scattered websites for updated syllabi, reliable previous year papers, and authentic exam updates. SARJOM EXAM brings everything together in one clean, focused platform—covering Odisha State exams (OPSC OAS, ASO, Odisha Police SI, OSSC CGL) along with UPSC, SSC, Banking, Railways, Defence, Teaching, and CUET PG.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-[15px]">
-              Practicing on a real exam-like test interface with negative marking and live timers builds the speed, accuracy, and confidence needed on exam day. Whether you are revising a specific topic or taking a full-length mock test, every resource here is crafted to help you score higher.
-            </p>
-          </div>
-        </section>
-
-        {/* LATEST EXAM NOTIFICATIONS FEED */}
-        <section aria-labelledby="latest-updates-heading" className="mt-12">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="sarjom-kicker-sm">OFFICIAL ALERTS &amp; DEADLINES</span>
-            <h2 id="latest-updates-heading">Latest Exam Notifications &amp; Updates</h2>
-            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-              Track verified recruitment notices, admit card releases, exam schedules, and result announcements across State and Central boards.
-            </p>
-          </div>
-
-          <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-3">
-            {tickerItems.slice(0, 3).map((notice) => {
-              const palette = getNoticeCategoryColors(notice.label);
-              return (
-                <Link
-                  key={`card-${notice.id}`}
-                  href={notice.link}
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-600/60"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${palette.badgeStyle}`}>
+            {/* Compact 5-Row Scannable Bulletin List */}
+            <div className="mt-2.5 divide-y divide-slate-100 dark:divide-slate-800/80">
+              {tickerItems.slice(0, 5).map((notice) => {
+                const palette = getNoticeCategoryColors(notice.label);
+                return (
+                  <Link
+                    key={`bulletin-${notice.id}`}
+                    href={notice.link}
+                    className="group flex flex-col justify-between gap-2 rounded-xl px-2.5 py-2.5 transition hover:bg-[#f4faf5] dark:hover:bg-[#08130e] sm:flex-row sm:items-center sm:gap-4"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider ${palette.badgeStyle}`}>
                         {notice.label}
                       </span>
+                      <span className="truncate text-xs font-bold text-slate-900 group-hover:text-[#176b3c] dark:text-slate-100 dark:group-hover:text-emerald-400 sm:text-[13.5px]">
+                        {notice.title}
+                      </span>
+                    </div>
+
+                    <div className="flex shrink-0 items-center justify-between gap-3 pl-0.5 sm:justify-end sm:pl-0">
                       {notice.source && (
-                        <span className="font-mono text-[10px] font-semibold text-text-secondary">
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                           {notice.source}
                         </span>
                       )}
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] font-extrabold text-[#176b3c] transition-transform group-hover:translate-x-0.5 dark:text-emerald-400">
+                        <span>Read</span>
+                        <span aria-hidden="true">→</span>
+                      </span>
                     </div>
-                    <h3 className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-text-primary group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
-                      {notice.title}
-                    </h3>
-                  </div>
-                  <div className="mt-3 flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                    <span>Read official update</span>
-                    <span aria-hidden="true">→</span>
-                  </div>
-                </Link>
-              );
-            })}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </section>
+
+        <HomepageLiveSandbox />
 
         {/* FREQUENTLY ASKED QUESTIONS */}
         <section aria-labelledby="faq-heading" className="mt-12">

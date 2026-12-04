@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 const AuthModal = dynamic(() => import("@/components/AuthModal"));
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
+import GlobalCommandSearch from "@/components/GlobalCommandSearch";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -155,6 +156,7 @@ export default function RootLayout({
           </LanguageProvider>
         </ThemeProvider>
         <ScrollToTop />
+          <GlobalCommandSearch />
       </body>
     </html>
   );
