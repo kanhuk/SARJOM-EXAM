@@ -4,7 +4,11 @@ import { supabase } from "@/lib/supabase";
 import { toShortExamLabel } from "@/lib/shortExamLabel";
 import PyqPageView from "@/components/PyqPageView";
 import MockTestPageView from "@/components/MockTestPageView";
+import { ALL_EXAM_SYLLABI, type ExamSyllabusRecord } from "@/data/examSyllabusCatalog";
 import Link from "next/link";
+import Image from "next/image";
+import { Search, Home, PanelLeftClose, PanelLeftOpen, LayoutDashboard, BookOpenCheck, FileCheck2, ClipboardList, Layers, Settings, LogOut } from "lucide-react";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
@@ -156,6 +160,62 @@ const SUBJECT_BLUEPRINTS: Array<{
     ],
   },
 ];
+
+function findMatchingSyllabusRecord(
+  examId: string,
+  examObj?: CatalogueExam
+): ExamSyllabusRecord | undefined {
+  const rawTerms = [examId, examObj?.id, examObj?.name, examObj?.title]
+    .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+    .map((v) => v.toLowerCase().trim());
+
+  for (const term of rawTerms) {
+    const exact = ALL_EXAM_SYLLABI.find(
+      (s) => s.id.toLowerCase() === term || s.title.toLowerCase() === term
+    );
+    if (exact) return exact;
+  }
+
+  for (const term of rawTerms) {
+    if (term.includes("ag aso") || term.includes("advocate general")) {
+      const m = ALL_EXAM_SYLLABI.find((s) => /advocate general|ag aso/i.test(s.title));
+      if (m) return m;
+    }
+    if (term.includes("aso") && !term.includes("ag")) {
+      const m = ALL_EXAM_SYLLABI.find((s) => /assistant section officer|opsc aso/i.test(s.title) && !/advocate/i.test(s.title));
+      if (m) return m;
+    }
+    if (term.includes("oas") || term.includes("civil services") || term.includes("ocs")) {
+      const m = ALL_EXAM_SYLLABI.find((s) => /odisha civil services|opsc ocs/i.test(s.title));
+      if (m) return m;
+    }
+    if (term.includes("police si") || term.includes("sub-inspector") || term.includes("sub inspector")) {
+      const m = ALL_EXAM_SYLLABI.find((s) => /police sub-inspector|police sub inspector|police si/i.test(s.title));
+      if (m) return m;
+    }
+  }
+
+  const cleanTokens = (rawTerms[1] || rawTerms[0] || "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 2 && w !== "exam" && w !== "syllabus");
+
+  if (cleanTokens.length > 0) {
+    let best: ExamSyllabusRecord | undefined;
+    let bestScore = 0;
+    for (const item of ALL_EXAM_SYLLABI) {
+      const hay = `${item.id} ${item.title}`.toLowerCase();
+      const score = cleanTokens.filter((t) => hay.includes(t)).length;
+      if (score > bestScore) {
+        bestScore = score;
+        best = item;
+      }
+    }
+    if (best && bestScore >= Math.min(2, cleanTokens.length)) return best;
+  }
+
+  return undefined;
+}
 
 function buildTracksForExams(
   selectedIds: string[],
@@ -378,6 +438,7 @@ function DashboardWorkspace() {
   const [selectedExamIds, setSelectedExamIds] = useState<string[]>([]);
   const [focusedExamId, setFocusedExamId] = useState<string>("ALL");
   const [selectedSubjectFilter, setSelectedSubjectFilter] = useState<string>("ALL");
+  const [activeSyllabusRecord, setActiveSyllabusRecord] = useState<ExamSyllabusRecord | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [examSearch, setExamSearch] = useState("");
@@ -401,6 +462,23 @@ function DashboardWorkspace() {
   >([]);
   const [savedBookmarksCount, setSavedBookmarksCount] = useState(0);
   const [savedMistakesCount, setSavedMistakesCount] = useState(0);
+  const [todaySolvedCount, setTodaySolvedCount] = useState(0);
+  const [pendingResumeTest, setPendingResumeTest] = useState<{
+    kind: "PYQ" | "MOCK";
+    title: string;
+    exam: string;
+  } | null>(null);
+  const [revisionQueue, setRevisionQueue] = useState<
+    Array<{
+      id: string;
+      title: string;
+      exam: string;
+      mode: "PYQ" | "MOCK";
+      accuracy: number;
+      dueLabel: "Due Today" | "In 3 Days" | "In 7 Days";
+      priority: "HIGH" | "MEDIUM" | "LOW";
+    }>
+  >([]);
 
   // PYQ & Mock interactive state
   const [pyqIndex, setPyqIndex] = useState(0);
@@ -419,6 +497,28 @@ function DashboardWorkspace() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
+  const [showNewPass, setShowNewPass] = useState(false);
+  const [showConfirmPass, setShowConfirmPass] = useState(false);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [prefPracticeMode, setPrefPracticeMode] = useState<"CBT" | "TUTOR">(() => {
+    if (typeof window !== "undefined") {
+      return (localStorage.getItem("sarjom_pref_mode") as "CBT" | "TUTOR") || "CBT";
+    }
+    return "CBT";
+  });
+  const [prefLanguage, setPrefLanguage] = useState<"EN" | "OD_EN">(() => {
+    if (typeof window !== "undefined") {
+      return (localStorage.getItem("sarjom_pref_lang") as "EN" | "OD_EN") || "EN";
+    }
+    return "EN";
+  });
+  const [prefDailyGoal, setPrefDailyGoal] = useState<number>(() => {
+    if (typeof window !== "undefined") {
+      const saved = Number(localStorage.getItem("sarjom_pref_goal"));
+      return [30, 50, 100].includes(saved) ? saved : 50;
+    }
+    return 50;
+  });
   const [savingSecurity, setSavingSecurity] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
@@ -431,14 +531,19 @@ function DashboardWorkspace() {
     setHour(new Date().getHours());
   }, []);
 
+    const urlTabParam = searchParams.get("tab");
   useEffect(() => {
-    setActiveTab(parseTab(searchParams.get("tab")));
-  }, [searchParams]);
+    if (urlTabParam) {
+      setActiveTab(parseTab(urlTabParam));
+    }
+  }, [urlTabParam]);
 
   function navigateTab(tab: ActiveTab) {
     setActiveTab(tab);
-    if (tab === "overview") router.replace("/dashboard");
-    else router.replace(`/dashboard?tab=${tab}`);
+    if (typeof window !== "undefined") {
+      const nextUrl = tab === "overview" ? "/dashboard" : `/dashboard?tab=${tab}`;
+      window.history.replaceState(null, "", nextUrl);
+    }
   }
 
   useEffect(() => {
@@ -652,6 +757,76 @@ function DashboardWorkspace() {
         : allTracks.filter((t) => t.examId === focusedExamId);
     return Array.from(new Set(scoped.map((t) => t.subject)));
   }, [allTracks, focusedExamId]);
+
+  
+  useEffect(() => {
+    function syncUnifiedStudyMetrics() {
+      try {
+        const pyqBm = JSON.parse(localStorage.getItem("sarjom_bookmarks") || "[]");
+        const pyqMyBm = JSON.parse(localStorage.getItem("sarjom_my_bookmarks") || "[]");
+        const mockBm = JSON.parse(localStorage.getItem("sarjom_mock_bm") || "[]");
+        const totalBm =
+          (Array.isArray(pyqBm) ? pyqBm.length : 0) +
+          (Array.isArray(pyqMyBm) ? pyqMyBm.length : 0) +
+          (Array.isArray(mockBm) ? mockBm.length : 0);
+        if (totalBm > 0) setSavedBookmarksCount(totalBm);
+
+        const pyqMh = JSON.parse(localStorage.getItem("sarjom_mistakes_history") || "[]");
+        const mockMh = JSON.parse(localStorage.getItem("sarjom_mock_mh") || "[]");
+        const totalMh =
+          (Array.isArray(pyqMh) ? pyqMh.length : 0) +
+          (Array.isArray(mockMh) ? mockMh.length : 0);
+        if (totalMh > 0) setSavedMistakesCount(totalMh);
+
+        const incMock = JSON.parse(localStorage.getItem("sarjom_mock_pending") || "null");
+        const incPyq = JSON.parse(localStorage.getItem("sarjom_incomplete_test") || "null");
+        if (incMock && incMock.paperTitle) {
+          setPendingResumeTest({ kind: "MOCK", title: incMock.paperTitle, exam: incMock.exam || "Mock Test" });
+        } else if (incPyq && incPyq.paperTitle) {
+          setPendingResumeTest({ kind: "PYQ", title: incPyq.paperTitle, exam: incPyq.exam || "PYQ Paper" });
+        } else {
+          setPendingResumeTest(null);
+        }
+
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const solvedTodayFromAttempts = realAttempts
+          .filter((a) => String(a.submittedAt || "").startsWith(todayStr))
+          .reduce((sum, a) => sum + Math.max(10, Math.round(a.maxMarks || 20)), 0);
+        setTodaySolvedCount(solvedTodayFromAttempts);
+      } catch {
+        // Ignore storage parse issues
+      }
+    }
+
+    syncUnifiedStudyMetrics();
+    window.addEventListener("focus", syncUnifiedStudyMetrics);
+    return () => window.removeEventListener("focus", syncUnifiedStudyMetrics);
+  }, [realAttempts]);
+
+  useEffect(() => {
+    const queue = realAttempts.slice(0, 8).map((att) => {
+      const dueLabel =
+        att.accuracy < 60 ? "Due Today" : att.accuracy < 80 ? "In 3 Days" : "In 7 Days";
+      const priority =
+        att.accuracy < 60 ? "HIGH" : att.accuracy < 80 ? "MEDIUM" : "LOW";
+      return {
+        id: att.id,
+        title: att.paperTitle,
+        exam: att.exam,
+        mode: att.mode,
+        accuracy: att.accuracy,
+        dueLabel: dueLabel as "Due Today" | "In 3 Days" | "In 7 Days",
+        priority: priority as "HIGH" | "MEDIUM" | "LOW",
+      };
+    });
+    setRevisionQueue(queue);
+  }, [realAttempts]);
+
+  const allowedExamLabels = useMemo(
+    () => selectedExams.map((e) => toShortExamLabel(e.name || e.title)).filter(Boolean),
+    [selectedExams]
+  );
+  const defaultExamLabel = allowedExamLabels[0];
 
   const visibleTracks = useMemo(() => {
     return allTracks.filter((t) => {
@@ -972,7 +1147,7 @@ function DashboardWorkspace() {
 
   if (loading) {
     return (
-      <main className="flex min-h-[calc(100vh-4.5rem)] items-center justify-center bg-background px-4">
+      <main className="flex min-h-screen items-center justify-center bg-background px-4">
         <div className="rounded-2xl border border-border bg-surface px-6 py-4 text-sm font-semibold text-text-secondary shadow-sm">
           Loading candidate workspace...
         </div>
@@ -990,94 +1165,94 @@ function DashboardWorkspace() {
   ];
 
   const activeNavClass =
-    "bg-emerald-600 text-white shadow-sm dark:bg-amber-400/15 dark:text-amber-900 dark:text-amber-200 dark:border dark:border-amber-400/45";
+    "bg-emerald-600 text-white shadow-sm dark:bg-amber-400/15 dark:text-amber-200 dark:border dark:border-amber-400/45";
 
   return (
-    <main className="min-h-[calc(100vh-4.5rem)] bg-background text-text-primary">
-      <div className="flex min-h-[calc(100vh-4.5rem)] w-full flex-col gap-4 px-3 py-4 sm:px-5 lg:flex-row lg:gap-5 lg:px-6">
+    <main className="min-h-screen bg-background text-text-primary">
+      <div className="flex min-h-screen w-full flex-col bg-background lg:flex-row">
         {sidebarOpen && (
-          <aside className="flex w-full shrink-0 flex-col justify-between rounded-3xl border border-border bg-surface p-4 shadow-sm transition-all duration-200 lg:w-fit lg:max-w-[235px] lg:self-start lg:gap-4">
+          <aside className="flex w-full shrink-0 flex-col justify-between border-b border-border bg-surface p-4 transition-all duration-200 lg:sticky lg:top-0 lg:h-screen lg:w-[200px] lg:border-b-0 lg:border-r lg:px-3 lg:py-4">
             <div>
-              <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-3 dark:border-amber-400/20 dark:bg-amber-400/5">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-sm font-black text-white dark:from-amber-400 dark:to-amber-600 dark:text-slate-950">
-                    {displayName.charAt(0).toUpperCase()}
+              <div className="mb-3 flex items-center justify-between gap-2 border-b border-border pb-3">
+                <Link href="/" className="flex items-center gap-2.5 transition hover:opacity-90">
+                  <Image src="/logo-rounded.png" alt="SARJOM EXAM" width={36} height={36} className="h-9 w-9 rounded-full object-contain" />
+                  <span className="flex flex-col leading-none">
+                    <span className="font-serif text-sm font-bold uppercase tracking-[0.04em] text-text-primary">SARJOM</span>
+                    <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.3em] text-emerald-700 dark:text-emerald-400">EXAM</span>
                   </span>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-extrabold">{displayName}</p>
-                    <p className="truncate text-[11px] text-text-secondary">{user?.email}</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSidebarOpen(false)}
-                  aria-label="Close candidate sidebar"
-                  title="Close sidebar"
-                  className="inline-flex h-8 w-8 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-border bg-background text-text-primary transition hover:border-emerald-500/50 dark:hover:border-amber-400/60"
-                >
-                  <span className="h-0.5 w-4 rounded-full bg-current" />
-                  <span className="h-0.5 w-4 rounded-full bg-current" />
-                  <span className="h-0.5 w-4 rounded-full bg-current" />
-                </button>
+                </Link>
               </div>
 
               <nav aria-label="Candidate workspace navigation" className="mt-5 space-y-1.5">
                 {navItems.map((item) => {
                   const isActive = activeTab === item.key;
+                  const IconMap: Record<ActiveTab, React.ComponentType<{ className?: string }>> = {
+                    overview: LayoutDashboard,
+                    pyq: BookOpenCheck,
+                    mock: FileCheck2,
+                    assessment: ClipboardList,
+                    syllabus: Layers,
+                    settings: Settings,
+                  };
+                  const Icon = IconMap[item.key];
                   return (
                     <button
                       key={item.key}
                       type="button"
                       onClick={() => navigateTab(item.key)}
-                      className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-bold transition ${
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold transition ${
                         isActive
                           ? activeNavClass
-                          : "text-text-secondary hover:bg-background hover:text-text-primary dark:hover:text-amber-900 dark:text-amber-200"
+                          : "text-text-secondary hover:bg-background hover:text-text-primary dark:hover:text-amber-200"
                       }`}
                     >
-                      <span>{item.label}</span>
-                      <span
-                        className={`rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${
-                          isActive
-                            ? "bg-white/15 dark:bg-amber-400/20 dark:text-amber-900 dark:text-amber-200"
-                            : "opacity-75"
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{item.label}</span>
                     </button>
                   );
                 })}
               </nav>
             </div>
 
-            <div className="mt-6 space-y-2 border-t border-border pt-4">
+            <div className="mt-auto space-y-2.5 border-t border-border pt-3">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event("sarjom:open-search"))}
+                  aria-label="Search exams (Ctrl + K)"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-background px-2.5 py-1.5 text-xs font-bold text-text-secondary transition hover:border-emerald-500/50 hover:text-text-primary"
+                >
+                  <Search className="h-3.5 w-3.5" />
+                  <span>Search</span>
+                </button>
+                <ThemeToggle />
+              </div>
+              <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-2.5 dark:border-amber-400/20 dark:bg-amber-400/5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex h-8 w-8 text-xs shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-sm font-black text-white dark:from-amber-400 dark:to-amber-600 dark:text-slate-950">
+                    {displayName.charAt(0).toUpperCase()}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-extrabold">{displayName}</p>
+                    <p className="truncate text-[11px] text-text-secondary">{user?.email}</p>
+                  </div>
+                </div>
+                
+              </div>
               <button
                 type="button"
                 onClick={handleSignOut}
                 className="flex w-full items-center justify-between rounded-xl border border-border bg-background px-3.5 py-2.5 text-xs font-bold text-text-primary transition hover:border-emerald-500/40 dark:hover:border-amber-400/45"
               >
-                <span>Sign out</span>
-                <span aria-hidden="true">→</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setDeleteConfirmText("");
-                  setDeleteModalOpen(true);
-                }}
-                className="flex w-full items-center justify-between rounded-xl border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-xs font-bold text-rose-500 transition hover:bg-rose-500/20"
-              >
-                <span>Delete account</span>
-                <span aria-hidden="true">!</span>
+                <span className="inline-flex items-center gap-2"><LogOut className="h-3.5 w-3.5" /><span>Sign out</span></span>
               </button>
             </div>
           </aside>
         )}
 
-        <section className="min-w-0 flex-1 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-3.5 py-2.5 shadow-sm">
+        <div className="flex min-w-0 flex-1 flex-col justify-between">
+        <section className="min-w-0 flex-1 space-y-6 px-3 py-4 sm:px-6 lg:px-8 lg:py-5">
+          <div className="sticky top-0 z-30 flex items-center justify-between gap-3 rounded-2xl border border-border/80 bg-surface/90 px-3.5 py-2 shadow-xs backdrop-blur-md lg:hidden">
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
@@ -1097,7 +1272,17 @@ function DashboardWorkspace() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-900 dark:text-amber-200">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("sarjom:open-search"))}
+                aria-label="Search exams (Ctrl + K)"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-2.5 py-1.5 text-xs font-bold text-text-secondary transition hover:border-emerald-500/50 hover:text-text-primary"
+              >
+                <Search className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Search</span>
+              </button>
+              <ThemeToggle />
+              <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200">
                 {selectedExams.length} {selectedExams.length === 1 ? "exam" : "exams"} active
               </span>
               <span className="text-[11px] font-semibold text-text-secondary">
@@ -1107,7 +1292,7 @@ function DashboardWorkspace() {
           </div>
 
           {statusMsg && (
-            <p role="status" className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-600 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-900 dark:text-amber-200">
+            <p role="status" className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-600 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200">
               {statusMsg}
             </p>
           )}
@@ -1121,56 +1306,188 @@ function DashboardWorkspace() {
             <>
             {/* REAL CANDIDATE PERFORMANCE, ATTEMPT-WISE RANK & REVISION SUITE */}
             <div className="mb-6 space-y-5">
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-                <Link
-                  href="/pyq"
-                  className="rounded-2xl border border-rose-500/25 bg-gradient-to-br from-rose-500/10 to-surface p-4 transition hover:border-rose-500/50"
+              <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+                <button
+                  type="button"
+                  onClick={() => navigateTab("pyq")}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-rose-200/85 border-l-4 border-l-rose-400 bg-gradient-to-br from-[#FFE4E6]/90 via-[#FFF1F2]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(225,29,72,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-300 hover:border-l-rose-500 hover:shadow-[0_14px_30px_-6px_rgba(225,29,72,0.22)] dark:border-rose-500/30 dark:border-l-rose-400 dark:from-rose-950/60 dark:via-rose-950/30 dark:to-slate-900 dark:text-slate-100"
                 >
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-rose-400">
-                    My Bookmarks
-                  </p>
-                  <p className="mt-1 text-2xl font-black text-text-primary">{savedBookmarksCount} Saved</p>
-                  <p className="mt-0.5 text-xs text-text-secondary">Pinned tricky PYQs synced to cloud</p>
-                </Link>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100 text-lg text-rose-800 shadow-xs ring-1 ring-rose-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-rose-500/20 dark:text-rose-200 dark:ring-rose-400/30">
+                      🔖
+                    </span>
+                    <span className="rounded-full border border-rose-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-800 shadow-2xs dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-200">
+                      {savedBookmarksCount} Saved
+                    </span>
+                  </div>
+                  <div className="mt-3.5">
+                    <h4 className="text-sm font-bold text-slate-900 transition-colors group-hover:text-rose-900 dark:text-slate-100 dark:group-hover:text-rose-300">
+                      My Bookmarks
+                    </h4>
+                    <p className="mt-1 min-h-[2.25rem] font-mono text-[11px] leading-snug text-slate-600 dark:text-slate-400">
+                      Pinned tricky PYQs synced to cloud
+                    </p>
+                  </div>
+                </button>
 
-                <Link
-                  href="/pyq"
-                  className="rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/10 to-surface p-4 transition hover:border-violet-500/50"
+                <button
+                  type="button"
+                  onClick={() => navigateTab("pyq")}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-amber-200/85 border-l-4 border-l-amber-400 bg-gradient-to-br from-[#FEF3C7]/90 via-[#FFFBEB]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(217,119,6,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:border-l-amber-500 hover:shadow-[0_14px_30px_-6px_rgba(217,119,6,0.24)] dark:border-amber-500/30 dark:border-l-amber-400 dark:from-amber-950/60 dark:via-amber-950/30 dark:to-slate-900 dark:text-slate-100"
                 >
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-violet-400">
-                    Mistakes Notebook
-                  </p>
-                  <p className="mt-1 text-2xl font-black text-text-primary">{savedMistakesCount} To Fix</p>
-                  <p className="mt-0.5 text-xs text-text-secondary">Auto-logged wrong answers for SmartQuiz</p>
-                </Link>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-lg text-[#78350F] shadow-xs ring-1 ring-amber-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-amber-500/20 dark:text-amber-200 dark:ring-amber-400/30">
+                      ⚡
+                    </span>
+                    <span className="rounded-full border border-amber-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-900 shadow-2xs dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200">
+                      {savedMistakesCount} To Fix
+                    </span>
+                  </div>
+                  <div className="mt-3.5">
+                    <h4 className="text-sm font-bold text-slate-900 transition-colors group-hover:text-amber-950 dark:text-slate-100 dark:group-hover:text-amber-300">
+                      Mistakes Notebook
+                    </h4>
+                    <p className="mt-1 min-h-[2.25rem] font-mono text-[11px] leading-snug text-slate-600 dark:text-slate-400">
+                      Auto-logged wrong answers for SmartQuiz
+                    </p>
+                  </div>
+                </button>
 
-                <Link
-                  href="/pyq"
-                  className="rounded-2xl border border-sky-500/25 bg-gradient-to-br from-sky-500/10 to-surface p-4 transition hover:border-sky-500/50"
+                <button
+                  type="button"
+                  onClick={() => navigateTab("pyq")}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-sky-200/85 border-l-4 border-l-sky-400 bg-gradient-to-br from-[#E0F2FE]/90 via-[#F0F9FF]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(2,132,199,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:border-l-sky-500 hover:shadow-[0_14px_30px_-6px_rgba(2,132,199,0.22)] dark:border-sky-500/30 dark:border-l-sky-400 dark:from-sky-950/60 dark:via-sky-950/30 dark:to-slate-900 dark:text-slate-100"
                 >
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-400">
-                    Memory Heatmap
-                  </p>
-                  <p className="mt-1 text-2xl font-black text-text-primary">
-                    {realAttempts.length > 0
-                      ? `${Math.round(realAttempts.reduce((s, a) => s + a.accuracy, 0) / realAttempts.length)}% Avg`
-                      : "Ready"}
-                  </p>
-                  <p className="mt-0.5 text-xs text-text-secondary">Topic-level strong &amp; weak zone tracker</p>
-                </Link>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-lg text-sky-900 shadow-xs ring-1 ring-sky-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-sky-500/20 dark:text-sky-200 dark:ring-sky-400/30">
+                      📊
+                    </span>
+                    <span className="rounded-full border border-sky-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-sky-900 shadow-2xs dark:border-sky-400/30 dark:bg-sky-500/15 dark:text-sky-200">
+                      {realAttempts.length > 0
+                        ? `${Math.round(realAttempts.reduce((s, a) => s + a.accuracy, 0) / realAttempts.length)}% Avg`
+                        : "Ready"}
+                    </span>
+                  </div>
+                  <div className="mt-3.5">
+                    <h4 className="text-sm font-bold text-slate-900 transition-colors group-hover:text-sky-950 dark:text-slate-100 dark:group-hover:text-sky-300">
+                      Today&apos;s Daily Goal
+                    </h4>
+                    <p className="mt-1 min-h-[2.25rem] font-mono text-[11px] leading-snug text-slate-600 dark:text-slate-400">
+                      {todaySolvedCount} / {prefDailyGoal} Qs target · {Math.min(100, Math.round((todaySolvedCount / Math.max(1, prefDailyGoal)) * 100))}% done
+                    </p>
+                  </div>
+                </button>
 
-                <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/15 to-surface p-4">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                    Tests &amp; PYQs Completed
-                  </p>
-                  <p className="mt-1 text-2xl font-black text-text-primary">{realAttempts.length} Attempts</p>
-                  <p className="mt-0.5 text-xs text-text-secondary">
-                    {realAttempts.length > 0
-                      ? `Best Rank: #${Math.min(...realAttempts.map((a) => a.rank))}`
-                      : "Submit a PYQ or Mock to unlock rank"}
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => navigateTab("assessment")}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-emerald-200/85 border-l-4 border-l-emerald-500 bg-gradient-to-br from-[#D1FAE5]/90 via-[#ECFDF5]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(5,150,105,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:border-l-emerald-600 hover:shadow-[0_14px_30px_-6px_rgba(5,150,105,0.22)] dark:border-emerald-500/30 dark:border-l-emerald-400 dark:from-emerald-950/60 dark:via-emerald-950/30 dark:to-slate-900 dark:text-slate-100"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-lg text-emerald-900 shadow-xs ring-1 ring-emerald-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-emerald-500/20 dark:text-emerald-200 dark:ring-emerald-400/30">
+                      🏆
+                    </span>
+                    <span className="rounded-full border border-emerald-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-900 shadow-2xs dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200">
+                      {realAttempts.length} Attempts
+                    </span>
+                  </div>
+                  <div className="mt-3.5">
+                    <h4 className="text-sm font-bold text-slate-900 transition-colors group-hover:text-emerald-950 dark:text-slate-100 dark:group-hover:text-emerald-300">
+                      Tests &amp; PYQs Completed
+                    </h4>
+                    <p className="mt-1 min-h-[2.25rem] font-mono text-[11px] leading-snug text-slate-600 dark:text-slate-400">
+                      {realAttempts.length > 0
+                        ? `Best Rank: #${Math.min(...realAttempts.map((a) => a.rank))}`
+                        : "Submit a PYQ or Mock to unlock rank"}
+                    </p>
+                  </div>
+                </button>
               </div>
+
+              
+              {pendingResumeTest && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-surface px-4 py-3 shadow-xs">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-base">
+                      ⏯️
+                    </span>
+                    <div>
+                      <p className="text-xs font-extrabold text-text-primary">
+                        Continue Where You Left Off · {pendingResumeTest.title}
+                      </p>
+                      <p className="text-[11px] text-text-secondary">
+                        Unfinished {pendingResumeTest.kind === "MOCK" ? "Mock Test" : "PYQ Paper"} in {pendingResumeTest.exam}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigateTab(pendingResumeTest.kind === "MOCK" ? "mock" : "pyq")}
+                    className="rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400"
+                  >
+                    Resume Test →
+                  </button>
+                </div>
+              )}
+
+              {revisionQueue.length > 0 && (
+                <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+                    <div>
+                      <h3 className="text-base font-extrabold text-text-primary">
+                        Smart Spaced Revision Schedule (1-3-7 Day Cycle)
+                      </h3>
+                      <p className="text-xs text-text-secondary">
+                        Automatically scheduled from your PYQ &amp; Mock Test accuracy so weak topics get revised first
+                      </p>
+                    </div>
+                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                      {revisionQueue.filter((r) => r.dueLabel === "Due Today").length} Due Today
+                    </span>
+                  </div>
+
+                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                    {revisionQueue.slice(0, 6).map((rev) => (
+                      <div
+                        key={rev.id}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-3"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                                rev.dueLabel === "Due Today"
+                                  ? "bg-rose-500/15 text-rose-600 dark:text-rose-300"
+                                  : rev.dueLabel === "In 3 Days"
+                                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                                    : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                              }`}
+                            >
+                              {rev.dueLabel}
+                            </span>
+                            <span className="truncate text-[10px] font-bold text-text-secondary">
+                              {rev.exam}
+                            </span>
+                          </div>
+                          <p className="mt-1 truncate text-xs font-extrabold text-text-primary">
+                            {rev.title}
+                          </p>
+                          <p className="font-mono text-[11px] text-text-secondary">
+                            Last Accuracy: {rev.accuracy}%
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => navigateTab(rev.mode === "MOCK" ? "mock" : "pyq")}
+                          className="shrink-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[11px] font-bold text-emerald-700 transition hover:border-emerald-500 dark:text-amber-200"
+                        >
+                          Revise →
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {realAttempts.length > 0 && (
                 <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
@@ -1250,16 +1567,16 @@ function DashboardWorkspace() {
               )}
             </div>
 
-              <div className="relative overflow-hidden rounded-3xl border border-emerald-500/25 bg-gradient-to-r from-[#0e2920] via-[#13382c] to-[#1d4c3b] p-6 text-white shadow-lg sm:p-8 dark:border-amber-400/20">
+              <div style={{ background: "linear-gradient(135deg, #0b2b20 0%, #124533 55%, #1a5c45 100%)" }} className="relative overflow-hidden rounded-3xl border border-emerald-700/40 p-6 text-white shadow-lg sm:p-8">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300 dark:text-amber-900 dark:text-amber-200">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300">
                       {todayFormatted}
                     </p>
-                    <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight !text-white sm:text-3xl">
                       {greeting}, {firstName}!
                     </h1>
-                    <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-emerald-100/85 sm:text-sm">
+                    <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-white/90 sm:text-sm">
                       {subtitle}
                     </p>
 
@@ -1267,7 +1584,7 @@ function DashboardWorkspace() {
                       {selectedExams.map((exam) => (
                         <span
                           key={exam.id}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-[11px] font-bold text-amber-900 dark:text-amber-200"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-[11px] font-bold text-amber-200"
                         >
                           <span>{toShortExamLabel(exam.name)}</span>
                           <button
@@ -1284,7 +1601,7 @@ function DashboardWorkspace() {
                       <button
                         type="button"
                         onClick={() => setPickerOpen((prev) => !prev)}
-                        className="rounded-full border border-amber-300/45 bg-amber-400/15 px-3.5 py-1 text-[11px] font-extrabold text-amber-900 dark:text-amber-200 transition hover:bg-amber-400/25"
+                        className="rounded-full border border-amber-300/45 bg-amber-400/15 px-3.5 py-1 text-[11px] font-extrabold text-amber-200 transition hover:bg-amber-400/25"
                       >
                         {pickerOpen ? "Close Exam Picker" : "+ Add Target Exam"}
                       </button>
@@ -1294,14 +1611,14 @@ function DashboardWorkspace() {
                   <div className="flex shrink-0 flex-wrap gap-2.5">
                     <button
                       type="button"
-                      onClick={() => router.push("/pyq")}
+                      onClick={() => navigateTab("pyq")}
                       className="rounded-xl bg-emerald-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow transition hover:bg-emerald-300 dark:bg-amber-400 dark:hover:bg-amber-300"
                     >
                       Start PYQ Drill →
                     </button>
                     <button
                       type="button"
-                      onClick={() => router.push("/mock-test")}
+                      onClick={() => navigateTab("mock")}
                       className="rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
                     >
                       Take Mock Test
@@ -1358,7 +1675,7 @@ function DashboardWorkspace() {
                             key={exam.id}
                             className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
                               checked
-                                ? "border-amber-400/70 bg-amber-400/15 text-amber-900 dark:text-amber-200"
+                                ? "border-amber-400/70 bg-amber-400/15 text-amber-200"
                                 : "border-white/10 bg-slate-900/70 text-slate-200 hover:border-white/25"
                             }`}
                           >
@@ -1372,7 +1689,7 @@ function DashboardWorkspace() {
                               <span className="truncate">{exam.name}</span>
                             </span>
                             {checked && (
-                              <span className="shrink-0 rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-900 dark:text-amber-200">
+                              <span className="shrink-0 rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">
                                 Active
                               </span>
                             )}
@@ -1392,7 +1709,7 @@ function DashboardWorkspace() {
               <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
                 <div className="rounded-2xl border border-border bg-surface p-4">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">Selected Exams</p>
-                  <p className="mt-1.5 text-base font-extrabold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
+                  <p className="mt-1.5 text-base font-extrabold text-emerald-600 dark:text-amber-200">
                     {selectedExams.length} {selectedExams.length === 1 ? "Exam" : "Exams"}
                   </p>
                   <p className="mt-1 truncate text-[11px] text-text-secondary">
@@ -1406,7 +1723,7 @@ function DashboardWorkspace() {
                 </div>
                 <div className="rounded-2xl border border-border bg-surface p-4">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">Attempt Audit</p>
-                  <p className="mt-1.5 text-base font-extrabold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
+                  <p className="mt-1.5 text-base font-extrabold text-emerald-600 dark:text-amber-200">
                     {assessmentSummary.doneCount} Done · {assessmentSummary.skippedCount} Skipped
                   </p>
                   <p className="mt-1 truncate text-[11px] text-text-secondary">
@@ -1443,7 +1760,7 @@ function DashboardWorkspace() {
                     <button
                       type="button"
                       onClick={() => navigateTab("syllabus")}
-                      className="text-left text-xs font-bold text-emerald-600 hover:underline dark:text-amber-900 dark:text-amber-200"
+                      className="text-left text-xs font-bold text-emerald-600 hover:underline dark:text-amber-200"
                     >
                       Open syllabus view →
                     </button>
@@ -1492,7 +1809,7 @@ function DashboardWorkspace() {
                         onClick={() => setSelectedSubjectFilter("ALL")}
                         className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                           selectedSubjectFilter === "ALL"
-                            ? "bg-slate-900 text-white dark:bg-amber-400/20 dark:text-amber-900 dark:text-amber-200 dark:border dark:border-amber-400/40"
+                            ? "bg-slate-900 text-white dark:bg-amber-400/20 dark:text-amber-200 dark:border dark:border-amber-400/40"
                             : "border border-border bg-surface text-text-secondary hover:text-text-primary"
                         }`}
                       >
@@ -1505,7 +1822,7 @@ function DashboardWorkspace() {
                           onClick={() => setSelectedSubjectFilter(subj)}
                           className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                             selectedSubjectFilter === subj
-                              ? "bg-slate-900 text-white dark:bg-amber-400/20 dark:text-amber-900 dark:text-amber-200 dark:border dark:border-amber-400/40"
+                              ? "bg-slate-900 text-white dark:bg-amber-400/20 dark:text-amber-200 dark:border dark:border-amber-400/40"
                               : "border border-border bg-surface text-text-secondary hover:text-text-primary"
                           }`}
                         >
@@ -1525,7 +1842,7 @@ function DashboardWorkspace() {
                         >
                           <div>
                             <div className="flex items-center justify-between gap-2">
-                              <span className="rounded-full border border-border bg-background/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider dark:border-amber-400/30 dark:text-amber-900 dark:text-amber-200">
+                              <span className="rounded-full border border-border bg-background/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider dark:border-amber-400/30 dark:text-amber-200">
                                 {toShortExamLabel(track.examName)}
                               </span>
                               <span className="text-[11px] font-semibold text-text-secondary">
@@ -1543,7 +1860,7 @@ function DashboardWorkspace() {
                                   className="flex items-center justify-between rounded-xl border border-border/70 bg-background/75 px-2.5 py-1.5 text-[11px] transition hover:border-emerald-500/50 dark:hover:border-amber-400/50"
                                 >
                                   <span className="truncate font-semibold text-text-primary">{tp.topic}</span>
-                                  <span className="ml-2 shrink-0 font-bold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
+                                  <span className="ml-2 shrink-0 font-bold text-emerald-600 dark:text-amber-200">
                                     {tp.accuracy}% acc
                                   </span>
                                 </Link>
@@ -1564,8 +1881,8 @@ function DashboardWorkspace() {
                             </div>
                             <button
                               type="button"
-                              onClick={() => router.push("/pyq")}
-                              className="mt-3.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:underline dark:text-amber-900 dark:text-amber-200"
+                              onClick={() => navigateTab("pyq")}
+                              className="mt-3.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:underline dark:text-amber-200"
                             >
                               Practice subject PYQs →
                             </button>
@@ -1581,78 +1898,134 @@ function DashboardWorkspace() {
 
           {activeTab === "mock" && (
             <div className="space-y-4">
-              <MockTestPageView
-                defaultExam={selectedExams[0]?.name || selectedExams[0]?.title}
-                allowedExams={selectedExams.map((e) => e.name || e.title).filter(Boolean)}
-              />
+              <MockTestPageView defaultExam={defaultExamLabel} allowedExams={allowedExamLabels} />
             </div>
           )}
 
           {activeTab === "pyq" && (
   <div className="space-y-4">
-    <PyqPageView defaultExam={selectedExams[0]?.name || selectedExams[0]?.title} allowedExams={selectedExams.map((e) => e.name || e.title).filter(Boolean)} />
+    <PyqPageView defaultExam={defaultExamLabel} allowedExams={allowedExamLabels} />
   </div>
 )}
 {activeTab === "assessment" && (
             <div className="space-y-5">
               <div className="rounded-3xl border border-border bg-surface p-5 shadow-sm">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-900 dark:text-amber-200">
-                  Progress & Skip Audit
+                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-200">
+                  Live Exam &amp; Revision Audit
                 </p>
                 <h1 className="mt-1 text-xl font-extrabold tracking-tight">
-                  PYQ and Mock Test Assessment
+                  PYQ and Mock Test Performance Assessment
                 </h1>
                 <p className="mt-1 text-xs text-text-secondary">
-                  Track your attempted, pending, and skipped questions across PYQs and Mock Tests.
+                  Real-time audit of your completed papers, accuracy trends, mistakes to fix, and scheduled revisions.
                 </p>
 
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded-2xl border border-border bg-background p-3.5">
-                    <p className="text-[11px] font-bold text-text-secondary">Completed (Attempted)</p>
-                    <p className="mt-1 text-lg font-extrabold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
-                      {assessmentSummary.doneCount}
-                    </p>
-                    <p className="text-[11px] text-text-secondary">
-                      {assessmentSummary.correctCount} correct · {assessmentSummary.accuracyPct}% acc
-                    </p>
-                  </div>
+                <div className="mt-4 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+                  <button
+                    type="button"
+                    onClick={() => setAssessmentFilter("ALL")}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-emerald-200/85 border-l-4 border-l-emerald-500 bg-gradient-to-br from-[#D1FAE5]/90 via-[#ECFDF5]/75 to-[#FFFFFF] p-4 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(5,150,105,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 dark:border-emerald-500/30 dark:border-l-emerald-400 dark:from-emerald-950/60 dark:via-emerald-950/30 dark:to-slate-900 dark:text-slate-100"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-base text-emerald-900 ring-1 ring-emerald-300/75 dark:bg-emerald-500/20 dark:text-emerald-200">
+                        ✅
+                      </span>
+                      <span className="rounded-full border border-emerald-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200">
+                        {realAttempts.length > 0
+                          ? `${Math.round(realAttempts.reduce((s, a) => s + a.accuracy, 0) / realAttempts.length)}% Avg`
+                          : "0% Acc"}
+                      </span>
+                    </div>
+                    <div className="mt-3">
+                      <p className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
+                        {realAttempts.length} Completed
+                      </p>
+                      <p className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                        Submitted PYQ &amp; Mock papers
+                      </p>
+                    </div>
+                  </button>
 
-                  <div className="rounded-2xl border border-border bg-background p-3.5">
-                    <p className="text-[11px] font-bold text-text-secondary">Pending (Remaining)</p>
-                    <p className="mt-1 text-lg font-extrabold">{assessmentSummary.remainingCount}</p>
-                    <p className="text-[11px] text-text-secondary">Unattempted items</p>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setAssessmentFilter("REMAINING")}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-amber-200/85 border-l-4 border-l-amber-400 bg-gradient-to-br from-[#FEF3C7]/90 via-[#FFFBEB]/75 to-[#FFFFFF] p-4 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(217,119,6,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300 dark:border-amber-500/30 dark:border-l-amber-400 dark:from-amber-950/60 dark:via-amber-950/30 dark:to-slate-900 dark:text-slate-100"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-base text-amber-900 ring-1 ring-amber-300/75 dark:bg-amber-500/20 dark:text-amber-200">
+                        ⏳
+                      </span>
+                      <span className="rounded-full border border-amber-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-900 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200">
+                        Due Today
+                      </span>
+                    </div>
+                    <div className="mt-3">
+                      <p className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
+                        {revisionQueue.filter((r) => r.dueLabel === "Due Today").length} To Revise
+                      </p>
+                      <p className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                        Papers below 60% accuracy
+                      </p>
+                    </div>
+                  </button>
 
-                  <div className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-3.5">
-                    <p className="text-[11px] font-bold text-amber-700 dark:text-amber-900 dark:text-amber-200">
-                      Skipped Questions
-                    </p>
-                    <p className="mt-1 text-lg font-extrabold text-amber-700 dark:text-amber-900 dark:text-amber-200">
-                      {assessmentSummary.skippedCount}
-                    </p>
-                    <p className="text-[11px] text-text-secondary">Marked skipped in drill</p>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigateTab("pyq")}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-rose-200/85 border-l-4 border-l-rose-400 bg-gradient-to-br from-[#FFE4E6]/90 via-[#FFF1F2]/75 to-[#FFFFFF] p-4 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(225,29,72,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-300 dark:border-rose-500/30 dark:border-l-rose-400 dark:from-rose-950/60 dark:via-rose-950/30 dark:to-slate-900 dark:text-slate-100"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-rose-100 text-base text-rose-900 ring-1 ring-rose-300/75 dark:bg-rose-500/20 dark:text-rose-200">
+                        ⚡
+                      </span>
+                      <span className="rounded-full border border-rose-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-900 dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-200">
+                        SmartQuiz
+                      </span>
+                    </div>
+                    <div className="mt-3">
+                      <p className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
+                        {savedMistakesCount} Mistakes
+                      </p>
+                      <p className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                        Wrong answers logged to fix
+                      </p>
+                    </div>
+                  </button>
 
-                  <div className="rounded-2xl border border-border bg-background p-3.5">
-                    <p className="text-[11px] font-bold text-text-secondary">Total Question Pool</p>
-                    <p className="mt-1 text-lg font-extrabold">{assessmentSummary.total}</p>
-                    <p className="text-[11px] text-text-secondary">PYQ + Mock combined</p>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigateTab("syllabus")}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-sky-200/85 border-l-4 border-l-sky-400 bg-gradient-to-br from-[#E0F2FE]/90 via-[#F0F9FF]/75 to-[#FFFFFF] p-4 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(2,132,199,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300 dark:border-sky-500/30 dark:border-l-sky-400 dark:from-sky-950/60 dark:via-sky-950/30 dark:to-slate-900 dark:text-slate-100"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-base text-sky-900 ring-1 ring-sky-300/75 dark:bg-sky-500/20 dark:text-sky-200">
+                        🎯
+                      </span>
+                      <span className="rounded-full border border-sky-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-sky-900 dark:border-sky-400/30 dark:bg-sky-500/15 dark:text-sky-200">
+                        {selectedExams.length} Exams
+                      </span>
+                    </div>
+                    <div className="mt-3">
+                      <p className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
+                        {averageCoverage}% Ready
+                      </p>
+                      <p className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                        Overall syllabus &amp; practice readiness
+                      </p>
+                    </div>
+                  </button>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {(
-                    [
-                      { id: "ALL", label: `All (${assessmentSummary.total})` },
-                      { id: "DONE", label: `Done (${assessmentSummary.doneCount})` },
-                      { id: "REMAINING", label: `Remaining (${assessmentSummary.remainingCount})` },
-                      { id: "SKIPPED", label: `Skipped (${assessmentSummary.skippedCount})` },
-                    ] as const
-                  ).map((pill) => (
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  {[
+                    { id: "ALL", label: `All Attempts (${realAttempts.length})` },
+                    { id: "DONE", label: `Strong ≥75% (${realAttempts.filter((a) => a.accuracy >= 75).length})` },
+                    { id: "REMAINING", label: `Needs Revision <75% (${realAttempts.filter((a) => a.accuracy < 75).length})` },
+                  ].map((pill) => (
                     <button
                       key={pill.id}
                       type="button"
-                      onClick={() => setAssessmentFilter(pill.id)}
+                      onClick={() => setAssessmentFilter(pill.id as "ALL" | "DONE" | "REMAINING" | "SKIPPED")}
                       className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                         assessmentFilter === pill.id
                           ? "bg-emerald-600 text-white dark:bg-amber-400 dark:text-slate-950"
@@ -1665,118 +2038,263 @@ function DashboardWorkspace() {
                 </div>
               </div>
 
-              <div className="space-y-2.5">
-                {assessmentSummary.rows
-                  .filter((r) => assessmentFilter === "ALL" || r.status === assessmentFilter)
-                  .map(({ item, status }) => (
-                    <div
-                      key={item.id}
-                      className="flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center"
+              {realAttempts.length === 0 ? (
+                <div className="rounded-3xl border border-border bg-surface p-8 text-center shadow-sm">
+                  <p className="text-base font-extrabold text-text-primary">No submitted PYQ or Mock Test attempts yet</p>
+                  <p className="mx-auto mt-1 max-w-md text-xs text-text-secondary">
+                    Attempt any PYQ paper or Mock Test from your selected target exams to unlock live accuracy audit, rank tracking, and spaced revision schedules.
+                  </p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => navigateTab("pyq")}
+                      className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500"
                     >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-md bg-background px-2 py-0.5 text-[10px] font-extrabold text-text-secondary">
-                            {item.kind}
-                          </span>
-                          <span className="text-xs font-extrabold text-emerald-700 dark:text-amber-900 dark:text-amber-200">
-                            {item.examLabel}
-                          </span>
-                          <span className="text-xs font-semibold text-text-secondary">
-                            · {item.subject} · {item.topic}
-                          </span>
+                      Start PYQ Paper →
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigateTab("mock")}
+                      className="rounded-xl border border-border bg-background px-4 py-2 text-xs font-bold text-text-primary hover:border-emerald-500"
+                    >
+                      Take Mock Test →
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  {realAttempts
+                    .filter((att) => {
+                      if (assessmentFilter === "DONE") return att.accuracy >= 75;
+                      if (assessmentFilter === "REMAINING") return att.accuracy < 75;
+                      return true;
+                    })
+                    .map((att) => (
+                      <div
+                        key={att.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4 shadow-xs"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${
+                                att.mode === "PYQ"
+                                  ? "bg-sky-500/15 text-sky-700 dark:text-sky-300"
+                                  : "bg-amber-500/15 text-amber-800 dark:text-amber-300"
+                              }`}
+                            >
+                              {att.mode}
+                            </span>
+                            <span className="text-[11px] font-bold text-emerald-700 dark:text-amber-200">
+                              {att.exam}
+                            </span>
+                            <span className="text-[11px] text-text-secondary">
+                              · Score {att.netScore.toFixed(2)}/{att.maxMarks} · Rank #{att.rank}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-sm font-bold text-text-primary">{att.paperTitle}</p>
                         </div>
-                        <p className="mt-1 truncate text-xs font-bold">{item.question}</p>
-                      </div>
 
-                      <div className="flex shrink-0 items-center gap-2">
-                        <span
-                          className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold ${
-                            status === "DONE"
-                              ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                              : status === "SKIPPED"
-                                ? "bg-amber-400/20 text-amber-700 dark:text-amber-900 dark:text-amber-200"
-                                : "bg-background text-text-secondary border border-border"
-                          }`}
-                        >
-                          {status === "DONE" ? "Attempted" : status === "SKIPPED" ? "Skipped" : "Remaining"}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => (item.kind === "PYQ" ? router.push("/pyq") : router.push("/mock-test"))}
-                          className="rounded-xl border border-border bg-background px-3 py-1.5 text-[11px] font-bold hover:border-amber-400"
-                        >
-                          Practice →
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                              att.accuracy >= 75
+                                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                : "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                            }`}
+                          >
+                            {att.accuracy}% · {att.accuracy >= 75 ? "Strong" : "Revise"}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => navigateTab(att.mode === "MOCK" ? "mock" : "pyq")}
+                            className="rounded-xl border border-border bg-background px-3 py-1.5 text-[11px] font-bold hover:border-emerald-500 dark:hover:border-amber-400"
+                          >
+                            Re-attempt →
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-              </div>
+                    ))}
+                </div>
+              )}
             </div>
           )}
 
           {activeTab === "syllabus" && (
             <div className="space-y-5">
-              <div className="rounded-3xl border border-border bg-surface p-5 shadow-sm">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-900 dark:text-amber-200">
-                  Selected Exams Syllabus
-                </p>
-                <h1 className="mt-1 text-xl font-extrabold tracking-tight">
-                  Syllabus Units and Topics
-                </h1>
-                <p className="mt-1 text-xs text-text-secondary">
-                  Filtered strictly to your selected target exams. Open full official syllabus blueprint anytime.
-                </p>
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-border bg-surface p-5 shadow-sm">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-200">
+                    Selected Target Exams Syllabus
+                  </p>
+                  <h1 className="mt-1 text-xl font-extrabold tracking-tight">
+                    Official Syllabus Units &amp; Topics
+                  </h1>
+                  <p className="mt-1 text-xs text-text-secondary">
+                    Showing authentic paper-wise units strictly for your selected target exams.
+                  </p>
+                </div>
+
+                {/* Exam filter pills strictly from candidate's selected target exams */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setFocusedExamId("ALL")}
+                    className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                      focusedExamId === "ALL"
+                        ? "bg-emerald-600 text-white dark:bg-amber-400 dark:text-slate-950"
+                        : "border border-border bg-background text-text-secondary hover:text-text-primary"
+                    }`}
+                  >
+                    All Selected ({selectedExams.length})
+                  </button>
+                  {selectedExams.map((ex) => {
+                    const active = focusedExamId === ex.id;
+                    return (
+                      <button
+                        key={ex.id}
+                        type="button"
+                        onClick={() => setFocusedExamId(ex.id)}
+                        className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                          active
+                            ? "bg-emerald-600 text-white dark:bg-amber-400 dark:text-slate-950"
+                            : "border border-border bg-background text-text-secondary hover:text-text-primary"
+                        }`}
+                      >
+                        {toShortExamLabel(ex.name || ex.title)}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {visibleTracks.map((track) => (
-                  <div
-                    key={track.id}
-                    className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-sm"
-                  >
+              {activeSyllabusRecord ? (
+                <div className="space-y-4 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                     <div>
-                      <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-900 dark:text-amber-200">
-                        {toShortExamLabel(track.examName)}
+                      <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200">
+                        {activeSyllabusRecord.conductingBody}
                       </span>
-                      <h2 className="mt-2.5 text-sm font-extrabold">{track.subject}</h2>
-                      <p className="mt-0.5 text-[11px] text-text-secondary">{track.tag}</p>
-                      <ul className="mt-3 space-y-1.5 text-xs">
-                        {track.topics.map((tp) => (
-                          <li key={tp.topic} className="rounded-xl border border-border/70 bg-background px-2.5 py-1.5">
-                            <span className="font-semibold">{tp.topic}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <h2 className="mt-2 text-lg font-extrabold">{activeSyllabusRecord.title}</h2>
+                      <p className="mt-0.5 text-xs text-text-secondary">{activeSyllabusRecord.description}</p>
                     </div>
-                    <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs">
-                      <span className="font-bold text-text-secondary">{track.coverage}% covered</span>
-                      <Link
-                        href={`/syllabus/${encodeURIComponent(track.examId)}`}
-                        className="font-bold text-emerald-600 hover:underline dark:text-amber-900 dark:text-amber-200"
-                      >
-                        Full blueprint →
-                      </Link>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSyllabusRecord(null)}
+                      className="rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-text-primary transition hover:border-emerald-500/50"
+                    >
+                      ← Back to Units
+                    </button>
                   </div>
-                ))}
-              </div>
+
+                  <div className="space-y-4">
+                    {activeSyllabusRecord.metadata.papers.map((paper, pIdx) => (
+                      <div key={pIdx} className="rounded-2xl border border-border bg-background p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5">
+                          <h3 className="text-sm font-extrabold text-emerald-700 dark:text-amber-200">
+                            {paper.name}
+                          </h3>
+                          <span className="text-[11px] font-bold text-text-secondary">
+                            {(paper as { marks?: number | string; duration?: string }).marks ? `${(paper as { marks?: number | string }).marks} Marks` : ""} {(paper as { duration?: string }).duration ? `· ${(paper as { duration?: string }).duration}` : ""}
+                          </span>
+                        </div>
+                        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                          {paper.units.map((u, uIdx) => (
+                            <div key={uIdx} className="rounded-xl border border-border/80 bg-surface p-3">
+                              <p className="text-xs font-extrabold">{u.title}</p>
+                              <ul className="mt-2 space-y-1 text-xs text-text-secondary">
+                                {u.topics.map((tp, tIdx) => (
+                                  <li key={tIdx} className="flex items-start gap-1.5">
+                                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 dark:bg-amber-300" />
+                                    <span>{tp}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  {visibleTracks.map((track) => {
+                    const matchedRecord = findMatchingSyllabusRecord(
+                      track.examId,
+                      catalogueById.get(track.examId)
+                    );
+                    return (
+                      <div
+                        key={track.id}
+                        className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-sm"
+                      >
+                        <div>
+                          <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200">
+                            {toShortExamLabel(track.examName)}
+                          </span>
+                          <h2 className="mt-2.5 text-sm font-extrabold">{track.subject}</h2>
+                          <p className="mt-0.5 text-[11px] text-text-secondary">{track.tag}</p>
+                          <ul className="mt-3 space-y-1.5 text-xs">
+                            {track.topics.slice(0, 4).map((tp) => (
+                              <li key={tp.topic} className="rounded-xl border border-border/70 bg-background px-2.5 py-1.5">
+                                <span className="font-semibold">{tp.topic}</span>
+                              </li>
+                            ))}
+                            {track.topics.length > 4 && (
+                              <li className="px-1 text-[11px] font-bold text-text-secondary">
+                                +{track.topics.length - 4} more official topics
+                              </li>
+                            )}
+                          </ul>
+                        </div>
+                        <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs">
+                          <span className="font-bold text-text-secondary">{track.topics.length} Topics</span>
+                          {matchedRecord ? (
+                            <button
+                              type="button"
+                              onClick={() => setActiveSyllabusRecord(matchedRecord)}
+                              className="font-bold text-emerald-600 hover:underline dark:text-amber-200"
+                            >
+                              Full blueprint →
+                            </button>
+                          ) : (
+                            <Link
+                              href={`/syllabus/${encodeURIComponent(track.examId)}`}
+                              className="font-bold text-emerald-600 hover:underline dark:text-amber-200"
+                            >
+                              Full blueprint →
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
 
           {activeTab === "settings" && (
-            <div className="space-y-6">
+            <div className="mx-auto max-w-4xl space-y-6">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-600 dark:text-amber-900 dark:text-amber-200">
-                  Account Preferences
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-600 dark:text-amber-200">
+                  Account &amp; Exam Preferences
                 </p>
                 <h1 className="mt-1 text-2xl font-extrabold tracking-tight">Candidate Settings</h1>
                 <p className="mt-1 text-xs text-text-secondary">
-                  Update your display name, selected target exams, email address, or password.
+                  Manage your target examinations, study mode defaults, security credentials, and account status.
                 </p>
               </div>
 
+              {/* 1. PROFILE AND TARGET EXAMINATIONS */}
               <form onSubmit={handleSaveProfile} className="space-y-4 rounded-3xl border border-border bg-surface p-6 shadow-sm">
-                <h2 className="text-sm font-extrabold">Profile and Target Examinations</h2>
+                <div className="flex items-center justify-between border-b border-border/70 pb-3">
+                  <div>
+                    <h2 className="text-sm font-extrabold">Profile and Target Examinations</h2>
+                    <p className="text-[11px] text-text-secondary">Your dashboard, PYQ, Mock Test, and Syllabus tabs filter strictly by these exams.</p>
+                  </div>
+                </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -1808,7 +2326,7 @@ function DashboardWorkspace() {
                           ? selectedExams.map((ex) => toShortExamLabel(ex.name)).join(", ")
                           : "Select target exams from dropdown"}
                       </span>
-                      <span className="ml-2 shrink-0 text-xs font-bold text-emerald-600 dark:text-amber-900 dark:text-amber-200">
+                      <span className="ml-2 shrink-0 text-xs font-bold text-emerald-600 dark:text-amber-200">
                         {pickerOpen ? "Hide ▲" : "Select ▼"}
                       </span>
                     </button>
@@ -1842,7 +2360,7 @@ function DashboardWorkspace() {
                                 key={exam.id}
                                 className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold transition ${
                                   checked
-                                    ? "bg-emerald-500/15 text-emerald-700 dark:bg-amber-400/15 dark:text-amber-900 dark:text-amber-200"
+                                    ? "bg-emerald-500/15 text-emerald-700 dark:bg-amber-400/15 dark:text-amber-200"
                                     : "text-text-primary hover:bg-background"
                                 }`}
                               >
@@ -1877,7 +2395,7 @@ function DashboardWorkspace() {
                         {selectedExams.map((ex) => (
                           <span
                             key={ex.id}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-900 dark:text-amber-200"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200"
                           >
                             <span>{toShortExamLabel(ex.name)}</span>
                             <button
@@ -1895,7 +2413,7 @@ function DashboardWorkspace() {
                   </div>
                 </div>
 
-                <div className="flex justify-end">
+                <div className="flex justify-end pt-1">
                   <button
                     type="submit"
                     disabled={savingProfile}
@@ -1906,8 +2424,94 @@ function DashboardWorkspace() {
                 </div>
               </form>
 
+              {/* 2. STUDY & EXAM WORKSPACE PREFERENCES */}
+              <div className="space-y-4 rounded-3xl border border-border bg-surface p-6 shadow-sm">
+                <div className="border-b border-border/70 pb-3">
+                  <h2 className="text-sm font-extrabold">Study &amp; Exam Workspace Preferences</h2>
+                  <p className="text-[11px] text-text-secondary">Customize your default practice interface, medium, and daily question target.</p>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <div>
+                    <p className="mb-1.5 text-xs font-bold text-text-secondary">Default Practice Mode</p>
+                    <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-background p-1">
+                      {(["CBT", "TUTOR"] as const).map((m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => {
+                            setPrefPracticeMode(m);
+                            localStorage.setItem("sarjom_pref_mode", m);
+                            setStatusMsg(`Default practice mode set to ${m === "CBT" ? "CBT Exam Mode" : "Tutor Mode"}.`);
+                          }}
+                          className={`rounded-lg py-2 text-xs font-bold transition ${
+                            prefPracticeMode === m
+                              ? "bg-emerald-600 text-white shadow-xs dark:bg-amber-400 dark:text-slate-950"
+                              : "text-text-secondary hover:text-text-primary"
+                          }`}
+                        >
+                          {m === "CBT" ? "CBT Mode" : "Tutor Mode"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="mb-1.5 text-xs font-bold text-text-secondary">Question Medium</p>
+                    <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-background p-1">
+                      {(["EN", "OD_EN"] as const).map((lang) => (
+                        <button
+                          key={lang}
+                          type="button"
+                          onClick={() => {
+                            setPrefLanguage(lang);
+                            localStorage.setItem("sarjom_pref_lang", lang);
+                            setStatusMsg(`Question medium updated to ${lang === "EN" ? "English" : "Odia + English"}.`);
+                          }}
+                          className={`rounded-lg py-2 text-xs font-bold transition ${
+                            prefLanguage === lang
+                              ? "bg-emerald-600 text-white shadow-xs dark:bg-amber-400 dark:text-slate-950"
+                              : "text-text-secondary hover:text-text-primary"
+                          }`}
+                        >
+                          {lang === "EN" ? "English" : "Odia / Eng"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="mb-1.5 text-xs font-bold text-text-secondary">Daily Question Target</p>
+                    <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-border bg-background p-1">
+                      {[30, 50, 100].map((goal) => (
+                        <button
+                          key={goal}
+                          type="button"
+                          onClick={() => {
+                            setPrefDailyGoal(goal);
+                            localStorage.setItem("sarjom_pref_goal", String(goal));
+                            setStatusMsg(`Daily practice target updated to ${goal} questions.`);
+                          }}
+                          className={`rounded-lg py-2 text-xs font-bold transition ${
+                            prefDailyGoal === goal
+                              ? "bg-emerald-600 text-white shadow-xs dark:bg-amber-400 dark:text-slate-950"
+                              : "text-text-secondary hover:text-text-primary"
+                          }`}
+                        >
+                          {goal} Qs
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3. EMAIL AND PASSWORD */}
               <form onSubmit={handleSaveSecurity} className="space-y-4 rounded-3xl border border-border bg-surface p-6 shadow-sm">
-                <h2 className="text-sm font-extrabold">Email and Password</h2>
+                <div className="border-b border-border/70 pb-3">
+                  <h2 className="text-sm font-extrabold">Email and Password</h2>
+                  <p className="text-[11px] text-text-secondary">Keep your sign-in email and password secure.</p>
+                </div>
 
                 <div>
                   <label htmlFor="settings-email" className="mb-1.5 block text-xs font-bold text-text-secondary">
@@ -1925,37 +2529,69 @@ function DashboardWorkspace() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="settings-new-pass" className="mb-1.5 block text-xs font-bold text-text-secondary">
-                      New Password (optional)
-                    </label>
-                    <input
-                      id="settings-new-pass"
-                      type="password"
-                      minLength={8}
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="Minimum 8 characters"
-                      className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500 dark:focus:border-amber-400"
-                    />
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <label htmlFor="settings-new-pass" className="text-xs font-bold text-text-secondary">
+                        New Password (optional)
+                      </label>
+                      {newPassword.length > 0 && (
+                        <span className={`text-[10px] font-bold ${newPassword.length >= 8 ? "text-emerald-600" : "text-amber-600"}`}>
+                          {newPassword.length >= 8 ? "Strong length" : `${8 - newPassword.length} chars left`}
+                        </span>
+                      )}
+                    </div>
+                    <div className="relative">
+                      <input
+                        id="settings-new-pass"
+                        type={showNewPass ? "text" : "password"}
+                        minLength={8}
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="Minimum 8 characters"
+                        className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 pr-14 text-sm outline-none focus:border-emerald-500 dark:focus:border-amber-400"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowNewPass((p) => !p)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-text-secondary hover:text-text-primary"
+                      >
+                        {showNewPass ? "Hide" : "Show"}
+                      </button>
+                    </div>
                   </div>
 
                   <div>
-                    <label htmlFor="settings-confirm-pass" className="mb-1.5 block text-xs font-bold text-text-secondary">
-                      Confirm New Password
-                    </label>
-                    <input
-                      id="settings-confirm-pass"
-                      type="password"
-                      minLength={8}
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder="Re enter new password"
-                      className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500 dark:focus:border-amber-400"
-                    />
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <label htmlFor="settings-confirm-pass" className="text-xs font-bold text-text-secondary">
+                        Confirm New Password
+                      </label>
+                      {confirmPassword.length > 0 && (
+                        <span className={`text-[10px] font-bold ${newPassword === confirmPassword ? "text-emerald-600" : "text-rose-500"}`}>
+                          {newPassword === confirmPassword ? "Passwords match" : "Does not match"}
+                        </span>
+                      )}
+                    </div>
+                    <div className="relative">
+                      <input
+                        id="settings-confirm-pass"
+                        type={showConfirmPass ? "text" : "password"}
+                        minLength={8}
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="Re enter new password"
+                        className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 pr-14 text-sm outline-none focus:border-emerald-500 dark:focus:border-amber-400"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowConfirmPass((p) => !p)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-text-secondary hover:text-text-primary"
+                      >
+                        {showConfirmPass ? "Hide" : "Show"}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex justify-end">
+                <div className="flex justify-end pt-1">
                   <button
                     type="submit"
                     disabled={savingSecurity}
@@ -1966,25 +2602,71 @@ function DashboardWorkspace() {
                 </div>
               </form>
 
+              {/* 4. SAFE TWO-STEP ACCOUNT DELETION */}
               <div className="rounded-3xl border border-rose-500/30 bg-rose-500/5 p-6">
-                <h2 className="text-sm font-extrabold text-rose-500">Delete Account</h2>
-                <p className="mt-1 text-xs leading-relaxed text-text-secondary">
+                <h2 className="text-sm font-extrabold text-rose-600 dark:text-rose-300">Delete Account</h2>
+                <p className="mt-1 text-xs text-text-secondary">
                   Permanently remove your candidate profile, saved preferences, and login credentials from SARJOM EXAM. This action cannot be undone.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDeleteConfirmText("");
-                    setDeleteModalOpen(true);
-                  }}
-                  className="mt-4 rounded-xl border border-rose-500/40 bg-rose-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-500"
-                >
-                  Delete My Account Permanently
-                </button>
+
+                {!deleteConfirmOpen ? (
+                  <button
+                    type="button"
+                    onClick={() => setDeleteConfirmOpen(true)}
+                    className="mt-4 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow transition hover:bg-rose-500"
+                  >
+                    Delete My Account Permanently
+                  </button>
+                ) : (
+                  <div className="mt-4 space-y-3 rounded-2xl border border-rose-500/35 bg-surface p-4">
+                    <p className="text-xs font-bold text-rose-600 dark:text-rose-300">
+                      Type <span className="rounded bg-rose-500/15 px-1.5 py-0.5 font-mono">DELETE</span> below to confirm permanent account removal:
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <input
+                        type="text"
+                        value={deleteConfirmText}
+                        onChange={(e) => setDeleteConfirmText(e.target.value)}
+                        placeholder="Type DELETE"
+                        className="w-48 rounded-xl border border-rose-500/40 bg-background px-3 py-2 font-mono text-xs font-bold uppercase outline-none focus:border-rose-500"
+                      />
+                      <button
+                        type="button"
+                        disabled={deleting || deleteConfirmText.trim() !== "DELETE"}
+                        onClick={handleDeleteAccount}
+                        className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow transition hover:bg-rose-500 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {deleting ? "Deleting Account..." : "Confirm Permanent Delete"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDeleteConfirmOpen(false);
+                          setDeleteConfirmText("");
+                        }}
+                        className="rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-text-secondary hover:text-text-primary"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           )}
         </section>
+        <footer className="mt-8 border-t border-border/70 px-4 py-4 text-xs text-text-secondary sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>© 2026 SARJOM EXAM. Candidate Study Workspace.</span>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/exams" className="hover:text-text-primary">Exams</Link>
+              <Link href="/syllabus" className="hover:text-text-primary">Syllabus</Link>
+              <Link href="/tools" className="hover:text-text-primary">Prep Tools</Link>
+              <Link href="/updates" className="hover:text-text-primary">Updates</Link>
+            </div>
+          </div>
+        </footer>
+        </div>
       </div>
 
       {deleteModalOpen && (
@@ -2038,7 +2720,7 @@ export default function DashboardPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-[calc(100vh-4.5rem)] items-center justify-center bg-background px-4">
+        <main className="flex min-h-screen items-center justify-center bg-background px-4">
           <div className="rounded-2xl border border-border bg-surface px-6 py-4 text-sm font-semibold text-text-secondary">
             Loading candidate workspace...
           </div>

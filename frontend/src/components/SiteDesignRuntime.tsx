@@ -12,7 +12,7 @@ export default function SiteDesignRuntime() {
   const [dismissed, setDismissed] = useState(false);
   const [inspectMode, setInspectMode] = useState(false);
 
-  const isAdminArea = pathname.startsWith("/admin") || pathname.startsWith("/site-editing");
+  const isAdminArea = pathname.startsWith("/admin") || pathname.startsWith("/site-editing") || pathname.startsWith("/dashboard");
 
   const applyInlineOverrides = useCallback((overrides?: Record<string, string>) => {
     if (!overrides || typeof overrides !== "object") return;

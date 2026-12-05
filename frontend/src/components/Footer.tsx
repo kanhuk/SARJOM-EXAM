@@ -14,7 +14,7 @@ const footerLinks = [
 export default function Footer() {
   const pathname = usePathname();
 
-  if (pathname.startsWith("/admin") || pathname.startsWith("/site-editing")) {
+  if (pathname.startsWith("/admin") || pathname.startsWith("/site-editing") || pathname.startsWith("/dashboard")) {
     return null;
   }
 

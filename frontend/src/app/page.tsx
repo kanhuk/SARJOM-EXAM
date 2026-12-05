@@ -93,6 +93,7 @@ const initialNotices: TickerItem[] = getLatestExamUpdatesSorted(EXAM_UPDATES_CAT
 
 const popularCoreExams = [
   "Odisha Police SI",
+  "OSSC CGL",
   "OPSC ASO",
   "UPSC CSE",
   "SSC CGL",

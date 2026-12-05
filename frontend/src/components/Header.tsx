@@ -54,9 +54,7 @@ export function Header() {
   const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [checking, setChecking] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [isAdminUser, setIsAdminUser] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -152,7 +150,7 @@ export function Header() {
     router.refresh();
   }
 
-  if (pathname.startsWith("/admin") || pathname.startsWith("/site-editing")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/site-editing") || pathname.startsWith("/dashboard")) return null;
 
   const candidateName = formatCandidateName(user);
   const initials =
@@ -295,11 +293,11 @@ export function Header() {
 
                     <div className="mt-2 space-y-1">
                       <Link
-                        href={isAdminUser ? "/admin" : "/dashboard"}
+                        href={isAdmin ? "/admin" : "/dashboard"}
                         onClick={() => setMenuOpen(false)}
                         className="group flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-text-primary transition hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:bg-amber-400/10 dark:hover:text-amber-300"
                       >
-                        <span>{isAdminUser ? "Admin Dashboard" : "Dashboard"}</span>
+                        <span>{isAdmin ? "Admin Dashboard" : "Dashboard"}</span>
                         <span aria-hidden="true" className="text-[11px] text-emerald-600 transition-transform group-hover:translate-x-0.5 dark:text-amber-400">→</span>
                       </Link>
 
@@ -338,7 +336,6 @@ export function Header() {
               </AnimatePresence>
             </div>
           )}
-
           {!checking && user && !isAdmin && (
             <div className="relative">
               <button
@@ -383,11 +380,11 @@ export function Header() {
 
                     <div className="mt-2 space-y-1">
                       <Link
-                        href={isAdminUser ? "/admin" : "/dashboard"}
+                        href={isAdmin ? "/admin" : "/dashboard"}
                         onClick={() => setMenuOpen(false)}
                         className="group flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-text-primary transition hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:bg-amber-400/10 dark:hover:text-amber-300"
                       >
-                        <span>{isAdminUser ? "Admin Dashboard" : "Dashboard"}</span>
+                        <span>{isAdmin ? "Admin Dashboard" : "Dashboard"}</span>
                         <span aria-hidden="true" className="text-[11px] text-emerald-600 transition-transform group-hover:translate-x-0.5 dark:text-amber-400">→</span>
                       </Link>
 
