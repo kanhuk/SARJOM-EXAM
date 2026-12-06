@@ -76,7 +76,6 @@ export async function POST(request: NextRequest) {
     content_type: "site_config",
     title: "Home Page Configuration",
     description: metadata.announcementText,
-    category: "CONFIG",
     status: "published",
     updated_at: now,
     metadata,

@@ -1,4 +1,4 @@
-﻿import { randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { isValidAdminSession } from "@/lib/admin-session";
@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 function getSupabase() {
-  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^[\uFEFF\s]+|[\s]+$/g, ""));
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^[\uFEFF\s]+|[\s]+$/g, "");
   const key =
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
@@ -75,7 +75,8 @@ export async function POST(request: NextRequest) {
 
     const questions = rawQuestions.map((q: Record<string, unknown>, idx: number) => {
       const options = Array.isArray(q.options) ? q.options.map((o) => String(o ?? "").trim()) : [];
-      const correctIndex = Number(q.correctIndex ?? q.answerIndex ?? 0);
+      const optionsOr = Array.isArray(q.options_or) ? q.options_or.map((o) => String(o ?? "").trim()) : undefined;
+      const correctIndex = Number(q.correctIndex ?? q.correctAnswer ?? q.answerIndex ?? 0);
       const explanation = String(q.explanation ?? "").trim();
       const rawOptExp = Array.isArray(q.optionExplanations)
         ? q.optionExplanations.map((x) => String(x ?? "").trim())
@@ -88,13 +89,16 @@ export async function POST(request: NextRequest) {
         topic: String(q.topic || topic),
         year: String(q.year || "2026"),
         question: String(q.question || "").trim(),
+        ...(q.question_or ? { question_or: String(q.question_or).trim() } : {}),
         options,
+        ...(optionsOr && optionsOr.length === 4 ? { options_or: optionsOr } : {}),
         correctIndex,
         explanation,
         optionExplanations: [0, 1, 2, 3].map((i) => rawOptExp[i] || autoExp[i]),
       };
     });
 
+    const isBilingual = questions.some((q: { question_or?: string; options_or?: string[] }) => Boolean(q.question_or || q.options_or));
     const id = typeof body?.id === "string" && body.id.trim() ? body.id.trim() : `mock-${randomUUID()}`;
     const now = new Date().toISOString();
 
@@ -103,7 +107,6 @@ export async function POST(request: NextRequest) {
       content_type: "mock",
       title,
       description: subtitle,
-      category: "MOCK_TEST",
       status: "published",
       updated_at: now,
       metadata: {
@@ -122,7 +125,7 @@ export async function POST(request: NextRequest) {
         positiveMarks,
         negativeMarks,
         cutOffScore: Math.round(questions.length * positiveMarks * 0.65),
-        isBilingual: false,
+        isBilingual,
         questions,
       },
     };
