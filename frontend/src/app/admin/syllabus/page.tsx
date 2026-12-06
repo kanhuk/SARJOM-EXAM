@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { AdminNoticeBanner } from "@/components/admin/AdminNoticeBanner";
 import React, { useEffect, useState } from "react";
 
 type SyllabusRec = {
@@ -23,7 +24,7 @@ export default function SyllabusAdminPage() {
   const [summary, setSummary] = useState("");
   const [topicsText, setTopicsText] = useState("");
   const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   async function loadSyllabi() {
     const res = await fetch("/api/admin/syllabus", { cache: "no-store" });
@@ -40,7 +41,7 @@ export default function SyllabusAdminPage() {
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    setMsg("");
+    setMsg(null);
     try {
       const res = await fetch("/api/admin/syllabus", {
         method: "POST",
@@ -49,13 +50,13 @@ export default function SyllabusAdminPage() {
       });
       const data = await res.json();
       if (data.success) {
-        setMsg("Syllabus published live!");
+        setMsg({ ok: true, text: "Syllabus published live!" });
         setExamName("");
         setSummary("");
         setTopicsText("");
         await loadSyllabi();
       } else {
-        setMsg(data.error || "Save failed.");
+        setMsg({ ok: false, text: data.error || "Save failed." });
       }
     } finally {
       setSaving(false);
@@ -91,11 +92,7 @@ export default function SyllabusAdminPage() {
         </div>
       </div>
 
-      {msg && (
-        <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">
-          {msg}
-        </div>
-      )}
+      <AdminNoticeBanner tone={msg?.ok ? "ok" : "err"} text={msg?.text} onClose={() => setMsg(null)} />
 
       <form onSubmit={handleSave} className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
         <div className="grid gap-4 sm:grid-cols-3">

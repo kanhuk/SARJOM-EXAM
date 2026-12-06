@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminNoticeBanner } from "@/components/admin/AdminNoticeBanner";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -314,22 +315,7 @@ export default function AdminUpdatesStudioPage() {
         </div>
       </div>
 
-      {statusMsg && (
-        <div
-          className={`flex items-center gap-2.5 rounded-2xl border p-4 text-sm font-semibold ${
-            statusMsg.type === "ok"
-              ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-              : "border-rose-300 bg-rose-50 text-rose-900"
-          }`}
-        >
-          {statusMsg.type === "ok" ? (
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
-          ) : (
-            <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" />
-          )}
-          <span>{statusMsg.text}</span>
-        </div>
-      )}
+      <AdminNoticeBanner tone={statusMsg?.type} text={statusMsg?.text} onClose={() => setStatusMsg(null)} />
 
       {activeTab === "publish" ? (
         <div className="space-y-6">

@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { AdminNoticeBanner } from "@/components/admin/AdminNoticeBanner";
 import React, { useEffect, useState } from "react";
 import { parseRawExamText } from "@/lib/rawQuestionParser";
 
@@ -187,15 +188,7 @@ export default function MockManagementPage() {
         </div>
       </div>
 
-      {msg && (
-        <div
-          className={`rounded-xl border px-4 py-3 text-sm font-semibold ${
-            msg.ok ? "border-emerald-300 bg-emerald-50 text-emerald-900" : "border-rose-300 bg-rose-50 text-rose-900"
-          }`}
-        >
-          {msg.text}
-        </div>
-      )}
+      <AdminNoticeBanner tone={msg?.ok ? "ok" : "err"} text={msg?.text} onClose={() => setMsg(null)} />
 
       <form onSubmit={handlePublish} className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
         {editingId && (

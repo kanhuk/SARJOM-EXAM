@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminNoticeBanner } from "@/components/admin/AdminNoticeBanner";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ALL_EXAM_SYLLABI } from "@/data/examSyllabusCatalog";
 
@@ -397,19 +398,8 @@ export default function ExamsManagementPage() {
         </div>
       </header>
 
-      {error && (
-        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
-          {error}
-        </div>
-      )}
-      {notice && (
-        <div
-          role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900"
-        >
-          ✓ {notice}
-        </div>
-      )}
+      <AdminNoticeBanner tone="err" text={error} onClose={() => setError("")} />
+      <AdminNoticeBanner tone="ok" text={notice} onClose={() => setNotice("")} />
 
       {showForm && (
         <section className="rounded-2xl border border-[#dce8dd] bg-white p-5 shadow-xs sm:p-7">

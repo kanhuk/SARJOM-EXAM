@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminNoticeBanner } from "@/components/admin/AdminNoticeBanner";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -193,11 +194,7 @@ export default function ReportedQuestionsPage() {
 
   return (
     <div className="space-y-6">
-      {toastMsg && (
-        <div className="fixed bottom-6 right-6 z-50 rounded-xl bg-[#176b3c] px-4 py-3 text-xs font-bold text-white shadow-xl">
-          ✓ {toastMsg}
-        </div>
-      )}
+      <AdminNoticeBanner tone="ok" text={toastMsg} onClose={() => setToastMsg(null)} />
 
       <div className="space-y-4">
         <div className="mx-auto max-w-3xl text-center">
@@ -265,11 +262,7 @@ export default function ReportedQuestionsPage() {
       </div>
 
       <div className="rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
-        {errorMsg && (
-          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800">
-            Database Warning: {errorMsg}
-          </div>
-        )}
+        <AdminNoticeBanner tone="err" text={errorMsg ? `Database Warning: ${errorMsg}` : null} onClose={() => setErrorMsg(null)} />
         {loading ? (
           <p className="text-sm text-slate-500">Loading student reports...</p>
         ) : visibleReports.length === 0 ? (
