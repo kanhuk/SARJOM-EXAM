@@ -2,6 +2,10 @@ import { QuestionData } from "./odishaPoliceSi2023Paper1";
 import { cuetPgSociology2023Shift3Questions } from "./cuetPgSociology2023Shift3";
 import { cuetPgSociology2024Shift1Questions } from "./cuetPgSociology2024Shift1";
 import { cuetPgSociology2026Shift2Questions } from "./cuetPgSociology2026Shift2";
+import { odishaPoliceSi2016PrelimQuestions } from "./odishaPoliceSi2016Prelim";
+import { odishaPoliceSi2017PrelimQuestions } from "./odishaPoliceSi2017Prelim";
+import { odishaPoliceSi2019Paper1Questions } from "./odishaPoliceSi2019Paper1";
+import { odishaPoliceSi2019Paper2Questions } from "./odishaPoliceSi2019Paper2";
 import { odishaPoliceSi2023Paper1Questions } from "./odishaPoliceSi2023Paper1";
 import { odishaPoliceSi2023Paper2Questions } from "./odishaPoliceSi2023Paper2";
 import { opscAgAso2025Paper1Questions } from "./opscAgAso2025Paper1";
@@ -67,6 +71,10 @@ export const ALL_PYQ_DATASETS: PyqDatasetEntry[] = [
   { examName: "CUET PG", year: "2023", paper: "Sociology Shift3", questions: cuetPgSociology2023Shift3Questions },
   { examName: "CUET PG", year: "2024", paper: "Sociology Shift1", questions: cuetPgSociology2024Shift1Questions },
   { examName: "CUET PG", year: "2026", paper: "Sociology Shift2", questions: cuetPgSociology2026Shift2Questions },
+  { examName: "Odisha Police SI", year: "2016", paper: "Prelim Paper", questions: odishaPoliceSi2016PrelimQuestions },
+  { examName: "Odisha Police SI", year: "2017", paper: "Prelim Paper", questions: odishaPoliceSi2017PrelimQuestions },
+  { examName: "Odisha Police SI", year: "2019", paper: "Paper 1", questions: odishaPoliceSi2019Paper1Questions },
+  { examName: "Odisha Police SI", year: "2019", paper: "Paper 2", questions: odishaPoliceSi2019Paper2Questions },
   { examName: "Odisha Police SI", year: "2023", paper: "Paper 1", questions: odishaPoliceSi2023Paper1Questions },
   { examName: "Odisha Police SI", year: "2023", paper: "Paper 2", questions: odishaPoliceSi2023Paper2Questions },
   { examName: "OPSC AG ASO", year: "2025", paper: "Paper 1", questions: opscAgAso2025Paper1Questions },

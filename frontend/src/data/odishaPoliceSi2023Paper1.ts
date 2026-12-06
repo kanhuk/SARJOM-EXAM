@@ -2,7 +2,9 @@
   id: string;
   passage?: string;
   question: string;
+  question_or?: string;
   options: string[];
+  options_or?: string[];
   correctAnswer: number;
   subject: string;
   topic: string;
