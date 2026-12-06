@@ -209,7 +209,7 @@ const PHOTO_PRESETS = [
   { id: "hand-decl", label: "Handwritten Declaration (800×400 px)", width: 800, height: 400, defaultKb: 85, defaultFit: "contain" as const },
 ];
 
-const PLANNER_EXAMS = ["OPSC ASO", "OPSC OCS", "OSSC CGL", "Odisha Police SI", "UPSC CSE", "SSC CGL"];
+const PLANNER_EXAMS = ["OPSC ASO", "OPSC OCS", "OSSC CGL", "CUET PG", "Odisha Police SI", "UPSC CSE", "SSC CGL"];
 
 const TYPING_PASSAGES = [
   "Public administration in a democratic state relies on transparent procedures, timely service delivery, and accountability at every level of governance. Digital record management has reduced processing delays across district offices while improving citizen access to essential welfare schemes.",

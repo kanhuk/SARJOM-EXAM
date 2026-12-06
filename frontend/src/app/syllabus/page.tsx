@@ -17,7 +17,7 @@ import { ALL_EXAM_SYLLABI, type ExamSyllabusRecord } from "@/data/examSyllabusCa
 const QUICK_SEARCH_TAGS = [
   "OPSC ASO",
   "Odisha Police SI",
-  "OSSC CGL",
+  "OSSC CGL", "CUET PG",
   "UGC NET Economics",
   "UPSC Civil Services",
   "SSC CGL",

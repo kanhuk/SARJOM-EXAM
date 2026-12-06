@@ -89,7 +89,7 @@ const DEFAULT_EXAMS = [
   "Odisha Police SI",
   "OPSC ASO",
   "OPSC OCS",
-  "OSSC CGL",
+  "OSSC CGL", "CUET PG",
   "OSSSC RI / ARI",
 ];
 
@@ -575,7 +575,7 @@ function fmt(totalSeconds: number): string {
 export default function MockTestPageView({ defaultExam, allowedExams }: MockTestPageViewProps) {
   const availableExams = useMemo(() => {
     if (Array.isArray(allowedExams) && allowedExams.length > 0) {
-      return Array.from(new Set(allowedExams));
+      return Array.from(new Set([...allowedExams, ...DEFAULT_EXAMS]));
     }
     return DEFAULT_EXAMS;
   }, [allowedExams]);

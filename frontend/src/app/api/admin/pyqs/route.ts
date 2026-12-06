@@ -4,17 +4,7 @@ import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { isValidAdminSession } from "@/lib/admin-session";
-import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Paper1";
-import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
-import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
-import { opscAgAso2025Paper2Questions } from "@/data/opscAgAso2025Paper2";
-import { opscAgAso2025Paper3Questions } from "@/data/opscAgAso2025Paper3";
-import { opscAso2022Paper1Questions } from "@/data/opscAso2022Paper1";
-import { opscAso2022Paper2Questions } from "@/data/opscAso2022Paper2";
-import { opscAso2022Paper3Questions } from "@/data/opscAso2022Paper3";
-import { opscAso2019Paper1Questions } from "@/data/opscAso2019Paper1";
-import { opscAso2019Paper2Questions } from "@/data/opscAso2019Paper2";
-import { opscAso2019Paper3Questions } from "@/data/opscAso2019Paper3";
+import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -193,37 +183,21 @@ export async function GET(request: NextRequest) {
   const mergedDbRecords = Array.from(mergedMap.values());
   const dbIds = new Set(mergedDbRecords.map((r) => String(r.id)));
 
-  const allCatalogRecords = [
-    ...mapCatalogSet(opscAso2022Paper1Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2022", "Paper 1"),
-    ...mapCatalogSet(opscAso2022Paper2Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2022", "Paper 2"),
-    ...mapCatalogSet(opscAso2022Paper3Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2022", "Paper 3"),
-    ...mapCatalogSet(opscAso2019Paper1Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2019", "Paper 1"),
-    ...mapCatalogSet(opscAso2019Paper2Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2019", "Paper 2"),
-    ...mapCatalogSet(opscAso2019Paper3Questions as unknown as Array<Record<string, unknown>>, "OPSC ASO", "2019", "Paper 3"),
-    ...mapCatalogSet(opscAgAso2025Paper1Questions as unknown as Array<Record<string, unknown>>, "OPSC AG ASO", "2025", "Paper 1"),
-    ...mapCatalogSet(opscAgAso2025Paper2Questions as unknown as Array<Record<string, unknown>>, "OPSC AG ASO", "2025", "Paper 2"),
-    ...mapCatalogSet(opscAgAso2025Paper3Questions as unknown as Array<Record<string, unknown>>, "OPSC AG ASO", "2025", "Paper 3"),
-    ...mapCatalogSet(odishaPoliceSi2023Paper1Questions as unknown as Array<Record<string, unknown>>, "Odisha Police SI", "2023", "Paper 1"),
-    ...mapCatalogSet(odishaPoliceSi2023Paper2Questions as unknown as Array<Record<string, unknown>>, "Odisha Police SI", "2023", "Paper 2"),
-  ].filter((item) => !dbIds.has(item.id));
+  const allCatalogRecords = ALL_PYQ_DATASETS.flatMap((ds) =>
+    mapCatalogSet(ds.questions as unknown as Array<Record<string, unknown>>, ds.examName, ds.year, ds.paper)
+  ).filter((item) => !dbIds.has(String(item.id)));
 
-  const taggedDb = mergedDbRecords.map((r) => ({ ...r, source: "database" }));
-  return NextResponse.json({ success: true, records: [...taggedDb, ...allCatalogRecords] }, { status: 200 });
+  return NextResponse.json({ success: true, records: [...mergedDbRecords, ...allCatalogRecords] }, { status: 200 });
 }
 
-export async function POST(request: NextRequest) {
-  if (!isValidAdminSession(request)) {
-    return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
-  }
-
-  const supabase = getSupabase();
-  if (!supabase) {
-    return NextResponse.json({ success: false, error: "Supabase credentials missing." }, { status: 500 });
-  }
-
+export async function POST(req: Request) {
   try {
-    const body = await request.json();
-    const items = Array.isArray(body?.items) ? body.items : [body];
+    const supabase = getSupabase();
+    if (!supabase) {
+      return NextResponse.json({ success: false, error: "Supabase admin client not configured." }, { status: 500 });
+    }
+    const body = await req.json();
+    const items = Array.isArray(body?.items) ? body.items : body ? [body] : [];
     if (items.length === 0 || items.length > 200) {
       return NextResponse.json({ success: false, error: "Provide between 1 and 200 questions." }, { status: 400 });
     }

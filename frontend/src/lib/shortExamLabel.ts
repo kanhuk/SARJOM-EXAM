@@ -6,6 +6,7 @@
   "odisha-police-si": "ODISHA POLICE SI",
   "ossc-combined-police-si": "ODISHA POLICE SI",
   "ossc-cgl": "OSSC CGL",
+  "cuet-pg": "CUET PG",
   "ossc-cgl-specialist": "OSSC CGL SPECIALIST",
   "ossc-je": "OSSC JE",
   "osssc-ri-ari-amin": "OSSSC RI ARI AMIN",

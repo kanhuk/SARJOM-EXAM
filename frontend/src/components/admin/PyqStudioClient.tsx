@@ -3,17 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { parseRawExamText } from "@/lib/rawQuestionParser";
 import SubjectTopicBankView from "@/components/admin/SubjectTopicBankView";
-import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Paper1";
-import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
-import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
-import { opscAgAso2025Paper2Questions } from "@/data/opscAgAso2025Paper2";
-import { opscAgAso2025Paper3Questions } from "@/data/opscAgAso2025Paper3";
-import { opscAso2022Paper1Questions } from "@/data/opscAso2022Paper1";
-import { opscAso2022Paper2Questions } from "@/data/opscAso2022Paper2";
-import { opscAso2022Paper3Questions } from "@/data/opscAso2022Paper3";
-import { opscAso2019Paper1Questions } from "@/data/opscAso2019Paper1";
-import { opscAso2019Paper2Questions } from "@/data/opscAso2019Paper2";
-import { opscAso2019Paper3Questions } from "@/data/opscAso2019Paper3";
+import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
 
 type SavedPyqRecord = {
   id: string;
@@ -92,19 +82,7 @@ function getLocalCatalogFallback(): SavedPyqRecord[] {
       },
     }));
 
-  return [
-    ...pack(opscAso2022Paper1Questions, "OPSC ASO", "2022", "Paper 1"),
-    ...pack(opscAso2022Paper2Questions, "OPSC ASO", "2022", "Paper 2"),
-    ...pack(opscAso2022Paper3Questions, "OPSC ASO", "2022", "Paper 3"),
-    ...pack(opscAso2019Paper1Questions, "OPSC ASO", "2019", "Paper 1"),
-    ...pack(opscAso2019Paper2Questions, "OPSC ASO", "2019", "Paper 2"),
-    ...pack(opscAso2019Paper3Questions, "OPSC ASO", "2019", "Paper 3"),
-    ...pack(opscAgAso2025Paper1Questions, "OPSC AG ASO", "2025", "Paper 1"),
-    ...pack(opscAgAso2025Paper2Questions, "OPSC AG ASO", "2025", "Paper 2"),
-    ...pack(opscAgAso2025Paper3Questions, "OPSC AG ASO", "2025", "Paper 3"),
-    ...pack(odishaPoliceSi2023Paper1Questions, "Odisha Police SI", "2023", "Paper 1"),
-    ...pack(odishaPoliceSi2023Paper2Questions, "Odisha Police SI", "2023", "Paper 2"),
-  ];
+  return ALL_PYQ_DATASETS.flatMap((ds) => pack(ds.questions, ds.examName, ds.year, ds.paper));
 }
 
 function recordToForm(rec: SavedPyqRecord): FormState {

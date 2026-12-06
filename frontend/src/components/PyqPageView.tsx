@@ -1682,7 +1682,7 @@ function resolveCanonicalExamName(rawName: string, catalogExams: string[]): stri
   if (lower.includes("ag aso") || (lower.includes("auditor") && lower.includes("aso"))) {
 
     return catalogExams.find((e) => e.toLowerCase() === "opsc ag aso") || "OPSC AG ASO";
-    if (lower.includes("ossc cgl")) return catalogExams.find((e) => e.toLowerCase() === "ossc cgl") || "OSSC CGL";
+    if (lower.includes("ossc cgl")) return catalogExams.find((e) => e.toLowerCase() === "ossc cgl") || "OSSC CGL", "CUET PG";
 
   }
 
@@ -3406,7 +3406,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
       const catalogExamNames = useMemo<string[]>(
 
-    () => Array.from(new Set(["OSSC CGL", "Odisha Police SI", "OPSC AG ASO", "OPSC ASO", "OPSC OCS", ...curatedCatalog.map((item) => item.exam)])),
+    () => Array.from(new Set(["OSSC CGL", "CUET PG", "Odisha Police SI", "OPSC AG ASO", "OPSC ASO", "OPSC OCS", ...curatedCatalog.map((item) => item.exam)])),
 
     []
 
@@ -3415,17 +3415,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
   const availableExams = useMemo<string[]>(() => {
-
     if (!allowedExams || allowedExams.length === 0) return catalogExamNames;
-
     const mapped = allowedExams
-
       .map((rawName) => resolveCanonicalExamName(rawName, catalogExamNames))
-
       .filter(Boolean);
-
-    return Array.from(new Set(mapped));
-
+    return Array.from(new Set([...mapped, ...catalogExamNames]));
   }, [allowedExams, catalogExamNames]);
 
 

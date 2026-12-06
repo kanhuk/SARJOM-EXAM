@@ -1,35 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { ALL_EXAM_SYLLABI } from "@/data/examSyllabusCatalog";
-import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Paper1";
-import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
-import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
-import { opscAgAso2025Paper2Questions } from "@/data/opscAgAso2025Paper2";
-import { opscAgAso2025Paper3Questions } from "@/data/opscAgAso2025Paper3";
-import { opscAso2022Paper1Questions } from "@/data/opscAso2022Paper1";
-import { opscAso2022Paper2Questions } from "@/data/opscAso2022Paper2";
-import { opscAso2022Paper3Questions } from "@/data/opscAso2022Paper3";
-import { opscAso2019Paper1Questions } from "@/data/opscAso2019Paper1";
-import { opscAso2019Paper2Questions } from "@/data/opscAso2019Paper2";
-import { opscAso2019Paper3Questions } from "@/data/opscAso2019Paper3";
+import { ALL_CATALOG_PYQ_QUESTIONS } from "@/data/pyqMasterRegistry";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(_request: NextRequest) {
-  const catalogIds = new Set<string>([
-    ...opscAso2022Paper1Questions.map((q) => String(q.id)),
-    ...opscAso2022Paper2Questions.map((q) => String(q.id)),
-    ...opscAso2022Paper3Questions.map((q) => String(q.id)),
-    ...opscAso2019Paper1Questions.map((q) => String(q.id)),
-    ...opscAso2019Paper2Questions.map((q) => String(q.id)),
-    ...opscAso2019Paper3Questions.map((q) => String(q.id)),
-    ...opscAgAso2025Paper1Questions.map((q) => String(q.id)),
-    ...opscAgAso2025Paper2Questions.map((q) => String(q.id)),
-    ...opscAgAso2025Paper3Questions.map((q) => String(q.id)),
-    ...odishaPoliceSi2023Paper1Questions.map((q) => String(q.id)),
-    ...odishaPoliceSi2023Paper2Questions.map((q) => String(q.id)),
-  ]);
+  const catalogIds = new Set<string>(ALL_CATALOG_PYQ_QUESTIONS.map((q) => String(q.id)));
 
   let dbPyqs = 0;
   let customOnlyDbPyqs = 0;

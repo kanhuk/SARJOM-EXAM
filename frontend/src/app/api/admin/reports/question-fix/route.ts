@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isValidAdminSession } from "@/lib/admin-session";
 import { MOCK_CATALOG } from "@/data/mockCatalog";
-import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Paper1";
-import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
+import { ALL_CATALOG_PYQ_QUESTIONS } from "@/data/pyqMasterRegistry";
 import { buildAutoOptionExplanations } from "@/lib/rawQuestionParser";
 
 export const runtime = "nodejs";
@@ -126,8 +125,7 @@ export async function GET(request: NextRequest) {
 
   // 3. Search in static Odisha Police SI 2023 PYQs
   const allStaticPyqs = [
-    ...odishaPoliceSi2023Paper1Questions.map((q) => ({ ...q, paper: "Paper 1" })),
-    ...odishaPoliceSi2023Paper2Questions.map((q) => ({ ...q, paper: "Paper 2" })),
+    ...ALL_CATALOG_PYQ_QUESTIONS,
   ];
   const staticPyq = allStaticPyqs.find((q) => q.id === questionId);
   if (staticPyq) {
