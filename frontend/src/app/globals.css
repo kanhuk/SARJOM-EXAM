@@ -152,7 +152,7 @@
 }
 
 /* --- UNIFY CARDS ACROSS ALL OTHER PAGES IN LIGHT MODE --- */
-html.light main :is(div, section, article, a):not([data-pyq-feature]):not([data-pyq-card]):not([class*="sarjom-roadmap-card"])[class*="rounded-2xl"][class*="border"],
+html.light main :is(div, section, article, a):not([data-pyq-feature]):not([data-pyq-card]):not([data-admin-static-card]):not([class*="sarjom-roadmap-card"])[class*="rounded-2xl"][class*="border"],
 html.light main :is(div, section, article, a):not([data-pyq-feature]):not([data-pyq-card])[class*="rounded-3xl"][class*="border"],
 html.light main :is(div, section, article, a):not([data-pyq-feature]):not([data-pyq-card])[class*="bg-slate-900"],
 html.light main :is(div, section, article, a):not([data-pyq-feature]):not([data-pyq-card])[class*="bg-slate-800"],
@@ -168,7 +168,7 @@ html.light main :is(div, section, article, a):not([data-pyq-feature]):not([data-
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
-html.light main :is(div, section, article, a)[class*="rounded-2xl"][class*="border"]:hover,
+html.light main :is(div, section, article, a):not([data-admin-static-card])[class*="rounded-2xl"][class*="border"]:hover,
 html.light main :is(div, section, article, a)[class*="rounded-3xl"][class*="border"]:hover,
 html.light main :is(div, section, article, a)[class*="bg-slate-900"]:hover,
 html.light main :is(div, section, article, a)[class*="bg-slate-800"]:hover,
@@ -311,3 +311,32 @@ div[class*="fixed"][class*="inset-0"] {
   }
 }
 /* SARJOM_SCROLL_MORPH_END */
+/* === PYQ FAST CARD RENDERING === */
+.pyq-fast-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+@media print {
+  .pyq-fast-card {
+    content-visibility: visible !important;
+    contain-intrinsic-size: none !important;
+  }
+  #sarjom-topic-print-sheet .print-question-card {
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.55rem !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+/* === ADMIN PYQ STATIC UNIFIED CARDS (ZERO HOVER LIFT/ANIMATION) === */
+[data-admin-static-card],
+[data-admin-static-card]:hover,
+#sarjom-topic-print-sheet,
+#sarjom-topic-print-sheet:hover {
+  transform: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  border-left-width: 1px !important;
+  border-left-color: #dce8dd !important;
+}

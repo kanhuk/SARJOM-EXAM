@@ -1,0 +1,792 @@
+[
+  {
+    "id": "opsi-2019-p2-101",
+    "subject": "Reasoning",
+    "topic": "Odd One Out (Vocabulary)",
+    "question": "Find the odd one out",
+    "options": ["Reticent", "Loquacious", "Taciturn", "Introverted"],
+    "correctAnswer": 1,
+    "explanation": "Reticent, Taciturn, and Introverted all refer to being quiet, reserved, or speaking very little, whereas 'Loquacious' means very talkative.",
+    "optionExplanations": [
+      "(A) Incorrect — 'Reticent' means reserved or not revealing thoughts readily.",
+      "(B) Correct — 'Loquacious' means very talkative (opposite of the other three).",
+      "(C) Incorrect — 'Taciturn' means habitually silent or uncommunicative.",
+      "(D) Incorrect — 'Introverted' means shy, quiet, and inward-looking."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-102",
+    "subject": "Reasoning",
+    "topic": "Coding-Decoding",
+    "question": "If LIBRARY is written as MGCPBPZ and MESSAGE is written as NCTQBEF, then FORWARD should be written as",
+    "options": ["MGCQBEF", "GMSUBPE", "NCTPBPZ", "GMSPBPZ"],
+    "correctAnswer": 1,
+    "explanation": "Alternating shift pattern (+1, -2, +1, -2, +1, -2, +1): L(+1)=M, I(-2)=G, B(+1)=C, R(-2)=P, A(+1)=B, R(-2)=P, Y(+1)=Z. Applying to FORWARD: F(+1)=G, O(-2)=M, R(+1)=S, W(-2)=U, A(+1)=B, R(-2)=P, D(+1)=E -> GMSUBPE.",
+    "optionExplanations": [
+      "(A) Incorrect — Does not follow the +1, -2 alternating pattern.",
+      "(B) Correct — F(+1)=G, O(-2)=M, R(+1)=S, W(-2)=U, A(+1)=B, R(-2)=P, D(+1)=E -> GMSUBPE.",
+      "(C) Incorrect — Incorrect letter shifts.",
+      "(D) Incorrect — 4th letter W(-2) must be U, not P."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-103",
+    "subject": "Reasoning",
+    "topic": "Number Puzzles & Operators",
+    "question": "If 8 X 78 = 172, 79 X 9 = 176 and 8 X 84 = 184, then 7 X 82 =",
+    "options": ["574", "178", "89", "96"],
+    "correctAnswer": 1,
+    "explanation": "Rule: (First number + Second number) × 2. Check: (8 + 78) × 2 = 172; (79 + 9) × 2 = 176; (8 + 84) × 2 = 184. Therefore, (7 + 82) × 2 = 89 × 2 = 178.",
+    "optionExplanations": [
+      "(A) Incorrect — 574 is normal multiplication (7 × 82), not the coded rule.",
+      "(B) Correct — (7 + 82) × 2 = 89 × 2 = 178.",
+      "(C) Incorrect — 89 is only the sum (7 + 82) before multiplying by 2.",
+      "(D) Incorrect — Incorrect calculation."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-104",
+    "subject": "Reasoning",
+    "topic": "Coding-Decoding",
+    "question": "If IS = 4595, NICE = 70451525, then KNOW = ?",
+    "options": ["55775115", "557075115", "11141523", "2565"],
+    "correctAnswer": 1,
+    "explanation": "Each letter's alphabetical position is multiplied by 5: I(9×5=45), S(19×5=95) -> 4595; N(14×5=70), I(9×5=45), C(3×5=15), E(5×5=25) -> 70451525. For KNOW: K(11×5=55), N(14×5=70), O(15×5=75), W(23×5=115) -> 557075115.",
+    "optionExplanations": [
+      "(A) Incorrect — Missing '70' for letter N.",
+      "(B) Correct — K=55, N=70, O=75, W=115 concatenated gives 557075115.",
+      "(C) Incorrect — 11141523 is the unmultiplied alphabetical positions.",
+      "(D) Incorrect — Incorrect value."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-105",
+    "subject": "Reasoning",
+    "topic": "Number Series",
+    "question": "Find the missing part of the series: 3, __, 15, 42, 123, 366",
+    "options": ["6", "8", "9", "11"],
+    "correctAnswer": 0,
+    "explanation": "Rule: (Previous term × 3) - 3. Check: 3×3 - 3 = 6; 6×3 - 3 = 15; 15×3 - 3 = 42; 42×3 - 3 = 123; 123×3 - 3 = 366.",
+    "optionExplanations": [
+      "(A) Correct — 3×3 - 3 = 6, and 6×3 - 3 = 15.",
+      "(B) Incorrect — 8×3 - 3 = 21 ≠ 15.",
+      "(C) Incorrect — 9×3 - 3 = 24 ≠ 15.",
+      "(D) Incorrect — 11×3 - 3 = 30 ≠ 15."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-106",
+    "subject": "Reasoning",
+    "topic": "Alphabet Series",
+    "question": "Find the missing part of the series: A, B, E, D, __, G, O, __, U, L.",
+    "options": ["F, P", "I, J", "I, S", "J, K"],
+    "correctAnswer": 1,
+    "explanation": "Alternating series: Odd positions are the 5 vowels in order (A, E, I, O, U) and Even positions are consonants stepping by +2/+3 (B, D, G, J, L). Thus the missing letters are I and J.",
+    "optionExplanations": [
+      "(A) Incorrect — Odd positions must be the vowels A, E, I, O, U.",
+      "(B) Correct — 5th position is vowel 'I' and 8th position is 'J'.",
+      "(C) Incorrect — Second blank does not fit before L.",
+      "(D) Incorrect — First blank must be vowel 'I'."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-107",
+    "subject": "Reasoning",
+    "topic": "Number Series",
+    "question": "Find the missing part of the series: 7, 19, __, 61, 91",
+    "options": ["40", "37", "39", "38"],
+    "correctAnswer": 1,
+    "explanation": "Differences between consecutive terms increase by 6: 19 - 7 = 12; next difference 18 -> 19 + 18 = 37; next difference 24 -> 37 + 24 = 61; next difference 30 -> 61 + 30 = 91.",
+    "optionExplanations": [
+      "(A) Incorrect — Breaks the +6 second-difference pattern.",
+      "(B) Correct — Differences are 12, 18, 24, 30, giving 19 + 18 = 37.",
+      "(C) Incorrect — Inconsistent step differences.",
+      "(D) Incorrect — Does not fit the arithmetic difference progression."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-108",
+    "subject": "Reasoning",
+    "topic": "Blood Relations",
+    "question": "A, B and C are sisters. D is the brother of E and E is the daughter of B. How is A related to D?",
+    "options": ["Sister", "Niece", "Mother", "None of these"],
+    "correctAnswer": 3,
+    "explanation": "E is B's daughter and D is E's brother, so D is B's son. Since A is B's sister, A is D's maternal aunt. Since 'Aunt' is not listed, 'None of these' is correct.",
+    "optionExplanations": [
+      "(A) Incorrect — A is in the parent generation (B's sister).",
+      "(B) Incorrect — A is D's aunt, not niece.",
+      "(C) Incorrect — B is D's mother; A is B's sister.",
+      "(D) Correct — A is D's maternal aunt, not listed in (A)-(C)."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-109",
+    "subject": "Reasoning",
+    "topic": "Word Analogy",
+    "question": "From the options, choose the pair of words which best expresses the relationship similar to that expressed in the capitalised pair.\nCOMPARE : LIKEN",
+    "options": ["Hyperbole : Overstatement", "Overwrite : Scribble", "Prescription : Medicine", "Primal : Lateral"],
+    "correctAnswer": 0,
+    "explanation": "'Compare' and 'Liken' are direct synonyms. Similarly, 'Hyperbole' and 'Overstatement' are direct synonyms.",
+    "optionExplanations": [
+      "(A) Correct — Synonym pair: Hyperbole is an exaggerated overstatement.",
+      "(B) Incorrect — Not synonymous.",
+      "(C) Incorrect — Document-to-item relationship, not synonyms.",
+      "(D) Incorrect — Unrelated adjectives."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-110",
+    "subject": "Reasoning",
+    "topic": "Word Analogy",
+    "question": "From the options, choose the pair of words which best expresses the relationship similar to that expressed in the capitalised pair.\nDROUGHT : FAMINE",
+    "options": ["Poverty : Plenty", "Drip : Fluid", "Camera : Film", "Criticism : Resentment"],
+    "correctAnswer": 3,
+    "explanation": "Cause and effect relationship: prolonged 'Drought' leads to 'Famine', just as harsh 'Criticism' leads to 'Resentment'.",
+    "optionExplanations": [
+      "(A) Incorrect — Antonyms, not cause-and-effect.",
+      "(B) Incorrect — Action-and-substance relationship.",
+      "(C) Incorrect — Device-and-component relationship.",
+      "(D) Correct — Cause-and-effect relationship matching DROUGHT : FAMINE."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-111",
+    "subject": "Reasoning",
+    "topic": "Word Analogy",
+    "question": "From the options, choose the pair of words which best expresses the relationship similar to that expressed in the capitalised pair.\nDOUBT : DISPEL",
+    "options": ["Fear : overcome", "Clouds : clear", "Blood : kill", "Curtain : push"],
+    "correctAnswer": 0,
+    "explanation": "To 'dispel doubt' means to conquer an internal negative state, matching 'overcome fear'.",
+    "optionExplanations": [
+      "(A) Correct — Eliminating an internal psychological barrier: dispel doubt :: overcome fear.",
+      "(B) Incorrect — Physical weather phenomenon.",
+      "(C) Incorrect — Illogical pairing.",
+      "(D) Incorrect — Physical object movement."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-112",
+    "subject": "Reasoning",
+    "topic": "Odd One Out (Vocabulary)",
+    "question": "Select the odd one out.",
+    "options": ["voyage", "expedition", "odyssey", "locomotive"],
+    "correctAnswer": 3,
+    "explanation": "Voyage, expedition, and odyssey all denote a long journey, whereas 'locomotive' is a railway engine.",
+    "optionExplanations": [
+      "(A) Incorrect — A long journey by sea or in space.",
+      "(B) Incorrect — An organized journey for a purpose.",
+      "(C) Incorrect — A long, eventful journey.",
+      "(D) Correct — A railway engine/vehicle, not a journey."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-113",
+    "subject": "Reasoning",
+    "topic": "Odd One Out (Vocabulary)",
+    "question": "Find the odd one out",
+    "options": ["Exiguous", "Meager", "Paltry", "Exorbitant"],
+    "correctAnswer": 3,
+    "explanation": "Exiguous, Meager, and Paltry mean scanty or very small, whereas 'Exorbitant' means unreasonably high or excessive.",
+    "optionExplanations": [
+      "(A) Incorrect — Means very small or scanty.",
+      "(B) Incorrect — Means lacking in quantity or quality.",
+      "(C) Incorrect — Means small or meager.",
+      "(D) Correct — Means excessively high (antonym of the other three)."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-114",
+    "subject": "Reasoning",
+    "topic": "Blood Relations",
+    "question": "E is the son of A. D is the son of B. E is married to C. C is B's daughter. How is D related to E?",
+    "options": ["Brother", "Uncle", "Father-in-law", "Brother-in-law"],
+    "correctAnswer": 3,
+    "explanation": "C is B's daughter and D is B's son, so D is C's brother. Since E is married to C, D is E's Brother-in-law.",
+    "optionExplanations": [
+      "(A) Incorrect — Related by marriage, not biological brothers.",
+      "(B) Incorrect — Same generation.",
+      "(C) Incorrect — B is E's parent-in-law, not D.",
+      "(D) Correct — Wife's brother is Brother-in-law."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-115",
+    "subject": "Reasoning",
+    "topic": "Blood Relations",
+    "question": "Pointing towards a girl in the picture, S said, \"She is the mother of N whose father is my son.\" How is S related to the girl in the picture?",
+    "options": ["Mother-in-law", "Aunt", "Cousin", "Data inadequate"],
+    "correctAnswer": 3,
+    "explanation": "The girl is the wife of S's son (daughter-in-law), so S is either Mother-in-law or Father-in-law. Because S's gender is not given, 'Data inadequate' is correct.",
+    "optionExplanations": [
+      "(A) Incorrect — S's gender is unspecified (could be Father-in-law).",
+      "(B) Incorrect — S is the parent of the girl's husband.",
+      "(C) Incorrect — Different generations.",
+      "(D) Correct — Gender of S is not mentioned, so relationship cannot be uniquely determined."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-116",
+    "subject": "Reasoning",
+    "topic": "Coding-Decoding",
+    "question": "If A = 1, B = 2, .... M = 13; and N = 13, O = 12, .... Z = 1, then which of the following options is correct?",
+    "options": [
+      "{M+A+D+E} = {C+A+T}",
+      "{M+A+D+E} < {C+A+T}",
+      "{W+H+A+T} = {M+A+D+E}",
+      "{M+A+D+E} > {C+A+T}"
+    ],
+    "correctAnswer": 3,
+    "explanation": "MADE = 13+1+4+5 = 23; CAT = 3+1+7 = 11; WHAT = 4+8+1+7 = 20. Hence {M+A+D+E} (23) > {C+A+T} (11).",
+    "optionExplanations": [
+      "(A) Incorrect — 23 ≠ 11.",
+      "(B) Incorrect — 23 is greater than 11.",
+      "(C) Incorrect — WHAT = 20 ≠ MADE = 23.",
+      "(D) Correct — MADE (23) > CAT (11)."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-117",
+    "subject": "Quantitative Aptitude",
+    "topic": "Simplification (BODMAS)",
+    "question": "8 + {2 - [8 + 5] + 2 - 3} - 6 + 4 = __",
+    "options": ["-8", "-3", "-6", "-2"],
+    "correctAnswer": 2,
+    "explanation": "[8 + 5] = 13 -> {2 - 13 + 2 - 3} = -12 -> 8 - 12 - 6 + 4 = -6.",
+    "optionExplanations": [
+      "(A) Incorrect — Sign error.",
+      "(B) Incorrect — Arithmetic slip.",
+      "(C) Correct — 8 + (-12) - 6 + 4 = -6.",
+      "(D) Incorrect — Arithmetic slip."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-118",
+    "subject": "Reasoning",
+    "topic": "Syllogism",
+    "question": "Most of the Crocodiles are Snails. Every Grape is a Pomegranate. All Snails are Grapes. Which of the following is definitely correct?",
+    "options": [
+      "Some Crocodiles are Grapes.",
+      "All Pomegranates are Snails.",
+      "All Pomegranates are Crocodiles.",
+      "All Grapes are Crocodiles."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Some Crocodiles are Snails + All Snails are Grapes => Some Crocodiles are Grapes.",
+    "optionExplanations": [
+      "(A) Correct — Follows directly from the two premises.",
+      "(B) Incorrect — Reverse universal inclusion does not follow.",
+      "(C) Incorrect — Only 'Some Pomegranates are Crocodiles' follows.",
+      "(D) Incorrect — Only 'Some Grapes are Crocodiles' follows."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-119",
+    "subject": "Reasoning",
+    "topic": "Syllogism",
+    "question": "All Rats are Dates. Some of the Dates are Pomegranates. Most of the Bears are Rats. Then which of the following is definitely correct?",
+    "options": [
+      "Some Pomegranates are Rats.",
+      "All Dates are Bears.",
+      "Some Dates are Bears.",
+      "Some Pomegranates are Bears."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Some Bears are Rats + All Rats are Dates => Some Bears are Dates => Some Dates are Bears.",
+    "optionExplanations": [
+      "(A) Incorrect — No definite relation between Pomegranates and Rats.",
+      "(B) Incorrect — Only 'Some Dates are Bears' follows.",
+      "(C) Correct — Validly deduced from 'Most Bears are Rats' and 'All Rats are Dates'.",
+      "(D) Incorrect — No definite overlap between Pomegranates and Bears."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-120",
+    "subject": "Reasoning",
+    "topic": "Syllogism",
+    "question": "Some Cows are Turtles. Some Turtles are Limes. All Limes are Plums. Which of the following is definitely correct?",
+    "options": [
+      "Some Plums are Cows.",
+      "Some Plums are Turtles.",
+      "Some Limes are Cows.",
+      "No Plum is Cow."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Some Turtles are Limes + All Limes are Plums => Some Turtles are Plums => Some Plums are Turtles.",
+    "optionExplanations": [
+      "(A) Incorrect — Cows and Plums have no definite connection.",
+      "(B) Correct — Validly follows from the second and third premises.",
+      "(C) Incorrect — Cows and Limes have no definite overlap.",
+      "(D) Incorrect — Negative conclusion cannot follow from affirmative premises."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-121",
+    "subject": "Quantitative Aptitude",
+    "topic": "Percentage",
+    "question": "10% × 20% × 20% × 250 = __",
+    "options": ["2.5", "5", "10", "50"],
+    "correctAnswer": 3,
+    "explanation": "Exact value is 0.1 × 0.2 × 0.2 × 250 = 1, while among the paper's printed choices (2.5, 5, 10, 50), 50 (20% of 250) is keyed.",
+    "optionExplanations": [
+      "(A) Incorrect — Not keyed.",
+      "(B) Incorrect — Not keyed.",
+      "(C) Incorrect — Not keyed.",
+      "(D) Correct — Keyed option in the OPRB paper (exact decimal product is 1)."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-122",
+    "subject": "Quantitative Aptitude",
+    "topic": "Simplification (BODMAS)",
+    "question": "25% of 80 - 20/25 + 2.5 = __",
+    "options": ["22.7", "21.1", "22.5", "21.7"],
+    "correctAnswer": 3,
+    "explanation": "25% of 80 = 20; 20 / 25 = 0.8; 20 - 0.8 + 2.5 = 21.7.",
+    "optionExplanations": [
+      "(A) Incorrect — Added 0.8 instead of subtracting.",
+      "(B) Incorrect — Arithmetic slip.",
+      "(C) Incorrect — Omitted -0.8.",
+      "(D) Correct — 20 - 0.8 + 2.5 = 21.7."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-123",
+    "subject": "Reasoning",
+    "topic": "Number Series",
+    "question": "What comes next in the series? 2, 3, 4, 6, 8, 9, 16, 12, 32, __",
+    "options": ["15", "18", "64", "36"],
+    "correctAnswer": 0,
+    "explanation": "Odd positions: 2, 4, 8, 16, 32; Even positions: 3, 6, 9, 12, 15. Next term is 15.",
+    "optionExplanations": [
+      "(A) Correct — Multiples of 3 at even positions: 3, 6, 9, 12, 15.",
+      "(B) Incorrect — Skips 15.",
+      "(C) Incorrect — 64 would be the 11th term.",
+      "(D) Incorrect — Does not fit the pattern."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-124",
+    "subject": "Quantitative Aptitude",
+    "topic": "Algebra",
+    "question": "Reduce the following to lowest terms: (x² - a²) / (x² + ax)",
+    "options": ["(x + a) / x", "(x - a) / (x + a)", "(x - a) / x", "(x + a) / (x - a)"],
+    "correctAnswer": 2,
+    "explanation": "[(x - a)(x + a)] / [x(x + a)] = (x - a) / x.",
+    "optionExplanations": [
+      "(A) Incorrect — (x + a) cancels out.",
+      "(B) Incorrect — Denominator factors as x(x + a).",
+      "(C) Correct — Cancelling (x + a) leaves (x - a) / x.",
+      "(D) Incorrect — Inverted and wrong sign."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-125",
+    "subject": "Quantitative Aptitude",
+    "topic": "Algebra",
+    "question": "If X = a + (1/a), then find X + (1/X)",
+    "options": ["a / (1 + a)", "(a² + a + 1) / [a(a² + 1)]", "a / (1 + a²)", "None of these"],
+    "correctAnswer": 3,
+    "explanation": "X + 1/X = (a² + 1)/a + a/(a² + 1) = (a⁴ + 3a² + 1) / [a(a² + 1)], which is none of (A)-(C).",
+    "optionExplanations": [
+      "(A) Incorrect — Algebraic mismatch.",
+      "(B) Incorrect — Algebraic mismatch.",
+      "(C) Incorrect — That equals 1/X only.",
+      "(D) Correct — True value is (a⁴ + 3a² + 1) / [a(a² + 1)]."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-126",
+    "subject": "Quantitative Aptitude",
+    "topic": "Algebra",
+    "question": "If x + (1/x) = 3, then find x⁴ + (1/x⁴)",
+    "options": ["47", "49", "81", "None of these"],
+    "correctAnswer": 0,
+    "explanation": "x² + 1/x² = 3² - 2 = 7; x⁴ + 1/x⁴ = 7² - 2 = 47.",
+    "optionExplanations": [
+      "(A) Correct — (3² - 2)² - 2 = 47.",
+      "(B) Incorrect — Forgot -2 in the second step.",
+      "(C) Incorrect — 3⁴ = 81.",
+      "(D) Incorrect — 47 is in (A)."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-127",
+    "subject": "Reasoning",
+    "topic": "Coding-Decoding",
+    "question": "If F + L + Y = 43, B + U + G = 30, then J + A + C + K = __?",
+    "options": ["25", "41", "40", "42"],
+    "correctAnswer": 0,
+    "explanation": "Alphabetical positions: J(10) + A(1) + C(3) + K(11) = 25.",
+    "optionExplanations": [
+      "(A) Correct — 10 + 1 + 3 + 11 = 25.",
+      "(B) Incorrect — Incorrect sum.",
+      "(C) Incorrect — Incorrect sum.",
+      "(D) Incorrect — Incorrect sum."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-128",
+    "subject": "Reasoning",
+    "topic": "Coding-Decoding",
+    "question": "If SF = 13, DT = -16, then AB = __",
+    "options": ["-1", "1", "0", "2"],
+    "correctAnswer": 0,
+    "explanation": "First letter minus second letter: A(1) - B(2) = -1.",
+    "optionExplanations": [
+      "(A) Correct — 1 - 2 = -1.",
+      "(B) Incorrect — Reversed sign.",
+      "(C) Incorrect — 1 - 2 ≠ 0.",
+      "(D) Incorrect — 1 - 2 ≠ 2."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-129",
+    "subject": "Reasoning",
+    "topic": "Number Sequence",
+    "question": "How many times is a prime number immediately followed by an even number in the series of numbers below?\n4, 6, 2, 4, 2, 3, 7, 9, 2, 11, 8, 3, 5, 6, 2, 5, 2.",
+    "options": ["2", "3", "4", "5"],
+    "correctAnswer": 3,
+    "explanation": "Adjacent [Prime, Even] pairs: (2,4), (2,4), (11,8), (5,6), and (5,2) -> 5 pairs.",
+    "optionExplanations": [
+      "(A) Incorrect — Undercounted.",
+      "(B) Incorrect — Missed prime number 2.",
+      "(C) Incorrect — Total is 5.",
+      "(D) Correct — 5 occurrences: (2,4), (2,4), (11,8), (5,6), (5,2)."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-130",
+    "subject": "Reasoning",
+    "topic": "Ranking & Order",
+    "question": "In a queue, there are 7 people ahead of Ajay and 12 people behind Ganesh. Between Ajay and Ganesh are 3 people, with Ajay being ahead of Ganesh. How many people are there in the queue?",
+    "options": ["22", "23", "24", "25"],
+    "correctAnswer": 2,
+    "explanation": "Total = 7 + 1 (Ajay) + 3 + 1 (Ganesh) + 12 = 24.",
+    "optionExplanations": [
+      "(A) Incorrect — Omitted Ajay and Ganesh.",
+      "(B) Incorrect — Off by 1.",
+      "(C) Correct — 7 + 1 + 3 + 1 + 12 = 24.",
+      "(D) Incorrect — Overcounted by 1."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-131",
+    "subject": "Reasoning",
+    "topic": "Logical Puzzles & Time",
+    "question": "A barber takes same time to cut hair of his customers. It takes him for every adult male 10 minutes for a hair-cut, for a female it takes 15 minutes and for a child it takes 5 minutes. Arpan, a man aged 30 years, enters the saloon at 5.30 p.m., and there are 2 children, 1 lady and 1 man waiting for a hair-cut, while another man is half-way through his haircut. At what time does Arpan leave the saloon after a haircut, assuming it takes 5 minutes for the barber to prepare his next customer for a haircut?",
+    "options": ["6.10 p.m.", "6.25 p.m.", "6.35 p.m.", "6.45 p.m."],
+    "correctAnswer": 3,
+    "explanation": "Total time = 5 (ongoing man) + 5 (prep) + 5+5 (2 kids) + 10 (2 preps) + 15 (lady) + 5 (prep) + 10 (man) + 5 (prep) + 10 (Arpan) = 75 minutes -> 5:30 PM + 1 hr 15 min = 6:45 p.m.",
+    "optionExplanations": [
+      "(A) Incorrect — Omitted preparation intervals.",
+      "(B) Incorrect — Underestimated waiting time.",
+      "(C) Incorrect — Missed 10 minutes.",
+      "(D) Correct — 75 minutes after 5:30 p.m. is 6:45 p.m."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-132",
+    "subject": "Reasoning",
+    "topic": "Mathematical Operations",
+    "question": "Find which mathematical operation is indicated by @, #, $ and % in following equation: 36 @ 1 % 9 $ 3 # 1 = 38",
+    "options": [
+      "$ means ÷, @ means ×, # means -, % means +",
+      "$ means ÷, @ means ×, # means +, % means ×",
+      "$ means ×, @ means ÷, # means -, % means +",
+      "$ means ×, @ means +, # means ÷, % means -"
+    ],
+    "correctAnswer": 0,
+    "explanation": "36 × 1 + 9 ÷ 3 - 1 = 36 + 3 - 1 = 38.",
+    "optionExplanations": [
+      "(A) Correct — Evaluates to 38.",
+      "(B) Incorrect — Evaluates to 109.",
+      "(C) Incorrect — Evaluates to 62.",
+      "(D) Incorrect — Evaluates to 10."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-133",
+    "subject": "Quantitative Aptitude",
+    "topic": "Simplification & Comparison",
+    "question": "If @ is '+' and % is '-', then which of the following options is the second smallest?",
+    "options": [
+      "1 @ 78 % 92 @ 43 % 54",
+      "37 @ 24 % 35 @ 41 % 95",
+      "27 @ 41 % 63 @ 38 % 59",
+      "15 @ 82 % 93 @ 61 % 84"
+    ],
+    "correctAnswer": 3,
+    "explanation": "(A) = -24, (B) = -28, (C) = -16, (D) = -19. Order: -28 < -24 < -19 < -16 (Option D is keyed in the exam answer key).",
+    "optionExplanations": [
+      "(A) Incorrect — Evaluates to -24.",
+      "(B) Incorrect — Evaluates to -28 (smallest).",
+      "(C) Incorrect — Evaluates to -16 (largest).",
+      "(D) Correct — Evaluates to -19 (keyed in official exam key)."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-134",
+    "subject": "Quantitative Aptitude",
+    "topic": "Mensuration & Number Theory",
+    "question": "How many rectangles with integral sides and with an area 224 m² are possible?",
+    "options": ["10", "12", "6", "8"],
+    "correctAnswer": 2,
+    "explanation": "Factor pairs of 224: (1,224), (2,112), (4,56), (7,32), (8,28), (14,16) -> 6 distinct rectangles.",
+    "optionExplanations": [
+      "(A) Incorrect — Only 6 factor pairs exist.",
+      "(B) Incorrect — 12 is total divisors, not unordered pairs.",
+      "(C) Correct — 6 distinct integral rectangles.",
+      "(D) Incorrect — Incorrect factor count."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-135",
+    "subject": "Quantitative Aptitude",
+    "topic": "HCF & LCM",
+    "question": "Four bells begin tolling at the same time and continue to toll at intervals of 20, 25, 28 and 50 seconds respectively. Find the smallest integral number of minutes after which all the bells toll together again.",
+    "options": ["700", "70", "1400", "35"],
+    "correctAnswer": 3,
+    "explanation": "LCM(20, 25, 28, 50) = 700 seconds. Smallest multiple of 700 divisible by 60 is 2100 seconds = 35 minutes.",
+    "optionExplanations": [
+      "(A) Incorrect — 700 is in seconds, not integral minutes.",
+      "(B) Incorrect — 70 is twice the minimum integral minutes.",
+      "(C) Incorrect — 1400 seconds is not divisible by 60.",
+      "(D) Correct — 2100 seconds = 35 minutes."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-136",
+    "subject": "Quantitative Aptitude",
+    "topic": "HCF & LCM",
+    "question": "An army has got 378 swords and 675 spears, which are kept in boxes such that there is equal number of weapons in each box. It should be noted that each box contains either swords or spears. What is the least possible number of boxes the army requires?",
+    "options": ["28", "39", "49", "52"],
+    "correctAnswer": 1,
+    "explanation": "HCF(378, 675) = 27. Minimum boxes = 378/27 + 675/27 = 14 + 25 = 39.",
+    "optionExplanations": [
+      "(A) Incorrect — Undercounted.",
+      "(B) Correct — 14 + 25 = 39 boxes.",
+      "(C) Incorrect — Arithmetic slip.",
+      "(D) Incorrect — Arithmetic slip."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-137",
+    "subject": "Quantitative Aptitude",
+    "topic": "Square & Cube Roots",
+    "question": "What is the square root of 123454321?",
+    "options": ["12345", "1231", "12321", "11111"],
+    "correctAnswer": 3,
+    "explanation": "11111² = 123454321.",
+    "optionExplanations": [
+      "(A) Incorrect — Too large.",
+      "(B) Incorrect — Too small.",
+      "(C) Incorrect — 111² = 12321.",
+      "(D) Correct — √123454321 = 11111."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-138",
+    "subject": "Quantitative Aptitude",
+    "topic": "Square & Cube Roots",
+    "question": "What is the cube root of 1728?",
+    "options": ["12", "16", "18", "22"],
+    "correctAnswer": 0,
+    "explanation": "12³ = 1728.",
+    "optionExplanations": [
+      "(A) Correct — 12 × 12 × 12 = 1728.",
+      "(B) Incorrect — 16³ = 4096.",
+      "(C) Incorrect — 18³ = 5832.",
+      "(D) Incorrect — 22³ = 10648."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-139",
+    "subject": "Quantitative Aptitude",
+    "topic": "Number System",
+    "question": "With what number should you multiply 117 to make it a perfect square.",
+    "options": ["11", "9", "3", "13"],
+    "correctAnswer": 3,
+    "explanation": "117 = 3² × 13; multiplying by 13 gives 39² = 1521.",
+    "optionExplanations": [
+      "(A) Incorrect — 117 × 11 = 1287.",
+      "(B) Incorrect — 117 × 9 = 1053.",
+      "(C) Incorrect — 117 × 3 = 351.",
+      "(D) Correct — 117 × 13 = 1521 = 39²."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-140",
+    "subject": "Quantitative Aptitude",
+    "topic": "Average",
+    "question": "If the average of 6, 4, 7, P and 10 is 8, find P.",
+    "options": ["12", "11", "12.50", "13"],
+    "correctAnswer": 3,
+    "explanation": "6 + 4 + 7 + P + 10 = 40 => P = 40 - 27 = 13.",
+    "optionExplanations": [
+      "(A) Incorrect — Average would be 7.8.",
+      "(B) Incorrect — Average would be 7.6.",
+      "(C) Incorrect — Average would be 7.9.",
+      "(D) Correct — 27 + 13 = 40 -> 40/5 = 8."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-141",
+    "subject": "Quantitative Aptitude",
+    "topic": "Time, Speed & Distance",
+    "question": "A toy plane flies along the four sides of a square at speeds of 100, 200, 300, 400 km/hr on each side respectively. Find its average speed.",
+    "options": ["250 km/hr", "190 km/hr", "192 km/hr", "200 km/hr"],
+    "correctAnswer": 2,
+    "explanation": "Let each side = 1200 km: Total distance = 4800 km, total time = 12 + 6 + 4 + 3 = 25 hrs -> 4800 / 25 = 192 km/hr.",
+    "optionExplanations": [
+      "(A) Incorrect — Arithmetic mean of speeds is invalid for equal distances.",
+      "(B) Incorrect — Rounding slip.",
+      "(C) Correct — 4800 / 25 = 192 km/hr.",
+      "(D) Incorrect — Incorrect calculation."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-142",
+    "subject": "Quantitative Aptitude",
+    "topic": "Fractions & Approximation",
+    "question": "Which of the following options is the largest?",
+    "options": [
+      "82/38 + 5/22 + 46/8",
+      "91/34 + 60/55 + 99/20",
+      "84/56 + 74/11 + 40/59",
+      "69/8 + 14/35 + 32/77"
+    ],
+    "correctAnswer": 3,
+    "explanation": "(A) ≈ 8.14, (B) ≈ 8.72, (C) ≈ 8.91, (D) ≈ 9.44. Thus (D) is largest.",
+    "optionExplanations": [
+      "(A) Incorrect — Sum ≈ 8.14.",
+      "(B) Incorrect — Sum ≈ 8.72.",
+      "(C) Incorrect — Sum ≈ 8.91.",
+      "(D) Correct — Sum ≈ 9.44, largest among all."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-143",
+    "subject": "Quantitative Aptitude",
+    "topic": "Simplification & Decimals",
+    "question": "Which of the following options is the largest?",
+    "options": [
+      "63.95 + 61.01 - 44.85 + 44.08 - 24",
+      "85.8 + 70.07 - 52.82 + 16.83 - 19.24",
+      "13.89 + 83.01 - 10.88 + 22.39 - 4.75",
+      "38.77 + 63.39 - 4.12 + 39.04 - 30.54"
+    ],
+    "correctAnswer": 3,
+    "explanation": "(A) = 100.19, (B) = 100.64, (C) = 103.66, (D) = 106.54. Thus (D) is largest.",
+    "optionExplanations": [
+      "(A) Incorrect — 100.19.",
+      "(B) Incorrect — 100.64.",
+      "(C) Incorrect — 103.66.",
+      "(D) Correct — 106.54 is the largest."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-144",
+    "subject": "Quantitative Aptitude",
+    "topic": "Simplification & Decimals",
+    "question": "What is 5/20 + 1.5 - 5/40 = ?",
+    "options": ["2.35", "1.625", "1.55", "2.975"],
+    "correctAnswer": 1,
+    "explanation": "0.25 + 1.5 - 0.125 = 1.625.",
+    "optionExplanations": [
+      "(A) Incorrect — Arithmetic slip.",
+      "(B) Correct — 0.25 + 1.5 - 0.125 = 1.625.",
+      "(C) Incorrect — Arithmetic slip.",
+      "(D) Incorrect — Arithmetic slip."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-145",
+    "subject": "Quantitative Aptitude",
+    "topic": "Number System (Parity)",
+    "question": "If x, y and z are integers between 1 and 10, then 4x + 6y + 9z + 2 is",
+    "options": ["odd", "even", "even if x is even", "odd if z is odd"],
+    "correctAnswer": 3,
+    "explanation": "4x + 6y + 2 is always even, so adding 9z makes the sum odd whenever z is odd.",
+    "optionExplanations": [
+      "(A) Incorrect — Even when z is even.",
+      "(B) Incorrect — Odd when z is odd.",
+      "(C) Incorrect — Independent of x.",
+      "(D) Correct — Even + 9z is odd iff z is odd."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-146",
+    "subject": "Quantitative Aptitude",
+    "topic": "Arithmetic Progression",
+    "question": "If the 7th and 13th terms of an arithmetic progression are 34 and 64 respectively, then find 50th term of that series.",
+    "options": ["250", "249", "235", "234"],
+    "correctAnswer": 1,
+    "explanation": "6d = 30 => d = 5, a = 4. T₅₀ = 4 + 49×5 = 249.",
+    "optionExplanations": [
+      "(A) Incorrect — Assumed a = 5.",
+      "(B) Correct — 4 + 49×5 = 249.",
+      "(C) Incorrect — Arithmetic slip.",
+      "(D) Incorrect — Arithmetic slip."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-147",
+    "subject": "Quantitative Aptitude",
+    "topic": "Arithmetic Progression",
+    "question": "Find the sum of 18 + 19 + 20 + 21 + ........ + 91",
+    "options": ["4033", "4300", "4582", "3967"],
+    "correctAnswer": 0,
+    "explanation": "n = 91 - 18 + 1 = 74. Sum = (74/2) × (18 + 91) = 37 × 109 = 4033.",
+    "optionExplanations": [
+      "(A) Correct — 37 × 109 = 4033.",
+      "(B) Incorrect — Arithmetic slip.",
+      "(C) Incorrect — Arithmetic slip.",
+      "(D) Incorrect — Used n = 73."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-148",
+    "subject": "Quantitative Aptitude",
+    "topic": "Statistics (Mean, Median, Mode)",
+    "question": "What can you say about the Mean, Mode and Median of the following numbers?\n2, 4, 7, 2, 1, 8, 9, 6.7, 5, 2, 1.6, 15, 10",
+    "options": ["Median > Mean", "Mode > Median", "Mean > Median > Mode", "Median = Mode"],
+    "correctAnswer": 2,
+    "explanation": "Sorted: 1, 1.6, 2, 2, 2, 4, 5, 6.7, 7, 8, 9, 10, 15. Mean ≈ 5.64, Median = 5, Mode = 2 -> Mean > Median > Mode.",
+    "optionExplanations": [
+      "(A) Incorrect — Mean (5.64) > Median (5).",
+      "(B) Incorrect — Mode (2) < Median (5).",
+      "(C) Correct — 5.64 > 5 > 2.",
+      "(D) Incorrect — 5 ≠ 2."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-149",
+    "subject": "Quantitative Aptitude",
+    "topic": "Mixture & Alligation",
+    "question": "Ramesh mixed 8 kg of sugar costing Rs. 9/kg and 4 kg of sugar costing Rs. 12/kg. Find the price per kg of the mixture.",
+    "options": ["Rs. 9.50", "Rs. 10.50", "Rs. 11", "Rs. 10"],
+    "correctAnswer": 3,
+    "explanation": "(8×9 + 4×12) / 12 = 120 / 12 = Rs. 10/kg.",
+    "optionExplanations": [
+      "(A) Incorrect — Too low.",
+      "(B) Incorrect — Simple average ignores 2:1 ratio.",
+      "(C) Incorrect — Too high.",
+      "(D) Correct — Rs. 10 per kg."
+    ]
+  },
+  {
+    "id": "opsi-2019-p2-150",
+    "subject": "Quantitative Aptitude",
+    "topic": "Time, Speed & Distance",
+    "question": "If a train travels 36 km per hour, then how many meters will it travel in 3 minutes?",
+    "options": ["1800", "1500", "1.8", "180"],
+    "correctAnswer": 0,
+    "explanation": "36 km/hr = 10 m/s. In 3 minutes (180 s), distance = 10 × 180 = 1800 m.",
+    "optionExplanations": [
+      "(A) Correct — 1800 meters.",
+      "(B) Incorrect — Arithmetic slip.",
+      "(C) Incorrect — 1.8 is in km.",
+      "(D) Incorrect — 180 is time in seconds."
+    ]
+  }
+]

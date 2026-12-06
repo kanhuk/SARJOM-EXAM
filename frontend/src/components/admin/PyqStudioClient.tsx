@@ -250,28 +250,58 @@ export default function PyqStudioClient() {
     });
   }
 
-  // Dynamic Filter Dropdown Options
+  // Cascading Filter Dropdown Options (Exam -> Year -> Paper -> Subject) with Live Counts
   const filterOptions = useMemo(() => {
-    const exams = new Set<string>();
-    const years = new Set<string>();
-    const papers = new Set<string>();
-    const subjects = new Set<string>();
-
+    const examMap = new Map<string, number>();
     records.forEach((r) => {
-      const m = r.metadata || {};
-      if (m.examName) exams.add(m.examName);
-      if (m.year) years.add(m.year);
-      if (m.paper) papers.add(m.paper);
-      if (m.subject) subjects.add(m.subject);
+      const ex = r.metadata?.examName;
+      if (ex) examMap.set(ex, (examMap.get(ex) || 0) + 1);
+    });
+
+    const afterExam = examFilter === "ALL"
+      ? records
+      : records.filter((r) => r.metadata?.examName === examFilter);
+
+    const yearMap = new Map<string, number>();
+    afterExam.forEach((r) => {
+      const yr = r.metadata?.year;
+      if (yr) yearMap.set(yr, (yearMap.get(yr) || 0) + 1);
+    });
+
+    const afterYear = yearFilter === "ALL"
+      ? afterExam
+      : afterExam.filter((r) => r.metadata?.year === yearFilter);
+
+    const paperMap = new Map<string, number>();
+    afterYear.forEach((r) => {
+      const pp = r.metadata?.paper;
+      if (pp) paperMap.set(pp, (paperMap.get(pp) || 0) + 1);
+    });
+
+    const afterPaper = paperFilter === "ALL"
+      ? afterYear
+      : afterYear.filter((r) => r.metadata?.paper === paperFilter);
+
+    const subjectMap = new Map<string, number>();
+    afterPaper.forEach((r) => {
+      const sub = r.metadata?.subject;
+      if (sub) subjectMap.set(sub, (subjectMap.get(sub) || 0) + 1);
     });
 
     return {
-      exams: Array.from(exams).sort(),
-      years: Array.from(years).sort((a, b) => b.localeCompare(a)),
-      papers: Array.from(papers).sort(),
-      subjects: Array.from(subjects).sort(),
+      exams: Array.from(examMap.keys()).sort((a, b) => a.localeCompare(b)),
+      years: Array.from(yearMap.keys()).sort((a, b) => b.localeCompare(a)),
+      papers: Array.from(paperMap.keys()).sort((a, b) => a.localeCompare(b)),
+      subjects: Array.from(subjectMap.keys()).sort((a, b) => a.localeCompare(b)),
+      examCounts: Object.fromEntries(examMap),
+      yearCounts: Object.fromEntries(yearMap),
+      paperCounts: Object.fromEntries(paperMap),
+      subjectCounts: Object.fromEntries(subjectMap),
+      yearTotal: afterExam.length,
+      paperTotal: afterYear.length,
+      subjectTotal: afterPaper.length,
     };
-  }, [records]);
+  }, [records, examFilter, yearFilter, paperFilter]);
 
   const filteredRecords = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -486,7 +516,7 @@ export default function PyqStudioClient() {
             PYQ Management Studio
           </h1>
           <p className="mt-1.5 text-sm text-slate-600">
-            Search, audit, edit any existing PYQ across all exams &amp; years, or publish new bilingual questions with 4-option explanations.
+            Manage, audit, and publish PYQs across every exam and subject.
           </p>
         </div>
 
@@ -582,7 +612,7 @@ export default function PyqStudioClient() {
       )}
 
       {activeTab === "manage" && (
-        <div className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6">
+        <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             <div className="lg:col-span-2">
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -601,13 +631,18 @@ export default function PyqStudioClient() {
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Exam</label>
               <select
                 value={examFilter}
-                onChange={(e) => setExamFilter(e.target.value)}
+                onChange={(e) => {
+                  setExamFilter(e.target.value);
+                  setYearFilter("ALL");
+                  setPaperFilter("ALL");
+                  setSubjectFilter("ALL");
+                }}
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
               >
                 <option value="ALL">All Exams ({records.length})</option>
                 {filterOptions.exams.map((ex) => (
                   <option key={ex} value={ex}>
-                    {ex}
+                    {ex} ({filterOptions.examCounts[ex] || 0})
                   </option>
                 ))}
               </select>
@@ -617,13 +652,17 @@ export default function PyqStudioClient() {
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Year</label>
               <select
                 value={yearFilter}
-                onChange={(e) => setYearFilter(e.target.value)}
+                onChange={(e) => {
+                  setYearFilter(e.target.value);
+                  setPaperFilter("ALL");
+                  setSubjectFilter("ALL");
+                }}
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
               >
-                <option value="ALL">All Years</option>
+                <option value="ALL">All Years ({filterOptions.yearTotal})</option>
                 {filterOptions.years.map((yr) => (
                   <option key={yr} value={yr}>
-                    {yr}
+                    {yr} ({filterOptions.yearCounts[yr] || 0})
                   </option>
                 ))}
               </select>
@@ -633,13 +672,16 @@ export default function PyqStudioClient() {
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Paper</label>
               <select
                 value={paperFilter}
-                onChange={(e) => setPaperFilter(e.target.value)}
+                onChange={(e) => {
+                  setPaperFilter(e.target.value);
+                  setSubjectFilter("ALL");
+                }}
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
               >
-                <option value="ALL">All Papers</option>
+                <option value="ALL">All Papers ({filterOptions.paperTotal})</option>
                 {filterOptions.papers.map((pp) => (
                   <option key={pp} value={pp}>
-                    {pp}
+                    {pp} ({filterOptions.paperCounts[pp] || 0})
                   </option>
                 ))}
               </select>
@@ -652,10 +694,10 @@ export default function PyqStudioClient() {
                 onChange={(e) => setSubjectFilter(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
               >
-                <option value="ALL">All Subjects</option>
+                <option value="ALL">All Subjects ({filterOptions.subjectTotal})</option>
                 {filterOptions.subjects.map((sub) => (
                   <option key={sub} value={sub}>
-                    {sub}
+                    {sub} ({filterOptions.subjectCounts[sub] || 0})
                   </option>
                 ))}
               </select>
@@ -737,7 +779,7 @@ export default function PyqStudioClient() {
               No questions matched your current filter. Try clearing filters or searching another keyword.
             </div>
           ) : (
-            <div className="divide-y divide-slate-200">
+            <div className="divide-y divide-slate-200 bg-white">
               {paginatedRecords.map((rec) => {
                 const m = rec.metadata || {};
                 const ansIdx = typeof m.answerIndex === "number" ? m.answerIndex : 0;
@@ -751,7 +793,7 @@ export default function PyqStudioClient() {
                 return (
                   <div
                     key={rec.id}
-                    className="flex flex-col justify-between gap-4 py-4 transition hover:bg-slate-50/70 sm:flex-row sm:items-start"
+                    className="pyq-fast-card flex flex-col justify-between gap-4 py-5 sm:flex-row sm:items-start"
                   >
                     <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
@@ -874,7 +916,7 @@ export default function PyqStudioClient() {
         <div className="grid gap-6 lg:grid-cols-12">
           <form
             onSubmit={handleSingleSave}
-            className={`space-y-5 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6 ${
+            data-admin-static-card="true" className={`space-y-5 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6 ${
               showLivePreview ? "lg:col-span-7" : "lg:col-span-12"
             }`}
           >
@@ -961,8 +1003,15 @@ export default function PyqStudioClient() {
                   <input
                     type="text"
                     list="exam-suggestions"
-                    value={form.examName}
+                      value={form.examName}
                     onChange={(e) => setForm({ ...form, examName: e.target.value })}
+                    />
+                    <datalist id="exam-suggestions">
+                      {filterOptions.exams.map((ex) => (
+                        <option key={ex} value={ex} />
+                      ))}
+                    </datalist>
+                    <input type="hidden"
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
                     placeholder="OPSC ASO"
                     required
@@ -1030,8 +1079,16 @@ export default function PyqStudioClient() {
                   </label>
                   <input
                     type="text"
-                    value={form.topic}
+                    list="topic-suggestions"
+                      value={form.topic}
                     onChange={(e) => setForm({ ...form, topic: e.target.value })}
+                    />
+                    <datalist id="topic-suggestions">
+                      {Array.from(new Set(records.filter((r: any) => !form.subject || r.subject === form.subject).map((r: any) => String(r.topic || "")).filter(Boolean))).sort().map((tp) => (
+                        <option key={tp} value={tp} />
+                      ))}
+                    </datalist>
+                    <input type="hidden"
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
                     placeholder="Indian Economy & Current Affairs"
                     required
@@ -1246,7 +1303,7 @@ export default function PyqStudioClient() {
           {showLivePreview && (
             <div className="lg:col-span-5">
               <div
-                className={`sticky top-6 space-y-4 rounded-2xl border p-5 shadow-md transition ${
+                data-admin-static-card="true" className={`sticky top-6 space-y-4 rounded-2xl border p-5 shadow-md transition ${
                   previewTheme === "dark"
                     ? "border-slate-800 bg-[#0d131f] text-slate-100"
                     : "border-[#dce8dd] bg-white text-slate-900"
@@ -1435,10 +1492,41 @@ export default function PyqStudioClient() {
 
       {/* TAB 3: BULK JSON IMPORT */}
       {activeTab === "bulk" && (
-        <div className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
+        <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
           <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-bold text-[#193326]">Step 1: Paste Raw PDF / Exam Text (Auto-Convert to JSON)</p>
+              <div className="mb-3">
+                <p className="text-sm font-bold text-[#193326]">Step 1: Paste Raw PDF / Exam Text (Auto-Convert to JSON)</p>
+                {/* Bulk Target Metadata */}
+                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <input
+                    list="exam-suggestions"
+                    value={form.examName}
+                    onChange={(e) => setForm({ ...form, examName: e.target.value })}
+                    placeholder="Target Exam (e.g. OPSC ASO)"
+                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+                  />
+                  <input
+                    value={form.year}
+                    onChange={(e) => setForm({ ...form, year: e.target.value })}
+                    placeholder="Year (e.g. 2022)"
+                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+                  />
+                  <input
+                    value={form.paper}
+                    onChange={(e) => setForm({ ...form, paper: e.target.value })}
+                    placeholder="Paper (e.g. Paper 1)"
+                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+                  />
+                  <input
+                    list="subject-suggestions"
+                    value={form.subject}
+                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                    placeholder="Subject (e.g. General Studies)"
+                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+                  />
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => {

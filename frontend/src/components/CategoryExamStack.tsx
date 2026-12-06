@@ -95,7 +95,7 @@ export function CategoryExamStack() {
           return (
             <article
               key={group.title}
-              className="rounded-3xl border border-[#c5dfcc] bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md dark:border-emerald-900/70 dark:bg-[#0d1c16] sm:p-5"
+              className="rounded-3xl border border-[#c5dfcc] bg-surface p-4 shadow-sm transition-shadow duration-200 hover:shadow-md dark:border-emerald-900/70 dark:bg-[#0d1c16] sm:p-5"
             >
               {/* Clean Category Header without redundant subtitles */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
@@ -106,7 +106,7 @@ export function CategoryExamStack() {
                   <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#176b3c] dark:text-emerald-400">
                     {group.code}
                   </span>
-                  <h3 className="text-base font-black tracking-tight text-slate-900 dark:text-white sm:text-lg">
+                  <h3 className="text-base font-black tracking-tight text-text-primary dark:text-white sm:text-lg">
                     {group.title}
                   </h3>
                 </div>
@@ -133,24 +133,24 @@ export function CategoryExamStack() {
                   return (
                     <div
                       key={item.id}
-                      className="group flex flex-col justify-between rounded-2xl border border-[#dfeee3] bg-[#f8fcf9] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#176b3c]/70 hover:bg-white dark:border-emerald-900/40 dark:bg-[#08130e] dark:hover:bg-[#0b1913]"
+                      className="group flex flex-col justify-between rounded-2xl border border-[#dfeee3] bg-[#f8fcf9] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#176b3c]/70 hover:bg-surface dark:border-emerald-900/40 dark:bg-[#08130e] dark:hover:bg-[#0b1913]"
                     >
                       <div>
                         <span className="inline-block rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#176b3c] dark:text-emerald-300">
                           {board}
                         </span>
-                        <h4 className="mt-1.5 text-sm font-extrabold leading-snug text-slate-900 group-hover:text-[#176b3c] dark:text-white dark:group-hover:text-emerald-400">
+                        <h4 className="mt-1.5 text-sm font-extrabold leading-snug text-text-primary group-hover:text-[#176b3c] dark:text-white dark:group-hover:text-emerald-400">
                           {examName}
                         </h4>
-                        <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                        <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-text-secondary dark:text-slate-400">
                           {stagesText}
                         </p>
                       </div>
 
-                      <div className="mt-2.5 grid grid-cols-3 gap-1 border-t border-slate-200/70 pt-2 text-center text-[10.5px] font-extrabold dark:border-slate-800">
+                      <div className="mt-2.5 grid grid-cols-3 gap-1 border-t border-border/70 pt-2 text-center text-[10.5px] font-extrabold dark:border-slate-800">
                         <Link
                           href={`/syllabus/${item.slug}`}
-                          className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-1 text-slate-800 transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0d1c16] dark:text-slate-200"
+                          className="inline-flex items-center justify-center gap-1 rounded-lg border border-border bg-surface py-1 text-text-primary transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0d1c16] dark:text-slate-200"
                         >
                           <BookOpen className="h-3 w-3" /> Syllabus
                         </Link>
@@ -162,7 +162,7 @@ export function CategoryExamStack() {
                         </Link>
                         <Link
                           href="/mock-test"
-                          className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-1 text-slate-800 transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0d1c16] dark:text-slate-200"
+                          className="inline-flex items-center justify-center gap-1 rounded-lg border border-border bg-surface py-1 text-text-primary transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0d1c16] dark:text-slate-200"
                         >
                           <PlayCircle className="h-3 w-3" /> Mock
                         </Link>

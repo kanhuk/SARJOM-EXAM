@@ -18,6 +18,10 @@ import { supabase } from "@/lib/supabase";
 import { odishaPoliceSi2023Paper1Questions } from "@/data/odishaPoliceSi2023Paper1";
 
 import { odishaPoliceSi2023Paper2Questions } from "@/data/odishaPoliceSi2023Paper2";
+import { odishaPoliceSi2019Paper1Questions } from "@/data/odishaPoliceSi2019Paper1";
+import { odishaPoliceSi2019Paper2Questions } from "@/data/odishaPoliceSi2019Paper2";
+import { odishaPoliceSi2017PrelimQuestions } from "@/data/odishaPoliceSi2017Prelim";
+import { odishaPoliceSi2016PrelimQuestions } from "@/data/odishaPoliceSi2016Prelim";
 import { opscAgAso2025Paper1Questions } from "@/data/opscAgAso2025Paper1";
 import { opscAso2022Paper1Questions } from "@/data/opscAso2022Paper1";
 import { opscAso2019Paper1Questions } from "@/data/opscAso2019Paper1";
@@ -442,6 +446,294 @@ const curatedCatalog: PaperCard[] = [
 
 // 2023 PAPERS
 
+  {
+    id: "opsi-2016-prelim-official",
+    exam: "Odisha Police SI",
+    title: "Preliminary Exam: General Awareness, Math, Reasoning & English (Set 2)",
+    subject: "General Studies, Math, Reasoning & English",
+    category: "pyq",
+    year: "2016",
+    paper: "Prelim Paper",
+    shift: "08 Sept 2019 Official",
+    questionsCount: 100,
+    durationMinutes: 60,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 66,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2016-sub-gs",
+    exam: "Odisha Police SI",
+    title: "General Studies & Current Affairs (2016 Prelim)",
+    subject: "General Studies",
+    category: "subject",
+    year: "2016",
+    paper: "Prelim Paper",
+    shift: "08 Sept 2019 Official",
+    questionsCount: 64,
+    durationMinutes: 40,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 65,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2016-sub-qa",
+    exam: "Odisha Police SI",
+    title: "Quantitative Aptitude & Math (2016 Prelim)",
+    subject: "Quantitative Aptitude",
+    category: "subject",
+    year: "2016",
+    paper: "Prelim Paper",
+    shift: "08 Sept 2019 Official",
+    questionsCount: 13,
+    durationMinutes: 15,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 70,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2016-sub-reason",
+    exam: "Odisha Police SI",
+    title: "Logical Reasoning & Mental Ability (2016 Prelim)",
+    subject: "Reasoning",
+    category: "subject",
+    year: "2016",
+    paper: "Prelim Paper",
+    shift: "08 Sept 2019 Official",
+    questionsCount: 12,
+    durationMinutes: 12,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 72,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2016-sub-eng",
+    exam: "Odisha Police SI",
+    title: "English Language & Grammar (2016 Prelim)",
+    subject: "English",
+    category: "subject",
+    year: "2016",
+    paper: "Prelim Paper",
+    shift: "08 Sept 2019 Official",
+    questionsCount: 11,
+    durationMinutes: 10,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 70,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2017-prelim-official",
+    exam: "Odisha Police SI",
+    title: "Preliminary Exam: General Awareness, Math, Reasoning & English (Set A)",
+    subject: "General Studies, Math, Reasoning & English",
+    category: "pyq",
+    year: "2017",
+    paper: "Prelim Paper",
+    shift: "CPSE 2017 Official",
+    questionsCount: 100,
+    durationMinutes: 60,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 65,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2017-sub-gs",
+    exam: "Odisha Police SI",
+    title: "General Studies & Current Affairs (2017 Prelim)",
+    subject: "General Studies",
+    category: "subject",
+    year: "2017",
+    paper: "Prelim Paper",
+    shift: "CPSE 2017 Official",
+    questionsCount: 65,
+    durationMinutes: 40,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 64,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2017-sub-qa",
+    exam: "Odisha Police SI",
+    title: "Quantitative Aptitude & Math (2017 Prelim)",
+    subject: "Quantitative Aptitude",
+    category: "subject",
+    year: "2017",
+    paper: "Prelim Paper",
+    shift: "CPSE 2017 Official",
+    questionsCount: 18,
+    durationMinutes: 15,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 68,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2017-sub-eng",
+    exam: "Odisha Police SI",
+    title: "English Language & Grammar (2017 Prelim)",
+    subject: "English",
+    category: "subject",
+    year: "2017",
+    paper: "Prelim Paper",
+    shift: "CPSE 2017 Official",
+    questionsCount: 10,
+    durationMinutes: 10,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 70,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2017-sub-reason",
+    exam: "Odisha Police SI",
+    title: "Logical Reasoning & Mental Ability (2017 Prelim)",
+    subject: "Reasoning",
+    category: "subject",
+    year: "2017",
+    paper: "Prelim Paper",
+    shift: "CPSE 2017 Official",
+    questionsCount: 7,
+    durationMinutes: 10,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 72,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2019-p2-official",
+    exam: "Odisha Police SI",
+    title: "Paper 2: General Studies (Set B)",
+    subject: "General Studies, Reasoning, Math & Computer",
+    category: "pyq",
+    year: "2019",
+    paper: "Paper 2",
+    shift: "30 Oct 2022 Official",
+    questionsCount: 200,
+    durationMinutes: 180,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 64,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2019-sub-gs",
+    exam: "Odisha Police SI",
+    title: "General Studies & GK (2019 Paper 2)",
+    subject: "General Studies",
+    category: "subject",
+    year: "2019",
+    paper: "Paper 2",
+    shift: "30 Oct 2022 Official",
+    questionsCount: 100,
+    durationMinutes: 90,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 62,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2019-sub-reason",
+    exam: "Odisha Police SI",
+    title: "Logical Reasoning & Mental Ability (2019 Paper 2)",
+    subject: "Reasoning",
+    category: "subject",
+    year: "2019",
+    paper: "Paper 2",
+    shift: "30 Oct 2022 Official",
+    questionsCount: 33,
+    durationMinutes: 35,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 68,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2019-sub-qa",
+    exam: "Odisha Police SI",
+    title: "Quantitative Aptitude & Math (2019 Paper 2)",
+    subject: "Quantitative Aptitude",
+    category: "subject",
+    year: "2019",
+    paper: "Paper 2",
+    shift: "30 Oct 2022 Official",
+    questionsCount: 46,
+    durationMinutes: 50,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 60,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2019-sub-comp",
+    exam: "Odisha Police SI",
+    title: "Basic Computer Literacy (2019 Paper 2)",
+    subject: "Basic Computer Literacy",
+    category: "subject",
+    year: "2019",
+    paper: "Paper 2",
+    shift: "30 Oct 2022 Official",
+    questionsCount: 21,
+    durationMinutes: 20,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 72,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2019-p1-official",
+    exam: "Odisha Police SI",
+    title: "Paper 1: Odia & English (Set B)",
+    subject: "Odia Language and English",
+    category: "pyq",
+    year: "2019",
+    paper: "Paper 1",
+    shift: "30 Oct 2022 Official",
+    questionsCount: 100,
+    durationMinutes: 90,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 68,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2019-sub-odia",
+    exam: "Odisha Police SI",
+    title: "Odia Language & Grammar (2019 Paper 1)",
+    subject: "Odia Language",
+    category: "subject",
+    year: "2019",
+    paper: "Paper 1",
+    shift: "30 Oct 2022 Official",
+    questionsCount: 50,
+    durationMinutes: 45,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 70,
+    isBilingual: false
+  },
+  {
+    id: "opsi-2019-sub-eng",
+    exam: "Odisha Police SI",
+    title: "English Language & Comprehension (2019 Paper 1)",
+    subject: "English",
+    category: "subject",
+    year: "2019",
+    paper: "Paper 1",
+    shift: "30 Oct 2022 Official",
+    questionsCount: 50,
+    durationMinutes: 45,
+    marksPerQuestion: 1,
+    negativeMark: 0.25,
+    expectedCutoffPercent: 66,
+    isBilingual: false
+  },
   { 
 
     id: "opsi-2023-p1-official", 
@@ -508,233 +800,23 @@ const curatedCatalog: PaperCard[] = [
 
   // 2019 PAPERS (HELD ON 30 OCT 2022)
 
-  { 
+  
 
-    id: "opsi-2019-p1-official", 
+  
 
-    exam: "Odisha Police SI", 
-
-    title: "Paper 1: English & Odia", 
-
-    subject: "General English and Odia Language", 
-
-    category: "pyq", 
-
-    year: "2019", 
-
-    paper: "Paper 1", 
-
-    shift: "Exam 30 Oct 2022", 
-
-    questionsCount: 100, 
-
-    durationMinutes: 90,
-
-    marksPerQuestion: 1,
-
-    negativeMark: 0.25,
-
-    expectedCutoffPercent: 66,
-
-    isBilingual: false
-
-  },
-
-  { 
-
-    id: "opsi-2019-p2-official", 
-
-    exam: "Odisha Police SI", 
-
-    title: "Paper 2: General Studies", 
-
-    subject: "General Studies, Reasoning & Computer Literacy", 
-
-    category: "pyq", 
-
-    year: "2019", 
-
-    paper: "Paper 2", 
-
-    shift: "Exam 30 Oct 2022", 
-
-    questionsCount: 200, 
-
-    durationMinutes: 180,
-
-    marksPerQuestion: 1,
-
-    negativeMark: 0.25,
-
-    expectedCutoffPercent: 62,
-
-    isBilingual: true
-
-  },
-
-  { 
-
-    id: "opsi-2019-p3-official", 
-
-    exam: "Odisha Police SI", 
-
-    title: "Odisha Police SI CPSE 2019 Paper 3 Technical Physics & Chemistry", 
-
-    subject: "Physics and Chemistry Technical Paper", 
-
-    category: "pyq", 
-
-    year: "2019", 
-
-    paper: "Paper 3", 
-
-    shift: "Technical Session", 
-
-    questionsCount: 200, 
-
-    durationMinutes: 180,
-
-    marksPerQuestion: 1,
-
-    negativeMark: 0.25,
-
-    expectedCutoffPercent: 60,
-
-    isBilingual: false
-
-  },
+  
 
   // 2018 PAPERS (EXAM HELD ON 06 JULY 2022)
 
-  { 
+  
 
-    id: "opsi-2018-p1-06july", 
-
-    exam: "Odisha Police SI", 
-
-    title: "Paper 1: English & Odia (Shift 1)", 
-
-    subject: "General English and Odia Comprehension", 
-
-    category: "pyq", 
-
-    year: "2018", 
-
-    paper: "Paper 1", 
-
-    shift: "Shift 1 • 06 Jul 22", 
-
-    questionsCount: 100, 
-
-    durationMinutes: 90,
-
-    marksPerQuestion: 1,
-
-    negativeMark: 0.25,
-
-    expectedCutoffPercent: 65,
-
-    isBilingual: false
-
-  },
-
-  { 
-
-    id: "opsi-2018-p2-06july", 
-
-    exam: "Odisha Police SI", 
-
-    title: "Paper 2: General Studies (Shift 2)", 
-
-    subject: "General Studies, Mental Ability & Computer Literacy", 
-
-    category: "pyq", 
-
-    year: "2018", 
-
-    paper: "Paper 2", 
-
-    shift: "Shift 2 • 06 Jul 22", 
-
-    questionsCount: 200, 
-
-    durationMinutes: 180,
-
-    marksPerQuestion: 1,
-
-    negativeMark: 0.25,
-
-    expectedCutoffPercent: 62,
-
-    isBilingual: true
-
-  },
+  
 
   // 2018 PAPERS (EXAM HELD ON 02 JULY 2022)
 
-  { 
+  
 
-    id: "opsi-2018-p1-02july", 
-
-    exam: "Odisha Police SI", 
-
-    title: "Paper 1: English & Odia (Shift 1)", 
-
-    subject: "General English and Odia Comprehension", 
-
-    category: "pyq", 
-
-    year: "2018", 
-
-    paper: "Paper 1", 
-
-    shift: "Shift 1 • 02 Jul 22", 
-
-    questionsCount: 100, 
-
-    durationMinutes: 90,
-
-    marksPerQuestion: 1,
-
-    negativeMark: 0.25,
-
-    expectedCutoffPercent: 65,
-
-    isBilingual: false
-
-  },
-
-  { 
-
-    id: "opsi-2018-p2-02july", 
-
-    exam: "Odisha Police SI", 
-
-    title: "Paper 2: General Studies (Shift 2)", 
-
-    subject: "General Studies, Reasoning & Computer Literacy", 
-
-    category: "pyq", 
-
-    year: "2018", 
-
-    paper: "Paper 2", 
-
-    shift: "Shift 2 • 02 Jul 22", 
-
-    questionsCount: 200, 
-
-    durationMinutes: 180,
-
-    marksPerQuestion: 1,
-
-    negativeMark: 0.25,
-
-    expectedCutoffPercent: 62,
-
-    isBilingual: true
-
-  },
+  
 
   // SUBJECT MODULES
 
@@ -1100,559 +1182,33 @@ const fallbackExtractedQuestions: Question[] = [
 
   // 2019 PAPERS
 
-  {
+  
 
-    id: "opsi-2019-p1-q1",
-
-    title: "ସ୍ବାଧୀନତାର ନାମ ଗ୍ରହଣ କରିବାର ଅଧିକାର",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "Odia Language",
-
-      topic: "Odia Comprehension",
-
-      year: "2019",
-
-      paper: "Paper 1",
-
-      question: "ସ୍ବାଧୀନତାର ନାମ ଗ୍ରହଣ କରିବାର ଅଧିକାର କେଉଁ ବ୍ୟକ୍ତିର ରହିଛି?",
-
-      options: [
-
-        "ପାର୍ଥିବ ସୁଖ ସମୃଦ୍ଧି - ସଂସାରରେ ଯଶ ଓ ସୁଖ୍ୟାତି ଥିବା ବ୍ୟକ୍ତି ।",
-
-        "ବିବେକର ଆଦେଶ ଓ ଈଶ୍ବରଙ୍କ ସତ୍ୟକୁ ଗ୍ରହଣ କରୁଥିବା ବ୍ୟକ୍ତି ।",
-
-        "ଜନ ସାଧାରଣଙ୍କ ପ୍ରଶଂସା ଯାହା ନିକଟରେ ଅଧିକ ମୂଲ୍ୟବାନ ବ୍ୟକ୍ତି ।",
-
-        "ସଂସାରର ଦୁଃଖକଷ୍ଟରେ ଭୟାତୁର ବ୍ୟକ୍ତି ।"
-
-      ],
-
-      answerIndex: 1,
-
-      explanation: "Official Key: Option B (ବିବେକର ଆଦେଶ ଓ ଈଶ୍ବରଙ୍କ ସତ୍ୟକୁ ଗ୍ରହଣ କରୁଥିବା ବ୍ୟକ୍ତି)।"
-
-    }
-
-  },
-
-  {
-
-    id: "opsi-2019-p2-q1",
-
-    title: "Father of Green Revolution in India",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "General Studies",
-
-      topic: "Indian Agriculture",
-
-      year: "2019",
-
-      paper: "Paper 2",
-
-      question: "Who is known as 'Indian Father of Green Revolution'?",
-
-      question_or: "ଭାରତରେ 'ସବୁଜ ବିପ୍ଳବର ଜନକ' ଭାବରେ କିଏ ପରିଚିତ?",
-
-      options: [
-
-        "M. S. Swaminathan",
-
-        "M. K. Narayanaswami",
-
-        "H. K. Firodia",
-
-        "P. N. Mehra"
-
-      ],
-
-      options_or: [
-
-        "ଏମ୍. ଏସ୍. ସ୍ୱାମୀନାଥନ୍",
-
-        "ଏମ୍. କେ. ନାରାୟଣସ୍ୱାମୀ",
-
-        "ଏଚ୍. କେ. ଫିରୋଦିଆ",
-
-        "ପି. ଏନ୍. ମେହେରା"
-
-      ],
-
-      answerIndex: 0,
-
-      explanation: "Official Key: Option A (M. S. Swaminathan led the Green Revolution in India)."
-
-    }
-
-  },
+  
 
   // 2018 PAPERS (06 JULY 2022 SHIFT 1 - PAPER 1)
 
-  {
+  
 
-    id: "opsi-2018-06july-p1-q1",
+  
 
-    title: "Homi Bhabha childhood behavior",
+  
 
-    metadata: {
+  
 
-      examName: "Odisha Police SI",
+  
 
-      subject: "General English",
-
-      topic: "Reading Comprehension",
-
-      year: "2018",
-
-      paper: "Paper 1",
-
-      question: "As a child, Homi was:",
-
-      options: [
-
-        "lazy",
-
-        "unhealthy",
-
-        "overactive for his age",
-
-        "difficult to handle"
-
-      ],
-
-      answerIndex: 2,
-
-      explanation: "Official Key: Option C (overactive for his age). As stated in the passage: Homi had a super active brain and slept much less than children of his age."
-
-    }
-
-  },
-
-  {
-
-    id: "opsi-2018-06july-p1-q12",
-
-    title: "Antonym of Venal",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "General English",
-
-      topic: "Vocabulary",
-
-      year: "2018",
-
-      paper: "Paper 1",
-
-      question: "Choose the option that is opposite in meaning to the word - Venal:",
-
-      options: [
-
-        "vicious",
-
-        "corrupt",
-
-        "venial",
-
-        "noble"
-
-      ],
-
-      answerIndex: 3,
-
-      explanation: "Official Key: Option D (noble). Venal means open to bribery or corrupt; its antonym is noble or honorable."
-
-    }
-
-  },
-
-  {
-
-    id: "opsi-2018-06july-p1-q27",
-
-    title: "Person who does not believe in God",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "General English",
-
-      topic: "One Word Substitution",
-
-      year: "2018",
-
-      paper: "Paper 1",
-
-      question: "What is a person who does not believe in God called?",
-
-      options: [
-
-        "Atheist",
-
-        "Ascetic",
-
-        "Lunatic",
-
-        "Anarchist"
-
-      ],
-
-      answerIndex: 0,
-
-      explanation: "Official Key: Option A (Atheist). A person who does not believe in the existence of God or gods is an atheist."
-
-    }
-
-  },
-
-  {
-
-    id: "opsi-2018-06july-p1-q28",
-
-    title: "Hit the sack meaning",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "General English",
-
-      topic: "Idioms & Phrases",
-
-      year: "2018",
-
-      paper: "Paper 1",
-
-      question: "'Hit the sack' means:",
-
-      options: [
-
-        "Go to bed or go to sleep",
-
-        "Box the bag",
-
-        "Hit the potato sack with a stick",
-
-        "Throw the sack to the floor"
-
-      ],
-
-      answerIndex: 0,
-
-      explanation: "Official Key: Option A (Go to bed or go to sleep). It is an informal idiom meaning to prepare for sleep."
-
-    }
-
-  },
-
-  {
-
-    id: "opsi-2018-06july-p1-q73",
-
-    title: "Look two bulls are fighting translation",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "Odia Language",
-
-      topic: "Translation",
-
-      year: "2018",
-
-      paper: "Paper 1",
-
-      question: "Look, two bulls are fighting. ସଠିକ ଅନୁବାଦ ଚିହ୍ନାଅ:",
-
-      options: [
-
-        "ଦେଖ ଦୁଇଟା ଷଣ୍ଢ ଲଢେଇ କରୁଛନ୍ତି|",
-
-        "ଦୁଇଟା ଷଣ୍ଢ ଲଢେଇ କରୁଥିଲେ।",
-
-        "ଦେଖ ଦୁଇଟା ବଳଦ ଲଢେଇ କରିଥିଲେ|",
-
-        "ଦେଖ ଦୁଇଟା ଗାଈ ଲଢେଇ କରୁଛନ୍ତି|"
-
-      ],
-
-      answerIndex: 0,
-
-      explanation: "Official Key: Option A (ଦେଖ ଦୁଇଟା ଷଣ୍ଢ ଲଢେଇ କରୁଛନ୍ତି|)."
-
-    }
-
-  },
-
-  {
-
-    id: "opsi-2018-06july-p1-q94",
-
-    title: "ଯିଏ ବିଧାନ କରେ ଏକ ପଦରେ ପ୍ରକାଶ",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "Odia Language",
-
-      topic: "Odia Byakarana",
-
-      year: "2018",
-
-      paper: "Paper 1",
-
-      question: "ଏକ ପଦରେ ପ୍ରକାଶ କର : ଯିଏ ବିଧାନ କରେ",
-
-      options: [
-
-        "ଇଶ୍ୱର",
-
-        "ବିଧାୟକ",
-
-        "ବିଧାତା",
-
-        "ପଣ୍ଡିତ"
-
-      ],
-
-      answerIndex: 2,
-
-      explanation: "Official Key: Option C (ବିଧାତା). ଯିଏ ବିଧାନ କରେ ତାକୁ ବିଧାତା କୁହାଯାଏ।"
-
-    }
-
-  },
+  
 
   // 2018 PAPERS (06 JULY 2022 SHIFT 2 - PAPER 2)
 
-  {
+  
 
-    id: "opsi-2018-06july-p2-q1",
+  
 
-    title: "UN Year of 2016",
+  
 
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "General Studies",
-
-      topic: "Current Affairs & International Years",
-
-      year: "2018",
-
-      paper: "Paper 2",
-
-      question: "UN year of 2016 was celebrated as:",
-
-      question_or: "ମିଳିତ ଜାତିସଂଘ ଦ୍ୱାରା ୨୦୧୬ ବର୍ଷ କେଉଁ ଭାବରେ ପାଳନ କରାଯାଇଥିଲା?",
-
-      options: [
-
-        "International year of pulses",
-
-        "International year of water",
-
-        "International year of health",
-
-        "International year of millets"
-
-      ],
-
-      options_or: [
-
-        "ଅନ୍ତର୍ଜାତୀୟ ଡାଲି ଜାତୀୟ ଶସ୍ୟ ବର୍ଷ",
-
-        "ଅନ୍ତର୍ଜାତୀୟ ଜଳ ବର୍ଷ",
-
-        "ଅନ୍ତର୍ଜାତୀୟ ସ୍ୱାସ୍ଥ୍ୟ ବର୍ଷ",
-
-        "ଅନ୍ତର୍ଜାତୀୟ ମାଣ୍ଡିଆ ବର୍ଷ"
-
-      ],
-
-      answerIndex: 0,
-
-      explanation: "Official Key: Option A (International year of pulses). The 68th UN General Assembly declared 2016 as the International Year of Pulses."
-
-    }
-
-  },
-
-  {
-
-    id: "opsi-2018-06july-p2-q40",
-
-    title: "Google website classification",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "Computer Literacy",
-
-      topic: "Internet & IT",
-
-      year: "2018",
-
-      paper: "Paper 2",
-
-      question: "Google (www.google.com) is a:",
-
-      question_or: "ଗୁଗୁଲ୍ (www.google.com) ଏକ:",
-
-      options: [
-
-        "Search Engine",
-
-        "Name in Math",
-
-        "Directory of image",
-
-        "Chat service on web"
-
-      ],
-
-      options_or: [
-
-        "ସର୍ଚ୍ଚ ଇଞ୍ଜିନ୍",
-
-        "ଗାଣିତିକ ନାମ",
-
-        "ଚିତ୍ର ଡିରେକ୍ଟୋରୀ",
-
-        "ୱେବ୍ ଚାଟ୍ ସେବା"
-
-      ],
-
-      answerIndex: 0,
-
-      explanation: "Official Key: Option A (Search Engine). Google is the world's most widely used internet search engine."
-
-    }
-
-  },
-
-  {
-
-    id: "opsi-2018-06july-p2-q55",
-
-    title: "Constitutional Advisor to Constituent Assembly",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "General Studies",
-
-      topic: "Indian Polity",
-
-      year: "2018",
-
-      paper: "Paper 2",
-
-      question: "Who was the Constitutional Advisor to the Constituent Assembly of India?",
-
-      question_or: "ଭାରତର ସମ୍ବିଧାନ ପ୍ରଣୟନ ସଭାର ସାମ୍ବିଧାନିକ ପରାମର୍ଶଦାତା କିଏ ଥିଲେ?",
-
-      options: [
-
-        "Dr. Rajendra Prasad",
-
-        "Dr. B. R. Ambedkar",
-
-        "Sir B. N. Rau",
-
-        "Shri K. M. Munshi"
-
-      ],
-
-      options_or: [
-
-        "ଡକ୍ଟର ରାଜେନ୍ଦ୍ର ପ୍ରସାଦ",
-
-        "ଡକ୍ଟର ବି. ଆର୍. ଆମ୍ବେଦକର",
-
-        "ସାର୍ ବି. ଏନ୍. ରାଓ",
-
-        "ଶ୍ରୀ କେ. ଏମ୍. ମୁନ୍ସୀ"
-
-      ],
-
-      answerIndex: 2,
-
-      explanation: "Official Key: Option C (Sir B. N. Rau). Sir Benegal Narsing Rau was appointed as the Constitutional Advisor to the Constituent Assembly in 1946."
-
-    }
-
-  },
-
-  {
-
-    id: "opsi-2018-06july-p2-q85",
-
-    title: "Non-contact force of attraction between two bodies",
-
-    metadata: {
-
-      examName: "Odisha Police SI",
-
-      subject: "General Studies",
-
-      topic: "General Science - Physics",
-
-      year: "2018",
-
-      paper: "Paper 2",
-
-      question: "_____ is defined as the non-contact force of attraction between any two bodies in the universe.",
-
-      question_or: "ବିଶ୍ୱ ବ୍ରହ୍ମାଣ୍ଡରେ ଯେକୌଣସି ଦୁଇଟି ବସ୍ତୁ ମଧ୍ୟରେ ଥିବା ଅଣ-ସ୍ପର୍ଶ ଆକର୍ଷଣ ବଳକୁ କ'ଣ କୁହାଯାଏ?",
-
-      options: [
-
-        "Motion",
-
-        "Gravitation",
-
-        "Reduction",
-
-        "None of these"
-
-      ],
-
-      options_or: [
-
-        "ଗତି",
-
-        "ମାଧ୍ୟାକର୍ଷଣ",
-
-        "ବିଜାରଣ",
-
-        "ଏଥିମଧ୍ୟରୁ କୌଣସିଟି ନୁହେଁ"
-
-      ],
-
-      answerIndex: 1,
-
-      explanation: "Official Key: Option B (Gravitation). Gravitational force is a non-contact attractive force between any two masses in the universe."
-
-    }
-
-  }
+  
 
 ];
 
@@ -3322,6 +2878,78 @@ function PyqContentInner({ defaultExam, allowedExams }: { defaultExam?: string; 
     },
   })),
 
+  ...odishaPoliceSi2016PrelimQuestions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "Odisha Police SI",
+      year: "2016",
+      paper: "Prelim Paper",
+      passage: item.passage,
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
+
+  ...odishaPoliceSi2017PrelimQuestions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "Odisha Police SI",
+      year: "2017",
+      paper: "Prelim Paper",
+      passage: item.passage,
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
+
+  ...odishaPoliceSi2019Paper2Questions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "Odisha Police SI",
+      year: "2019",
+      paper: "Paper 2",
+      passage: item.passage,
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
+
+  ...odishaPoliceSi2019Paper1Questions.map((item) => ({
+    id: item.id,
+    title: item.question,
+    metadata: {
+      examName: "Odisha Police SI",
+      year: "2019",
+      paper: "Paper 1",
+      passage: item.passage,
+      question: item.question,
+      options: item.options,
+      answerIndex: item.correctAnswer,
+      subject: item.subject,
+      topic: item.topic,
+      explanation: item.explanation,
+      optionExplanations: item.optionExplanations,
+    },
+  })),
+
   ...odishaPoliceSi2023Paper1Questions.map((item) => ({
 
     id: item.id,
@@ -3395,9 +3023,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
       item.metadata.examName?.toLowerCase() === "odisha police si" &&
 
-      item.metadata.year === "2023" &&
+      ["2023", "2019", "2017", "2016"].includes(item.metadata.year || "") &&
 
-      ["paper 1", "paper 2"].includes(item.metadata.paper?.toLowerCase() || "")
+      ["paper 1", "paper 2", "prelim paper"].includes(item.metadata.paper?.toLowerCase() || "")
 
     )),
 

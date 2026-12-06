@@ -164,8 +164,8 @@ export function Header() {
   };
 
   return (
-    <header className={`sticky top-2.5 z-50 mx-auto rounded-2xl border px-2 text-text-primary transition-all duration-300 ease-out sm:px-3 ${scrolled ? "w-[calc(100%-1rem)] max-w-4xl border-border/75 bg-surface/90 shadow-sm backdrop-blur-xl" : "w-[calc(100%-1.5rem)] max-w-6xl border-border/60 bg-surface/80 backdrop-blur-md sm:w-[calc(100%-3rem)] md:w-[calc(100%-6rem)]"}`}>
-      <div className={`mx-auto grid items-center gap-3 transition-all duration-300 ease-out md:px-4 ${scrolled ? "max-w-4xl grid-cols-[auto_1fr_auto] px-2.5 py-1" : "max-w-6xl grid-cols-[auto_1fr_auto] px-3 py-2"}`}>
+    <header className={`sticky top-2.5 z-50 mx-auto rounded-2xl border px-2 text-text-primary transition-all duration-300 ease-out sm:px-3 ${scrolled ? "w-[calc(100%-1rem)] max-w-4xl border-border/75 bg-surface/90 shadow-sm backdrop-blur-xl" : "w-[calc(100%-1.5rem)] max-w-6xl border-border/65 bg-surface/85 shadow-xs backdrop-blur-md sm:w-[calc(100%-2.5rem)]"}`}>
+      <div className={`mx-auto grid items-center gap-3 transition-all duration-300 ease-out md:px-4 ${scrolled ? "max-w-4xl grid-cols-[auto_1fr_auto] px-2.5 py-1" : "max-w-6xl grid-cols-[auto_1fr_auto] px-3 py-1.5"}`}>
         <div className="flex items-center gap-2 justify-self-start">
           <button
             type="button"
@@ -183,7 +183,7 @@ export function Header() {
               alt="SARJOM EXAM"
               width={64}
               height={64}
-              className={`${scrolled ? "h-8 w-8 md:h-9 md:w-9" : "h-11 w-11 md:h-14 md:w-14"} rounded-full object-contain transition-all duration-200 ease-out`}
+              className={`${scrolled ? "h-8 w-8 md:h-9 md:w-9" : "h-9 w-9 md:h-11 md:w-11"} rounded-full object-contain transition-all duration-200 ease-out`}
               priority
             />
             <span className="flex flex-col items-center leading-none">

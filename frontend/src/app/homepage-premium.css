@@ -895,3 +895,70 @@ div[class*="nextjs-toast"] {
     opacity: 1 !important;
   }
 }
+
+/* === DARK MODE 100% ZOOM POLISH === */
+html.dark .sarjom-home,
+.dark .sarjom-home {
+  background: #070b14 !important;
+  color: #f1f5f9 !important;
+}
+html.dark .sarjom-cat-section,
+html.dark .sarjom-toolkit-card,
+html.dark .sarjom-updates-box,
+html.dark .sarjom-stat-card,
+html.dark .sarjom-predictor-box,
+html.dark .sarjom-quick-link-pill,
+html.dark .sarjom-faq-item,
+.dark .sarjom-cat-section,
+.dark .sarjom-toolkit-card,
+.dark .sarjom-updates-box,
+.dark .sarjom-stat-card,
+.dark .sarjom-predictor-box,
+.dark .sarjom-quick-link-pill,
+.dark .sarjom-faq-item {
+  background: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+html.dark .sarjom-exam-card,
+html.dark .sarjom-toolkit-preview,
+.dark .sarjom-exam-card,
+.dark .sarjom-toolkit-preview {
+  background: #131c31 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0 !important;
+}
+html.dark .sarjom-exam-card h3,
+html.dark .sarjom-cat-title,
+html.dark .sarjom-toolkit-card h3,
+html.dark .sarjom-updates-box h2,
+html.dark .sarjom-predictor-box h2,
+.dark .sarjom-exam-card h3,
+.dark .sarjom-cat-title,
+.dark .sarjom-toolkit-card h3,
+.dark .sarjom-updates-box h2,
+.dark .sarjom-predictor-box h2 {
+  color: #f8fafc !important;
+}
+
+/* === DARK MODE ALL CARDS & WIDGETS === */
+html.dark .sarjom-editorial-desk [class*="rounded-2xl"],
+html.dark .sarjom-editorial-desk [class*="rounded-3xl"],
+html.dark .sarjom-editorial-desk [class*="rounded-xl"],
+.dark .sarjom-editorial-desk [class*="rounded-2xl"],
+.dark .sarjom-editorial-desk [class*="rounded-3xl"],
+.dark .sarjom-editorial-desk [class*="rounded-xl"] {
+  --tw-bg-opacity: 1;
+}
+html.dark .sarjom-editorial-desk .bg-surface,
+.dark .sarjom-editorial-desk .bg-surface {
+  background-color: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #f1f5f9 !important;
+}
+html.dark .sarjom-editorial-desk .bg-background,
+.dark .sarjom-editorial-desk .bg-background {
+  background-color: #131c31 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0 !important;
+}

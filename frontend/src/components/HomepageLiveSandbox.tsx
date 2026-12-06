@@ -134,7 +134,7 @@ function AnimatedStatCounter({
         {value.toLocaleString("en-IN")}
         {suffix}
       </div>
-      <div className="mt-1 text-xs font-extrabold text-slate-900 dark:text-white">{label}</div>
+      <div className="mt-1 text-xs font-extrabold text-text-primary dark:text-white">{label}</div>
       <div className="mt-0.5 text-[11px] font-medium text-slate-500">{sublabel}</div>
     </div>
   );
@@ -177,7 +177,7 @@ export function HomepageLiveSandbox() {
 
   return (
     <section aria-label="Interactive Cutoff Predictor and Platform Metrics" className="mt-10">
-      <div className="rounded-3xl border border-[#d6e8da] bg-white p-6 shadow-xs dark:border-emerald-900/50 dark:bg-[#0d1c16] sm:p-8">
+      <div className="rounded-3xl border border-[#d6e8da] bg-surface p-6 shadow-xs dark:border-emerald-900/50 dark:bg-[#0d1c16] sm:p-8">
         {/* Animated Trust Counters */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <AnimatedStatCounter target={57} label="Exam Blueprints" sublabel="Odisha & Central Govt" />
@@ -193,7 +193,7 @@ export function HomepageLiveSandbox() {
               <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#176b3c] dark:text-emerald-400">
                 <Sparkles className="h-3.5 w-3.5" /> CUTOFF &amp; SCORE BENCHMARK
               </span>
-              <h2 className="mt-1 text-xl font-black tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+              <h2 className="mt-1 text-xl font-black tracking-tight text-text-primary dark:text-white sm:text-2xl">
                 30-Second Live Cutoff &amp; Qualifying Probability Predictor
               </h2>
             </div>
@@ -208,7 +208,7 @@ export function HomepageLiveSandbox() {
           <div className="mt-5 grid gap-4 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
               <div>
-                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300">
+                <label className="block text-xs font-extrabold text-text-secondary dark:text-slate-300">
                   1. Choose Target Examination
                 </label>
                 <select
@@ -219,7 +219,7 @@ export function HomepageLiveSandbox() {
                     const nextBench = CUTOFF_BENCHMARKS[idx];
                     if (nextBench) setExpectedScore(Math.round(nextBench.urCutoff + 5));
                   }}
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#f7fcf8] px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none focus:border-[#176b3c] dark:border-slate-700 dark:bg-[#091510] dark:text-white"
+                  className="mt-1.5 w-full rounded-xl border border-border bg-[#f7fcf8] px-3.5 py-2.5 text-sm font-bold text-text-primary outline-none focus:border-[#176b3c] dark:border-slate-700 dark:bg-[#091510] dark:text-white"
                 >
                   {CUTOFF_BENCHMARKS.map((b, i) => (
                     <option key={b.id} value={i}>
@@ -231,7 +231,7 @@ export function HomepageLiveSandbox() {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300">
+                  <label className="block text-xs font-extrabold text-text-secondary dark:text-slate-300">
                     2. Category
                   </label>
                   <div className="mt-1.5 grid grid-cols-4 gap-1.5">
@@ -243,7 +243,7 @@ export function HomepageLiveSandbox() {
                         className={`rounded-xl py-2 text-xs font-extrabold transition-all ${
                           category === cat
                             ? "bg-[#176b3c] text-white shadow-xs"
-                            : "border border-slate-200 bg-[#f7fcf8] text-slate-700 hover:border-[#176b3c] dark:border-slate-700 dark:bg-[#091510] dark:text-slate-300"
+                            : "border border-border bg-[#f7fcf8] text-text-secondary hover:border-[#176b3c] dark:border-slate-700 dark:bg-[#091510] dark:text-slate-300"
                         }`}
                       >
                         {cat}
@@ -254,7 +254,7 @@ export function HomepageLiveSandbox() {
 
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span className="text-slate-700 dark:text-slate-300">3. Expected Marks</span>
+                    <span className="text-text-secondary dark:text-slate-300">3. Expected Marks</span>
                     <span className="text-[#176b3c] dark:text-emerald-400">
                       {prediction.safeScore} / {prediction.bench.maxMarks}
                     </span>
@@ -277,7 +277,7 @@ export function HomepageLiveSandbox() {
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-slate-500">
                   <span>Previous {category} Benchmark</span>
-                  <span className="font-black text-slate-900 dark:text-white">
+                  <span className="font-black text-text-primary dark:text-white">
                     {prediction.cutoff} / {prediction.bench.maxMarks}
                   </span>
                 </div>
@@ -323,7 +323,7 @@ export function HomepageLiveSandbox() {
                 </div>
               </div>
 
-              <div className="mt-4 flex gap-2 border-t border-slate-200/70 pt-3 dark:border-slate-800">
+              <div className="mt-4 flex gap-2 border-t border-border/70 pt-3 dark:border-slate-800">
                 <Link
                   href={`/syllabus/${encodeURIComponent(prediction.bench.syllabusSlug)}`}
                   className="flex-1 rounded-xl bg-[#176b3c] py-2 text-center text-xs font-extrabold text-white hover:bg-[#125630]"
@@ -332,7 +332,7 @@ export function HomepageLiveSandbox() {
                 </Link>
                 <Link
                   href="/mock-test"
-                  className="flex-1 rounded-xl border border-slate-200 bg-white py-2 text-center text-xs font-extrabold text-slate-800 hover:border-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
+                  className="flex-1 rounded-xl border border-border bg-surface py-2 text-center text-xs font-extrabold text-text-primary hover:border-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
                 >
                   Practice Mock
                 </Link>
@@ -369,7 +369,7 @@ export function HomepageLiveSandbox() {
                 className="group rounded-2xl border border-[#d6e8da] bg-[#f7fcf8] p-3 transition hover:-translate-y-0.5 hover:border-[#176b3c] dark:border-emerald-900/40 dark:bg-[#091510]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-slate-900 group-hover:text-[#176b3c] dark:text-white dark:group-hover:text-emerald-300">
+                  <span className="text-xs font-extrabold text-text-primary group-hover:text-[#176b3c] dark:text-white dark:group-hover:text-emerald-300">
                     {tool.label}
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition group-hover:text-[#176b3c]" />

@@ -382,54 +382,6 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* LIVE NOTICES CONTINUOUS MARQUEE STRIP */}
-        <div className="sarjom-live-rail mb-6">
-          <div className="sarjom-live-label" aria-label="Notification">
-            <span className="sarjom-live-pulse" />
-            <span className="sarjom-live-word">Notification</span>
-          </div>
-
-          <div className="sarjom-live-window group" aria-label="Latest LIVE UPDATES">
-            <div className="sarjom-live-track sarjom-marquee-active group-hover:[animation-play-state:paused]">
-              {displayNotices.map((item, idx) => {
-  const palette = getNoticeCategoryColors(item.label);
-  const content = (
-    <>
-      <span
-        className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${palette.badgeStyle}`}
-      >
-        {item.label}
-      </span>
-      <span className={`font-semibold ${palette.textStyle}`}>{item.title}</span>
-    </>
-  );
-
-  return item.link.startsWith("http") ? (
-    <a
-      key={`${item.id}-${idx}`}
-      data-category={item.category || "Notification"}
-      href={item.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`sarjom-live-item inline-flex items-center gap-2 rounded-full border px-3 py-1 transition ${palette.pillStyle}`}
-    >
-      {content}
-    </a>
-  ) : (
-    <Link
-      key={`${item.id}-${idx}`}
-      data-category={item.category || "Notification"}
-      href={item.link}
-      className={`sarjom-live-item inline-flex items-center gap-2 rounded-full border px-3 py-1 transition ${palette.pillStyle}`}
-    >
-      {content}
-    </Link>
-  );
-})}
-            </div>
-          </div>
-        </div>
-
         {/* HERO SECTION */}
         <header className="sarjom-hero-matrix">
           <span className="sarjom-kicker-sm">{siteConfig?.heroKicker || "UPSC, OPSC OAS, Defence, SSC, Banking, Railway & CUET PG"}</span>
@@ -530,7 +482,7 @@ export default function HomePage() {
 
         {/* LATEST EXAM NOTIFICATIONS FEED — COMPACT BULLETIN STRIP */}
         <section aria-labelledby="latest-updates-heading" className="mt-10">
-          <div className="rounded-3xl border border-[#c5dfcc] bg-white p-4 shadow-sm dark:border-emerald-900/70 dark:bg-[#0d1c16] sm:p-5">
+          <div className="rounded-3xl border border-[#c5dfcc] bg-surface p-4 shadow-sm dark:border-emerald-900/70 dark:bg-[#0d1c16] sm:p-5">
             {/* Header Row */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
@@ -543,7 +495,7 @@ export default function HomePage() {
                     <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#176b3c] dark:text-emerald-400">
                       LIVE BULLETIN
                     </span>
-                    <h2 id="latest-updates-heading" className="text-base font-black tracking-tight text-slate-900 dark:text-white sm:text-lg">
+                    <h2 id="latest-updates-heading" className="text-base font-black tracking-tight text-text-primary dark:text-white sm:text-lg">
                       Latest Exam Updates &amp; Notices
                     </h2>
                   </div>
@@ -573,14 +525,14 @@ export default function HomePage() {
                       <span className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider ${palette.badgeStyle}`}>
                         {notice.label}
                       </span>
-                      <span className="truncate text-xs font-bold text-slate-900 group-hover:text-[#176b3c] dark:text-slate-100 dark:group-hover:text-emerald-400 sm:text-[13.5px]">
+                      <span className="truncate text-xs font-bold text-text-primary group-hover:text-[#176b3c] dark:text-slate-100 dark:group-hover:text-emerald-400 sm:text-[13.5px]">
                         {notice.title}
                       </span>
                     </div>
 
                     <div className="flex shrink-0 items-center justify-between gap-3 pl-0.5 sm:justify-end sm:pl-0">
                       {notice.source && (
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-text-secondary dark:bg-slate-800 dark:text-slate-300">
                           {notice.source}
                         </span>
                       )}
