@@ -34,9 +34,20 @@ export async function GET(request: NextRequest) {
 
   if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   const dbRecords = data ?? [];
+  const seenKeys = new Set(
+    dbRecords.map((r: { id: string; title?: string; metadata?: { exam?: string; title?: string } }) =>
+      `${String(r.metadata?.exam || "").trim().toLowerCase()}::${String(r.metadata?.title || r.title || "").trim().toLowerCase()}`
+    )
+  );
   const dbIds = new Set(dbRecords.map((r: { id: string }) => r.id));
 
-  const catalogRecords = MOCK_CATALOG.filter((m) => !dbIds.has(m.id)).map((m) => ({
+  const catalogRecords = MOCK_CATALOG.filter((m) => {
+    if (dbIds.has(m.id)) return false;
+    const key = `${String(m.exam || "").trim().toLowerCase()}::${String(m.title || "").trim().toLowerCase()}`;
+    if (seenKeys.has(key)) return false;
+    seenKeys.add(key);
+    return true;
+  }).map((m) => ({
     id: m.id,
     title: m.title,
     description: m.subtitle,
