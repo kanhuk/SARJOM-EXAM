@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
     .from("content")
     .select("*")
     .eq("content_type", "syllabus")
-    .order("updated_at", { ascending: false })
+    .order("created_at", { ascending: false })
     .limit(200);
 
   if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 });
@@ -67,7 +67,6 @@ export async function POST(request: NextRequest) {
     description: summary || `Official syllabus and topic breakdown for ${examName}.`,
     state_code: stateCode,
     status: "published",
-    updated_at: now,
     metadata: {
       examName,
       conductingBody,

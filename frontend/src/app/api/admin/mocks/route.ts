@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
     .from("content")
     .select("*")
     .eq("content_type", "mock")
-    .order("updated_at", { ascending: false })
+    .order("created_at", { ascending: false })
     .limit(100);
 
   if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 });
@@ -108,7 +108,6 @@ export async function POST(request: NextRequest) {
       title,
       description: subtitle,
       status: "published",
-      updated_at: now,
       metadata: {
         exam,
         code: `MOCK ${questions.length}Q`,

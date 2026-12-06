@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
     .from("content")
     .select("id, title, description, updated_at, metadata")
     .eq("content_type", "site_design_version")
-    .order("updated_at", { ascending: false })
+    .order("created_at", { ascending: false })
     .limit(20);
 
   const design = live?.metadata
@@ -79,7 +79,6 @@ export async function POST(request: NextRequest) {
       title: "Live Website Design",
       description: note,
       status: "published",
-      updated_at: now,
       metadata: { ...nextDesign, updatedAt: now },
     },
     { onConflict: "id" }
@@ -94,7 +93,6 @@ export async function POST(request: NextRequest) {
     title: note,
     description: `Preset: ${nextDesign?.theme?.presetName || "Custom"}`,
     status: "archived",
-    updated_at: now,
     metadata: nextDesign,
   });
 

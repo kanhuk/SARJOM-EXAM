@@ -77,7 +77,6 @@ export async function POST(request: NextRequest) {
     title: "Home Page Configuration",
     description: metadata.announcementText,
     status: "published",
-    updated_at: now,
     metadata,
   };
 
