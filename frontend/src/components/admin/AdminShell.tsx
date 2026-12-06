@@ -35,8 +35,17 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const isLogin = pathname === "/admin/login";
   const links = isEditing ? editingLinks : adminLinks;
 
-  const [authenticated, setAuthenticated] = useState(false);
-  const [checking, setChecking] = useState(!isLogin);
+  const [authenticated, setAuthenticated] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return sessionStorage.getItem("sarjom_admin_verified") === "1";
+  });
+  const [checking, setChecking] = useState(() => {
+    if (isLogin) return false;
+    if (typeof window !== "undefined" && sessionStorage.getItem("sarjom_admin_verified") === "1") {
+      return false;
+    }
+    return true;
+  });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -47,7 +56,15 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     }
 
     let active = true;
-    setChecking(true);
+    const hasCachedSession =
+      typeof window !== "undefined" && sessionStorage.getItem("sarjom_admin_verified") === "1";
+
+    if (hasCachedSession) {
+      setAuthenticated(true);
+      setChecking(false);
+    } else {
+      setChecking(true);
+    }
 
     fetch("/api/admin/session", {
       method: "GET",
@@ -61,18 +78,29 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       .then((result) => {
         if (!active) return;
         if (result.authenticated === true) {
+          if (typeof window !== "undefined") {
+            sessionStorage.setItem("sarjom_admin_verified", "1");
+          }
           setAuthenticated(true);
           setChecking(false);
         } else {
+          if (typeof window !== "undefined") {
+            sessionStorage.removeItem("sarjom_admin_verified");
+          }
           router.replace("/login");
         }
       })
       .catch(() => {
-        if (active) router.replace("/login");
+        if (active) {
+          if (typeof window !== "undefined") {
+            sessionStorage.removeItem("sarjom_admin_verified");
+          }
+          router.replace("/login");
+        }
       });
 
     return () => { active = false; };
-  }, [pathname, isLogin, router]);
+  }, [isLogin, router]);
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -90,6 +118,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   async function signOut() {
     if (signingOut) return;
     setSigningOut(true);
+    if (typeof window !== "undefined") {
+      sessionStorage.removeItem("sarjom_admin_verified");
+    }
 
     await Promise.allSettled([
       supabase.auth.signOut(),
