@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
 import { getDistractorReason } from "../utils/distractorExplanation";
 
 
@@ -3404,9 +3405,53 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   ]);
 
+  useEffect(() => {
+    let active = true;
+    void fetch("/api/pyqs", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!active || !data?.success || !Array.isArray(data.records) || data.records.length === 0) return;
+        const overrideMap = new Map<string, any>();
+        for (const rec of data.records) {
+          if (rec?.id && rec?.metadata) overrideMap.set(String(rec.id), rec);
+        }
+        if (overrideMap.size === 0) return;
+        setQuestions((prev) => {
+          const seen = new Set<string>();
+          const merged = prev.map((item) => {
+            seen.add(String(item.id));
+            const dbRec = overrideMap.get(String(item.id));
+            if (!dbRec) return item;
+            return {
+              ...item,
+              title: dbRec.title || item.title,
+              metadata: {
+                ...item.metadata,
+                ...dbRec.metadata,
+              },
+            };
+          });
+          for (const [id, dbRec] of overrideMap.entries()) {
+            if (!seen.has(id) && dbRec.metadata?.question) {
+              merged.push({
+                id,
+                title: dbRec.title || dbRec.metadata.question,
+                metadata: dbRec.metadata,
+              } as Question);
+            }
+          }
+          return merged;
+        });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
       const catalogExamNames = useMemo<string[]>(
 
-    () => Array.from(new Set(["OSSC CGL", "CUET PG", "Odisha Police SI", "OPSC AG ASO", "OPSC ASO", "OPSC OCS", ...curatedCatalog.map((item) => item.exam)])),
+    () => Array.from(new Set([...ALL_PYQ_DATASETS.map((d) => d.examName), "OPSC OCS", ...curatedCatalog.map((item) => item.exam)])),
 
     []
 
@@ -3813,9 +3858,8 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
       paperTitle: activePaper.title,
 
-      subject: q.metadata.subject || "General",
-
-      topic: q.metadata.topic || "Core",
+      subject: targetQ.metadata?.subject || "General",
+      topic: targetQ.metadata?.topic || "Core",
 
       issueType: selectedIssueType,
 
@@ -4860,7 +4904,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                                     {/* TOP 4 REVISION PILLARS */}
 
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
 
               <button
 
@@ -7405,189 +7449,6 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            {reportModalOpen && (reportTargetQuestion || q) && (
-
-              <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm">
-
-                <div className="w-full max-w-[420px] rounded-2xl border border-white/15 bg-[#0D1322] p-5 text-white shadow-2xl">
-
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-
-                    <div className="flex items-center gap-2">
-
-                      <span className="text-amber-400 text-sm">⚠️</span>
-
-                      <h3 className="font-bold text-sm text-white">Report Question {current + 1}</h3>
-
-                    </div>
-
-                    <button
-
-                      type="button"
-
-                      onClick={() => setReportModalOpen(false)}
-
-                      className="h-6 w-6 rounded-lg font-mono text-xs text-text-secondary hover:bg-white/10 hover:text-white flex items-center justify-center transition"
-
-                    >
-
-                      ✕
-
-                    </button>
-
-                  </div>
-
-
-
-                  <p className="mt-2 font-mono text-[11px] text-text-secondary leading-snug min-h-[2.5rem] leading-snug">
-
-                    Issues go directly to our admin review desk. Your test progress is safe.
-
-                  </p>
-
-
-
-                  <div className="mt-3">
-
-                    <span className="font-mono text-[10px] font-bold text-emerald-600 dark:text-amber-400 uppercase tracking-wider block mb-1.5">
-
-                      Select Issue:
-
-                    </span>
-
-
-
-                    <div className="space-y-1.5 max-h-[30vh] overflow-y-auto pr-1">
-
-                      {[
-
-                        { title: "Incorrect answer key", desc: "The marked correct option looks wrong." },
-
-                        { title: "Unclear or ambiguous question", desc: "Wording is confusing or has multiple interpretations." },
-
-                        { title: "Formatting display issue", desc: "Broken text, font problem, or layout overlap." },
-
-                        { title: "Wrong topic section", desc: "Question tagged under the wrong syllabus area." },
-
-                        { title: "Duplicate question", desc: "This question appeared earlier in the test." },
-
-                        { title: "Other issue", desc: "Any other problem worth flagging." }
-
-                      ].map((issue) => (
-
-                        <label
-
-                          key={issue.title}
-
-                          onClick={() => setSelectedIssueType(issue.title)}
-
-                          className={`flex items-start gap-2.5 rounded-xl border p-2.5 cursor-pointer transition ${
-
-                            selectedIssueType === issue.title
-
-                              ? "border-[#00DDB0] bg-[#00DDB0]/10"
-
-                              : "border-white/5 bg-slate-950/40 hover:border-white/15"
-
-                          }`}
-
-                        >
-
-                          <input
-
-                            type="radio"
-
-                            name="issueType"
-
-                            checked={selectedIssueType === issue.title}
-
-                            onChange={() => setSelectedIssueType(issue.title)}
-
-                            className="mt-0.5 h-3 w-3 text-emerald-600 dark:text-amber-400 focus:ring-0"
-
-                          />
-
-                          <div className="min-w-0">
-
-                            <p className="text-xs font-semibold text-white leading-tight min-h-[2.5rem] leading-snug">{issue.title}</p>
-
-                            <p className="font-mono text-[10px] text-text-secondary mt-0.5  min-h-[2.5rem] leading-snug">{issue.desc}</p>
-
-                          </div>
-
-                        </label>
-
-                      ))}
-
-                    </div>
-
-                  </div>
-
-
-
-                  <div className="mt-3">
-
-                    <span className="font-mono text-[10px] font-bold text-slate-300 uppercase tracking-wider block mb-1">
-
-                      Additional Note optional:
-
-                    </span>
-
-                    <textarea
-
-                      value={reportComment}
-
-                      onChange={(e) => setReportComment(e.target.value)}
-
-                      placeholder="Write your observation here"
-
-                      rows={2}
-
-                      className="w-full rounded-xl border border-white/10 bg-slate-950/80 p-2 text-xs text-white outline-none focus:border-emerald-500 dark:focus:border-amber-400 resize-none"
-
-                    />
-
-                  </div>
-
-
-
-                  <div className="mt-4 flex items-center justify-end gap-2 border-t border-white/10 pt-3">
-
-                    <button
-
-                      type="button"
-
-                      onClick={() => setReportModalOpen(false)}
-
-                      className="rounded-xl border border-white/10 bg-slate-900 px-3.5 py-1.5 font-mono text-xs font-semibold text-slate-400 hover:text-white"
-
-                    >
-
-                      Cancel
-
-                    </button>
-
-                    <button
-
-                      type="button"
-
-                      onClick={handleReportSubmit}
-
-                      className="rounded-xl bg-[#00DDB0] px-4 py-1.5 font-mono text-xs font-bold text-slate-950 transition hover:bg-[#00f2c3]"
-
-                    >
-
-                      Submit Report
-
-                    </button>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            )}
 
           </div>
 

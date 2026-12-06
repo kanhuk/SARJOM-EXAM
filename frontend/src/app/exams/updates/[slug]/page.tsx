@@ -440,7 +440,7 @@ export default async function ExamUpdateArticlePage({ params }: PageProps) {
                 Check the essential details, important dates, and official examination summary in the table below:
               </p>
               <div className="mt-4 overflow-hidden rounded-2xl border border-border">
-                <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                <div className="w-full overflow-x-auto"><table className="w-full border-collapse text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="bg-[#126b3d] text-white">
                       <th className="w-2/5 px-4 py-3 font-bold">Particulars</th>
@@ -455,7 +455,7 @@ export default async function ExamUpdateArticlePage({ params }: PageProps) {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
             </section>
           )}

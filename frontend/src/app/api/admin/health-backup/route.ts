@@ -2,6 +2,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { isValidAdminSession } from "@/lib/admin-session";
 import { buildAutoOptionExplanations } from "@/lib/rawQuestionParser";
+import { ALL_PYQ_DATASETS, ALL_CATALOG_PYQ_QUESTIONS } from "@/data/pyqMasterRegistry";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -40,6 +41,8 @@ export async function GET(request: NextRequest) {
     audit: {
       totalDbRecords: rows.length,
       dbPyqCount: pyqRows.length,
+      catalogDatasetCount: ALL_PYQ_DATASETS.length,
+      catalogQuestionCount: ALL_CATALOG_PYQ_QUESTIONS.length,
       dbMockCount: mockRows.length,
       incompleteOptionExpCount: incompletePyqs.length,
     },

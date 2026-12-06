@@ -551,7 +551,7 @@ export default function HomePage() {
               </div>
 
               <Link
-                href="/exams/updates"
+                href="/updates"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#c5dfcc] bg-[#f4faf5] px-3.5 py-1 font-mono text-[11px] font-extrabold text-[#176b3c] transition hover:bg-[#176b3c] hover:text-white dark:border-emerald-800/70 dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-700 dark:hover:text-white"
               >
                 <span>All Updates ({tickerItems.length})</span>

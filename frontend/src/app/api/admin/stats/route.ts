@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidAdminSession } from "@/lib/admin-session";
 import { createClient } from "@supabase/supabase-js";
 import { ALL_EXAM_SYLLABI } from "@/data/examSyllabusCatalog";
 import { ALL_CATALOG_PYQ_QUESTIONS } from "@/data/pyqMasterRegistry";
@@ -6,7 +7,10 @@ import { ALL_CATALOG_PYQ_QUESTIONS } from "@/data/pyqMasterRegistry";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET(_request: NextRequest) {
+export async function GET(request: NextRequest) {
+  if (!isValidAdminSession(request)) {
+    return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
+  }
   const catalogIds = new Set<string>(ALL_CATALOG_PYQ_QUESTIONS.map((q) => String(q.id)));
 
   let dbPyqs = 0;

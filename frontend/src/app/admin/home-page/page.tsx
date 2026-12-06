@@ -21,7 +21,7 @@ type HomeConfigState = {
 };
 
 const INITIAL_CONFIG: HomeConfigState = {
-  announcementEnabled: true,
+  announcementEnabled: false,
   announcementBadge: "LIVE",
   announcementText: "OPSC ASO & Odisha Police SI Verified PYQ & CBT Mock Series Now Live!",
   announcementLink: "/pyq",
@@ -36,7 +36,7 @@ const INITIAL_CONFIG: HomeConfigState = {
     { label: "UGC NET Dec 2026 PYQs", href: "/pyq?exam=UGC+NET" },
     { label: "OPSC ASO Syllabus", href: "/syllabus/opsc-ag-aso" },
   ],
-  showNoticeTicker: true,
+  showNoticeTicker: false,
   showPriorityStrip: true,
   showTrustCounters: true,
 };

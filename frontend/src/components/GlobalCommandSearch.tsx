@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, FileText, BookOpen, CheckSquare, Calculator, ArrowUpRight } from "lucide-react";
 import { ALL_EXAM_SYLLABI } from "@/data/examSyllabusCatalog";
+import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
 
 export default function GlobalCommandSearch() {
   const pathname = usePathname();
@@ -38,6 +39,17 @@ export default function GlobalCommandSearch() {
       setQuery("");
     }
   }, [open]);
+
+  const filteredPyqPapers = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return ALL_PYQ_DATASETS.filter(
+      (ds) =>
+        ds.examName.toLowerCase().includes(q) ||
+        ds.paper.toLowerCase().includes(q) ||
+        String(ds.year).includes(q)
+    ).slice(0, 6);
+  }, [query]);
 
   const filteredExams = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -110,6 +122,29 @@ export default function GlobalCommandSearch() {
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
 
+                {filteredPyqPapers.length > 0 && (
+                  <div className="mb-3">
+                    <div className="px-2 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                      Verified PYQ Papers ({filteredPyqPapers.length})
+                    </div>
+                    <div className="space-y-1">
+                      {filteredPyqPapers.map((ds) => (
+                        <Link
+                          key={`${ds.examName}-${ds.year}-${ds.paper}`}
+                          href={`/pyq?exam=${encodeURIComponent(ds.examName)}`}
+                          onClick={() => setOpen(false)}
+                          className="flex items-center justify-between rounded-xl border border-emerald-200/70 bg-emerald-50/50 px-3 py-2 text-xs font-bold text-slate-800 hover:bg-emerald-100/70 dark:border-emerald-900/40 dark:bg-emerald-950/30 dark:text-slate-100"
+                        >
+                          <span>{ds.examName} ({ds.year}) — {ds.paper}</span>
+                          <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
+                            {ds.questions.length} Qs →
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div className="px-2 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
                   {query.trim() ? `Matching Exams (${filteredExams.length})` : "Popular Examinations"}
                 </div>
@@ -152,7 +187,7 @@ export default function GlobalCommandSearch() {
                               <BookOpen className="h-3 w-3" /> Syllabus
                             </Link>
                             <Link
-                              href="/pyq"
+                              href={`/pyq?exam=${encodeURIComponent(exam.title)}`}
                               onClick={() => setOpen(false)}
                               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
                             >

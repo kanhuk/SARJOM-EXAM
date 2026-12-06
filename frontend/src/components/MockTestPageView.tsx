@@ -602,7 +602,41 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
   const [selectedTopic, setSelectedTopic] = useState<string>("");
 
   const [mode, setMode] = useState<SessionMode>("catalog");
+  const [catalogPapers, setCatalogPapers] = useState<MockPaper[]>(MOCK_CATALOG);
   const [activePaper, setActivePaper] = useState<MockPaper | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void fetch("/api/mocks", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!active || !data?.success || !Array.isArray(data.records) || data.records.length === 0) return;
+        const dbMap = new Map<string, MockPaper>();
+        for (const rec of data.records) {
+          const meta = rec?.metadata;
+          if (meta && Array.isArray(meta.questions) && meta.questions.length > 0) {
+            dbMap.set(String(rec.id), {
+              ...meta,
+              id: String(rec.id),
+              title: rec.title || meta.title || "Mock Test",
+            } as MockPaper);
+          }
+        }
+        if (dbMap.size === 0) return;
+        setCatalogPapers(() => {
+          const merged = MOCK_CATALOG.map((p) => dbMap.get(p.id) || p);
+          const staticIds = new Set(MOCK_CATALOG.map((p) => p.id));
+          for (const [id, dbPaper] of dbMap.entries()) {
+            if (!staticIds.has(id)) merged.unshift(dbPaper);
+          }
+          return merged;
+        });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const [customQuestions, setCustomQuestions] = useState<MockQuestion[] | null>(null);
   const [targetPracticeType, setTargetPracticeType] = useState<"cbt" | "tutor">("cbt");
   const [instructionsAccepted, setInstructionsAccepted] = useState(false);
@@ -719,10 +753,10 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
   }
 
   const examPapers = useMemo(() => {
-    const matches = MOCK_CATALOG.filter(
+    const matches = catalogPapers.filter(
       (item) => item.exam.toLowerCase() === selectedExam.toLowerCase()
     );
-    return matches.length > 0 ? matches : MOCK_CATALOG;
+    return matches.length > 0 ? matches : catalogPapers;
   }, [selectedExam]);
 
   const counts = useMemo(
@@ -853,9 +887,9 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
   }
 
   function startMistakeDrillForGroup(group: { paperId: string; paperTitle: string; exam: string; items: MistakeEntry[] }) {
-    const sourcePaper = MOCK_CATALOG.find((p) => p.id === group.paperId) || examPapers[0];
+    const sourcePaper = catalogPapers.find((p) => p.id === group.paperId) || examPapers[0];
     const allQMap = new Map<string, MockQuestion>();
-    MOCK_CATALOG.forEach((p) => p.questions.forEach((item) => allQMap.set(item.id, item)));
+    catalogPapers.forEach((p) => p.questions.forEach((item) => allQMap.set(item.id, item)));
 
     const drillQuestions: MockQuestion[] = group.items.map((m) => {
       const fullQ = allQMap.get(m.questionId);
@@ -1006,7 +1040,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
   function resumePendingTest() {
     if (!pendingTest) return;
-    const found = MOCK_CATALOG.find((p) => p.id === pendingTest.paperId) || examPapers[0];
+    const found = catalogPapers.find((p) => p.id === pendingTest.paperId) || examPapers[0];
     if (found) {
       launchPracticeSession(found, "cbt", pendingTest.savedSeconds, pendingTest.savedAnswers);
     }
@@ -1023,7 +1057,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
   const allBookmarks = useMemo(() => {
     const items: Array<{ question: MockQuestion; paperTitle: string; exam: string }> = [];
-    MOCK_CATALOG.forEach((paper) => {
+    catalogPapers.forEach((paper) => {
       paper.questions.forEach((item) => {
         if (bookmarkedIds.includes(item.id)) {
           items.push({ question: item, paperTitle: paper.title, exam: paper.exam });

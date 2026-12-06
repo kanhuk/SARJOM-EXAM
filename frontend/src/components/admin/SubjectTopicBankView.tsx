@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
   ArrowLeft,
@@ -302,7 +302,19 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
   const [selectedSubTopic, setSelectedSubTopic] = useState<string>("ALL");
   const [showAllTopics, setShowAllTopics] = useState<boolean>(false);
   const [topicPage, setTopicPage] = useState<number>(1);
-  const [examFilter, setExamFilter] = useState<string>("ALL");
+  const [selectedExams, setSelectedExams] = useState<string[]>([]);
+  const [examDropdownOpen, setExamDropdownOpen] = useState<boolean>(false);
+  const examDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    function handleOutsideClick(e: MouseEvent) {
+      if (examDropdownRef.current && !examDropdownRef.current.contains(e.target as Node)) {
+        setExamDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
   const [subjectSearch, setSubjectSearch] = useState<string>("");
   const [questionSearch, setQuestionSearch] = useState<string>("");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -398,7 +410,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
       const exam = normalizeLabel(m.examName, "Canonical Exam");
 
       if (selectedTopic !== "ALL" && topic !== selectedTopic) return false;
-      if (examFilter !== "ALL" && exam !== examFilter) return false;
+      if (selectedExams.length > 0 && !selectedExams.includes(exam)) return false;
 
       if (!q) return true;
       return (
@@ -409,7 +421,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
         (m.year || "").toLowerCase().includes(q)
       );
     });
-  }, [activeSubjectGroup, isGeneralStudiesActive, selectedTopic, selectedSubTopic, examFilter, questionSearch]);
+  }, [activeSubjectGroup, isGeneralStudiesActive, selectedTopic, selectedSubTopic, selectedExams, questionSearch]);
 
   function openSubject(subj: string) {
     setSelectedSubject(subj);
@@ -417,7 +429,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
     setSelectedSubTopic("ALL");
     setShowAllTopics(false);
     setTopicPage(1);
-    setExamFilter("ALL");
+    setSelectedExams([]);
     setQuestionSearch("");
   }
 
@@ -763,7 +775,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                   onClick={() => {
                     setSelectedTopic(t.name);
                     setSelectedSubTopic("ALL");
-                    setExamFilter("ALL");
+                    setSelectedExams([]);
                     setTopicPage(1);
                   }}
                   className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
@@ -798,7 +810,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                   onChange={(e) => {
                     setSelectedTopic(e.target.value);
                     setSelectedSubTopic("ALL");
-                    setExamFilter("ALL");
+                    setSelectedExams([]);
                     setTopicPage(1);
                   }}
                   className="max-w-[230px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-[#176b3c]"
@@ -830,22 +842,87 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                   </select>
                 )}
 
-                <select
-                  aria-label="Filter by exam"
-                  value={examFilter}
-                  onChange={(e) => {
-                    setExamFilter(e.target.value);
-                    setTopicPage(1);
-                  }}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-[#176b3c]"
-                >
-                  <option value="ALL">All Exams ({examListInSubject.length})</option>
-                  {examListInSubject.map((ex) => (
-                    <option key={ex} value={ex}>
-                      {ex}
-                    </option>
-                  ))}
-                </select>
+                <div ref={examDropdownRef} className="relative">
+                  <button
+                    type="button"
+                    aria-label="Filter by exams"
+                    onClick={() => setExamDropdownOpen((prev) => !prev)}
+                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 outline-none transition hover:border-[#176b3c] focus:border-[#176b3c]"
+                  >
+                    <span>
+                      {selectedExams.length === 0
+                        ? `All Exams (${examListInSubject.length})`
+                        : selectedExams.length <= 2
+                        ? selectedExams.join(", ")
+                        : `${selectedExams.length} Exams Selected`}
+                    </span>
+                    <span className="text-[10px] text-slate-500">{examDropdownOpen ? "▲" : "▼"}</span>
+                  </button>
+
+                  {examDropdownOpen && (
+                    <div className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-xl border border-[#dce8dd] bg-white p-2 shadow-xl">
+                      <div className="mb-1.5 flex items-center justify-between border-b border-slate-100 px-2 pb-1.5">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                          Select 1 or More Exams
+                        </span>
+                        {selectedExams.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedExams([]);
+                              setTopicPage(1);
+                            }}
+                            className="text-[11px] font-bold text-[#176b3c] hover:underline"
+                          >
+                            Reset All
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="max-h-60 space-y-1 overflow-y-auto">
+                        <label className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-[#f0f7f1]">
+                          <input
+                            type="checkbox"
+                            checked={selectedExams.length === 0}
+                            onChange={() => {
+                              setSelectedExams([]);
+                              setTopicPage(1);
+                            }}
+                            className="h-3.5 w-3.5 rounded border-slate-300 accent-[#176b3c]"
+                          />
+                          <span>All Exams ({examListInSubject.length})</span>
+                        </label>
+
+                        {examListInSubject.map((ex) => {
+                          const isChecked = selectedExams.includes(ex);
+                          return (
+                            <label
+                              key={ex}
+                              className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                                isChecked
+                                  ? "bg-[#f0f7f1] font-bold text-[#176b3c]"
+                                  : "text-slate-700 hover:bg-slate-50"
+                              }`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => {
+                                  setSelectedExams((prev) =>
+                                    prev.includes(ex) ? prev.filter((item) => item !== ex) : [...prev, ex]
+                                  );
+                                  setTopicPage(1);
+                                }}
+                                className="h-3.5 w-3.5 rounded border-slate-300 accent-[#176b3c]"
+                              />
+                              <span className="truncate">{ex}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
 
                 <button
                   type="button"
@@ -964,7 +1041,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                   )}
                 </div>
                 <div>
-                  Exam Source: <span className="text-[#176b3c]">{examFilter === "ALL" ? "All Exams" : examFilter}</span>
+                  Exam Source: <span className="text-[#176b3c]">{selectedExams.length === 0 ? "All Exams" : selectedExams.join(", ")}</span>
                 </div>
               </div>
 

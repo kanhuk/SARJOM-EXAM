@@ -139,7 +139,7 @@ export async function GET(request: NextRequest) {
         options: [...staticPyq.options],
         correctIndex: Number((staticPyq as unknown as Record<string, unknown>).answerIndex ?? staticPyq.correctAnswer ?? 0),
         explanation: staticPyq.explanation || "",
-        examName: "Odisha Police SI",
+        examName: staticPyq.examName || "General",
         subject: staticPyq.subject || "General",
       },
     });

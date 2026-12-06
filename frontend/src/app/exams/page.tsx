@@ -932,7 +932,7 @@ export default function ExamsPage() {
                 Paper Update Alert
               </span>
               <h3 className="mt-3 text-xl font-extrabold text-text-primary">
-                Previous Papers Coming Soon
+                Explore 56 Verified PYQ Papers
               </h3>
               <p className="mt-1 text-xs text-text-secondary">
                 Solved question papers for{" "}
