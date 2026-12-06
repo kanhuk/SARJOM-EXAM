@@ -136,6 +136,50 @@ export default function PyqStudioClient() {
 
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [syncingGithub, setSyncingGithub] = useState(false);
+  const [stagedCount, setStagedCount] = useState<{ pyq: number; mock: number }>({ pyq: 0, mock: 0 });
+
+  const refreshStagedCount = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/sync-to-github", { credentials: "include" });
+      const data = await res.json();
+      if (data?.success) {
+        setStagedCount({ pyq: Number(data.pyqCount || 0), mock: Number(data.mockCount || 0) });
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    void refreshStagedCount();
+  }, [refreshStagedCount, records.length]);
+
+  const handleSyncAndClearSupabase = async () => {
+    if (syncingGithub) return;
+    setSyncingGithub(true);
+    setBanner(null);
+    try {
+      const res = await fetch("/api/admin/sync-to-github", {
+        method: "POST",
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "GitHub sync failed.");
+      }
+      setBanner({
+        type: "ok",
+        text: data.message || "Synced to GitHub & cleared Supabase staging!",
+      });
+      await refreshStagedCount();
+    } catch (err) {
+      setBanner({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to sync to GitHub.",
+      });
+    } finally {
+      setSyncingGithub(false);
+    }
+  };
   const [banner, setBanner] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   const isDirty = useMemo(() => JSON.stringify(form) !== originalSnapshot, [form, originalSnapshot]);
@@ -584,6 +628,17 @@ export default function PyqStudioClient() {
           >
             Subject &amp; Topic Bank
           </button>
+            <button
+              type="button"
+              onClick={handleSyncAndClearSupabase}
+              disabled={syncingGithub}
+              title="Commits temporary Supabase PYQs & Mocks into GitHub TS files and clears Supabase storage"
+              className="ml-auto rounded-xl border border-emerald-400 bg-emerald-50 px-4 py-2 text-xs font-extrabold text-emerald-800 shadow-xs transition hover:bg-emerald-100 disabled:opacity-60"
+            >
+              {syncingGithub
+                ? "Syncing to GitHub..."
+                : `Sync & Clear Supabase (Staging: ${stagedCount.pyq + stagedCount.mock})`}
+            </button>
         </div>
       </div>
 

@@ -1,3 +1,4 @@
+import { SYNCED_ADMIN_PYQ_DATASETS } from "./syncedAdminPyqBank";
 import { QuestionData } from "./odishaPoliceSi2023Paper1";
 import { cuetPgSociology2023Shift3Questions } from "./cuetPgSociology2023Shift3";
 import { cuetPgSociology2024Shift1Questions } from "./cuetPgSociology2024Shift1";
@@ -68,6 +69,7 @@ export interface PyqDatasetEntry {
 }
 
 export const ALL_PYQ_DATASETS: PyqDatasetEntry[] = [
+  ...SYNCED_ADMIN_PYQ_DATASETS,
   { examName: "CUET PG", year: "2023", paper: "Sociology Shift3", questions: cuetPgSociology2023Shift3Questions },
   { examName: "CUET PG", year: "2024", paper: "Sociology Shift1", questions: cuetPgSociology2024Shift1Questions },
   { examName: "CUET PG", year: "2026", paper: "Sociology Shift2", questions: cuetPgSociology2026Shift2Questions },

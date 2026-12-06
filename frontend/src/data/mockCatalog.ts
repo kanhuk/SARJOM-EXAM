@@ -1,3 +1,4 @@
+import { SYNCED_ADMIN_MOCK_PAPERS } from "./syncedAdminMockBank";
 ﻿export interface MockQuestionItem {
   id: string;
   subject: string;
@@ -34,6 +35,7 @@ export interface MockPaperItem {
 
 export type MockPaper = MockPaperItem;
 export const MOCK_CATALOG: MockPaperItem[] = [
+  ...SYNCED_ADMIN_MOCK_PAPERS,
   {
     id: "mock-opsi-full-1",
     exam: "Odisha Police SI",
