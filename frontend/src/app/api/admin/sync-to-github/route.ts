@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 const GITHUB_OWNER = "kanhuk";
 const GITHUB_REPO = "SARJOM-EXAM";
-const GITHUB_BRANCH = "main";
+const GITHUB_SYNC_BRANCH = "content-sync";
 
 function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^[\uFEFF\s]+|[\s]+$/g, "");
@@ -47,13 +47,63 @@ async function githubRequest(endpoint: string, token: string, init?: RequestInit
   return json;
 }
 
+async function ensureContentSyncBranch(token: string) {
+  const mainRef = await githubRequest("/git/ref/heads/main", token);
+  const mainSha = mainRef?.object?.sha;
+  if (!mainSha) return "main";
+
+  const checkRes = await fetch(
+    `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/ref/heads/${GITHUB_SYNC_BRANCH}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+    }
+  );
+
+  if (checkRes.status === 404) {
+    await githubRequest("/git/refs", token, {
+      method: "POST",
+      body: JSON.stringify({
+        ref: `refs/heads/${GITHUB_SYNC_BRANCH}`,
+        sha: mainSha,
+      }),
+    });
+  } else if (checkRes.ok) {
+    await githubRequest(`/git/refs/heads/${GITHUB_SYNC_BRANCH}`, token, {
+      method: "PATCH",
+      body: JSON.stringify({ sha: mainSha, force: true }),
+    });
+  }
+
+  return GITHUB_SYNC_BRANCH;
+}
+
+async function mergeContentSyncToMain(token: string) {
+  await githubRequest("/merges", token, {
+    method: "POST",
+    body: JSON.stringify({
+      base: "main",
+      head: GITHUB_SYNC_BRANCH,
+      commit_message: "chore(sync): auto-merge content-sync into main",
+    }),
+  });
+}
+
 export async function GET(request: NextRequest) {
   if (!isValidAdminSession(request)) {
     return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
   }
   const supabase = getSupabase();
   if (!supabase) {
-    return NextResponse.json({ success: true, pyqCount: 0, mockCount: 0, githubConfigured: Boolean(process.env.GITHUB_TOKEN) });
+    return NextResponse.json({
+      success: true,
+      pyqCount: 0,
+      mockCount: 0,
+      githubConfigured: Boolean(process.env.GITHUB_TOKEN),
+    });
   }
 
   const [{ count: pyqCount }, { count: mockCount }] = await Promise.all([
@@ -210,8 +260,9 @@ export const SYNCED_ADMIN_PYQ_DATASETS: PyqDatasetEntry[] = ${JSON.stringify(upd
 export const SYNCED_ADMIN_MOCK_PAPERS: MockPaperItem[] = ${JSON.stringify(updatedMockPapers, null, 2)};
 `;
 
-    // 5. Create an atomic single commit on GitHub using Git Data API
-    const refData = await githubRequest(`/git/ref/heads/${GITHUB_BRANCH}`, githubToken);
+    // 5. Commit to isolated content-sync branch, then auto-merge into main
+    const targetBranch = await ensureContentSyncBranch(githubToken);
+    const refData = await githubRequest(`/git/ref/heads/${targetBranch}`, githubToken);
     const latestCommitSha = refData.object.sha;
     const commitData = await githubRequest(`/git/commits/${latestCommitSha}`, githubToken);
     const baseTreeSha = commitData.tree.sha;
@@ -252,13 +303,16 @@ export const SYNCED_ADMIN_MOCK_PAPERS: MockPaperItem[] = ${JSON.stringify(update
       }),
     });
 
-    await githubRequest(`/git/refs/heads/${GITHUB_BRANCH}`, githubToken, {
+    await githubRequest(`/git/refs/heads/${targetBranch}`, githubToken, {
       method: "PATCH",
       body: JSON.stringify({ sha: createdCommit.sha, force: false }),
     });
 
-    // 6. ONLY AFTER GitHub commit succeeds, flush staged pyq & mock rows from Supabase
-    // Candidate accounts, attempts, ranks, bookmarks, and revision logs are untouched!
+    if (targetBranch === GITHUB_SYNC_BRANCH) {
+      await mergeContentSyncToMain(githubToken);
+    }
+
+    // 6. Flush staged pyq & mock rows from Supabase
     if (pyqRows.length > 0) {
       const pyqIds = pyqRows.map((r) => r.id);
       for (let i = 0; i < pyqIds.length; i += 200) {
