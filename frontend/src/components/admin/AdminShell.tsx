@@ -35,17 +35,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const isLogin = pathname === "/admin/login";
   const links = isEditing ? editingLinks : adminLinks;
 
-  const [authenticated, setAuthenticated] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return sessionStorage.getItem("sarjom_admin_verified") === "1";
-  });
-  const [checking, setChecking] = useState(() => {
-    if (isLogin) return false;
-    if (typeof window !== "undefined" && sessionStorage.getItem("sarjom_admin_verified") === "1") {
-      return false;
-    }
-    return true;
-  });
+  const [authenticated, setAuthenticated] = useState(false);
+  const [checking, setChecking] = useState(!isLogin);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 

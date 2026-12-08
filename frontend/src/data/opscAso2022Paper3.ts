@@ -3,8 +3,6 @@ import { QuestionData } from "./odishaPoliceSi2023Paper1";
 export const opscAso2022Paper3Questions: QuestionData[] = [
   {
     "id": "opsc-aso-2022-p3-en-001",
-    "subject": "English Language",
-    "topic": "Active & Passive Voice",
     "question": "Change the active voice into passive voice:\nI will clean the house every Saturday. The house ______ by me every Saturday.",
     "options": [
       "cleaned",
@@ -13,6 +11,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "None of these"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Active & Passive Voice",
     "explanation": "Simple Future Passive structure: will + be + V3 ('will be cleaned').\n\nTrick: Passive formula: Simple Present = is/am/are + V3 | Simple Past = was/were + V3 | Simple Future = will be + V3.",
     "optionExplanations": [
       "(A) cleaned — Incorrect Option: \"cleaned\" is grammatically or contextually incorrect here; the verified answer is \"will be cleaned\".",
@@ -23,8 +23,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-002",
-    "subject": "English Language",
-    "topic": "Modal Auxiliaries",
     "question": "People ______ walk on grass.",
     "options": [
       "couldn't",
@@ -33,6 +31,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "may not"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Modal Auxiliaries",
     "explanation": "'Mustn't' (must not) expresses strict prohibition on public signboards/rules.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) couldn't — Incorrect Option: \"couldn't\" is grammatically or contextually incorrect here; the verified answer is \"mustn't\".",
@@ -43,8 +43,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-003",
-    "subject": "English Language",
-    "topic": "Sentence Structure",
     "question": "Choose the correct word order:",
     "options": [
       "Why she did leave so early?",
@@ -53,6 +51,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Why so early did she leave?"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Sentence Structure",
     "explanation": "Interrogative word order: Wh-word + auxiliary verb ('did') + subject ('she') + base verb ('leave').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Why she did leave so early? — Incorrect Option: \"Why she did leave so early?\" is grammatically or contextually incorrect here; the verified answer is \"Why did she leave so early?\".",
@@ -63,8 +63,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-004",
-    "subject": "English Language",
-    "topic": "Vocabulary (Synonyms)",
     "question": "Select same meaning of the underlined word:\nTake care not to get hurt with the steam from the Kettle.",
     "options": [
       "Burnt",
@@ -73,6 +71,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Cut"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Vocabulary (Synonyms)",
     "explanation": "To 'scald' means to injure with very hot liquid or steam.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) Burnt — Incorrect Option: \"Burnt\" is grammatically or contextually incorrect here; the verified answer is \"Scalded\".",
@@ -83,8 +83,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-005",
-    "subject": "English Language",
-    "topic": "Prepositional Phrases",
     "question": "______ his principles, he has to be very careful.",
     "options": [
       "With regard of",
@@ -93,6 +91,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "None of these"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Prepositional Phrases",
     "explanation": "The standard idiomatic preposition phrase is 'with regard to' (meaning concerning/about).\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) With regard of — Incorrect Option: \"With regard of\" is grammatically or contextually incorrect here; the verified answer is \"With regard to\".",
@@ -103,8 +103,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-006",
-    "subject": "English Language",
-    "topic": "Non-Finite Verbs",
     "question": "He was seen ______ to the school.",
     "options": [
       "went",
@@ -113,6 +111,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "go"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Non-Finite Verbs",
     "explanation": "In passive perception verbs ('was seen'), the present participle ('going') denotes an action witnessed in progress.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) went — Incorrect Option: \"went\" is grammatically or contextually incorrect here; the verified answer is \"going\".",
@@ -123,8 +123,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-007",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "They organized a party ______ his honour. That Ajita was not invited ______ it, was a shame. She admired him most and it seems unlikely that she would forgive the organizers ______ their omission.",
     "options": [
       "at, for, towards",
@@ -133,6 +131,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "after, on, with"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "Fixed collocations: 'in his honour', 'invited to (an event)', and 'forgive someone for (an omission)'.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) at, for, towards — Incorrect Option: \"at, for, towards\" is grammatically or contextually incorrect here; the verified answer is \"in, to, for\".",
@@ -143,8 +143,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-008",
-    "subject": "English Language",
-    "topic": "Vocabulary in Context",
     "question": "When I say that the benefits of demonetization are moot, what do I mean?",
     "options": [
       "That I do not understand what the benefits are.",
@@ -153,6 +151,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "That the benefits of demonetization are debatable."
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Vocabulary in Context",
     "explanation": "'Moot' means open to debate, discussion, or uncertainty ('debatable').\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) That I do not understand what the benefits are. — Incorrect Option: \"That I do not understand what the benefits are.\" is grammatically or contextually incorrect here; the verified answer is \"That the benefits of demonetization are debatable.\".",
@@ -163,8 +163,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-009",
-    "subject": "English Language",
-    "topic": "Prepositions (Matching)",
     "question": "Choose matching prepositions to complete the following phrases:\n(I) According — (i) of the source\n(II) Different — (ii) to the first draft\n(III) Based — (iii) by this information\n(IV) Bored — (iv) from the events\n(V) Consisting — (v) on cards",
     "options": [
       "I-(ii), II-(iv), III-(v), IV-(iii), V-(i)",
@@ -173,6 +171,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "I-(ii), II-(v), III-(i), IV-(iii), V-(iv)"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Prepositions (Matching)",
     "explanation": "According to (I-ii), Different from (II-iv), Based on (III-v), Bored by (IV-iii), Consisting of (V-i).\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "Correct: According to (I-ii), Different from (II-iv), Based on (III-v), Bored by (IV-iii), Consisting of (V-i).\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
@@ -183,8 +183,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-010",
-    "subject": "English Language",
-    "topic": "Parts of Speech (Verbs)",
     "question": "He had earned his well-paid job after a long struggle, but when he laughed at the most inopportune time, it cost him the job.\nList the verbs in this sentence:",
     "options": [
       "earned, struggle, laughed",
@@ -193,6 +191,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "job, laughed, inopportune"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Parts of Speech (Verbs)",
     "explanation": "The finite verbs denoting actions in the three clauses are 'had earned', 'laughed', and 'cost' ('struggle' and 'job' are nouns).\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) earned, struggle, laughed — Incorrect Option: \"earned, struggle, laughed\" is grammatically or contextually incorrect here; the verified answer is \"had earned, laughed, cost\".",
@@ -203,8 +203,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-011",
-    "subject": "English Language",
-    "topic": "Tenses",
     "question": "Which of the statements about the following sentence is TRUE?\n'The Raos had been living so frugally all year that they saved enough money for a Mercedes.'",
     "options": [
       "The present perfect continuous tense used here indicates a state that continues into the present.",
@@ -213,6 +211,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "The past perfect tense used here does not indicate an ongoing state prior to a past action."
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Tenses",
     "explanation": "'had been living' is Past Perfect Continuous, showing an ongoing action/state leading up to a past event ('saved').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) The present perfect continuous tense used here indicates a state that continues into the present. — Incorrect Option: \"The present perfect continuous tense used here indicates a state that continues into the present.\" is grammatically or contextually incorrect here; the verified answer is \"The past perfect continuous tense used here indicates an ongoing state prior to a past action.\".",
@@ -223,8 +223,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-012",
-    "subject": "English Language",
-    "topic": "Sentence Improvement",
     "question": "Choose from the options how the sentence can be improved:\nThey could not admire his bright performance because of they dislike him.",
     "options": [
       "because of their disliking of him",
@@ -233,6 +231,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "No correction required"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Sentence Improvement",
     "explanation": "A finite clause ('they dislike him') is introduced by the subordinating conjunction 'because', not the preposition 'because of'.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) because of their disliking of him — Incorrect Option: \"because of their disliking of him\" is grammatically or contextually incorrect here; the verified answer is \"because they dislike him\".",
@@ -243,8 +243,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-013",
-    "subject": "English Language",
-    "topic": "Sentence Improvement",
     "question": "Choose from the options how the sentence can be improved:\nShe was uneasy because she never be on a plane before.",
     "options": [
       "had never been",
@@ -253,6 +251,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "No improvement"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Sentence Improvement",
     "explanation": "An action occurring prior to a past state ('was uneasy') requires Past Perfect ('had never been').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "Correct: An action occurring prior to a past state ('was uneasy') requires Past Perfect ('had never been').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
@@ -263,8 +263,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-014",
-    "subject": "English Language",
-    "topic": "Sentence Improvement",
     "question": "Choose from the options how the sentence can be improved:\nThey only work when they have no money.",
     "options": [
       "When they have no money, they only work",
@@ -273,6 +271,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "No improvement"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Sentence Improvement",
     "explanation": "Place the limiting adverb 'only' immediately before the conjunction/clause it modifies: 'work only when they have no money'.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) When they have no money, they only work — Incorrect Option: \"When they have no money, they only work\" is grammatically or contextually incorrect here; the verified answer is \"work only when\".",
@@ -283,8 +283,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-015",
-    "subject": "English Language",
-    "topic": "Sentence Improvement",
     "question": "Choose from the options how the sentence can be improved:\nI.T. experts may have to stop hunting for better job opportunities as these are not so easily available now.",
     "options": [
       "No correction required",
@@ -293,6 +291,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "might have to stop hunting"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Sentence Improvement",
     "explanation": "The original sentence is grammatically sound and idiomatic ('No correction required').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "Correct: The original sentence is grammatically sound and idiomatic ('No correction required').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
@@ -303,8 +303,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-016",
-    "subject": "English Language",
-    "topic": "Sentence Improvement",
     "question": "Choose from the options how the sentence can be improved:\nThe NYC building at New York City is as high as every other building in the United States of America.",
     "options": [
       "high than every other building",
@@ -313,6 +311,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "No improvement"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Sentence Improvement",
     "explanation": "Comparative degree with 'any other' ('higher than any other building') is the standard comparative structure.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) high than every other building — Incorrect Option: \"high than every other building\" is grammatically or contextually incorrect here; the verified answer is \"higher than any other building\".",
@@ -323,8 +323,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-017",
-    "subject": "English Language",
-    "topic": "Parts of Speech",
     "question": "Choose the correct part of speech for the words in bracket:\nShe (as well as) her sister is engaged.",
     "options": [
       "Conjunction",
@@ -333,6 +331,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Adverb"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Parts of Speech",
     "explanation": "'As well as' functions as a conjunction/connective linking two subjects.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "Correct: 'As well as' functions as a conjunction/connective linking two subjects.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
@@ -343,8 +343,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-018",
-    "subject": "English Language",
-    "topic": "Parts of Speech",
     "question": "Choose the correct part of speech for the word in bracket:\nThis politician is notorious (for) corruption.",
     "options": [
       "Conjunction",
@@ -353,6 +351,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Adverb"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Parts of Speech",
     "explanation": "'For' is a preposition linking the adjective 'notorious' to the noun 'corruption'.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Conjunction — Incorrect Option: \"Conjunction\" is grammatically or contextually incorrect here; the verified answer is \"Preposition\".",
@@ -363,8 +363,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-019",
-    "subject": "English Language",
-    "topic": "Parts of Speech",
     "question": "Choose the correct part of speech for the word in bracket:\nThis golden ring is too (costly) to purchase.",
     "options": [
       "Conjunction",
@@ -373,6 +371,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Adverb"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Parts of Speech",
     "explanation": "'Costly' is an adjective (ending in -ly) describing the noun 'ring'.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Conjunction — Incorrect Option: \"Conjunction\" is grammatically or contextually incorrect here; the verified answer is \"Adjective\".",
@@ -383,8 +383,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-020",
-    "subject": "English Language",
-    "topic": "Parts of Speech",
     "question": "Choose the correct part of speech for the word in bracket:\nA (drowning) man catches at a straw.",
     "options": [
       "Complement",
@@ -393,6 +391,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Participle"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Parts of Speech",
     "explanation": "'Drowning' acts as a present participle modifying the noun 'man'.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Complement — Incorrect Option: \"Complement\" is grammatically or contextually incorrect here; the verified answer is \"Participle\".",
@@ -403,8 +403,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-021",
-    "subject": "English Language",
-    "topic": "Parts of Speech",
     "question": "Choose the correct part of speech for the word in bracket:\nA great talker is a great (liar).",
     "options": [
       "Article",
@@ -413,6 +411,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Noun"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Parts of Speech",
     "explanation": "'Liar' is a common noun preceded by the article 'a' and adjective 'great'.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Article — Incorrect Option: \"Article\" is grammatically or contextually incorrect here; the verified answer is \"Noun\".",
@@ -423,8 +423,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-022",
-    "subject": "English Language",
-    "topic": "Parts of Speech",
     "question": "Choose the correct part of speech for the words in bracket:\nEat (to live), but do not live to eat.",
     "options": [
       "Complement",
@@ -433,6 +431,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Participle"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Parts of Speech",
     "explanation": "'To + base verb' ('to live') is a to-infinitive expressing purpose.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Complement — Incorrect Option: \"Complement\" is grammatically or contextually incorrect here; the verified answer is \"Infinitive\".",
@@ -443,8 +443,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-023",
-    "subject": "English Language",
-    "topic": "Verb Forms",
     "question": "Anita ______ for the charitable cause.",
     "options": [
       "come to contributed",
@@ -453,6 +451,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "comes to contributed"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Verb Forms",
     "explanation": "After 'to' (infinitive marker), the base form of the verb ('contribute') is required: 'came to contribute'.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) come to contributed — Incorrect Option: \"come to contributed\" is grammatically or contextually incorrect here; the verified answer is \"came to contribute\".",
@@ -463,8 +463,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-024",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "Everyone at the party ______ amazed by his performance.",
     "options": [
       "was",
@@ -473,6 +471,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "can"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "Indefinite pronoun 'Everyone' is grammatically singular and takes the singular past verb 'was'.\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "Correct: Indefinite pronoun 'Everyone' is grammatically singular and takes the singular past verb 'was'.\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
@@ -483,8 +483,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-025",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "Alice is not at home at the moment. She ______ work.",
     "options": [
       "was on",
@@ -493,6 +491,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "is at"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "'At the moment' signals present time, and the idiomatic phrase is 'at work' -> 'is at'.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) was on — Incorrect Option: \"was on\" is grammatically or contextually incorrect here; the verified answer is \"is at\".",
@@ -503,8 +503,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-026",
-    "subject": "English Language",
-    "topic": "Conjunctions",
     "question": "French people love cooking, ______ the English don't seem very interested.",
     "options": [
       "when",
@@ -513,6 +511,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "whereas"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Conjunctions",
     "explanation": "'Whereas' is used to contrast two opposing facts or habits.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) when — Incorrect Option: \"when\" is grammatically or contextually incorrect here; the verified answer is \"whereas\".",
@@ -523,8 +523,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-027",
-    "subject": "English Language",
-    "topic": "Punctuation",
     "question": "Choose the correct statement:",
     "options": [
       "My aunt who lives in Mumbai is a doctor.",
@@ -533,6 +531,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "My aunt who lives in Mumbai, is a doctor."
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Punctuation",
     "explanation": "A non-defining relative clause ('who lives in Mumbai') must be enclosed by commas on both sides.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) My aunt who lives in Mumbai is a doctor. — Incorrect Option: \"My aunt who lives in Mumbai is a doctor.\" is grammatically or contextually incorrect here; the verified answer is \"My aunt, who lives in Mumbai, is a doctor.\".",
@@ -543,8 +543,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-028",
-    "subject": "English Language",
-    "topic": "Tenses",
     "question": "Wait a minute, I ______ this box for you.",
     "options": [
       "carry",
@@ -553,6 +551,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "was carrying"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Tenses",
     "explanation": "Spontaneous offer or decision made at the moment of speaking uses Simple Future ('will carry').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) carry — Incorrect Option: \"carry\" is grammatically or contextually incorrect here; the verified answer is \"will carry\".",
@@ -563,8 +563,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-029",
-    "subject": "English Language",
-    "topic": "Modal Auxiliaries",
     "question": "It's wet and rainy outside today. You ______ go out without an umbrella.",
     "options": [
       "shouldn't",
@@ -573,6 +571,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "should"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Modal Auxiliaries",
     "explanation": "'Shouldn't' expresses strong advice against doing something unwise.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "Correct: 'Shouldn't' expresses strong advice against doing something unwise.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
@@ -583,8 +583,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-030",
-    "subject": "English Language",
-    "topic": "Active & Passive Voice",
     "question": "Change into passive:\nThe salt-water corroded the metal beams. The metal beams ______ by the salt-water.",
     "options": [
       "was corroded",
@@ -593,6 +591,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "were corroded"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Active & Passive Voice",
     "explanation": "Simple Past Active ('corroded') with plural subject ('metal beams') becomes 'were corroded'.\n\nTrick: Passive formula: Simple Present = is/am/are + V3 | Simple Past = was/were + V3 | Simple Future = will be + V3.",
     "optionExplanations": [
       "(A) was corroded — Incorrect Option: \"was corroded\" is grammatically or contextually incorrect here; the verified answer is \"were corroded\".",
@@ -603,8 +603,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-031",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "The headmaster ______ to talk to you.",
     "options": [
       "want",
@@ -613,6 +611,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "None of these"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "Singular third-person subject 'The headmaster' takes singular present verb 'wants'.\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "(A) want — Incorrect Option: \"want\" is grammatically or contextually incorrect here; the verified answer is \"wants\".",
@@ -623,8 +623,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-032",
-    "subject": "English Language",
-    "topic": "Tenses",
     "question": "A bomb scare ______ a delay of the flight.",
     "options": [
       "causing",
@@ -633,6 +631,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "had caused"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Tenses",
     "explanation": "Active past perfect 'had caused' is the only grammatically complete finite verb form among the options.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) causing — Incorrect Option: \"causing\" is grammatically or contextually incorrect here; the verified answer is \"had caused\".",
@@ -643,8 +643,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-033",
-    "subject": "English Language",
-    "topic": "Active & Passive Voice",
     "question": "Change into passive:\nEveryone understands English. English ______ by everyone.",
     "options": [
       "is understood",
@@ -653,6 +651,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "had understood"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Active & Passive Voice",
     "explanation": "Simple Present Active ('understands') changes to 'is/am/are + V3' ('is understood').\n\nTrick: Passive formula: Simple Present = is/am/are + V3 | Simple Past = was/were + V3 | Simple Future = will be + V3.",
     "optionExplanations": [
       "Correct: Simple Present Active ('understands') changes to 'is/am/are + V3' ('is understood').\n\nTrick: Passive formula: Simple Present = is/am/are + V3 | Simple Past = was/were + V3 | Simple Future = will be + V3.",
@@ -663,8 +663,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-034",
-    "subject": "English Language",
-    "topic": "Phrasal Verbs",
     "question": "The diamond ring that her husband bought for her turned ______ to be a fake one.",
     "options": [
       "in",
@@ -673,6 +671,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "None of these"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Phrasal Verbs",
     "explanation": "'Turn out' is a phrasal verb meaning 'to prove to be / be discovered to be'.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) in — Incorrect Option: \"in\" is grammatically or contextually incorrect here; the verified answer is \"out\".",
@@ -683,8 +683,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-035",
-    "subject": "English Language",
-    "topic": "Passive Structures",
     "question": "Tom ______ to call Susan yesterday but he has forgotten.",
     "options": [
       "is supposed",
@@ -693,6 +691,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "was supposed"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Passive Structures",
     "explanation": "'Was supposed to' expresses an unfulfilled past obligation or expectation ('yesterday').\n\nTrick: Passive formula: Simple Present = is/am/are + V3 | Simple Past = was/were + V3 | Simple Future = will be + V3.",
     "optionExplanations": [
       "(A) is supposed — Incorrect Option: \"is supposed\" is grammatically or contextually incorrect here; the verified answer is \"was supposed\".",
@@ -703,8 +703,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-036",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "Choose the correct statement:",
     "options": [
       "She is senior than me.",
@@ -713,6 +711,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "None of these"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "Latin comparatives ending in -ior (senior, junior, superior, inferior, prior) take 'to', never 'than'.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) She is senior than me. — Incorrect Option: \"She is senior than me.\" is grammatically or contextually incorrect here; the verified answer is \"She is senior to me.\".",
@@ -723,8 +723,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-037",
-    "subject": "English Language",
-    "topic": "Sentence Structure",
     "question": "Choose the correct statement:",
     "options": [
       "I will inform this them.",
@@ -733,6 +731,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "I will inform them with this."
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Sentence Structure",
     "explanation": "The verb 'inform' takes the pattern: inform + person + of + thing ('inform them of this').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) I will inform this them. — Incorrect Option: \"I will inform this them.\" is grammatically or contextually incorrect here; the verified answer is \"I will inform them of this.\".",
@@ -743,8 +743,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-038",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "Which sentence is correct?",
     "options": [
       "She lives in an apartment.",
@@ -753,6 +751,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "She live in apartment."
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "'Live in' is used for enclosed residential spaces like a house, flat, or apartment.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "Correct: 'Live in' is used for enclosed residential spaces like a house, flat, or apartment.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
@@ -763,8 +763,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-039",
-    "subject": "English Language",
-    "topic": "Verb Patterns",
     "question": "Which sentence is correct?",
     "options": [
       "We'll go shopping soon.",
@@ -773,6 +771,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "We will shopping soon."
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Verb Patterns",
     "explanation": "'Go + V-ing' ('go shopping', 'go swimming') requires no preposition or article in between.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "Correct: 'Go + V-ing' ('go shopping', 'go swimming') requires no preposition or article in between.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
@@ -783,8 +783,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-040",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "Which sentence is correct?",
     "options": [
       "I'm tired of working.",
@@ -793,6 +791,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "I'm tired and working."
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "'Tired of + gerund (-ing)' means bored or exhausted by an activity.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "Correct: 'Tired of + gerund (-ing)' means bored or exhausted by an activity.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
@@ -803,8 +803,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-041",
-    "subject": "English Language",
-    "topic": "Vocabulary (Synonyms)",
     "question": "'Doesn't it (intrigue) you?' — The word in the bracket means:",
     "options": [
       "Arouse interest",
@@ -813,6 +811,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Tiredness"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Vocabulary (Synonyms)",
     "explanation": "'Intrigue' as a verb means to arouse the curiosity or interest of someone.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "Correct: 'Intrigue' as a verb means to arouse the curiosity or interest of someone.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
@@ -823,8 +823,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-042",
-    "subject": "English Language",
-    "topic": "Vocabulary in Context",
     "question": "'The branches of trees were (fondling) the sky.' — The word in bracket means:",
     "options": [
       "Moving",
@@ -833,6 +831,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Reaching"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Vocabulary in Context",
     "explanation": "Poetically, 'fondling' (caressing gently) conveys the branches lightly touching the sky.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) Moving — Incorrect Option: \"Moving\" is grammatically or contextually incorrect here; the verified answer is \"Touching\".",
@@ -843,8 +843,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-043",
-    "subject": "English Language",
-    "topic": "Vocabulary (Synonyms)",
     "question": "What is the synonym of \"veracity\"?",
     "options": [
       "Inaccuracy",
@@ -853,6 +851,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Falsehood"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Vocabulary (Synonyms)",
     "explanation": "'Veracity' means truthfulness, accuracy, or conformity to reality.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) Inaccuracy — Incorrect Option: \"Inaccuracy\" is grammatically or contextually incorrect here; the verified answer is \"Reality\".",
@@ -863,8 +863,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-044",
-    "subject": "English Language",
-    "topic": "Vocabulary (Antonyms)",
     "question": "Give the antonym of MILITARY:",
     "options": [
       "Civil",
@@ -873,6 +871,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Coup"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Vocabulary (Antonyms)",
     "explanation": "The direct opposite of 'military' (armed forces) is 'civil' (non-military/civilian).\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "Correct: The direct opposite of 'military' (armed forces) is 'civil' (non-military/civilian).\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
@@ -883,8 +883,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-045",
-    "subject": "English Language",
-    "topic": "Vocabulary (Antonyms)",
     "question": "Choose the word which is most opposite in meaning to the word EMBRACE:",
     "options": [
       "Disobey",
@@ -893,6 +891,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Obscure"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Vocabulary (Antonyms)",
     "explanation": "'Embrace' means to accept willingly; its opposite is 'Reject'.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) Disobey — Incorrect Option: \"Disobey\" is grammatically or contextually incorrect here; the verified answer is \"Reject\".",
@@ -903,8 +903,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-046",
-    "subject": "English Language",
-    "topic": "Vocabulary (Antonyms)",
     "question": "Choose the word which is most opposite in meaning to the word SUBVERSION:",
     "options": [
       "Destabilisation",
@@ -913,6 +911,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Sanity"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Vocabulary (Antonyms)",
     "explanation": "'Subversion' means undermining authority/rules; its opposite is 'Compliance' (obedience/conformity).\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) Destabilisation — Incorrect Option: \"Destabilisation\" is grammatically or contextually incorrect here; the verified answer is \"Compliance\".",
@@ -923,8 +923,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-047",
-    "subject": "English Language",
-    "topic": "Vocabulary (Antonyms)",
     "question": "Choose the word which is most opposite in meaning to the word SINISTER:",
     "options": [
       "Good",
@@ -933,6 +931,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Short"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Vocabulary (Antonyms)",
     "explanation": "'Sinister' means evil, ominous, or harmful; its direct opposite is 'Good'.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "Correct: 'Sinister' means evil, ominous, or harmful; its direct opposite is 'Good'.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
@@ -943,8 +943,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-048",
-    "subject": "English Language",
-    "topic": "Vocabulary (Fill in the Blank)",
     "question": "She wasn't feeling well, so she was ______ to go to the evening party.",
     "options": [
       "reliant",
@@ -953,6 +951,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "resistance"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Vocabulary (Fill in the Blank)",
     "explanation": "'Reluctant' means unwilling or hesitant to do something.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) reliant — Incorrect Option: \"reliant\" is grammatically or contextually incorrect here; the verified answer is \"reluctant\".",
@@ -963,8 +963,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-049",
-    "subject": "English Language",
-    "topic": "Vocabulary (Fill in the Blank)",
     "question": "He fired his assistant for accessing his files without his ______.",
     "options": [
       "Consensus",
@@ -973,6 +971,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Concede"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Vocabulary (Fill in the Blank)",
     "explanation": "'Consent' (noun) means permission or agreement.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) Consensus — Incorrect Option: \"Consensus\" is grammatically or contextually incorrect here; the verified answer is \"Consent\".",
@@ -983,8 +983,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-050",
-    "subject": "English Language",
-    "topic": "Vocabulary (Synonyms / Antonyms)",
     "question": "Find the two words which are most nearly the same or opposite in meaning:\n(I) Withstand  (II) Climate  (III) Hot  (IV) Surrender",
     "options": [
       "(II)-(III)",
@@ -993,6 +991,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "(I)-(II)"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Vocabulary (Synonyms / Antonyms)",
     "explanation": "'Withstand' (resist/hold out) and 'Surrender' (yield/give up) are direct antonyms.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) (II)-(III) — Incorrect Option: \"(II)-(III)\" is grammatically or contextually incorrect here; the verified answer is \"(I)-(IV)\".",
@@ -1003,8 +1003,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-051",
-    "subject": "English Language",
-    "topic": "Vocabulary (Synonyms / Antonyms)",
     "question": "Find the two words which are most nearly the same or opposite in meaning:\n(I) Gregarious  (II) Quixotic  (III) Sociable  (IV) Discernible",
     "options": [
       "(I)-(III)",
@@ -1013,6 +1011,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "(I)-(II)"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Vocabulary (Synonyms / Antonyms)",
     "explanation": "'Gregarious' and 'Sociable' are direct synonyms meaning fond of company.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "Correct: 'Gregarious' and 'Sociable' are direct synonyms meaning fond of company.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
@@ -1023,8 +1023,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-052",
-    "subject": "English Language",
-    "topic": "Vocabulary (Synonyms / Antonyms)",
     "question": "Find the two words which are most nearly the same or opposite in meaning:\n(I) Jeopardise  (II) Repudiate  (III) Confuse  (IV) Disown",
     "options": [
       "(I)-(III)",
@@ -1033,6 +1031,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "(I)-(II)"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Vocabulary (Synonyms / Antonyms)",
     "explanation": "'Repudiate' and 'Disown' are direct synonyms meaning refuse to accept or acknowledge.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) (I)-(III) — Incorrect Option: \"(I)-(III)\" is grammatically or contextually incorrect here; the verified answer is \"(II)-(IV)\".",
@@ -1043,8 +1043,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-053",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "Nafeesa is afraid ______ spiders.",
     "options": [
       "from",
@@ -1053,6 +1051,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "of"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "The adjective 'afraid' is always followed by the preposition 'of'.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) from — Incorrect Option: \"from\" is grammatically or contextually incorrect here; the verified answer is \"of\".",
@@ -1063,8 +1063,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-054",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "I am worried ______ the exam.",
     "options": [
       "in",
@@ -1073,6 +1071,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "of"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "'Worried about' is the standard prepositional collocation.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) in — Incorrect Option: \"in\" is grammatically or contextually incorrect here; the verified answer is \"about\".",
@@ -1083,8 +1083,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-055",
-    "subject": "English Language",
-    "topic": "Idioms & Prepositions",
     "question": "He looks upset, I think he took the criticism ______ heart.",
     "options": [
       "to",
@@ -1093,6 +1091,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "of"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Idioms & Prepositions",
     "explanation": "The idiom 'take something to heart' means to be deeply affected or upset by something.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "Correct: The idiom 'take something to heart' means to be deeply affected or upset by something.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
@@ -1103,8 +1103,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-056",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "I am envious ______ them.",
     "options": [
       "of",
@@ -1113,6 +1111,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "on"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "The adjective 'envious' takes the preposition 'of'.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "Correct: The adjective 'envious' takes the preposition 'of'.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
@@ -1123,8 +1123,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-057",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "He confided ______ me.",
     "options": [
       "about",
@@ -1133,6 +1131,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "of"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "'Confide in someone' means to share a secret or private matter with someone you trust.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) about — Incorrect Option: \"about\" is grammatically or contextually incorrect here; the verified answer is \"in\".",
@@ -1143,8 +1143,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-058",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "They decided ______ the grey sofa.",
     "options": [
       "about",
@@ -1153,6 +1151,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "of"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "'Decide on' means to choose or select after consideration.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) about — Incorrect Option: \"about\" is grammatically or contextually incorrect here; the verified answer is \"on\".",
@@ -1163,8 +1163,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-059",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "She suffers ______ a heart disease.",
     "options": [
       "about",
@@ -1173,6 +1171,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "on"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "The verb 'suffer' takes 'from' before a disease or condition.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) about — Incorrect Option: \"about\" is grammatically or contextually incorrect here; the verified answer is \"from\".",
@@ -1183,8 +1183,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-060",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "The teacher set some homework ______ the end of the lesson.",
     "options": [
       "about",
@@ -1193,6 +1191,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "at"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "'At the end of' denotes the exact concluding point of an event or lesson.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) about — Incorrect Option: \"about\" is grammatically or contextually incorrect here; the verified answer is \"at\".",
@@ -1203,8 +1203,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-061",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "I am good ______ tennis.",
     "options": [
       "about",
@@ -1213,6 +1211,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "of"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "'Good at' is used to express skill or proficiency in an activity or subject.\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) about — Incorrect Option: \"about\" is grammatically or contextually incorrect here; the verified answer is \"at\".",
@@ -1223,8 +1223,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-062",
-    "subject": "English Language",
-    "topic": "Prepositions",
     "question": "We arrived ______ the station an hour late.",
     "options": [
       "about",
@@ -1233,6 +1231,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "of"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Prepositions",
     "explanation": "'Arrive at' is used for specific points/buildings such as a station, airport, or hotel ('arrive in' is for cities/countries).\n\nTrick: Memorize fixed pairs: senior/junior + to | afraid/envious + of | confide + in | decide + on | suffer + from | good + at.",
     "optionExplanations": [
       "(A) about — Incorrect Option: \"about\" is grammatically or contextually incorrect here; the verified answer is \"at\".",
@@ -1243,8 +1243,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-063",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "They usually spend their holidays in ______ mountains.",
     "options": [
       "the",
@@ -1253,6 +1251,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "Plural mountain ranges ('the mountains', 'the Himalayas') take the definite article 'the'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "Correct: Plural mountain ranges ('the mountains', 'the Himalayas') take the definite article 'the'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
@@ -1263,8 +1263,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-064",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "Los Angeles has ______ ideal climate.",
     "options": [
       "the",
@@ -1273,6 +1271,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "'Ideal' begins with a vowel sound ('ai-'), so singular countable noun 'climate' takes 'an'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "(A) the — Incorrect Option: \"the\" is grammatically or contextually incorrect here; the verified answer is \"an\".",
@@ -1283,8 +1283,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-065",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "This is ______ worst Mexican restaurant in the country.",
     "options": [
       "the",
@@ -1293,6 +1291,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "Superlative adjectives ('worst') always take the definite article 'the'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "Correct: Superlative adjectives ('worst') always take the definite article 'the'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
@@ -1303,8 +1303,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-066",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "I can't live on 500 dollars ______ month.",
     "options": [
       "the",
@@ -1313,6 +1311,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "'A month' is used to express rate or frequency ('per month').\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "(A) the — Incorrect Option: \"the\" is grammatically or contextually incorrect here; the verified answer is \"a\".",
@@ -1323,8 +1323,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-067",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "Someone call ______ policeman!",
     "options": [
       "the",
@@ -1333,6 +1331,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "Referring to any unspecified individual policeman requires the indefinite article 'a'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "(A) the — Incorrect Option: \"the\" is grammatically or contextually incorrect here; the verified answer is \"a\".",
@@ -1343,8 +1343,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-068",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "Someone call ______ police!",
     "options": [
       "the",
@@ -1353,6 +1351,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "'The police' is a plural collective noun always preceded by 'the'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "Correct: 'The police' is a plural collective noun always preceded by 'the'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
@@ -1363,8 +1363,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-069",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "He is ______ real American hero.",
     "options": [
       "the",
@@ -1373,6 +1371,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "Singular countable noun phrase starting with a consonant sound ('real') takes 'a'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "(A) the — Incorrect Option: \"the\" is grammatically or contextually incorrect here; the verified answer is \"a\".",
@@ -1383,8 +1383,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-070",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "I don't like ______ dogs, but I like my brother's dog.",
     "options": [
       "the",
@@ -1393,6 +1391,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "Plural countable nouns used in a general sense ('dogs' in general) take zero/no article.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "(A) the — Incorrect Option: \"the\" is grammatically or contextually incorrect here; the verified answer is \"no article\".",
@@ -1403,8 +1403,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-071",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "I haven't seen him in ______ five years.",
     "options": [
       "the",
@@ -1413,6 +1411,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "Time durations preceded by a cardinal number ('in five years') take no article.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "(A) the — Incorrect Option: \"the\" is grammatically or contextually incorrect here; the verified answer is \"no article\".",
@@ -1423,8 +1423,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-072",
-    "subject": "English Language",
-    "topic": "Articles",
     "question": "Kobe Bryant is ______ basketball player.",
     "options": [
       "the",
@@ -1433,6 +1431,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "an"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Articles",
     "explanation": "Professions/roles with a singular countable noun ('basketball player') take 'a'.\n\nTrick: Superlatives ('worst'), plural mountain ranges ('the mountains'), and 'the police' take 'the'; general plural nouns ('dogs') take no article.",
     "optionExplanations": [
       "(A) the — Incorrect Option: \"the\" is grammatically or contextually incorrect here; the verified answer is \"a\".",
@@ -1443,8 +1443,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-073",
-    "subject": "English Language",
-    "topic": "Tenses",
     "question": "The fire ______ the huts before the fire brigade came.",
     "options": [
       "had burnt",
@@ -1453,6 +1451,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "burns"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Tenses",
     "explanation": "Of two past actions, the earlier action ('before the fire brigade came') takes Past Perfect ('had burnt').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "Correct: Of two past actions, the earlier action ('before the fire brigade came') takes Past Perfect ('had burnt').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
@@ -1463,8 +1463,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-074",
-    "subject": "English Language",
-    "topic": "Tenses",
     "question": "I have ______ my work.",
     "options": [
       "do",
@@ -1473,6 +1471,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "done"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Tenses",
     "explanation": "Present Perfect structure: have/has + V3 ('have done').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) do — Incorrect Option: \"do\" is grammatically or contextually incorrect here; the verified answer is \"done\".",
@@ -1483,8 +1483,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-075",
-    "subject": "English Language",
-    "topic": "Tenses",
     "question": "Don't make a noise, she ______.",
     "options": [
       "sleep",
@@ -1493,6 +1491,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "None of these"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Tenses",
     "explanation": "An action happening right now at the time of speaking ('Don't make a noise') takes Present Continuous ('is sleeping').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) sleep — Incorrect Option: \"sleep\" is grammatically or contextually incorrect here; the verified answer is \"is sleeping\".",
@@ -1503,8 +1503,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-076",
-    "subject": "English Language",
-    "topic": "Infinitives",
     "question": "Will you go ______ a movie?",
     "options": [
       "to see",
@@ -1513,6 +1511,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "None of these"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Infinitives",
     "explanation": "Purpose after a verb of motion ('go') is expressed by a to-infinitive ('to see').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "Correct: Purpose after a verb of motion ('go') is expressed by a to-infinitive ('to see').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
@@ -1523,8 +1523,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-077",
-    "subject": "English Language",
-    "topic": "Sentence Rearrangement",
     "question": "Rearrange P, Q, R, S to produce the correct sentence:\n(P) for thousands of years\n(Q) famous symbols of ancient civilizations\n(R) Monuments have been created\n(S) and they are often the most durable and",
     "options": [
       "SRQP",
@@ -1533,6 +1531,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "RPSQ"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Sentence Rearrangement",
     "explanation": "R ('Monuments have been created') + P ('for thousands of years') + S ('and they are often the most durable and') + Q ('famous symbols of ancient civilizations') => RPSQ.\n\nTrick: Identify the independent Subject-Noun opener first, then link its finite verb and prepositional modifier.",
     "optionExplanations": [
       "(A) SRQP — Incorrect Option: \"SRQP\" is grammatically or contextually incorrect here; the verified answer is \"RPSQ\".",
@@ -1543,8 +1543,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-078",
-    "subject": "English Language",
-    "topic": "Sentence Rearrangement",
     "question": "Rearrange P, Q, R, S to produce the correct sentence:\n(P) is one of the most widely used indicators\n(Q) of ecosystems and their biodiversity\n(R) for assessing the condition\n(S) The conservation status of plants and animals",
     "options": [
       "SPRQ",
@@ -1553,6 +1551,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "PQRS"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Sentence Rearrangement",
     "explanation": "S (Subject) + P (Verb) + R ('for assessing the condition') + Q ('of ecosystems and their biodiversity') => SPRQ.\n\nTrick: Identify the independent Subject-Noun opener first, then link its finite verb and prepositional modifier.",
     "optionExplanations": [
       "Correct: S (Subject) + P (Verb) + R ('for assessing the condition') + Q ('of ecosystems and their biodiversity') => SPRQ.\n\nTrick: Identify the independent Subject-Noun opener first, then link its finite verb and prepositional modifier.",
@@ -1563,8 +1563,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-079",
-    "subject": "English Language",
-    "topic": "Sentence Rearrangement",
     "question": "Rearrange P, Q, R, S to produce the correct sentence:\n(P) for a short time where a new, innovative, or much-improved product\n(Q) The practice of price skimming\n(R) is launched onto a market\n(S) involves charging a relatively high price",
     "options": [
       "QSPR",
@@ -1573,6 +1571,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "RQSP"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Sentence Rearrangement",
     "explanation": "Q ('The practice of price skimming') + S ('involves charging a relatively high price') + P ('for a short time where a new...') + R ('is launched onto a market') => QSPR.\n\nTrick: Identify the independent Subject-Noun opener first, then link its finite verb and prepositional modifier.",
     "optionExplanations": [
       "Correct: Q ('The practice of price skimming') + S ('involves charging a relatively high price') + P ('for a short time where a new...') + R ('is launched onto a market') => QSPR.\n\nTrick: Identify the independent Subject-Noun opener first, then link its finite verb and prepositional modifier.",
@@ -1583,8 +1583,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-080",
-    "subject": "English Language",
-    "topic": "Sentence Rearrangement",
     "question": "Rearrange P, Q, R, S to produce the correct sentence:\n(P) by an emperor named Shah Jahan\n(Q) The Taj Mahal is a\n(R) in memory of his wife Mumtaz Mahal\n(S) beautiful monument built in 1631",
     "options": [
       "QPRS",
@@ -1593,6 +1591,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "QSPR"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Sentence Rearrangement",
     "explanation": "Q ('The Taj Mahal is a') + S ('beautiful monument built in 1631') + P ('by an emperor named Shah Jahan') + R ('in memory of his wife Mumtaz Mahal') => QSPR.\n\nTrick: Identify the independent Subject-Noun opener first, then link its finite verb and prepositional modifier.",
     "optionExplanations": [
       "(A) QPRS — Incorrect Option: \"QPRS\" is grammatically or contextually incorrect here; the verified answer is \"QSPR\".",
@@ -1603,8 +1603,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-081",
-    "subject": "English Language",
-    "topic": "Sentence Rearrangement",
     "question": "Rearrange P, Q, R, S to produce the correct sentence:\n(P) was designed by the British architect George Wittet and\n(Q) The Gateway of India\n(R) in the year 1924\n(S) was opened for general Public",
     "options": [
       "QSPR",
@@ -1613,6 +1611,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "SRQP"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Sentence Rearrangement",
     "explanation": "Q ('The Gateway of India') + P ('was designed by the British architect George Wittet and') + S ('was opened for general Public') + R ('in the year 1924') => QPSR.\n\nTrick: Identify the independent Subject-Noun opener first, then link its finite verb and prepositional modifier.",
     "optionExplanations": [
       "(A) QSPR — Incorrect Option: \"QSPR\" is grammatically or contextually incorrect here; the verified answer is \"QPSR\".",
@@ -1623,8 +1623,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-082",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "Do you ______ these events?",
     "options": [
       "likes",
@@ -1633,6 +1631,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "have like"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "After auxiliary 'Do', always use the base form of the main verb ('like').\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "(A) likes — Incorrect Option: \"likes\" is grammatically or contextually incorrect here; the verified answer is \"like\".",
@@ -1643,8 +1643,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-083",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "The dog and the cat ______ fed.",
     "options": [
       "has",
@@ -1653,6 +1651,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "have"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "Two singular nouns joined by 'and' form a plural subject; in passive past ('fed'), 'were' is correct (Official Key: C).\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "(A) has — Incorrect Option: \"has\" is grammatically or contextually incorrect here; the verified answer is \"were\".",
@@ -1663,8 +1663,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-084",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "His works ______ appreciable.",
     "options": [
       "are",
@@ -1673,6 +1671,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "have"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "'Works' (literary/artistic creations) is plural and takes the plural verb 'are'.\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "Correct: 'Works' (literary/artistic creations) is plural and takes the plural verb 'are'.\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
@@ -1683,8 +1683,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-085",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "Many a man ______ suffered during partition.",
     "options": [
       "have",
@@ -1693,6 +1691,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "is"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "'Many a + singular countable noun' always takes a singular verb ('has').\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "(A) have — Incorrect Option: \"have\" is grammatically or contextually incorrect here; the verified answer is \"has\".",
@@ -1703,8 +1703,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-086",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "The chief along with his family ______ involved.",
     "options": [
       "are",
@@ -1713,6 +1711,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "have"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "When two subjects are joined by 'along with', the verb agrees with the first subject ('The chief' = singular -> 'is').\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "(A) are — Incorrect Option: \"are\" is grammatically or contextually incorrect here; the verified answer is \"is\".",
@@ -1723,8 +1723,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-087",
-    "subject": "English Language",
-    "topic": "Modal Auxiliaries",
     "question": "She shall ______ soon.",
     "options": [
       "come",
@@ -1733,6 +1731,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "came"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Modal Auxiliaries",
     "explanation": "Modal auxiliary 'shall' is always followed by the bare infinitive (V1 = 'come').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "Correct: Modal auxiliary 'shall' is always followed by the bare infinitive (V1 = 'come').\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
@@ -1743,8 +1743,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-088",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "Measles ______ a common disease among children.",
     "options": [
       "are",
@@ -1753,6 +1751,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "has"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "Names of diseases ending in -s (Measles, Mumps, Rickets) are singular in meaning and take singular verb 'is'.\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "(A) are — Incorrect Option: \"are\" is grammatically or contextually incorrect here; the verified answer is \"is\".",
@@ -1763,8 +1763,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-089",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "The board of directors ______ anxious.",
     "options": [
       "are",
@@ -1773,6 +1771,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "were"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "Collective noun 'The board of directors' acting as a single unit takes a singular verb ('has been').\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "(A) are — Incorrect Option: \"are\" is grammatically or contextually incorrect here; the verified answer is \"has been\".",
@@ -1783,8 +1783,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-090",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "Few applicants ______ backed out.",
     "options": [
       "have",
@@ -1793,6 +1791,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "are"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "'Few' + plural countable noun ('applicants') takes a plural verb ('have' in active voice 'have backed out').\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "Correct: 'Few' + plural countable noun ('applicants') takes a plural verb ('have' in active voice 'have backed out').\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
@@ -1803,8 +1803,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-091",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "Some of the rice ______ still left.",
     "options": [
       "is",
@@ -1813,6 +1811,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "have"
     ],
     "correctAnswer": 0,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "'Rice' is an uncountable noun, so 'Some of the rice' takes a singular verb ('is').\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "Correct: 'Rice' is an uncountable noun, so 'Some of the rice' takes a singular verb ('is').\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
@@ -1823,8 +1823,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-092",
-    "subject": "English Language",
-    "topic": "Subject-Verb Agreement",
     "question": "Public speaking ______ a skill.",
     "options": [
       "are",
@@ -1833,6 +1831,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "is"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
     "explanation": "A gerund subject ('Public speaking') is singular and takes a singular linking verb ('is').\n\nTrick: 'Everyone', 'Many a + singular noun', 'along with + 1st singular subject', 'Measles', and 'uncountable nouns (rice)' always take singular verbs.",
     "optionExplanations": [
       "(A) are — Incorrect Option: \"are\" is grammatically or contextually incorrect here; the verified answer is \"is\".",
@@ -1843,9 +1843,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-093",
-    "subject": "English Language",
-    "topic": "Reading Comprehension",
-    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: Which of the following would be the most appropriate title for the given passage?",
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nA man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.",
+    "question": "Question: Which of the following would be the most appropriate title for the given passage?",
     "options": [
       "Books show the reader's character",
       "Books as man's abiding friends",
@@ -1853,6 +1852,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "The importance of books in old age"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Reading Comprehension",
     "explanation": "The central theme of the passage is that good books serve as lifelong, unchanging, patient friends.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Books show the reader's character — Incorrect Option: \"Books show the reader's character\" is grammatically or contextually incorrect here; the verified answer is \"Books as man's abiding friends\".",
@@ -1863,9 +1864,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-094",
-    "subject": "English Language",
-    "topic": "Reading Comprehension",
-    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: Which of the following is opposite in meaning to the word 'adversity' occurring in the passage?",
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nA man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.",
+    "question": "Question: Which of the following is opposite in meaning to the word 'adversity' occurring in the passage?",
     "options": [
       "Happiness",
       "Prosperity",
@@ -1873,6 +1873,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Misfortune"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Reading Comprehension",
     "explanation": "'Adversity' means hardship or misfortune; its direct antonym is 'Prosperity' (good fortune/success).\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Happiness — Incorrect Option: \"Happiness\" is grammatically or contextually incorrect here; the verified answer is \"Prosperity\".",
@@ -1883,9 +1885,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-095",
-    "subject": "English Language",
-    "topic": "Reading Comprehension",
-    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: The statement, \"a good book may be among best of friends,\" in the passage means that:",
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nA man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.",
+    "question": "Question: The statement, \"a good book may be among best of friends,\" in the passage means that:",
     "options": [
       "There cannot be a better friend than a good book",
       "Books may be good friends, but not better than good men",
@@ -1893,6 +1894,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Our best friends read the same good books"
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Reading Comprehension",
     "explanation": "'Among the best of friends' means a good book can be counted as one of the finest friends a person can have.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) There cannot be a better friend than a good book — Incorrect Option: \"There cannot be a better friend than a good book\" is grammatically or contextually incorrect here; the verified answer is \"A good book can be included among the best of friends of mankind\".",
@@ -1903,9 +1906,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-096",
-    "subject": "English Language",
-    "topic": "Reading Comprehension",
-    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: According to the passage, which of the following statements is not true?",
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nA man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.",
+    "question": "Question: According to the passage, which of the following statements is not true?",
     "options": [
       "Good books as well as good men always provide the finest company.",
       "A good book never betrays us.",
@@ -1913,6 +1915,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "A good book serves as a permanent friend."
     ],
     "correctAnswer": 2,
+    "subject": "English Language",
+    "topic": "Reading Comprehension",
     "explanation": "The passage explicitly states that a good book 'is the most patient and cheerful of companions' — not that it bores us.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) Good books as well as good men always provide the finest company. — Incorrect Option: \"Good books as well as good men always provide the finest company.\" is grammatically or contextually incorrect here; the verified answer is \"We have sometimes to be patient with a book as it may bore us.\".",
@@ -1923,9 +1927,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-097",
-    "subject": "English Language",
-    "topic": "Reading Comprehension",
-    "question": "Read the passage carefully and answer the question:\n\"A man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.\"\n\nQuestion: According to the passage, a man may usually be known by the books he reads because:",
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nA man is known by the book he reads as well as by the company he keeps; for there is a companionship of books as well as of men and one should always live in the best company, whether it be of books or of man.\nA good book may be among the best of friends. It is the same today that it always was, and it will never change. It is the most patient and cheerful of companions. It does not turn its back upon in times of adversity or distress. It always receives us with the same kindness; amusing and interesting us in youth, comforting and consoling us in age.",
+    "question": "Question: According to the passage, a man may usually be known by the books he reads because:",
     "options": [
       "His reading habits show that he is a scholar",
       "The books he reads affect his thinking",
@@ -1933,6 +1936,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "His selection of books generally reveals his temperament and character"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Reading Comprehension",
     "explanation": "Just like the company one keeps, one's choice of books reflects their inner character and temperament.\n\nTrick: Check tense consistency, subject-verb agreement, and fixed prepositional collocations to eliminate distractors rapidly.",
     "optionExplanations": [
       "(A) His reading habits show that he is a scholar — Incorrect Option: \"His reading habits show that he is a scholar\" is grammatically or contextually incorrect here; the verified answer is \"His selection of books generally reveals his temperament and character\".",
@@ -1943,8 +1948,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-098",
-    "subject": "English Language",
-    "topic": "Word Analogy",
     "question": "Glutton is related to Eat as Garrulous is related to:",
     "options": [
       "Walk",
@@ -1953,6 +1956,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Travel"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Word Analogy",
     "explanation": "A glutton is one who eats excessively; a garrulous person is one who talks excessively.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) Walk — Incorrect Option: \"Walk\" is grammatically or contextually incorrect here; the verified answer is \"Talk\".",
@@ -1963,8 +1968,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-099",
-    "subject": "English Language",
-    "topic": "Word Analogy",
     "question": "Dwell is related to Denizen as Inherit is related to:",
     "options": [
       "Acquire",
@@ -1973,6 +1976,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Heir"
     ],
     "correctAnswer": 3,
+    "subject": "English Language",
+    "topic": "Word Analogy",
     "explanation": "One who dwells in a place is a denizen; one who inherits property/title is an heir.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) Acquire — Incorrect Option: \"Acquire\" is grammatically or contextually incorrect here; the verified answer is \"Heir\".",
@@ -1983,8 +1988,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-en-100",
-    "subject": "English Language",
-    "topic": "Word Analogy",
     "question": "Writer is related to Reader as Producer is related to:",
     "options": [
       "Seller",
@@ -1993,6 +1996,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "Contractor"
     ],
     "correctAnswer": 1,
+    "subject": "English Language",
+    "topic": "Word Analogy",
     "explanation": "A writer creates content for a reader; a producer creates goods/services for a consumer.\n\nTrick: Match exact part of speech and tone (positive vs. negative) between the target word and answer choice.",
     "optionExplanations": [
       "(A) Seller — Incorrect Option: \"Seller\" is grammatically or contextually incorrect here; the verified answer is \"Consumer\".",
@@ -2003,8 +2008,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-101",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ଅନିବାର୍ଜ୍ୟ",
@@ -2013,6 +2016,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅନିର୍ବାଯ୍ୟ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "‘ଅନିବାର୍ଯ୍ୟ’ (ଅନ୍ + ନିବାର୍ଯ୍ୟ) ବନାନରେ ହ୍ରସ୍ୱ ‘ଇ’ କାର ଏବଂ ‘ଯ’ ରେ ରେଫ୍ ଓ ଯ-ଫଳା ଯୁକ୍ତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ଅନିବାର୍ଜ୍ୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନିବାର୍ଜ୍ୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନିବାର୍ଯ୍ୟ’ ଅଟେ ।",
@@ -2023,8 +2028,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-102",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ନିଷ୍ପଳ",
@@ -2033,6 +2036,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ନୀଷ୍ଫଳ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "ନିଃ + ଫଳ = ନିଷ୍ଫଳ (ବିସର୍ଗ ସନ୍ଧି ନିୟମ ଅନୁସାରେ ବିସର୍ଗ ସ୍ଥାନରେ ‘ଷ୍’ ହୁଏ) ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ନିଷ୍ପଳ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିଷ୍ପଳ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନିଷ୍ଫଳ’ ଅଟେ ।",
@@ -2043,8 +2048,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-103",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ଆଶୀର୍ବାଦ",
@@ -2053,6 +2056,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଆଶିର୍ବାଦ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ (Series A Q.103): (D) ଆଶୀର୍ବାଦ / ଆଶିର୍ବାଦ (ଉଚ୍ଚାରଣ ଅନୁସାରେ ରେଫ୍ ‘ବ’ ଉପରେ ବସେ) ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ଆଶୀର୍ବାଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଆଶୀର୍ବାଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଆଶିର୍ବାଦ’ ଅଟେ ।",
@@ -2063,8 +2068,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-104",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ଓତଃପୋତ",
@@ -2073,6 +2076,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଓତପ୍ରୋତ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "‘ଓତପ୍ରୋତ’ ଶବ୍ଦରେ କୌଣସି ବିସର୍ଗ ଲାଗେ ନାହିଁ — ‘ଓତପ୍ରୋତ’ ହିଁ ଶୁଦ୍ଧ ରୂପ ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ଓତଃପୋତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଓତଃପୋତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଓତପ୍ରୋତ’ ଅଟେ ।",
@@ -2083,8 +2088,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-105",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ପିୟୂଷ",
@@ -2093,6 +2096,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପୀୟୂଷ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "‘ପୀୟୂଷ’ (ଅମୃତ) ଶବ୍ଦରେ ଉଭୟ ଦୀର୍ଘ ‘ଈ’ କାର ଏବଂ ଦୀର୍ଘ ‘ଊ’ କାର ବ୍ୟବହୃତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ପିୟୂଷ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପିୟୂଷ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୀୟୂଷ’ ଅଟେ ।",
@@ -2103,8 +2108,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-106",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ପୂଜ୍ୟଷ୍ପଦ",
@@ -2113,6 +2116,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପୂଜ୍ୟାସ୍ପଦ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "ପୂଜା + ଆସ୍ପଦ = ପୂଜାସ୍ପଦ (ସ୍ୱର ସନ୍ଧି) ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ପୂଜ୍ୟଷ୍ପଦ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୂଜ୍ୟଷ୍ପଦ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୂଜାସ୍ପଦ’ ଅଟେ ।",
@@ -2123,8 +2128,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-107",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ସାର୍ବଜନିନ",
@@ -2133,6 +2136,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସାର୍ବଜନୀନ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "ସର୍ବଜନ + ଈନ = ସର୍ବଜନୀନ (ଏଥିରେ ପ୍ରଥମ ଅକ୍ଷରରେ ଆ-କାର ହୁଏ ନାହିଁ) ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ସାର୍ବଜନିନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସାର୍ବଜନିନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସର୍ବଜନୀନ’ ଅଟେ ।",
@@ -2143,8 +2148,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-108",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ପାଦୁର୍ଭାବ",
@@ -2153,6 +2156,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପ୍ରାଦୁର୍ଭାବ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "ପ୍ରାଦୁଃ + ଭାବ = ପ୍ରାଦୁର୍ଭାବ (ବିସର୍ଗ ସ୍ଥାନରେ ‘ର୍’ ରେଫ୍ ‘ଭା’ ଉପରେ ବସେ) ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ପାଦୁର୍ଭାବ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପାଦୁର୍ଭାବ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରାଦୁର୍ଭାବ’ ଅଟେ ।",
@@ -2163,8 +2168,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-109",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ଅନ୍ତର୍ଯାମୀ",
@@ -2173,6 +2176,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅନ୍ତର୍ଯ୍ୟାମୀ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "ଅନ୍ତଃ + ଯାମୀ = ଅନ୍ତର୍ଯ୍ୟାମୀ (ରେଫ୍ ସହିତ ଯ-ଫଳା ଓ ଦୀର୍ଘ ‘ଈ’ କାର) ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ଅନ୍ତର୍ଯାମୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅନ୍ତର୍ଯାମୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’ ଅଟେ ।",
@@ -2183,8 +2188,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-110",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଠିକ୍ ଶବ୍ଦ (ଉତ୍ତର) ଚିହ୍ନଟ କର :",
     "options": [
       "ଦୂରବସ୍ତା",
@@ -2193,6 +2196,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଦୁରାବସ୍ଥା"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "ଦୁଃ + ଅବସ୍ଥା = ଦୁରବସ୍ଥା (ଏଥିରେ ହ୍ରସ୍ୱ ‘ଉ’ କାର ଏବଂ ‘ର’ ରେ ଆ-କାର ହୁଏ ନାହିଁ) ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ଦୂରବସ୍ତା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦୂରବସ୍ତା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଦୁରବସ୍ଥା’ ଅଟେ ।",
@@ -2203,8 +2208,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-111",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ଜଳଦ’ର ପ୍ରତିଶବ୍ଦ :",
     "options": [
       "ଜଳଧି",
@@ -2213,6 +2216,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପୟୋନିଧି"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "‘ଜଳଦ’ ଓ ‘ଜୀମୂତ’ ମେଘର ପ୍ରତିଶବ୍ଦ; ଅନ୍ୟ ତିନୋଟି (ଜଳଧି, ଅର୍ଣ୍ଣବ, ପୟୋନିଧି) ସମୁଦ୍ରର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "(A) ଜଳଧି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଜଳଧି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଜୀମୂତ’ ଅଟେ ।",
@@ -2223,8 +2228,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-112",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ଭାସ୍କର’ର ପ୍ରତିଶବ୍ଦ :\n[Note: Marked 'Not Valued' in OPSC Official Key]",
     "options": [
       "ବିକର୍ତ୍ତନ",
@@ -2233,6 +2236,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଶର୍ବରୀ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "[OPSC Official Key: Not Valued / Prorated] ‘ଭାସ୍କର’ ଓ ‘ବିକର୍ତ୍ତନ’ ସୂର୍ଯ୍ୟଙ୍କ ପ୍ରତିଶବ୍ଦ (ରୋହିଣୀ, ବିଭାବରୀ, ଶର୍ବରୀ ରାତ୍ରି/ନକ୍ଷତ୍ରର ପ୍ରତିଶବ୍ଦ) ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: [OPSC Official Key: Not Valued / Prorated] ‘ଭାସ୍କର’ ଓ ‘ବିକର୍ତ୍ତନ’ ସୂର୍ଯ୍ୟଙ୍କ ପ୍ରତିଶବ୍ଦ (ରୋହିଣୀ, ବିଭାବରୀ, ଶର୍ବରୀ ରାତ୍ରି/ନକ୍ଷତ୍ରର ପ୍ରତିଶବ୍ଦ) ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
@@ -2243,8 +2248,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-113",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ରାଜୀବ’ର ପ୍ରତିଶବ୍ଦ :",
     "options": [
       "କାସାର",
@@ -2253,6 +2256,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବିଶ୍ୱକେତୁ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "‘ରାଜୀବ’ ଓ ‘ପୁଷ୍କର’ ପଦ୍ମର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "(A) କାସାର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କାସାର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୁଷ୍କର’ ଅଟେ ।",
@@ -2263,8 +2268,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-114",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ଦାନବ’ର ପ୍ରତିଶବ୍ଦ :",
     "options": [
       "ବ୍ରହ୍ମସୂ",
@@ -2273,6 +2276,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅମୃତାନ୍ଧ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "‘ଦାନବ’ ଓ ‘ଦନୁଜ’ ଅସୁର/ରାକ୍ଷସର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "(A) ବ୍ରହ୍ମସୂ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବ୍ରହ୍ମସୂ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଦନୁଜ’ ଅଟେ ।",
@@ -2283,8 +2288,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-115",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ଗାଭୀ’ର ପ୍ରତିଶବ୍ଦ :",
     "options": [
       "ଜାହ୍ନବୀ",
@@ -2293,6 +2296,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ତରଙ୍ଗିଣୀ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "‘ଗାଭୀ’ ଓ ‘ସୁରଭୀ’ ଗାଈର ପ୍ରତିଶବ୍ଦ (ଅନ୍ୟ ତିନୋଟି ନଦୀର ପ୍ରତିଶବ୍ଦ) ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "(A) ଜାହ୍ନବୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଜାହ୍ନବୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସୁରଭୀ’ ଅଟେ ।",
@@ -2303,8 +2308,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-116",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ବିହଙ୍ଗ’ର ପ୍ରତିଶବ୍ଦ :",
     "options": [
       "ଦ୍ୱିଜ",
@@ -2313,6 +2316,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବନଜ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "‘ବିହଙ୍ଗ’ ଓ ‘ଦ୍ୱିଜ’ ପକ୍ଷୀର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ‘ବିହଙ୍ଗ’ ଓ ‘ଦ୍ୱିଜ’ ପକ୍ଷୀର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
@@ -2323,8 +2328,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-117",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ପର୍ବତ’ର ପ୍ରତିଶବ୍ଦ :",
     "options": [
       "ପ୍ରଭଞ୍ଜନ",
@@ -2333,6 +2336,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କୁଳିଶ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "‘ପର୍ବତ’ ଓ ‘ମହୀଧର’ ପର୍ବତର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "(A) ପ୍ରଭଞ୍ଜନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରଭଞ୍ଜନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମହୀଧର’ ଅଟେ ।",
@@ -2343,8 +2348,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-118",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ନିକେତନ’ର ପ୍ରତିଶବ୍ଦ :",
     "options": [
       "ସଦନ",
@@ -2353,6 +2356,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବିକର୍ତ୍ତନ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "‘ନିକେତନ’ ଓ ‘ସଦନ’ ଗୃହ/ଘରର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ‘ନିକେତନ’ ଓ ‘ସଦନ’ ଗୃହ/ଘରର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
@@ -2363,8 +2368,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-119",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ଗଜ’ର ପ୍ରତିଶବ୍ଦ :",
     "options": [
       "ଗନ୍ଧବହ",
@@ -2373,6 +2376,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଦ୍ୱିଜ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "‘ଗଜ’ ଓ ‘କୁଞ୍ଜର’ ହାତୀର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "(A) ଗନ୍ଧବହ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଗନ୍ଧବହ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କୁଞ୍ଜର’ ଅଟେ ।",
@@ -2383,8 +2388,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-120",
-    "subject": "Odia Language",
-    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "question": "‘ପୃଥିବୀ’ର ପ୍ରତିଶବ୍ଦ :",
     "options": [
       "ଶୈଳ",
@@ -2393,6 +2396,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବଳାହକ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ପ୍ରତିଶବ୍ଦ (Synonyms)",
     "explanation": "‘ପୃଥିବୀ’ ଓ ‘ଧରିତ୍ରୀ’ ଧରଣୀର ପ୍ରତିଶବ୍ଦ ।\n\nମନେ ରଖ (Trick): ଜଳଦ/ଜୀମୂତ = ମେଘ | ବିକର୍ତ୍ତନ = ସୂର୍ଯ୍ୟ | ରାଜୀବ/ପୁଷ୍କର = ପଦ୍ମ | ଦନୁଜ = ଦାନବ | ସୁରଭୀ = ଗାଭୀ | ଦ୍ୱିଜ = ପକ୍ଷୀ | ମହୀଧର = ପର୍ବତ | ସଦନ = ଘର | କୁଞ୍ଜର = ହାତୀ | ଧରିତ୍ରୀ = ପୃଥିବୀ ।",
     "optionExplanations": [
       "(A) ଶୈଳ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଶୈଳ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଧରିତ୍ରୀ’ ଅଟେ ।",
@@ -2403,8 +2408,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-121",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ପ୍ରସନ୍ନ’ର ବିପରୀତ :",
     "options": [
       "ଦୁଃଖୀ",
@@ -2413,6 +2416,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବିଷଣ୍ଣ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ପ୍ରସନ୍ନ’ (ଖୁସି/ଆନନ୍ଦିତ) ର ଯଥାର୍ଥ ବିପରୀତ ଶବ୍ଦ ‘ବିଷଣ୍ଣ’ ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ଦୁଃଖୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦୁଃଖୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଷଣ୍ଣ’ ଅଟେ ।",
@@ -2423,8 +2428,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-122",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘କ୍ଷୀଣ’ର ବିପରୀତ :",
     "options": [
       "ବୃହତ୍",
@@ -2433,6 +2436,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସବଳ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘କ୍ଷୀଣ’ (ପତଳା/ଦୁର୍ବଳ) ର ବିପରୀତ ଶବ୍ଦ ‘ପୃଥୁଳ’ (ମୋଟା/ସ୍ଥୂଳ) ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ବୃହତ୍ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବୃହତ୍’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୃଥୁଳ’ ଅଟେ ।",
@@ -2443,8 +2448,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-123",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ସଂକୀର୍ଣ୍ଣ’ର ବିପରୀତ :",
     "options": [
       "ସଂକୁଚିତ",
@@ -2453,6 +2456,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସମାକୀର୍ଣ୍ଣ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ସଂକୀର୍ଣ୍ଣ’ (ଅଣଓସାରିଆ) ର ବିପରୀତ ଶବ୍ଦ ‘ପ୍ରଶସ୍ତ’ (ଓସାରିଆ/ବିସ୍ତୃତ) ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ସଂକୁଚିତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସଂକୁଚିତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରଶସ୍ତ’ ଅଟେ ।",
@@ -2463,8 +2468,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-124",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ନିରପେକ୍ଷ’ର ବିପରୀତ :",
     "options": [
       "ବିପକ୍ଷ",
@@ -2473,6 +2476,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସହପକ୍ଷ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ନିରପେକ୍ଷ’ ର ଠିକ୍ ବିପରୀତ ଶବ୍ଦ ‘ସାପେକ୍ଷ’ ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ବିପକ୍ଷ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିପକ୍ଷ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସାପେକ୍ଷ’ ଅଟେ ।",
@@ -2483,8 +2488,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-125",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ମସୃଣ’ର ବିପରୀତ :",
     "options": [
       "ଚିକ୍କଣ",
@@ -2493,6 +2496,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କୋମଳ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ମସୃଣ’ (ସମତଳ/ଚିକ୍କଣ) ର ବିପରୀତ ଶବ୍ଦ ‘ବନ୍ଧୁର’ (ଖଦଡ଼ା/ଉଚ୍ଚାନୀଚା) ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ଚିକ୍କଣ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଚିକ୍କଣ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବନ୍ଧୁର’ ଅଟେ ।",
@@ -2503,8 +2508,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-126",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ନିବୃତ୍ତ’ର ବିପରୀତ :",
     "options": [
       "ପ୍ରତ୍ୟାବୃତ୍ତ",
@@ -2513,6 +2516,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବିବୃତ୍ତ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ନିବୃତ୍ତ’ (ବିରତ) ର ବିପରୀତ ଶବ୍ଦ ‘ପ୍ରବୃତ୍ତ’ (ନିଯୁକ୍ତ/ଆଗ୍ରହୀ) ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ପ୍ରତ୍ୟାବୃତ୍ତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରତ୍ୟାବୃତ୍ତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରବୃତ୍ତ’ ଅଟେ ।",
@@ -2523,8 +2528,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-127",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ସ୍ଥାବର’ର ବିପରୀତ ଶବ୍ଦ :",
     "options": [
       "ଜଡ଼",
@@ -2533,6 +2536,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସ୍ଥିତିଶୀଳ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ସ୍ଥାବର’ (ଅଚଳ) ର ବିପରୀତ ଶବ୍ଦ ‘ଜଙ୍ଗମ’ (ଚଳନଶୀଳ) ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ଜଡ଼ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଜଡ଼’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଜଙ୍ଗମ’ ଅଟେ ।",
@@ -2543,8 +2548,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-128",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ନିଅଣ୍ଟ’ର ବିପରୀତ :",
     "options": [
       "ଅଭାବ",
@@ -2553,6 +2556,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବଳକା"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ନିଅଣ୍ଟ’ (କମ୍) ର ବିପରୀତ ଶବ୍ଦ ‘ବଳକା’ (ଅଧିକ/ଉଦ୍‌ବୃତ୍ତ) ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ଅଭାବ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅଭାବ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବଳକା’ ଅଟେ ।",
@@ -2563,8 +2568,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-129",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ପ୍ରସ୍ଥାନ’ର ବିପରୀତ :",
     "options": [
       "ଉତ୍ପନ୍ନ",
@@ -2573,6 +2576,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପ୍ରବେଶ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ପ୍ରସ୍ଥାନ’ (ବାହାରିଯିବା) ର ବିପରୀତ ଶବ୍ଦ ‘ପ୍ରବେଶ’ (ଭିତରକୁ ଆସିବା) ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ଉତ୍ପନ୍ନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଉତ୍ପନ୍ନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରବେଶ’ ଅଟେ ।",
@@ -2583,8 +2588,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-130",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ସମଷ୍ଟି’ର ବିପରୀତ :",
     "options": [
       "ବ୍ୟଷ୍ଟି",
@@ -2593,6 +2596,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସଂକ୍ଷେପଣ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ସମଷ୍ଟି’ (ସମୂହ) ର ବିପରୀତ ଶବ୍ଦ ‘ବ୍ୟଷ୍ଟି’ (ବ୍ୟକ୍ତିଗତ/ଏକକ) ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ‘ସମଷ୍ଟି’ (ସମୂହ) ର ବିପରୀତ ଶବ୍ଦ ‘ବ୍ୟଷ୍ଟି’ (ବ୍ୟକ୍ତିଗତ/ଏକକ) ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
@@ -2603,8 +2608,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-131",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟା ଓ ବଚନ (Grammar)",
     "question": "କର୍ତ୍ତାପଦର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟାପଦର ______ ର ପରିବର୍ତ୍ତନ ହୁଏ ।",
     "options": [
       "କେବଳ ପୁରୁଷ",
@@ -2613,6 +2616,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଲିଙ୍ଗ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟା ଓ ବଚନ (Grammar)",
     "explanation": "ଓଡ଼ିଆ ବ୍ୟାକରଣରେ କର୍ତ୍ତାପଦର ପୁରୁଷ ଓ ବଚନ ଅନୁସାରେ କ୍ରିୟାପଦର ପୁରୁଷ ଓ ବଚନ ପରିବର୍ତ୍ତିତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) କେବଳ ପୁରୁଷ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କେବଳ ପୁରୁଷ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପୁରୁଷ ଓ ବଚନ’ ଅଟେ ।",
@@ -2623,8 +2628,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-132",
-    "subject": "Odia Language",
-    "topic": "କାରକ ଓ ବିଭକ୍ତି (Grammar)",
     "question": "‘ପ୍ରତ୍ୟହ ଈଶ୍ୱରଙ୍କର ଉପାସନା କରିବା ବିଧେୟ’ — ଉକ୍ତ ବାକ୍ୟରେ ବ୍ୟବହୃତ ‘ଈଶ୍ୱରଙ୍କର’ ପଦରେ କେଉଁ କାରକ ସମ୍ବନ୍ଧ ପ୍ରକାଶିତ ?",
     "options": [
       "କର୍ତ୍ତା",
@@ -2633,6 +2636,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅପାଦାନ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "କାରକ ଓ ବିଭକ୍ତି (Grammar)",
     "explanation": "‘ଈଶ୍ୱରଙ୍କୁ ଉପାସନା କରିବା’ — କ୍ରିୟାଜ ବିଶେଷ୍ୟ ଯୋଗେ ଷଷ୍ଠୀ ବିଭକ୍ତି ହୋଇଥିବାରୁ ଏଠାରେ କର୍ମ କାରକ ସମ୍ବନ୍ଧ ପ୍ରକାଶିତ ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) କର୍ତ୍ତା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କର୍ତ୍ତା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କର୍ମ’ ଅଟେ ।",
@@ -2643,8 +2648,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-133",
-    "subject": "Odia Language",
-    "topic": "କାରକ (Grammar)",
     "question": "ଯେଉଁ କର୍ତ୍ତା ନିଜେ କ୍ରିୟା ସଂପାଦନ ନ କରି ଅନ୍ୟଦ୍ୱାରା କରାଏ, ତାହାକୁ ______ କୁହାଯାଏ ।",
     "options": [
       "ପ୍ରଯୁଜ୍ୟ କର୍ତ୍ତା",
@@ -2653,6 +2656,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ମୂଳକର୍ତ୍ତା"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "କାରକ (Grammar)",
     "explanation": "ଯେଉଁ କର୍ତ୍ତା ଅନ୍ୟକୁ କାର୍ଯ୍ୟ କରିବାକୁ ପ୍ରେରଣା ଦିଏ ବା କରାଏ, ତାହାକୁ ‘ପ୍ରୟୋଜକ କର୍ତ୍ତା’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) ପ୍ରଯୁଜ୍ୟ କର୍ତ୍ତା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରଯୁଜ୍ୟ କର୍ତ୍ତା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରୟୋଜକ କର୍ତ୍ତା’ ଅଟେ ।",
@@ -2663,8 +2668,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-134",
-    "subject": "Odia Language",
-    "topic": "ବିଶେଷଣ (Grammar)",
     "question": "‘ପବନ ଅତି ଧୀରେ ବହୁଅଛି’ — ଉକ୍ତ ବାକ୍ୟରେ କେଉଁଟି କ୍ରିୟା ବିଶେଷଣର ବିଶେଷଣ ?",
     "options": [
       "ପବନ",
@@ -2673,6 +2676,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବହୁଅଛି"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବିଶେଷଣ (Grammar)",
     "explanation": "‘ଧୀରେ’ ହେଉଛି କ୍ରିୟା ବିଶେଷଣ ଏବଂ ‘ଅତି’ ସେହି କ୍ରିୟା ବିଶେଷଣକୁ ବିଶେଷିତ କରୁଥିବାରୁ ଏହା କ୍ରିୟା ବିଶେଷଣର ବିଶେଷଣ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ପବନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପବନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତି’ ଅଟେ ।",
@@ -2683,8 +2688,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-135",
-    "subject": "Odia Language",
-    "topic": "ବିଭକ୍ତି (Grammar)",
     "question": "‘ତିନି ମାସର ଦରମା’ — ଏହି ବାକ୍ୟରେ ବ୍ୟବହୃତ ‘ମାସର’ ପଦର ସମ୍ବନ୍ଧ ଦର୍ଶାଅ :",
     "options": [
       "ଅଧିକାର",
@@ -2693,6 +2696,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କାର୍ଯ୍ୟକାରଣ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବିଭକ୍ତି (Grammar)",
     "explanation": "କାଳ ବା ସମୟର ପରିମାଣ ବୁଝାଉଥିବାରୁ ‘ତିନି ମାସର’ ପଦରେ ବ୍ୟାପ୍ତି ଅର୍ଥରେ ଷଷ୍ଠୀ ବିଭକ୍ତି ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) ଅଧିକାର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଅଧିକାର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବ୍ୟାପ୍ତି’ ଅଟେ ।",
@@ -2703,8 +2708,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-136",
-    "subject": "Odia Language",
-    "topic": "କାଳ (Tense)",
     "question": "‘ସେମାନେ ଖେଳି ଥିବେ’ — ଏହା କେଉଁ କାଳସୂଚକ ?",
     "options": [
       "ସଂପନ୍ନ ଅତୀତ",
@@ -2713,6 +2716,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସାଧାରଣ ଅତୀତ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "କାଳ (Tense)",
     "explanation": "‘ଖେଳି ଥିବେ’ କ୍ରିୟାପଦଟି ଭବିଷ୍ୟତ କାଳରେ କାର୍ଯ୍ୟ ସମାପ୍ତ ହୋଇଥିବାର ସୂଚନା ଦେଉଥିବାରୁ ଏହା ସଂପନ୍ନ ଭବିଷ୍ୟତ କାଳ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ସଂପନ୍ନ ଅତୀତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସଂପନ୍ନ ଅତୀତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସଂପନ୍ନ ଭବିଷ୍ୟତ’ ଅଟେ ।",
@@ -2723,8 +2728,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-137",
-    "subject": "Odia Language",
-    "topic": "ବାକ୍ୟ ବିଚାର (Syntax)",
     "question": "ବାକ୍ୟରେ ସମାପିକା କ୍ରିୟାପଦ ସବୁବେଳେ ବାକ୍ୟର ଶେଷରେ ରହେ — ଉକ୍ତିଟି :",
     "options": [
       "ଠିକ୍",
@@ -2733,6 +2736,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କେଉଁଟି ବି ନୁହଁ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବାକ୍ୟ ବିଚାର (Syntax)",
     "explanation": "ଓଡ଼ିଆ ଭାଷାରେ ସାଧାରଣତଃ ସମାପିକା କ୍ରିୟା ଶେଷରେ ରହେ, କିନ୍ତୁ କବିତା ବା ଭାବପ୍ରକାଶ ଦୃଷ୍ଟିରୁ ସବୁବେଳେ ଶେଷରେ ରହେ ନାହିଁ (ଭୁଲ୍) ।\n\nମନେ ରଖ (Trick): ‘ଏବଂ/ଓ’ = ଯୌଗିକ ବାକ୍ୟ | ‘ଯେ-ସେ/ଯଦି-ତେବେ’ = ଜଟିଳ ବାକ୍ୟ | ଗୋଟିଏ ସମାପିକା କ୍ରିୟା = ସରଳ ବାକ୍ୟ ।",
     "optionExplanations": [
       "(A) ଠିକ୍ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଠିକ୍’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଭୁଲ୍’ ଅଟେ ।",
@@ -2743,8 +2748,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-138",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟା ପଦ (Verbs)",
     "question": "ଏକାଧିକ ପଦରେ ପ୍ରକାଶିତ କ୍ରିୟାକୁ ______ କୁହାଯାଏ ।",
     "options": [
       "ସମାପିକା କ୍ରିୟା",
@@ -2753,6 +2756,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅମିଶ୍ର କ୍ରିୟା"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟା ପଦ (Verbs)",
     "explanation": "ବିଶେଷ୍ୟ ବା ବିଶେଷଣ ପଦ ସହିତ କ୍ରିୟାପଦ ମିଶି ଏକାଧିକ ପଦରେ ପ୍ରକାଶିତ କ୍ରିୟାକୁ ‘ମିଶ୍ର କ୍ରିୟା’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ସମାପିକା କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମାପିକା କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ମିଶ୍ର କ୍ରିୟା’ ଅଟେ ।",
@@ -2763,8 +2768,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-139",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟା ଓ ଲିଙ୍ଗ (Grammar)",
     "question": "ଓଡ଼ିଆ ଭାଷାରେ କର୍ତ୍ତାର ଲିଙ୍ଗମତେ କ୍ରିୟାପଦର ପରିବର୍ତ୍ତନ :",
     "options": [
       "ହୁଏ",
@@ -2773,6 +2776,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କେଉଁଟି ନୁହଁ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟା ଓ ଲିଙ୍ଗ (Grammar)",
     "explanation": "ଓଡ଼ିଆ ଭାଷାର ବୈଶିଷ୍ଟ୍ୟ ହେଉଛି କର୍ତ୍ତା ପୁଂଲିଙ୍ଗ ବା ସ୍ତ୍ରୀଲିଙ୍ଗ ହେଲେ ମଧ୍ୟ କ୍ରିୟାପଦର ଲିଙ୍ଗଗତ ପରିବର୍ତ୍ତନ ହୁଏ ନାହିଁ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ହୁଏ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ହୁଏ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ହୁଏ ନାହିଁ’ ଅଟେ ।",
@@ -2783,8 +2788,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-140",
-    "subject": "Odia Language",
-    "topic": "ବିଶେଷ୍ୟ ଓ ବଚନ (Grammar)",
     "question": "ଗୁଣବାଚକ ବିଶେଷ୍ୟର ବହୁବଚନ :",
     "options": [
       "କରାଯାଏ",
@@ -2793,6 +2796,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବିଶେଷ କ୍ଷେତ୍ରରେ କରାଯାଏ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ବିଶେଷ୍ୟ ଓ ବଚନ (Grammar)",
     "explanation": "ଗୁଣବାଚକ ବିଶେଷ୍ୟ (ଯଥା: ଦୟା, କ୍ଷମା, ସାଧୁତା) ଅମୂର୍ତ୍ତ ଓ ଏକବଚନାନ୍ତ ହୋଇଥିବାରୁ ଏହାର ବହୁବଚନ କରାଯାଏ ନାହିଁ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) କରାଯାଏ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କରାଯାଏ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କରାଯାଏ ନାହିଁ’ ଅଟେ ।",
@@ -2803,8 +2808,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-141",
-    "subject": "Odia Language",
-    "topic": "ସର୍ବନାମ (Pronoun)",
     "question": "ବାକ୍ୟ ମଧ୍ୟରେ ______ ସର୍ବନାମ ପରସ୍ପରକୁ ଅପେକ୍ଷା କରନ୍ତି ।",
     "options": [
       "ବ୍ୟକ୍ତିବାଚକ",
@@ -2813,6 +2816,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସମୁଚ୍ଚୟୀ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ସର୍ବନାମ (Pronoun)",
     "explanation": "ସମ୍ବନ୍ଧବାଚକ ସର୍ବନାମ (ଯଥା: ଯେ-ସେ, ଯାହା-ତାହା) ବାକ୍ୟ ମଧ୍ୟରେ ପରସ୍ପରକୁ ଅପେକ୍ଷା କରି ବସନ୍ତି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ବ୍ୟକ୍ତିବାଚକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବ୍ୟକ୍ତିବାଚକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ବନ୍ଧବାଚକ’ ଅଟେ ।",
@@ -2823,8 +2828,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-142",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟାପଦ (Grammar)",
     "question": "‘ଖେଳୁଅଛି’ କ୍ରିୟାପଦର ପୁରୁଷ ଓ ବଚନ ନିର୍ଣ୍ଣୟ କର :",
     "options": [
       "ପ୍ରଥମ ପୁରୁଷ ବହୁବଚନ",
@@ -2833,6 +2836,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ତୃତୀୟ ପୁରୁଷ ଏକବଚନ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟାପଦ (Grammar)",
     "explanation": "‘ସେ ଖେଳୁଅଛି’ — ‘ଖେଳୁଅଛି’ କ୍ରିୟାପଦଟି ତୃତୀୟ ପୁରୁଷ ଏକବଚନ ଅଟେ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ପ୍ରଥମ ପୁରୁଷ ବହୁବଚନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରଥମ ପୁରୁଷ ବହୁବଚନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ତୃତୀୟ ପୁରୁଷ ଏକବଚନ’ ଅଟେ ।",
@@ -2843,8 +2848,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-143",
-    "subject": "Odia Language",
-    "topic": "ଧାତୁ ବିଚାର (Root Verbs)",
     "question": "‘ଦେଖ୍’ ଧାତୁ ମୂଳ ସଂସ୍କୃତ ______ ଧାତୁରୁ ଆସିଛି ।",
     "options": [
       "ଦୃଶ୍",
@@ -2853,6 +2856,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଦ୍ରକ୍ଷ୍"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ଧାତୁ ବିଚାର (Root Verbs)",
     "explanation": "ଓଡ଼ିଆ ‘ଦେଖ୍’ ଧାତୁ ସଂସ୍କୃତ ‘ଦୃଶ୍’ ଧାତୁରୁ ଉତ୍ପନ୍ନ ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ଓଡ଼ିଆ ‘ଦେଖ୍’ ଧାତୁ ସଂସ୍କୃତ ‘ଦୃଶ୍’ ଧାତୁରୁ ଉତ୍ପନ୍ନ ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -2863,8 +2868,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-144",
-    "subject": "Odia Language",
-    "topic": "ବିଭକ୍ତି (Grammar)",
     "question": "‘ଗୁଣ ନ ଥିଲେ ଧନରେ କି ଫଳ’ — ଉକ୍ତ ବାକ୍ୟରେ କେଉଁ ଅର୍ଥରେ ‘ଧନ’ ଶବ୍ଦର ତୃତୀୟା ବିଭକ୍ତି ହୋଇଛି ?",
     "options": [
       "ହେତୁ",
@@ -2873,6 +2876,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବିନିମୟ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବିଭକ୍ତି (Grammar)",
     "explanation": "‘କି ଫଳ / କି ପ୍ରୟୋଜନ’ ଅର୍ଥ ଯୋଗେ ‘ଧନରେ’ ପଦରେ ପ୍ରୟୋଜନ ଅର୍ଥରେ ତୃତୀୟା ବିଭକ୍ତି ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) ହେତୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ହେତୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରୟୋଜନ’ ଅଟେ ।",
@@ -2883,8 +2888,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-145",
-    "subject": "Odia Language",
-    "topic": "ଧାତୁ ବିଚାର (Root Verbs)",
     "question": "କେଉଁଟି ଦେଶଜ ଧାତୁ ?",
     "options": [
       "ଉଡ୍",
@@ -2893,6 +2896,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଦା"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ଧାତୁ ବିଚାର (Root Verbs)",
     "explanation": "‘ଉଡ୍’ ଏକ ଦେଶଜ ଧାତୁ; ଅନ୍ୟ ତିନୋଟି (ବନ୍ଧ୍, କର୍, ଦା) ସଂସ୍କୃତ/ତତ୍ସମ ଧାତୁ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ‘ଉଡ୍’ ଏକ ଦେଶଜ ଧାତୁ; ଅନ୍ୟ ତିନୋଟି (ବନ୍ଧ୍, କର୍, ଦା) ସଂସ୍କୃତ/ତତ୍ସମ ଧାତୁ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -2903,8 +2908,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-146",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟା ବିଚାର (Verbs)",
     "question": "ଯେଉଁ କ୍ରିୟାବାଚକ ବିଶେଷ୍ୟରୁ କାଳ, ପୁରୁଷ, ବଚନ ପ୍ରଭୃତିର ଧାରଣା ମିଳେ ନାହିଁ, ତାହା :",
     "options": [
       "ସଂପୂର୍ଣ୍ଣ କ୍ରିୟା",
@@ -2913,6 +2916,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସାଧ୍ୟ କ୍ରିୟା"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟା ବିଚାର (Verbs)",
     "explanation": "କାଳ, ପୁରୁଷ ଓ ବଚନର ଧାରଣା ନ ଥିବା କ୍ରିୟାବାଚକ ବିଶେଷ୍ୟକୁ ‘ସିଦ୍ଧ କ୍ରିୟା’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ସଂପୂର୍ଣ୍ଣ କ୍ରିୟା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସଂପୂର୍ଣ୍ଣ କ୍ରିୟା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସିଦ୍ଧ କ୍ରିୟା’ ଅଟେ ।",
@@ -2923,8 +2928,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-147",
-    "subject": "Odia Language",
-    "topic": "ବିଶେଷ୍ୟ ଓ ବିଭକ୍ତି",
     "question": "ବିଶେଷ୍ୟ ପଦଗୁଡ଼ିକ ବିଭକ୍ତିଯୁକ୍ତ ହେଲେ ବିଶେଷ୍ୟର ଆକୃତିରେ :",
     "options": [
       "ପରିବର୍ତ୍ତନ ଘଟେ",
@@ -2933,6 +2936,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କେଉଁଟି ନୁହଁ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବିଶେଷ୍ୟ ଓ ବିଭକ୍ତି",
     "explanation": "ଓଡ଼ିଆରେ ବିଶେଷ୍ୟ ପଦଗୁଡ଼ିକ ବିଭକ୍ତିଯୁକ୍ତ ହେଲେ ମୂଳ ବିଶେଷ୍ୟର ଆକୃତିରେ କୌଣସି ପରିବର୍ତ୍ତନ ଘଟେ ନାହିଁ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) ପରିବର୍ତ୍ତନ ଘଟେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପରିବର୍ତ୍ତନ ଘଟେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପରିବର୍ତ୍ତନ ଘଟେ ନାହିଁ’ ଅଟେ ।",
@@ -2943,8 +2948,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-148",
-    "subject": "Odia Language",
-    "topic": "ଶବ୍ଦ ଗଠନ (Word Formation)",
     "question": "‘ହଳିଆକୁ’ ଶବ୍ଦର ଗଠନ କ୍ଷେତ୍ରରେ :",
     "options": [
       "ସରଳ ପ୍ରକୃତି ସହ ପ୍ରତ୍ୟୟ ଯୋଗ ହୋଇଛି",
@@ -2953,6 +2956,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସରଳ ପ୍ରକୃତି ସହ କେଉଁଟି ବି ଯୋଗ ହୋଇନାହିଁ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ଶବ୍ଦ ଗଠନ (Word Formation)",
     "explanation": "ସରଳ ପ୍ରକୃତି ‘ହଳ’ ସହିତ ‘ଇଆ’ ତଦ୍ଧିତ ପ୍ରତ୍ୟୟ ଯୋଗ ହୋଇ ‘ହଳିଆ’ (ବ୍ୟୁତ୍ପନ୍ନ ପ୍ରକୃତି) ଗଠିତ ହୋଇଛି (Official Key: A) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ସରଳ ପ୍ରକୃତି ‘ହଳ’ ସହିତ ‘ଇଆ’ ତଦ୍ଧିତ ପ୍ରତ୍ୟୟ ଯୋଗ ହୋଇ ‘ହଳିଆ’ (ବ୍ୟୁତ୍ପନ୍ନ ପ୍ରକୃତି) ଗଠିତ ହୋଇଛି (Official Key: A) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -2963,8 +2968,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-149",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟା ବିଭକ୍ତି",
     "question": "ଧାତୁରେ ଅସମାପିକା କ୍ରିୟା ବିଭକ୍ତି :",
     "options": [
       "ସର୍ବଦା ଯୁକ୍ତ ହୁଏ",
@@ -2973,6 +2976,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କେଉଁଟି ନୁହଁ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟା ବିଭକ୍ତି",
     "explanation": "ଧାତୁରେ ଅସମାପିକା କ୍ରିୟା ବିଭକ୍ତି (ଇ, ଇଲେ, ଇବାରୁ ଇତ୍ୟାଦି) ଆବଶ୍ୟକତା ଅନୁସାରେ ଯୁକ୍ତ ହୋଇପାରେ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) ସର୍ବଦା ଯୁକ୍ତ ହୁଏ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସର୍ବଦା ଯୁକ୍ତ ହୁଏ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଯୁକ୍ତ ହୋଇପାରେ’ ଅଟେ ।",
@@ -2983,8 +2988,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-150",
-    "subject": "Odia Language",
-    "topic": "ବଚନ ଓ ଉପସର୍ଗ",
     "question": "କ୍ରିୟା ବହୁବଚନାନ୍ତ ହୋଇଥିଲେ କର୍ତ୍ତାରେ :",
     "options": [
       "ପୂର୍ବସର୍ଗ ଯୋଗ କରିବାକୁ ହୁଏ",
@@ -2993,6 +2996,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କୌଣସି ଗୋଟିଏ ସର୍ଗ ଯୋଗ କରିବା ଦରକାର ହୁଏ ନାହିଁ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ବଚନ ଓ ଉପସର୍ଗ",
     "explanation": "କ୍ରିୟାପଦ ବହୁବଚନାନ୍ତ ହୋଇଥିଲେ କର୍ତ୍ତାପଦରେ ବହୁବଚନ ସୂଚକ ସର୍ଗ ଯୋଗ କରିବା ଦରକାର ହୁଏ ନାହିଁ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ପୂର୍ବସର୍ଗ ଯୋଗ କରିବାକୁ ହୁଏ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୂର୍ବସର୍ଗ ଯୋଗ କରିବାକୁ ହୁଏ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କୌଣସି ଗୋଟିଏ ସର୍ଗ ଯୋଗ କରିବା ଦରକାର ହୁଏ ନାହିଁ’ ଅଟେ ।",
@@ -3003,8 +3008,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-151",
-    "subject": "Odia Language",
-    "topic": "ବିଶେଷ୍ୟ (Nouns)",
     "question": "‘କାଳିଦାସଙ୍କୁ ଭାରତର ସେକ୍‌ସପିଅର୍ କହନ୍ତି’ — ଉକ୍ତ ବାକ୍ୟରେ ‘ସେକ୍‌ସପିଅର୍’ କେଉଁ ବିଶେଷ୍ୟ ରୂପେ ଗୃହୀତ ?",
     "options": [
       "ଜାତିବାଚକ",
@@ -3013,6 +3016,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କ୍ରିୟାବାଚକ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ବିଶେଷ୍ୟ (Nouns)",
     "explanation": "ନାମବାଚକ ବିଶେଷ୍ୟ (ସେକ୍‌ସପିଅର୍) ତୁଳନା ଅର୍ଥରେ ବ୍ୟବହୃତ ହେଲେ ତାହା ‘ଜାତିବାଚକ ବିଶେଷ୍ୟ’ ରୂପେ ଗୃହୀତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ନାମବାଚକ ବିଶେଷ୍ୟ (ସେକ୍‌ସପିଅର୍) ତୁଳନା ଅର୍ଥରେ ବ୍ୟବହୃତ ହେଲେ ତାହା ‘ଜାତିବାଚକ ବିଶେଷ୍ୟ’ ରୂପେ ଗୃହୀତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -3023,8 +3028,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-152",
-    "subject": "Odia Language",
-    "topic": "ତଦ୍ଧିତ ପ୍ରତ୍ୟୟ",
     "question": "‘ତପସ୍ୱୀ’ ଶବ୍ଦ କିପରି ବିଶେଷ୍ୟରୁ ବିଶେଷଣରେ ପରିଣତ ହୋଇଛି, ଦର୍ଶାଅ ?",
     "options": [
       "ସ୍ୱତଃପ୍ରବୃତ୍ତ ଭାବେ",
@@ -3033,6 +3036,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଏକ ଭିନ୍ନ ପ୍ରକ୍ରିୟାରେ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ତଦ୍ଧିତ ପ୍ରତ୍ୟୟ",
     "explanation": "ବିଶେଷ୍ୟ ଶବ୍ଦ ‘ତପସ୍’ ସହିତ ‘ବିନ୍’ ତଦ୍ଧିତ ପ୍ରତ୍ୟୟ ଯୋଗ ହୋଇ ‘ତପସ୍ୱୀ’ ବିଶେଷଣ ପଦ ଗଠିତ ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ସ୍ୱତଃପ୍ରବୃତ୍ତ ଭାବେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସ୍ୱତଃପ୍ରବୃତ୍ତ ଭାବେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ତଦ୍ଧିତ ପ୍ରକ୍ରିୟାରେ’ ଅଟେ ।",
@@ -3043,8 +3048,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-153",
-    "subject": "Odia Language",
-    "topic": "ଅବ୍ୟୟ (Indeclinables)",
     "question": "‘ସିନା’ ଏକ ______ ଅବ୍ୟୟ ।",
     "options": [
       "ବିକଳ୍ପାର୍ଥକ",
@@ -3053,6 +3056,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସମ୍ମତିସୂଚକ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଅବ୍ୟୟ (Indeclinables)",
     "explanation": "‘ସିନା’ ଏକ ସମ୍ମତିସୂଚକ ଅବ୍ୟୟ ଅଟେ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ବିକଳ୍ପାର୍ଥକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିକଳ୍ପାର୍ଥକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ମତିସୂଚକ’ ଅଟେ ।",
@@ -3063,8 +3068,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-154",
-    "subject": "Odia Language",
-    "topic": "ବିଶେଷଣ (Adjectives)",
     "question": "କେଉଁଟି କ୍ରିୟାଜ ବିଶେଷଣ ?",
     "options": [
       "ପରମ ଦୟାଳୁ",
@@ -3073,6 +3076,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପ୍ରଭୂତ ଶକ୍ତି"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବିଶେଷଣ (Adjectives)",
     "explanation": "‘ହଜିବା’ କ୍ରିୟାରୁ ଜାତ ‘ହଜିଲା’ ବିଶେଷଣ ପଦଟି ‘ଧନ’ ବିଶେଷ୍ୟକୁ ବିଶେଷିତ କରୁଥିବାରୁ ଏହା କ୍ରିୟାଜ ବିଶେଷଣ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ପରମ ଦୟାଳୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପରମ ଦୟାଳୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ହଜିଲା ଧନ’ ଅଟେ ।",
@@ -3083,8 +3088,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-155",
-    "subject": "Odia Language",
-    "topic": "ସର୍ବନାମ (Pronouns)",
     "question": "‘ମୁଁ ତାଙ୍କ ବିଷୟରେ ସବୁ ଜାଣେ’ — ଉକ୍ତ ବାକ୍ୟରେ ‘ସବୁ’ କେଉଁ ସର୍ବନାମ ?",
     "options": [
       "ଆତ୍ମବାଚକ",
@@ -3093,6 +3096,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ନିର୍ଣ୍ଣାୟକ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ସର୍ବନାମ (Pronouns)",
     "explanation": "‘ସବୁ’ ସର୍ବନାମ ପଦଟି ନିର୍ଣ୍ଣାୟକ ସର୍ବନାମ ଅଟେ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଆତ୍ମବାଚକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଆତ୍ମବାଚକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନିର୍ଣ୍ଣାୟକ’ ଅଟେ ।",
@@ -3103,8 +3108,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-156",
-    "subject": "Odia Language",
-    "topic": "ଧାତୁ ବିଚାର",
     "question": "‘ଜ୍ୱଳ୍’ ଧାତୁରୁ ______ ‘ଜାଜ୍ୱଲ୍ୟ’ ଗଠିତ ।",
     "options": [
       "କର୍ମବାଚ୍ୟ ଧାତୁ",
@@ -3113,6 +3116,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅତିଶୟାର୍ଥକ ଧାତୁ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଧାତୁ ବିଚାର",
     "explanation": "ପୌନଃପୁନିକ ବା ଅତିଶୟ ଅର୍ଥରେ ‘ଜ୍ୱଳ୍’ ଧାତୁରୁ ଅତିଶୟାର୍ଥକ ଧାତୁ ‘ଜାଜ୍ୱଲ୍ୟ’ ଗଠିତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) କର୍ମବାଚ୍ୟ ଧାତୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କର୍ମବାଚ୍ୟ ଧାତୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅତିଶୟାର୍ଥକ ଧାତୁ’ ଅଟେ ।",
@@ -3123,8 +3128,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-157",
-    "subject": "Odia Language",
-    "topic": "କୃଦନ୍ତ ପ୍ରକରଣ",
     "question": "କେଉଁଟି ଶୁଦ୍ଧପଦ, ଦର୍ଶାଅ ?",
     "options": [
       "ନୀ + ତ୍ର = ନେତ୍ର",
@@ -3133,6 +3136,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ନେ + ତ + ର = ନେତ୍ର"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "କୃଦନ୍ତ ପ୍ରକରଣ",
     "explanation": "ନୀ + ତ୍ର (କରଣ ବାଚ୍ୟରେ ତ୍ର ପ୍ରତ୍ୟୟ) = ନେତ୍ର (ଗୁଣ ସନ୍ଧି ନିୟମରେ ‘ଈ’ ସ୍ଥାନରେ ‘ଏ’ ହୁଏ) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ନୀ + ତ୍ର (କରଣ ବାଚ୍ୟରେ ତ୍ର ପ୍ରତ୍ୟୟ) = ନେତ୍ର (ଗୁଣ ସନ୍ଧି ନିୟମରେ ‘ଈ’ ସ୍ଥାନରେ ‘ଏ’ ହୁଏ) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -3143,8 +3148,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-158",
-    "subject": "Odia Language",
-    "topic": "କୃଦନ୍ତ ପ୍ରକରଣ",
     "question": "ସଂସ୍କୃତ ‘ତୃ’ ପ୍ରତ୍ୟୟ ଓଡ଼ିଆରେ ______ ହୁଏ ।",
     "options": [
       "ଆ",
@@ -3153,6 +3156,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଉଆ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "କୃଦନ୍ତ ପ୍ରକରଣ",
     "explanation": "ସଂସ୍କୃତ ‘ତୃ’ ପ୍ରତ୍ୟୟ ଓଡ଼ିଆରେ ‘ତା’ ରୂପ ଧାରଣ କରେ (ଯଥା: ଦାତୃ -> ଦାତା, କର୍ତ୍ତୃ -> କର୍ତ୍ତା) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଆ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଆ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ତା’ ଅଟେ ।",
@@ -3163,8 +3168,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-159",
-    "subject": "Odia Language",
-    "topic": "କୃତ୍ ପ୍ରତ୍ୟୟ",
     "question": "କୃତ୍‌ ପ୍ରତ୍ୟୟରେ ସ୍ଥଳ ବିଶେଷରେ ବର୍ଣ୍ଣମାନଙ୍କର ପ୍ରଧାନତଃ ______ ପ୍ରକାରର ସାମାନ୍ୟ ପରିବର୍ତ୍ତନ ହୁଏ ।",
     "options": [
       "ଦୁଇ",
@@ -3173,6 +3176,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପାଞ୍ଚ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "କୃତ୍ ପ୍ରତ୍ୟୟ",
     "explanation": "ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ (Series A Q.159): (D) ପାଞ୍ଚ ପ୍ରକାରର ପରିବର୍ତ୍ତନ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଦୁଇ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦୁଇ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପାଞ୍ଚ’ ଅଟେ ।",
@@ -3183,8 +3188,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-160",
-    "subject": "Odia Language",
-    "topic": "ସର୍ବନାମ (Pronoun)",
     "question": "‘ଗଲି ଅଇଲି, ଯାହା ଦେଖିଲି ତାହା କହିଲି’ — ଉକ୍ତ ବାକ୍ୟରେ ‘ଯାହା’ ପଦର ସର୍ବନାମ ଚିହ୍ନିତ କର :",
     "options": [
       "ଆତ୍ମବାଚକ",
@@ -3193,6 +3196,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସମ୍ବନ୍ଧବାଚକ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ସର୍ବନାମ (Pronoun)",
     "explanation": "‘ଯାହା ... ତାହା’ ବାକ୍ୟରେ ସମ୍ବନ୍ଧ ସ୍ଥାପନ କରୁଥିବାରୁ ‘ଯାହା’ ସମ୍ବନ୍ଧବାଚକ ସର୍ବନାମ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଆତ୍ମବାଚକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଆତ୍ମବାଚକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ବନ୍ଧବାଚକ’ ଅଟେ ।",
@@ -3203,8 +3208,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-161",
-    "subject": "Odia Language",
-    "topic": "କାରକ (Grammar)",
     "question": "ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ସାଧାରଣତଃ କେଉଁ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ?",
     "options": [
       "ପ୍ରାଣୀବାଚକ",
@@ -3213,6 +3216,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କାଳବାଚକ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "କାରକ (Grammar)",
     "explanation": "ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ଏବଂ ପ୍ରାଣୀବାଚକ କର୍ମ ଗୌଣ କର୍ମ ହୋଇଥାଏ (Official Key: B) ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) ପ୍ରାଣୀବାଚକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରାଣୀବାଚକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅପ୍ରାଣୀବାଚକ’ ଅଟେ ।",
@@ -3223,8 +3228,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-162",
-    "subject": "Odia Language",
-    "topic": "ସର୍ବନାମ ଓ ବିଭକ୍ତି",
     "question": "ସର୍ବନାମରେ ବିଭକ୍ତି ଯୁକ୍ତ ହୋଇ ପରିବର୍ତ୍ତିତ ହୋଇଥିବା ପଦକୁ ______ କୁହାଯାଏ ।",
     "options": [
       "ପରିବର୍ତ୍ତିତ ଆକୃତି",
@@ -3233,6 +3236,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ତିର୍ଯ୍ୟକ ଆକୃତି"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ସର୍ବନାମ ଓ ବିଭକ୍ତି",
     "explanation": "ବିଭକ୍ତି ଯୁକ୍ତ ହୋଇ ପରିବର୍ତ୍ତିତ ସର୍ବନାମ ରୂପକୁ (ଯଥା: ମୁଁ -> ମୋତେ, ସେ -> ତାଙ୍କୁ) ‘ତିର୍ଯ୍ୟକ ଆକୃତି’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) ପରିବର୍ତ୍ତିତ ଆକୃତି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପରିବର୍ତ୍ତିତ ଆକୃତି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ତିର୍ଯ୍ୟକ ଆକୃତି’ ଅଟେ ।",
@@ -3243,8 +3248,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-163",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟାପଦ (Grammar)",
     "question": "କେଉଁ କ୍ରିୟାପଦଟି ପ୍ରଥମପୁରୁଷ ଏକବଚନ ଓ ତୃତୀୟପୁରୁଷ ଏକବଚନ କ୍ଷେତ୍ରରେ ପ୍ରଯୁଜ୍ୟ ?",
     "options": [
       "ଖେଳେ",
@@ -3253,6 +3256,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଖେଳୁଛନ୍ତି"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟାପଦ (Grammar)",
     "explanation": "‘ମୁଁ ଖେଳେ’ (ପ୍ରଥମ ପୁରୁଷ ଏକବଚନ) ଏବଂ ‘ସେ ଖେଳେ’ (ତୃତୀୟ ପୁରୁଷ ଏକବଚନ) — ଉଭୟ କ୍ଷେତ୍ରରେ ‘ଖେଳେ’ ପ୍ରଯୁଜ୍ୟ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ‘ମୁଁ ଖେଳେ’ (ପ୍ରଥମ ପୁରୁଷ ଏକବଚନ) ଏବଂ ‘ସେ ଖେଳେ’ (ତୃତୀୟ ପୁରୁଷ ଏକବଚନ) — ଉଭୟ କ୍ଷେତ୍ରରେ ‘ଖେଳେ’ ପ୍ରଯୁଜ୍ୟ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -3263,8 +3268,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-164",
-    "subject": "Odia Language",
-    "topic": "ଅବ୍ୟୟ (Indeclinables)",
     "question": "ନିମ୍ନଲିଖିତ ପଦଗୁଡ଼ିକ ମଧ୍ୟରେ କେଉଁଟି ବୈଦେଶିକ ଅବ୍ୟୟଯୁକ୍ତ ପଦ ?",
     "options": [
       "ପୀରୋଜ",
@@ -3273,6 +3276,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବେଢଙ୍ଗ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଅବ୍ୟୟ (Indeclinables)",
     "explanation": "‘ବେଢଙ୍ଗ’ ଶବ୍ଦରେ ପାରସୀ ଉପସର୍ଗ/ଅବ୍ୟୟ ‘ବେ’ ଯୁକ୍ତ ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ପୀରୋଜ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପୀରୋଜ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବେଢଙ୍ଗ’ ଅଟେ ।",
@@ -3283,8 +3288,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-165",
-    "subject": "Odia Language",
-    "topic": "କାରକ (Grammar)",
     "question": "‘ମାଧ୍ୟାକର୍ଷଣ-ଶକ୍ତି ସମସ୍ତ ଦ୍ରବ୍ୟକୁ ପୃଥିବୀକୁ ଆକର୍ଷିତ କରେ’ — ଏହି ବାକ୍ୟରେ କେଉଁ ପଦ କର୍ତ୍ତାକାରକ ?",
     "options": [
       "ମାଧ୍ୟାକର୍ଷଣ ଶକ୍ତି",
@@ -3293,6 +3296,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପୃଥିବୀକୁ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "କାରକ (Grammar)",
     "explanation": "ଆକର୍ଷଣ କ୍ରିୟା ସଂପାଦନ କରୁଥିବାରୁ ‘ମାଧ୍ୟାକର୍ଷଣ ଶକ୍ତି’ କର୍ତ୍ତାକାରକ ଅଟେ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ଆକର୍ଷଣ କ୍ରିୟା ସଂପାଦନ କରୁଥିବାରୁ ‘ମାଧ୍ୟାକର୍ଷଣ ଶକ୍ତି’ କର୍ତ୍ତାକାରକ ଅଟେ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
@@ -3303,8 +3308,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-166",
-    "subject": "Odia Language",
-    "topic": "କାରକ ଓ ସମ୍ବନ୍ଧ ପଦ",
     "question": "ବାକ୍ୟରେ କ୍ରିୟାପଦ ସହିତ ଯେଉଁ ପଦର ଅନ୍ୱୟ ନ ଥାଏ, ତାହା :",
     "options": [
       "କର୍ତ୍ତାକାରକ",
@@ -3313,6 +3316,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅଧିକରଣ କାରକ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "କାରକ ଓ ସମ୍ବନ୍ଧ ପଦ",
     "explanation": "କ୍ରିୟାପଦ ସହିତ ସିଧାସଳଖ ଅନ୍ୱୟ ନ ଥିବାରୁ ‘ସମ୍ବନ୍ଧପଦ’ କୁ କାରକ କୁହାଯାଏ ନାହିଁ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) କର୍ତ୍ତାକାରକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କର୍ତ୍ତାକାରକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ବନ୍ଧପଦ’ ଅଟେ ।",
@@ -3323,8 +3328,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-167",
-    "subject": "Odia Language",
-    "topic": "ଅସମାପିକା କ୍ରିୟା",
     "question": "‘ସୈନ୍ୟମାନେ ଅସ୍ତ୍ର ଧରି ଯୁଦ୍ଧକୁ ଗଲେ’ — ଏହି ବାକ୍ୟରେ ‘ଧରି’ ପଦ କେଉଁ କ୍ରିୟାକୁ ବୁଝାଉଛି ?",
     "options": [
       "ସମାପିକା",
@@ -3333,6 +3336,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କେଉଁଟିକୁ ନୁହଁ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ଅସମାପିକା କ୍ରିୟା",
     "explanation": "‘ଧରି’ କ୍ରିୟାଟି ବାକ୍ୟର ଅର୍ଥ ସଂପୂର୍ଣ୍ଣ ନ କରି ପରବର୍ତ୍ତୀ କ୍ରିୟା (‘ଗଲେ’) କୁ ଅପେକ୍ଷା କରିଥିବାରୁ ଏହା ଅସମାପିକା କ୍ରିୟା ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ସମାପିକା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସମାପିକା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅସମାପିକା’ ଅଟେ ।",
@@ -3343,8 +3348,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-168",
-    "subject": "Odia Language",
-    "topic": "କାଳ (Tense)",
     "question": "‘ପିଲାମାନେ ପଢ଼ୁଥିବେ’ — ଉକ୍ତ ବାକ୍ୟରେ ‘ପଢ଼ୁଥିବେ’ କେଉଁ କାଳସୂଚକ ?",
     "options": [
       "ବିଶୁଦ୍ଧ ବର୍ତ୍ତମାନ",
@@ -3353,6 +3356,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ନିତ୍ୟପ୍ରବୃତ୍ତ ବର୍ତ୍ତମାନ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "କାଳ (Tense)",
     "explanation": "ବର୍ତ୍ତମାନ ସମୟରେ କାର୍ଯ୍ୟ ଚାଲୁଥିବାର ଅନୁମାନ ପ୍ରକାଶ ପାଉଥିବାରୁ ଏହା ଆନୁମାନିକ ବର୍ତ୍ତମାନ (ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: B) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ବିଶୁଦ୍ଧ ବର୍ତ୍ତମାନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶୁଦ୍ଧ ବର୍ତ୍ତମାନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଆନୁମାନିକ ବର୍ତ୍ତମାନ’ ଅଟେ ।",
@@ -3363,8 +3368,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-169",
-    "subject": "Odia Language",
-    "topic": "ବାକ୍ୟ ବିଚାର",
     "question": "ଯାହା ସମ୍ବନ୍ଧରେ କୌଣସି କଥା କୁହାଯାଇଥାଏ, ତାହାକୁ ______ କହନ୍ତି ।",
     "options": [
       "ବିଧେୟ",
@@ -3373,6 +3376,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କ୍ରିୟାର ବିବର୍ଦ୍ଧକ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବାକ୍ୟ ବିଚାର",
     "explanation": "ବାକ୍ୟରେ ଯାହା ବିଷୟରେ କିଛି କୁହାଯାଏ, ତାହାକୁ ‘ଉଦ୍ଦେଶ୍ୟ’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ‘ଏବଂ/ଓ’ = ଯୌଗିକ ବାକ୍ୟ | ‘ଯେ-ସେ/ଯଦି-ତେବେ’ = ଜଟିଳ ବାକ୍ୟ | ଗୋଟିଏ ସମାପିକା କ୍ରିୟା = ସରଳ ବାକ୍ୟ ।",
     "optionExplanations": [
       "(A) ବିଧେୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଧେୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଉଦ୍ଦେଶ୍ୟ’ ଅଟେ ।",
@@ -3383,8 +3388,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-170",
-    "subject": "Odia Language",
-    "topic": "ବିଭକ୍ତି (Grammar)",
     "question": "ସମ୍ବନ୍ଧ ପଦ ସହିତ କେଉଁ ବିଭକ୍ତି ଯୋଗ ହୁଏ ?",
     "options": [
       "ଚତୁର୍ଥୀ",
@@ -3393,6 +3396,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପଞ୍ଚମୀ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବିଭକ୍ତି (Grammar)",
     "explanation": "ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି (-ର, -ଙ୍କର, -ମାନଙ୍କର) ଯୋଗ ହୁଏ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) ଚତୁର୍ଥୀ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଚତୁର୍ଥୀ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଷଷ୍ଠୀ’ ଅଟେ ।",
@@ -3403,8 +3408,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-171",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟା ଗଠନ",
     "question": "‘ଖେଳିବେ’ କ୍ରିୟାପଦର ବିକରଣ ଚିହ୍ନିତ କର :",
     "options": [
       "ଖେଳ",
@@ -3413,6 +3416,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଏ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟା ଗଠନ",
     "explanation": "‘ଖେଳ୍’ ଧାତୁ ସହିତ ଭବିଷ୍ୟତ କାଳସୂଚକ ‘ଇବ୍’ ବିକରଣ ଏବଂ ‘ଏ’ ପୁରୁଷ-ବଚନ ବିଭକ୍ତି ଯୋଗ ହୋଇ ‘ଖେଳିବେ’ ଗଠିତ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଖେଳ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଖେଳ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଇବ୍’ ଅଟେ ।",
@@ -3423,8 +3428,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-172",
-    "subject": "Odia Language",
-    "topic": "ବିଶେଷ୍ୟ (Nouns)",
     "question": "କେଉଁଟି ଗୁଣବାଚକ ବିଶେଷ୍ୟ ?",
     "options": [
       "ଲୀନ",
@@ -3433,6 +3436,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ମୁକ୍ତ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ବିଶେଷ୍ୟ (Nouns)",
     "explanation": "‘ଧୈର୍ଯ୍ୟ’ ଏକ ଗୁଣ ବା ଅବସ୍ଥାର ନାମ ହୋଇଥିବାରୁ ଏହା ଗୁଣବାଚକ ବିଶେଷ୍ୟ (ଅନ୍ୟ ତିନୋଟି ବିଶେଷଣ ପଦ) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଲୀନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଲୀନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଧୈର୍ଯ୍ୟ’ ଅଟେ ।",
@@ -3443,8 +3448,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-173",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟା ବିଭକ୍ତି",
     "question": "______ ରୁ କ୍ରିୟାପଦର ପୁରୁଷ ଓ ବଚନ ଜଣାପଡ଼େ ।",
     "options": [
       "କାଳ",
@@ -3453,6 +3456,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବିଭକ୍ତି"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟା ବିଭକ୍ତି",
     "explanation": "କ୍ରିୟାପଦର ଶେଷରେ ଥିବା ‘ବିଭକ୍ତି’ ରୁ କର୍ତ୍ତାର ପୁରୁଷ ଓ ବଚନ ଜଣାପଡ଼େ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) କାଳ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କାଳ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଭକ୍ତି’ ଅଟେ ।",
@@ -3463,8 +3468,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-174",
-    "subject": "Odia Language",
-    "topic": "ସମ୍ବୋଧନ ପଦ",
     "question": "ସମ୍ବୋଧନ ପଦର ପୂର୍ବରେ ଅଥବା ପରେ ଅବ୍ୟୟ ପଦ ଲାଗେ — ଉକ୍ତିଟି :",
     "options": [
       "ଠିକ୍",
@@ -3473,6 +3476,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କେଉଁଟି ନୁହଁ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ସମ୍ବୋଧନ ପଦ",
     "explanation": "ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ (Series A Q.174): (C) ଭୁଲ୍ — ସମ୍ବୋଧନ ପଦର ପୂର୍ବରେ ସାଧାରଣତଃ ସମ୍ବୋଧନସୂଚକ ଅବ୍ୟୟ (ହେ, ଓହେ, ଆରେ) ଲାଗେ, ପରେ ନୁହେଁ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଠିକ୍ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଠିକ୍’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଭୁଲ୍’ ଅଟେ ।",
@@ -3483,8 +3488,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-175",
-    "subject": "Odia Language",
-    "topic": "କାରକ ଓ ବିଭକ୍ତି",
     "question": "କୌଣସି କାରକକୁ କ୍ରିୟାପଦ ନ ମିଳିଲେ ତାହା ______ ବଳରେ ଅନ୍ୟ କ୍ରିୟାପଦ ସହିତ ସଂପୃକ୍ତ ହୋଇଯାଏ ।",
     "options": [
       "କର୍ତ୍ତା",
@@ -3493,6 +3496,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବିଭକ୍ତି"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "କାରକ ଓ ବିଭକ୍ତି",
     "explanation": "ବିଭକ୍ତି ବଳରେ କାରକ ପଦ କ୍ରିୟାପଦ ସହିତ ସଂପୃକ୍ତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "(A) କର୍ତ୍ତା — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କର୍ତ୍ତା’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଭକ୍ତି’ ଅଟେ ।",
@@ -3503,8 +3508,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-176",
-    "subject": "Odia Language",
-    "topic": "ବାକ୍ୟ ବିଚାର (Sentence Types)",
     "question": "କେଉଁଟି ଯୌଗିକ ବାକ୍ୟ ?",
     "options": [
       "ତୁମେ ଯଦି ପୁରୀ ଯିବ, ମୋ ପାଇଁ ମହାପ୍ରସାଦ ଆଣିବ ।",
@@ -3513,6 +3516,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଆପଣ ମୋ କଥା ନ ଶୁଣନ୍ତୁ, ତଥାପି ମୁଁ କହିବି ।"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ବାକ୍ୟ ବିଚାର (Sentence Types)",
     "explanation": "ଦୁଇଟି ସରଳ ବାକ୍ୟ ‘ଏବଂ’ ସଂଯୋଜକ ଅବ୍ୟୟ ଦ୍ୱାରା ଯୁକ୍ତ ହୋଇଥିବାରୁ (C) ଏକ ଯୌଗିକ ବାକ୍ୟ ।\n\nମନେ ରଖ (Trick): ‘ଏବଂ/ଓ’ = ଯୌଗିକ ବାକ୍ୟ | ‘ଯେ-ସେ/ଯଦି-ତେବେ’ = ଜଟିଳ ବାକ୍ୟ | ଗୋଟିଏ ସମାପିକା କ୍ରିୟା = ସରଳ ବାକ୍ୟ ।",
     "optionExplanations": [
       "(A) ତୁମେ ଯଦି ପୁରୀ ଯିବ, ମୋ ପାଇଁ ମହାପ୍ରସାଦ ଆଣିବ । — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ତୁମେ ଯଦି ପୁରୀ ଯିବ, ମୋ ପାଇଁ ମହାପ୍ରସାଦ ଆଣିବ ।’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଗୋବିନ୍ଦ ବାବୁ ଗୋଟିଏ କଥା ଭାବୁଛନ୍ତି ଏବଂ ଦୁଃଖିତ ହେଉଛନ୍ତି ।’ ଅଟେ ।",
@@ -3523,8 +3528,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-177",
-    "subject": "Odia Language",
-    "topic": "ନାମଧାତୁ (Verbs)",
     "question": "ଯେଉଁ କ୍ରିୟାପଦ ବିଶେଷ୍ୟ ବା ବିଶେଷଣ ଶବ୍ଦରୁ ଗଠିତ ହୋଇଥାଏ, ତାହାକୁ ______ କ୍ରିୟାପଦ କୁହାଯାଏ ।",
     "options": [
       "ମିଶ୍ର",
@@ -3533,6 +3536,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ନାମଧାତୁ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ନାମଧାତୁ (Verbs)",
     "explanation": "ବିଶେଷ୍ୟ ବା ବିଶେଷଣ ପଦରୁ ଗଠିତ କ୍ରିୟାପଦକୁ ‘ନାମଧାତୁ’ କ୍ରିୟାପଦ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ମିଶ୍ର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ମିଶ୍ର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନାମଧାତୁ’ ଅଟେ ।",
@@ -3543,8 +3548,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-178",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟା ଭେଦ (Verbs)",
     "question": "‘ପବନ ଧୀରେ ବହୁଛି’ — ‘ବହୁଛି’ କେଉଁ ଧରଣର କ୍ରିୟାପଦ ?",
     "options": [
       "ସକର୍ମକ",
@@ -3553,6 +3556,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପ୍ରେରଣାର୍ଥକ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟା ଭେଦ (Verbs)",
     "explanation": "‘ବହୁଛି’ କ୍ରିୟାର କୌଣସି କର୍ମ ନ ଥିବାରୁ ଏହା ‘ଅକର୍ମକ’ କ୍ରିୟାପଦ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ସକର୍ମକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସକର୍ମକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅକର୍ମକ’ ଅଟେ ।",
@@ -3563,8 +3568,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-179",
-    "subject": "Odia Language",
-    "topic": "ଯୌଗିକ କ୍ରିୟା",
     "question": "‘ଋଷିମାନେ ବଣର ଫଳମୂଳ ଆହାର କରୁଥିଲେ’ — ଉକ୍ତ ବାକ୍ୟର ଯୌଗିକ କ୍ରିୟା ଚିହ୍ନିତ କର :",
     "options": [
       "ବଣର",
@@ -3573,6 +3576,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କରୁଥିଲେ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଯୌଗିକ କ୍ରିୟା",
     "explanation": "‘କର୍’ + ‘ଥା’ ଦୁଇଟି ଧାତୁରୁ ଗଠିତ ‘କରୁଥିଲେ’ ଏକ ଯୌଗିକ କ୍ରିୟା (Official Key: D) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ବଣର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବଣର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କରୁଥିଲେ’ ଅଟେ ।",
@@ -3583,8 +3588,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-180",
-    "subject": "Odia Language",
-    "topic": "ସମାସ (Compounds)",
     "question": "ପରସ୍ପର ଅନ୍ୱୟର ଉପଯୋଗୀ ଦୁଇ ବା ତତୋଧିକ ଶବ୍ଦକୁ ଏକପଦରେ ପରିଣତ କରିବାର ନାମ :",
     "options": [
       "ସନ୍ଧି",
@@ -3593,6 +3596,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସମାସ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ସମାସ (Compounds)",
     "explanation": "ପରସ୍ପର ସମ୍ବନ୍ଧ ଥିବା ଦୁଇ ବା ତତୋଧିକ ପଦକୁ ଏକପଦରେ ପରିଣତ କରିବାକୁ ‘ସମାସ’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ସନ୍ଧି — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସନ୍ଧି’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମାସ’ ଅଟେ ।",
@@ -3603,8 +3608,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-181",
-    "subject": "Odia Language",
-    "topic": "କାଳସୂଚକ ପ୍ରତ୍ୟୟ",
     "question": "‘ଇବ୍’ ______ କାଳସୂଚକ ପ୍ରତ୍ୟୟ ।",
     "options": [
       "ନିତ୍ୟପ୍ରବୃତ୍ତ ଭବିଷ୍ୟତ",
@@ -3613,6 +3616,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସମ୍ଭାବ୍ୟ ଭବିଷ୍ୟତ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "କାଳସୂଚକ ପ୍ରତ୍ୟୟ",
     "explanation": "‘ଇବ୍’ ସମ୍ଭାବ୍ୟ / ସାଧାରଣ ଭବିଷ୍ୟତ କାଳସୂଚକ ବିକରଣ ପ୍ରତ୍ୟୟ ଅଟେ (Official Key: D) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ନିତ୍ୟପ୍ରବୃତ୍ତ ଭବିଷ୍ୟତ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ନିତ୍ୟପ୍ରବୃତ୍ତ ଭବିଷ୍ୟତ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସମ୍ଭାବ୍ୟ ଭବିଷ୍ୟତ’ ଅଟେ ।",
@@ -3623,8 +3628,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-182",
-    "subject": "Odia Language",
-    "topic": "କ୍ରିୟା ଗଠନ",
     "question": "ଧାତୁସହ ଅନ୍ୟୁନ ______ ବିଭକ୍ତିକୁ ଯୋଗ କରାଯାଇ କ୍ରିୟାପଦ ଗଠିତ ହୁଏ ।",
     "options": [
       "ଗୋଟିଏ",
@@ -3633,6 +3636,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଚାରୋଟି"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "କ୍ରିୟା ଗଠନ",
     "explanation": "ଧାତୁ ସହିତ ଅନ୍ୟୁନ ଗୋଟିଏ କ୍ରିୟା ବିଭକ୍ତି ଯୋଗ ହୋଇ କ୍ରିୟାପଦ ଗଠିତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ଧାତୁ ସହିତ ଅନ୍ୟୁନ ଗୋଟିଏ କ୍ରିୟା ବିଭକ୍ତି ଯୋଗ ହୋଇ କ୍ରିୟାପଦ ଗଠିତ ହୁଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -3643,8 +3648,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-183",
-    "subject": "Odia Language",
-    "topic": "ରୂପିମ (Morphemes)",
     "question": "ଯେଉଁ ରୂପିମ ଅନ୍ୟ କୌଣସି ରୂପିମର ସାହାଯ୍ୟ ବିନା ଭାଷାରେ ବ୍ୟବହୃତ ହୋଇପାରେ, ତାହାକୁ ______ କୁହାଯାଏ ।\n[Note: Marked 'Not Valued' in OPSC Official Key]",
     "options": [
       "ମୁକ୍ତ ରୂପିମ",
@@ -3653,6 +3656,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଯୋଗ ରୂଢ଼ ଶବ୍ଦ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ରୂପିମ (Morphemes)",
     "explanation": "[OPSC Official Key: Not Valued / Prorated] ସ୍ୱାଧୀନ ଭାବରେ ଭାଷାରେ ବ୍ୟବହୃତ ହୋଇପାରୁଥିବା ରୂପିମକୁ ‘ମୁକ୍ତ ରୂପିମ’ (Free Morpheme) କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: [OPSC Official Key: Not Valued / Prorated] ସ୍ୱାଧୀନ ଭାବରେ ଭାଷାରେ ବ୍ୟବହୃତ ହୋଇପାରୁଥିବା ରୂପିମକୁ ‘ମୁକ୍ତ ରୂପିମ’ (Free Morpheme) କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -3663,8 +3668,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-184",
-    "subject": "Odia Language",
-    "topic": "ରୂପିମ (Morphemes)",
     "question": "ଓଡ଼ିଆ ଶବ୍ଦ ଗଠନରେ ବ୍ୟବହୃତ ରୂପିମଗୁଡ଼ିକୁ କେତୋଟି ଭାଗରେ ବିଭକ୍ତ କରାଯାଇଛି ?\n[Note: Marked 'Not Valued' in OPSC Official Key]",
     "options": [
       "ଦୁଇ",
@@ -3673,6 +3676,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଚାରି"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ରୂପିମ (Morphemes)",
     "explanation": "[OPSC Official Key: Not Valued / Prorated] ଓଡ଼ିଆ ଶବ୍ଦ ଗଠନରେ ରୂପିମଗୁଡ଼ିକୁ ପ୍ରଧାନତଃ ଦୁଇ ଭାଗରେ (ମୁକ୍ତ ରୂପିମ ଓ ବଦ୍ଧ ରୂପିମ) ବିଭକ୍ତ କରାଯାଇଛି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: [OPSC Official Key: Not Valued / Prorated] ଓଡ଼ିଆ ଶବ୍ଦ ଗଠନରେ ରୂପିମଗୁଡ଼ିକୁ ପ୍ରଧାନତଃ ଦୁଇ ଭାଗରେ (ମୁକ୍ତ ରୂପିମ ଓ ବଦ୍ଧ ରୂପିମ) ବିଭକ୍ତ କରାଯାଇଛି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -3683,8 +3688,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-185",
-    "subject": "Odia Language",
-    "topic": "ଅସମାପିକା କ୍ରିୟା",
     "question": "ଧାତୁସହ କେଉଁ ବିଭକ୍ତି ଯୁକ୍ତ ହେଲେ ଅସମାପିକା କ୍ରିୟା ହୁଏ ?",
     "options": [
       "ଇଲେ",
@@ -3693,6 +3696,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଏ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ଅସମାପିକା କ୍ରିୟା",
     "explanation": "ଧାତୁ ସହିତ ‘ଇ’ ବିଭକ୍ତି ଯୁକ୍ତ ହେଲେ (ଯଥା: ଖାଇ, ଯାଇ, କରି) ଅସମାପିକା କ୍ରିୟା ଗଠିତ ହୁଏ (Official Key: C) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଇଲେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଇଲେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଇ’ ଅଟେ ।",
@@ -3703,8 +3708,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-186",
-    "subject": "Odia Language",
-    "topic": "ବଚନ (Number)",
     "question": "ବିଶେଷ୍ୟ ପଦର ଏକବଚନ ଶବ୍ଦକୁ ବହୁବଚନ କରିବାବେଳେ ପୂର୍ବସର୍ଗ ଓ ପରସର୍ଗ ଉଭୟ ଲାଗେ :",
     "options": [
       "ଠିକ୍",
@@ -3713,6 +3716,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କେଉଁଟି ନୁହଁ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ବଚନ (Number)",
     "explanation": "କେତେକ କ୍ଷେତ୍ରରେ ପୂର୍ବସର୍ଗ ଓ ପରସର୍ଗ ଉଭୟ ଲାଗି ବହୁବଚନ ହୁଏ (ଯଥା: ସବୁ ପିଲାମାନେ) — ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: A ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: କେତେକ କ୍ଷେତ୍ରରେ ପୂର୍ବସର୍ଗ ଓ ପରସର୍ଗ ଉଭୟ ଲାଗି ବହୁବଚନ ହୁଏ (ଯଥା: ସବୁ ପିଲାମାନେ) — ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: A ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -3723,8 +3728,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-187",
-    "subject": "Odia Language",
-    "topic": "ବିଶେଷ୍ୟ (Nouns)",
     "question": "ଅମୂର୍ତ୍ତବାଚକ ବିଶେଷ୍ୟଗୁଡ଼ିକୁ :",
     "options": [
       "ଦେଖିହୁଏ",
@@ -3733,6 +3736,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଦେଖିହୁଏ ଏବଂ ସ୍ପର୍ଶ କରିହୁଏ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ବିଶେଷ୍ୟ (Nouns)",
     "explanation": "ଅମୂର୍ତ୍ତବାଚକ (ଭାବ/ଗୁଣବାଚକ) ବିଶେଷ୍ୟକୁ କେବଳ ମନ ଦ୍ୱାରା ‘ଅନୁଭବ କରିହୁଏ’ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଦେଖିହୁଏ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଦେଖିହୁଏ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅନୁଭବ କରିହୁଏ’ ଅଟେ ।",
@@ -3743,8 +3748,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-188",
-    "subject": "Odia Language",
-    "topic": "ବିଶେଷଣ (Adjectives)",
     "question": "ବିଶେଷ୍ୟ ପଦ ପରେ ବ୍ୟବହୃତ ବିଶେଷଣ ପଦକୁ ______ ବିଶେଷଣ କୁହାଯାଏ ।",
     "options": [
       "ବିଶେଷ୍ୟର",
@@ -3753,6 +3756,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅବସ୍ଥାବାଚକ"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ବିଶେଷଣ (Adjectives)",
     "explanation": "ବିଶେଷ୍ୟ ପଦ ପରେ ବିଧେୟ ସ୍ଥାନରେ ବ୍ୟବହୃତ ବିଶେଷଣକୁ ‘ବିଧେୟ ବିଶେଷଣ’ କୁହାଯାଏ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ବିଶେଷ୍ୟର — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିଶେଷ୍ୟର’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିଧେୟ’ ଅଟେ ।",
@@ -3763,8 +3768,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-189",
-    "subject": "Odia Language",
-    "topic": "ତଦ୍ଧିତ ପ୍ରତ୍ୟୟ",
     "question": "‘ଦୈତ୍ୟ’ ପଦରେ କେଉଁ ପ୍ରତ୍ୟୟ ଯୋଗ ହୋଇଛି ?",
     "options": [
       "ଯ",
@@ -3773,6 +3776,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଣ୍ୟ"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ତଦ୍ଧିତ ପ୍ରତ୍ୟୟ",
     "explanation": "ଦିତି + ଅ (ଅପତ୍ୟାର୍ଥେ) = ଦୈତ୍ୟ (ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ: C) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଯ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଯ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଅ’ ଅଟେ ।",
@@ -3783,8 +3788,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-190",
-    "subject": "Odia Language",
-    "topic": "ବାକ୍ୟ ବିଚାର (Sentence Types)",
     "question": "‘କପିଳଦେବଙ୍କ ଛଡ଼ା ଆଉ କିଏ ଏଭଳି ଛକା ମାରି ପାରିବ !’ — ଏହା କେଉଁ ଧରଣର ବାକ୍ୟ ?",
     "options": [
       "ବିବୃତିସୂଚକ",
@@ -3793,6 +3796,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ବିସ୍ମୟସୂଚକ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ବାକ୍ୟ ବିଚାର (Sentence Types)",
     "explanation": "ବାକ୍ୟ ଶେଷରେ ବିସ୍ମୟସୂଚକ ଚିହ୍ନ (!) ଥିବାରୁ ଏବଂ ଆଶ୍ଚର୍ଯ୍ୟ ଭାବ ପ୍ରକାଶ ପାଉଥିବାରୁ ଏହା ‘ବିସ୍ମୟସୂଚକ ବାକ୍ୟ’ ।\n\nମନେ ରଖ (Trick): ‘ଏବଂ/ଓ’ = ଯୌଗିକ ବାକ୍ୟ | ‘ଯେ-ସେ/ଯଦି-ତେବେ’ = ଜଟିଳ ବାକ୍ୟ | ଗୋଟିଏ ସମାପିକା କ୍ରିୟା = ସରଳ ବାକ୍ୟ ।",
     "optionExplanations": [
       "(A) ବିବୃତିସୂଚକ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ବିବୃତିସୂଚକ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ବିସ୍ମୟସୂଚକ’ ଅଟେ ।",
@@ -3803,8 +3808,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-191",
-    "subject": "Odia Language",
-    "topic": "ନାମଧାତୁ (Verbs)",
     "question": "ବିଶେଷ୍ୟ ପଦ ‘ଅଙ୍କୁର’ରୁ ______ ଧାତୁ ‘ଅଙ୍କୁରିବା’ ଗଠିତ ।",
     "options": [
       "ପ୍ରୟୋଜନ",
@@ -3813,6 +3816,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ନାମଧାତୁ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ନାମଧାତୁ (Verbs)",
     "explanation": "‘ଅଙ୍କୁର’ ବିଶେଷ୍ୟ ପଦରୁ ‘ଅଙ୍କୁରିବା’ ନାମଧାତୁ ଗଠିତ ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ପ୍ରୟୋଜନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରୟୋଜନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ନାମଧାତୁ’ ଅଟେ ।",
@@ -3823,8 +3828,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-192",
-    "subject": "Odia Language",
-    "topic": "ଅବ୍ୟୟ (Indeclinables)",
     "question": "କେଉଁଟି ହେତୁବୋଧକ ଅବ୍ୟୟ ?",
     "options": [
       "ପରନ୍ତୁ",
@@ -3833,6 +3836,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅଦ୍ୟାପି"
     ],
     "correctAnswer": 2,
+    "subject": "Odia Language",
+    "topic": "ଅବ୍ୟୟ (Indeclinables)",
     "explanation": "‘ସୁତରାଂ’ (ତେଣୁ/ଅତଏବ) ଏକ ହେତୁବୋଧକ ଅବ୍ୟୟ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ପରନ୍ତୁ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପରନ୍ତୁ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସୁତରାଂ’ ଅଟେ ।",
@@ -3843,8 +3848,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-193",
-    "subject": "Odia Language",
-    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "question": "ଶୁଦ୍ଧରୂପ ଚିହ୍ନଟ କର :",
     "options": [
       "ପ୍ରବଜନ",
@@ -3853,6 +3856,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପ୍ରବ୍ରଜନ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ଶୁଦ୍ଧ ଶବ୍ଦ (Spelling)",
     "explanation": "‘ପ୍ରବ୍ରଜନ’ (ସନ୍ନ୍ୟାସ ଗ୍ରହଣ / ଦେଶାନ୍ତର ଗମନ) ଶୁଦ୍ଧ ବନାନ ଅଟେ ।\n\nମନେ ରଖ (Trick): ‘ଅନିବାର୍ଯ୍ୟ’, ‘ନିଷ୍ଫଳ’, ‘ଓତପ୍ରୋତ’, ‘ପୀୟୂଷ’, ‘ପୂଜାସ୍ପଦ’, ‘ସର୍ବଜନୀନ’, ‘ପ୍ରାଦୁର୍ଭାବ’, ‘ଅନ୍ତର୍ଯ୍ୟାମୀ’, ‘ଦୁରବସ୍ଥା’ — ଏହି ଶୁଦ୍ଧ ବନାନଗୁଡ଼ିକ OPSC ପରୀକ୍ଷାରେ ବାରମ୍ବାର ଆସେ ।",
     "optionExplanations": [
       "(A) ପ୍ରବଜନ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ପ୍ରବଜନ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ପ୍ରବ୍ରଜନ’ ଅଟେ ।",
@@ -3863,8 +3868,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-194",
-    "subject": "Odia Language",
-    "topic": "ଣିଜନ୍ତ ଧାତୁ",
     "question": "ଣିଜନ୍ତ ଧାତୁ ‘ଧାରି’ର ମୂଳଧାତୁ ଚିହ୍ନଟ କର :",
     "options": [
       "ଧୃ",
@@ -3873,6 +3876,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଧର୍"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ଣିଜନ୍ତ ଧାତୁ",
     "explanation": "ସଂସ୍କୃତ ମୂଳଧାତୁ ‘ଧୃ’ ରୁ ଣିଜନ୍ତ ରୂପ ‘ଧାରି’ ଗଠିତ ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ସଂସ୍କୃତ ମୂଳଧାତୁ ‘ଧୃ’ ରୁ ଣିଜନ୍ତ ରୂପ ‘ଧାରି’ ଗଠିତ ହୋଇଛି ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -3883,8 +3888,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-195",
-    "subject": "Odia Language",
-    "topic": "ନାମଧାତୁ ଓ ବିଶେଷଣ",
     "question": "ନାମଧାତୁ ‘ଆଗେଇବା’ର ବିଶେଷଣ ପଦ :",
     "options": [
       "ଆଗୁଆ",
@@ -3893,6 +3896,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ଅଗ୍ର"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ନାମଧାତୁ ଓ ବିଶେଷଣ",
     "explanation": "‘ଆଗେଇବା’ ରୁ ଗଠିତ ବିଶେଷଣ ପଦ ‘ଆଗୁଆ’ ଅଟେ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ‘ଆଗେଇବା’ ରୁ ଗଠିତ ବିଶେଷଣ ପଦ ‘ଆଗୁଆ’ ଅଟେ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
@@ -3903,8 +3908,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-196",
-    "subject": "Odia Language",
-    "topic": "ବାକ୍ୟ ବିଚାର (Sentence Types)",
     "question": "କେଉଁଟି ଜଟିଳ ବାକ୍ୟ ?",
     "options": [
       "ଯେ ସର୍ବଦା ସତ୍ୟ କହେ, ସେ ନିର୍ଭୟ ।",
@@ -3913,6 +3916,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସେ ପୁରୀ ଯାଇଥିବ କିମ୍ବା କଟକ ଯାଇଥିବ ।"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "ବାକ୍ୟ ବିଚାର (Sentence Types)",
     "explanation": "‘ଯେ ... ସେ’ ସାପେକ୍ଷ ସର୍ବନାମ ଦ୍ୱାରା ପ୍ରଧାନ ଓ ଅପ୍ରଧାନ ଖଣ୍ଡବାକ୍ୟ ଯୁକ୍ତ ହୋଇଥିବାରୁ (A) ଏକ ଜଟିଳ ବାକ୍ୟ ।\n\nମନେ ରଖ (Trick): ‘ଏବଂ/ଓ’ = ଯୌଗିକ ବାକ୍ୟ | ‘ଯେ-ସେ/ଯଦି-ତେବେ’ = ଜଟିଳ ବାକ୍ୟ | ଗୋଟିଏ ସମାପିକା କ୍ରିୟା = ସରଳ ବାକ୍ୟ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ‘ଯେ ... ସେ’ ସାପେକ୍ଷ ସର୍ବନାମ ଦ୍ୱାରା ପ୍ରଧାନ ଓ ଅପ୍ରଧାନ ଖଣ୍ଡବାକ୍ୟ ଯୁକ୍ତ ହୋଇଥିବାରୁ (A) ଏକ ଜଟିଳ ବାକ୍ୟ ।\n\nମନେ ରଖ (Trick): ‘ଏବଂ/ଓ’ = ଯୌଗିକ ବାକ୍ୟ | ‘ଯେ-ସେ/ଯଦି-ତେବେ’ = ଜଟିଳ ବାକ୍ୟ | ଗୋଟିଏ ସମାପିକା କ୍ରିୟା = ସରଳ ବାକ୍ୟ ।",
@@ -3923,8 +3928,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-197",
-    "subject": "Odia Language",
-    "topic": "ତଦ୍ଧିତ ପ୍ରତ୍ୟୟ",
     "question": "‘କାର୍ତ୍ତିକେୟ’ ଶବ୍ଦର ଶୁଦ୍ଧ ଗଠନ ରୂପ ଚିହ୍ନଟ କର :",
     "options": [
       "କାର୍ତ୍ତିକ + ଏୟ",
@@ -3933,6 +3936,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "କୃତ୍ତିକା + ଯ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ତଦ୍ଧିତ ପ୍ରତ୍ୟୟ",
     "explanation": "ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ (Series A Q.197): କୃତ୍ତିକା + ଷ୍ଣେୟ / ଏୟ = କାର୍ତ୍ତିକେୟ (Official Key: D) ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) କାର୍ତ୍ତିକ + ଏୟ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘କାର୍ତ୍ତିକ + ଏୟ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘କୃତ୍ତିକା + ଯ’ ଅଟେ ।",
@@ -3943,8 +3948,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-198",
-    "subject": "Odia Language",
-    "topic": "ଦ୍ୱିକର୍ମକ କ୍ରିୟା",
     "question": "କେତେକ ସକର୍ମକ କ୍ରିୟା ବ୍ୟବହାରରେ ଦ୍ୱିକର୍ମକ ହୁଅନ୍ତି — ଉକ୍ତିଟି :",
     "options": [
       "ଠିକ୍",
@@ -3953,6 +3956,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସମସ୍ତ ସକର୍ମକ କ୍ରିୟା ବ୍ୟବହାରରେ ଦ୍ୱିକର୍ମକ ହୁଅନ୍ତି"
     ],
     "correctAnswer": 1,
+    "subject": "Odia Language",
+    "topic": "ଦ୍ୱିକର୍ମକ କ୍ରିୟା",
     "explanation": "ସରକାରୀ ଉତ୍ତର ସଙ୍କେତ (Series A Q.198): (B) ଭୁଲ୍ ।\n\nମନେ ରଖ (Trick): ମୂଳ ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ, ଉପସର୍ଗ, ବିଭକ୍ତି ଚିହ୍ନ ଓ କ୍ରିୟା ରୂପକୁ ଲକ୍ଷ୍ୟ କଲେ ଭୁଲ୍ ବିକଳ୍ପ ସହଜରେ ବାଦ୍ ପଡ଼ିଯାଏ ।",
     "optionExplanations": [
       "(A) ଠିକ୍ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ଠିକ୍’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ଭୁଲ୍’ ଅଟେ ।",
@@ -3963,8 +3968,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-199",
-    "subject": "Odia Language",
-    "topic": "କାରକ (Grammar)",
     "question": "‘ଶିକ୍ଷକ ଛାତ୍ରକୁ ପ୍ରଶ୍ନ ପଚାରିଲେ’ — ଉକ୍ତ ବାକ୍ୟର ମୁଖ୍ୟ କର୍ମ ଚିହ୍ନଟ କର :",
     "options": [
       "ପ୍ରଶ୍ନ",
@@ -3973,6 +3976,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ପଚାରିଲେ"
     ],
     "correctAnswer": 0,
+    "subject": "Odia Language",
+    "topic": "କାରକ (Grammar)",
     "explanation": "ଦ୍ୱିକର୍ମକ କ୍ରିୟା (‘ପଚାରିଲେ’) ରେ ଅପ୍ରାଣୀବାଚକ ‘ପ୍ରଶ୍ନ’ ମୁଖ୍ୟ କର୍ମ ଏବଂ ପ୍ରାଣୀବାଚକ ‘ଛାତ୍ରକୁ’ ଗୌଣ କର୍ମ ଅଟେ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
     "optionExplanations": [
       "ସଠିକ୍ ଉତ୍ତର: ଦ୍ୱିକର୍ମକ କ୍ରିୟା (‘ପଚାରିଲେ’) ରେ ଅପ୍ରାଣୀବାଚକ ‘ପ୍ରଶ୍ନ’ ମୁଖ୍ୟ କର୍ମ ଏବଂ ପ୍ରାଣୀବାଚକ ‘ଛାତ୍ରକୁ’ ଗୌଣ କର୍ମ ଅଟେ ।\n\nମନେ ରଖ (Trick): ସମ୍ବନ୍ଧ ପଦରେ ସର୍ବଦା ଷଷ୍ଠୀ ବିଭକ୍ତି ହୁଏ ଏବଂ ଦ୍ୱିକର୍ମକ କ୍ରିୟାରେ ଅପ୍ରାଣୀବାଚକ କର୍ମ ମୁଖ୍ୟ କର୍ମ ହୋଇଥାଏ ।",
@@ -3983,8 +3988,6 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
   },
   {
     "id": "opsc-aso-2022-p3-od-200",
-    "subject": "Odia Language",
-    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "question": "‘ଉଛୁର’ର ବିପରୀତ ଅର୍ଥବୋଧକ ଶବ୍ଦ ବାଛ :",
     "options": [
       "ସଙ୍ଗେ ସଙ୍ଗେ",
@@ -3993,6 +3996,8 @@ export const opscAso2022Paper3Questions: QuestionData[] = [
       "ସଅଳ"
     ],
     "correctAnswer": 3,
+    "subject": "Odia Language",
+    "topic": "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
     "explanation": "‘ଉଛୁର’ (ବିଳମ୍ବ/ଡେରି) ର ଯଥାର୍ଥ ଓଡ଼ିଆ ବିପରୀତ ଶବ୍ଦ ‘ସଅଳ’ ।\n\nମନେ ରଖ (Trick): ପ୍ରସନ୍ନ ↔ ବିଷଣ୍ଣ | କ୍ଷୀଣ ↔ ପୃଥୁଳ | ସଂକୀର୍ଣ୍ଣ ↔ ପ୍ରଶସ୍ତ | ନିରପେକ୍ଷ ↔ ସାପେକ୍ଷ | ମସୃଣ ↔ ବନ୍ଧୁର | ନିବୃତ୍ତ ↔ ପ୍ରବୃତ୍ତ | ସ୍ଥାବର ↔ ଜଙ୍ଗମ | ନିଅଣ୍ଟ ↔ ବଳକା | ପ୍ରସ୍ଥାନ ↔ ପ୍ରବେଶ | ସମଷ୍ଟି ↔ ବ୍ୟଷ୍ଟି ।",
     "optionExplanations": [
       "(A) ସଙ୍ଗେ ସଙ୍ଗେ — ଭୁଲ୍ ବିକଳ୍ପ: ବ୍ୟାକରଣ ଓ ଅର୍ଥ ଦୃଷ୍ଟିରୁ ‘ସଙ୍ଗେ ସଙ୍ଗେ’ ଏଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ; ସଠିକ୍ ଉତ୍ତର ‘ସଅଳ’ ଅଟେ ।",

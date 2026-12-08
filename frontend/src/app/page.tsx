@@ -2,6 +2,7 @@
 
 
 import { EXAM_UPDATES_CATALOG, getLatestExamUpdatesSorted } from "@/data/examUpdatesCatalog";
+import { CURRENT_AFFAIRS_ENTRIES } from "@/data/currentAffairsCatalog";
 import "./homepage-premium.css";
 
 import { useEffect, useState } from "react";
@@ -596,6 +597,56 @@ export default function HomePage() {
           </div>
         </section>
       </div>
-    </main>
+    
+        <section className="mx-auto mt-10 max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-xs dark:border-emerald-500/15 dark:bg-[#0e1b15] sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+                  DAILY BRIEFING AND RECALL
+                </p>
+                <h2 className="mt-1.5 font-serif text-2xl font-bold text-slate-950 dark:text-white">
+                  Today&apos;s Current Affairs
+                </h2>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                  Key Odisha and national points with static GK links and instant practice MCQs.
+                </p>
+              </div>
+              <Link
+                href="/current-affairs"
+                className="rounded-xl bg-emerald-800 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+              >
+                Open Full Page and Quiz
+              </Link>
+            </div>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {CURRENT_AFFAIRS_ENTRIES.slice(0, 3).map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-2xl border border-slate-100 bg-[#f7fbf9] p-4 dark:border-emerald-500/10 dark:bg-slate-900/50"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200">
+                      {item.category}
+                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">{item.dateLabel}</span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-base font-bold leading-snug text-slate-900 dark:text-white">
+                    {item.headline}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    {item.summaryPoints[0]}
+                  </p>
+                  <p className="mt-3 text-[11px] font-semibold text-emerald-800 dark:text-emerald-400">
+                    {item.memoryHook}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+      </main>
   );
 }

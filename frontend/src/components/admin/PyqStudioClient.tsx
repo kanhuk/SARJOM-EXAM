@@ -667,7 +667,9 @@ export default function PyqStudioClient() {
       )}
 
       {activeTab === "manage" && (
-        <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6">
+        <div className="space-y-4">
+          {/* Separate Search & Filter Card */}
+          <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             <div className="lg:col-span-2">
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -815,7 +817,10 @@ export default function PyqStudioClient() {
               </button>
             </div>
           </div>
+          </div>
 
+          {/* Separate Question Bank List Card */}
+          <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>
               Showing <strong className="text-slate-800">{paginatedRecords.length}</strong> of{" "}
@@ -963,6 +968,7 @@ export default function PyqStudioClient() {
               </button>
             </div>
           )}
+        </div>
         </div>
       )}
 

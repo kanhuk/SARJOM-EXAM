@@ -15,6 +15,7 @@ const navItems = [
   { href: "/exams", label: "Exams" },
   { href: "/updates", label: "Updates" },
   { href: "/syllabus", label: "Syllabus" },
+  { href: "/current-affairs", label: "Current Affairs" },
   { href: "/pyq", label: "PYQ" },
   { href: "/mock-test", label: "Mock Test" },
   { href: "/tools", label: "Tools" },

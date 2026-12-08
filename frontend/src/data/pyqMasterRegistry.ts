@@ -13,6 +13,8 @@ import { opscAgAso2025Paper1Questions } from "./opscAgAso2025Paper1";
 import { opscAgAso2025Paper2Questions } from "./opscAgAso2025Paper2";
 import { opscAgAso2025Paper3Questions } from "./opscAgAso2025Paper3";
 import { opscAso2019Paper1Questions } from "./opscAso2019Paper1";
+import { opscAso2015Paper2Questions } from "./opscAso2015Paper2";
+import { opscAso2015Paper3Questions } from "./opscAso2015Paper3";
 import { opscAso2019Paper2Questions } from "./opscAso2019Paper2";
 import { opscAso2019Paper3Questions } from "./opscAso2019Paper3";
 import { opscAso2022Paper1Questions } from "./opscAso2022Paper1";
@@ -82,6 +84,8 @@ export const ALL_PYQ_DATASETS: PyqDatasetEntry[] = [
   { examName: "OPSC AG ASO", year: "2025", paper: "Paper 1", questions: opscAgAso2025Paper1Questions },
   { examName: "OPSC AG ASO", year: "2025", paper: "Paper 2", questions: opscAgAso2025Paper2Questions },
   { examName: "OPSC AG ASO", year: "2025", paper: "Paper 3", questions: opscAgAso2025Paper3Questions },
+  { examName: "OPSC ASO", year: "2015", paper: "Paper 2", questions: opscAso2015Paper2Questions },
+  { examName: "OPSC ASO", year: "2015", paper: "Paper 3", questions: opscAso2015Paper3Questions },
   { examName: "OPSC ASO", year: "2019", paper: "Paper 1", questions: opscAso2019Paper1Questions },
   { examName: "OPSC ASO", year: "2019", paper: "Paper 2", questions: opscAso2019Paper2Questions },
   { examName: "OPSC ASO", year: "2019", paper: "Paper 3", questions: opscAso2019Paper3Questions },
