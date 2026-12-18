@@ -1,6 +1,6 @@
 import { PyqDatasetEntry } from "./pyqMasterRegistry";
 
-// Auto-synced from Admin Studio at 2026-12-06T14:27:10.799Z
+// Auto-synced from Admin Studio at 2026-12-18T15:53:59.626Z
 export const SYNCED_ADMIN_PYQ_DATASETS: PyqDatasetEntry[] = [
   {
     "examName": "Odisha Police SI",
@@ -136,15 +136,15 @@ export const SYNCED_ADMIN_PYQ_DATASETS: PyqDatasetEntry[] = [
           "ହେତୁ ବୋଧକ",
           "ସାମ୍ୟ ବୋଧକ / ବିରୋଧସୂଚକ"
         ],
-        "correctAnswer": 3,
+        "correctAnswer": 1,
         "subject": "Odia Language",
         "topic": "ଅବ୍ୟୟ",
-        "explanation": "'ତଥାପି' ଏକ ସାମ୍ୟବୋଧକ ବା ବିରୋଧସୂଚକ ଅବ୍ୟୟ ଅଟେ।",
+        "explanation": "ବିୟୋଜକ ଅବ୍ୟୟ: କିନ୍ତୁ, ମାତ୍ର, ଅଥଚ, ତଥାପି, ପରନ୍ତୁ, ବା, ଅବା, କିମ୍ବା",
         "optionExplanations": [
-          "\"ସଂଯୋଜକ\" ଏହା ପ୍ରଶ୍ନର ସଠିକ୍ ଉତ୍ତର ନୁହେଁ; 'ତଥାପି' ଏକ ସାମ୍ୟବୋଧକ ବା ବିରୋଧସୂଚକ ଅବ୍ୟୟ ଅଟେ।",
-          "\"ବିଯୋଜକ\" ଏହା ପ୍ରଶ୍ନର ସଠିକ୍ ଉତ୍ତର ନୁହେଁ; 'ତଥାପି' ଏକ ସାମ୍ୟବୋଧକ ବା ବିରୋଧସୂଚକ ଅବ୍ୟୟ ଅଟେ।",
-          "\"ହେତୁ ବୋଧକ\" ଏହା ପ୍ରଶ୍ନର ସଠିକ୍ ଉତ୍ତର ନୁହେଁ; 'ତଥାପି' ଏକ ସାମ୍ୟବୋଧକ ବା ବିରୋଧସୂଚକ ଅବ୍ୟୟ ଅଟେ।",
-          "'ତଥାପି' ଏକ ସାମ୍ୟବୋଧକ ବା ବିରୋଧସୂଚକ ଅବ୍ୟୟ ଅଟେ।"
+          "\"ସଂଯୋଜକ\" ଏହା ପ୍ରଶ୍ନର ସଠିକ୍ ଉତ୍ତର ନୁହେଁ;।",
+          "ବିୟୋଜକ ଅବ୍ୟୟ: କିନ୍ତୁ, ମାତ୍ର, ଅଥଚ, ତଥାପି, ପରନ୍ତୁ, ବା, ଅବା, କିମ୍ବା",
+          "Incorrect: \"ହେତୁ ବୋଧକ\" does not satisfy the factual or analytical criteria here; Option B (\"ବିଯୋଜକ\") is correct.",
+          "Incorrect: \"ସାମ୍ୟ ବୋଧକ / ବିରୋଧସୂଚକ\" does not satisfy the factual or analytical criteria here; Option B (\"ବିଯୋଜକ\") is correct."
         ]
       },
       {
@@ -185,6 +185,33 @@ export const SYNCED_ADMIN_PYQ_DATASETS: PyqDatasetEntry[] = [
           "\"ଅବ୍ୟୟୀଭାବ ସମାସ\" ଏହା ପ୍ରଶ୍ନର ସଠିକ୍ ଉତ୍ତର ନୁହେଁ; ରେଳରେ ଚାଳିତ ଗାଡ଼ି = ରେଳଗାଡ଼ି (ମଧ୍ୟପଦଲୋପୀ କର୍ମଧାରୟ)।",
           "ରେଳରେ ଚାଳିତ ଗାଡ଼ି = ରେଳଗାଡ଼ି (ମଧ୍ୟପଦଲୋପୀ କର୍ମଧାରୟ)।",
           "\"ଦ୍ବନ୍ଦ ସମାସ\" ଏହା ପ୍ରଶ୍ନର ସଠିକ୍ ଉତ୍ତର ନୁହେଁ; ରେଳରେ ଚାଳିତ ଗାଡ଼ି = ରେଳଗାଡ଼ି (ମଧ୍ୟପଦଲୋପୀ କର୍ମଧାରୟ)।"
+        ]
+      }
+    ]
+  },
+  {
+    "examName": "Odisha Police SI",
+    "year": "2019",
+    "paper": "Paper 1",
+    "questions": [
+      {
+        "id": "opsi-2019-p1-25",
+        "question": "Cost functions is derived from production function. ସଠିକ ଅନୁବାଦ ଚିହ୍ନାଅ ?",
+        "options": [
+          "ଉପଚୟ ଫଳନଟି ଉତ୍ପାଦନ ଫଳନ ସମ୍ଭୂତ ।",
+          "ପରିବ୍ୟୟ ଫଳନଟି ଉତ୍ପାଦନ ଫଳନ ଉଦ୍ଧୃତ ।",
+          "ଉତ୍ପାଦନ ଫଳନଟି ପରିବ୍ୟୟ ଫଳନ ସମ୍ଭୂତ ।",
+          "ଉତ୍ପାଦନ ଫଳନ ଉପଚୟ ଫଳନ ଉଦ୍ଧୃତ ।"
+        ],
+        "correctAnswer": 1,
+        "subject": "Odia Language",
+        "topic": "ଅନୁବାଦ (English to Odia Translation)",
+        "explanation": "ଅର୍ଥଶାସ୍ତ୍ର ପରିଭାଷାରେ Cost function = ପରିବ୍ୟୟ ଫଳନ ଏବଂ Production function = ଉତ୍ପାଦନ ଫଳନ । ତେଣୁ (B) ସଠିକ ।",
+        "optionExplanations": [
+          "(A) ଭୁଲ୍ — 'Cost' ପାଇଁ 'ଉପଚୟ' ନୁହେଁ, 'ପରିବ୍ୟୟ' ପାରିଭାଷିକ ଶବ୍ଦ ବ୍ୟବହୃତ ହୁଏ ।",
+          "(B) ଠିକ୍ — 'Cost function' = 'ପରିବ୍ୟୟ ଫଳନ' ଏବଂ 'Production function' = 'ଉତ୍ପାଦନ ଫଳନ' ।",
+          "(C) ଭୁଲ୍ — ଏଥିରେ କର୍ତ୍ତା ଓ କର୍ମ ଓଲଟି ଯାଇଛି ।",
+          "(D) ଭୁଲ୍ — ଏଥିରେ ମଧ୍ୟ କର୍ତ୍ତା ଓ କର୍ମ ଓଲଟି ଯାଇଛି ।"
         ]
       }
     ]
