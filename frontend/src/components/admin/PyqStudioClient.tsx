@@ -1,8 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { adminTabClass, ADMIN_TAB_ACTIVE } from "@/lib/adminTabStyles";
+import { generateSarjomProPdf, type SarjomPdfQuestion } from "@/lib/sarjomPdfGenerator";
+
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { parseRawExamText } from "@/lib/rawQuestionParser";
-import SubjectTopicBankView from "@/components/admin/SubjectTopicBankView";
+const SubjectTopicBankView = dynamic(() => import("@/components/admin/SubjectTopicBankView"), { ssr: false, loading: () => <div className="rounded-2xl border border-[#dce8dd] bg-white p-6 text-xs font-bold text-slate-500">Loading Topic Bank…</div> });
 import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
 
 type SavedPyqRecord = {
@@ -132,6 +136,8 @@ export default function PyqStudioClient() {
   const [paperFilter, setPaperFilter] = useState("ALL");
   const [subjectFilter, setSubjectFilter] = useState("ALL");
   const [auditFilter, setAuditFilter] = useState<"ALL" | "MISSING_EXP" | "EDITED_DB" | "BILINGUAL">("ALL");
+  const [pyqPdfMode, setPyqPdfMode] = useState<"with_answers" | "questions_only">("with_answers");
+  const [exportingPdf, setExportingPdf] = useState(false);
   const [page, setPage] = useState(1);
 
   const [loading, setLoading] = useState(false);
@@ -551,27 +557,91 @@ export default function PyqStudioClient() {
   const activePreviewOptions =
     previewLang === "or" && form.options_or.some((o) => o.trim()) ? form.options_or : form.options;
 
+  async function handlePrintFilteredPyqPdf() {
+    if (typeof window === "undefined" || filteredRecords.length === 0) return;
+    setExportingPdf(true);
+    try {
+      const cleanAscii = (v: unknown) =>
+        String(v ?? "")
+          .split(String.fromCharCode(36))
+          .join("")
+          .replace(/[^\x20-\x7E]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+      const examPart = examFilter === "ALL" ? "All-Exams" : examFilter;
+      const yearPart = yearFilter === "ALL" ? "All-Years" : yearFilter;
+      const paperPart = paperFilter === "ALL" ? "All-Papers" : paperFilter;
+      const subjectPart = subjectFilter === "ALL" ? "All-Subjects" : subjectFilter;
+
+      const questions: SarjomPdfQuestion[] = filteredRecords.map((rec, i) => {
+        const m = rec.metadata || {};
+        const opts = Array.isArray(m.options) ? m.options : [];
+        return {
+          number: i + 1,
+          examBadge: cleanAscii([m.examName, m.year, m.paper].filter(Boolean).join(" | ") || "PYQ"),
+          topicBadge: cleanAscii([m.subject, m.topic].filter(Boolean).join(" · ") || "General"),
+          question: cleanAscii(m.question || rec.title || ""),
+          options: opts.map((o) => cleanAscii(o)),
+          answerIndex: Number(m.answerIndex ?? 0),
+          explanation: cleanAscii(m.explanation || "Verified official answer key."),
+        };
+      });
+
+      await generateSarjomProPdf({
+        filename: cleanAscii(`PYQ-${examPart}-${yearPart}-${paperPart}-${subjectPart}-SARJOM-EXAM`),
+        badgeLabel: "EXAM-WISE PYQ BANK",
+        subtitle: "Previous Year Question Bank · Filter-Wise Solved & Practice PDF",
+        titleLabel: cleanAscii(subjectFilter === "ALL" ? "Existing PYQ Bank" : subjectFilter),
+        topicLabel: cleanAscii(`Exam: ${examFilter === "ALL" ? "All" : examFilter} · Year: ${yearFilter === "ALL" ? "All" : yearFilter}`),
+        subTopicLabel: cleanAscii(`Paper: ${paperFilter === "ALL" ? "All" : paperFilter}`),
+        examSourceLabel: cleanAscii(`${filteredRecords.length} Filtered PYQs`),
+        modeLabel: pyqPdfMode === "with_answers" ? "Questions + Answer Key & Exp" : "Practice Sheet Only",
+        withAnswers: pyqPdfMode === "with_answers",
+        preview: true,
+        questions,
+      });
+    } finally {
+      setExportingPdf(false);
+    }
+  }
+
   return (
-    <div className="space-y-6">
-      {/* Top Studio Header — Centered Heading + Left-Aligned Feature Tabs Below */}
-      <div className="space-y-4">
-        <div className="mx-auto max-w-3xl text-center">
-          <h1 className="text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">
-            PYQ Management Studio
-          </h1>
-          <p className="mt-1.5 text-sm text-slate-600">
-            Manage, audit, and publish PYQs across every exam and subject.
-          </p>
+    <div className="space-y-2.5">
+      {/* Top Studio Header — Compact Centered Heading + Same-Line Sync Slot */}
+      <div className="space-y-1.5">
+        <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+          <div className="hidden sm:block" aria-hidden="true" />
+          <div className="text-center">
+            <h1 className="text-2xl font-black leading-tight tracking-tight text-[#193326] sm:text-3xl">
+              PYQ Management Studio
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
+              Manage, audit, and publish PYQs across every exam and subject.
+            </p>
+          </div>
+          <div className="flex justify-center sm:justify-end" id="pyq-studio-sync-slot">
+            <button
+              type="button"
+              onClick={handleSyncAndClearSupabase}
+              disabled={syncingGithub}
+              title="Commits temporary Supabase PYQs & Mocks into GitHub TS files and clears Supabase storage"
+              className="rounded-xl border border-emerald-400 bg-emerald-50 px-4 py-2 text-xs font-extrabold text-emerald-800 shadow-xs transition hover:bg-emerald-100 disabled:opacity-60"
+            >
+              {syncingGithub
+                ? "Syncing to GitHub..."
+                : `Sync & Clear Supabase (Staging: ${stagedCount.pyq + stagedCount.mock})`}
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-start gap-2 border-b border-[#dce8dd] pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#dce8dd] pb-2.5">
+          <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setActiveTab("manage")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-              activeTab === "manage"
-                ? "bg-[#176b3c] text-white shadow-xs"
-                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+            className={`h-9 whitespace-nowrap rounded-xl px-3.5 text-xs font-bold transition ${
+              adminTabClass(activeTab === "manage", "primary")
             }`}
           >
             Existing PYQ Bank ({records.length})
@@ -584,10 +654,8 @@ export default function PyqStudioClient() {
               setShowBilingualFields(false);
               setActiveTab("single");
             }}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-              activeTab === "single" && !form.id
-                ? "bg-[#176b3c] text-white shadow-xs"
-                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+            className={`h-9 whitespace-nowrap rounded-xl px-3.5 text-xs font-bold transition ${
+              adminTabClass(activeTab === "single" && !form.id, "create")
             }`}
           >
             + Add New PYQ
@@ -597,10 +665,8 @@ export default function PyqStudioClient() {
             <button
               type="button"
               onClick={() => setActiveTab("single")}
-              className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                activeTab === "single" && Boolean(form.id)
-                  ? "bg-amber-600 text-white shadow-xs"
-                  : "border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
+              className={`h-9 whitespace-nowrap rounded-xl px-3.5 text-xs font-bold transition ${
+                adminTabClass(activeTab === "single" && Boolean(form.id), "warn")
               }`}
             >
               ✎ Editing: {form.id}
@@ -609,10 +675,8 @@ export default function PyqStudioClient() {
           <button
             type="button"
             onClick={() => setActiveTab("bulk")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-              activeTab === "bulk"
-                ? "bg-[#176b3c] text-white shadow-xs"
-                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+            className={`h-9 whitespace-nowrap rounded-xl px-3.5 text-xs font-bold transition ${
+              adminTabClass(activeTab === "bulk", "create")
             }`}
           >
             Bulk Paste JSON
@@ -620,25 +684,35 @@ export default function PyqStudioClient() {
           <button
             type="button"
             onClick={() => setActiveTab("topic-bank")}
-            className={`ml-8 rounded-xl px-4 py-2 text-xs font-bold transition ${
-              activeTab === "topic-bank"
-                ? "bg-[#176b3c] text-white shadow-xs"
-                : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
-            }`}
+            className={`ml-8 ${adminTabClass(activeTab === "topic-bank", "tool")}`}
           >
             Subject &amp; Topic Bank
           </button>
-            <button
-              type="button"
-              onClick={handleSyncAndClearSupabase}
-              disabled={syncingGithub}
-              title="Commits temporary Supabase PYQs & Mocks into GitHub TS files and clears Supabase storage"
-              className="ml-auto rounded-xl border border-emerald-400 bg-emerald-50 px-4 py-2 text-xs font-extrabold text-emerald-800 shadow-xs transition hover:bg-emerald-100 disabled:opacity-60"
-            >
-              {syncingGithub
-                ? "Syncing to GitHub..."
-                : `Sync & Clear Supabase (Staging: ${stagedCount.pyq + stagedCount.mock})`}
-            </button>
+          </div>
+
+
+          {(activeTab === "manage" || activeTab === "topic-bank") && (
+            <div className="ml-auto flex shrink-0 items-center gap-2">
+              <select
+                aria-label="PDF Print Mode"
+                value={pyqPdfMode}
+                onChange={(e) => setPyqPdfMode(e.target.value as "with_answers" | "questions_only")}
+                className="h-9 rounded-xl border border-[#dce8dd] bg-[#f8fbf8] px-2.5 text-xs font-bold text-slate-700 outline-none focus:border-[#176b3c]"
+              >
+                <option value="with_answers">PYQ+ Key + Exp</option>
+                <option value="questions_only">PYQ only</option>
+              </select>
+              <button
+                type="button"
+                disabled={exportingPdf || (activeTab === "manage" && filteredRecords.length === 0)}
+                onClick={() => { if (activeTab === "topic-bank") { window.dispatchEvent(new CustomEvent("sarjom:topic-bank-print", { detail: { mode: pyqPdfMode } })); } else { void handlePrintFilteredPyqPdf(); } }}
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-indigo-700 px-3.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-indigo-800 disabled:opacity-60"
+              >
+                
+                <span>{exportingPdf ? "Generating PDF..." : "Print as PDF"}</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -669,10 +743,10 @@ export default function PyqStudioClient() {
       {activeTab === "manage" && (
         <div className="space-y-4">
           {/* Separate Search & Filter Card */}
-          <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          <div data-admin-static-card="true" className="space-y-2.5 rounded-2xl border border-[#dce8dd] bg-white p-3.5 sm:p-4">
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-6">
             <div className="lg:col-span-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Search Question / ID / Option
               </label>
               <input
@@ -680,12 +754,12 @@ export default function PyqStudioClient() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Type keyword, question text, or ID (e.g. opsc-aso-2019)..."
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#176b3c] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-[#176b3c] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Exam</label>
+              <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">Exam</label>
               <select
                 value={examFilter}
                 onChange={(e) => {
@@ -694,7 +768,7 @@ export default function PyqStudioClient() {
                   setPaperFilter("ALL");
                   setSubjectFilter("ALL");
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"
               >
                 <option value="ALL">All Exams ({records.length})</option>
                 {filterOptions.exams.map((ex) => (
@@ -706,7 +780,7 @@ export default function PyqStudioClient() {
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Year</label>
+              <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">Year</label>
               <select
                 value={yearFilter}
                 onChange={(e) => {
@@ -714,7 +788,7 @@ export default function PyqStudioClient() {
                   setPaperFilter("ALL");
                   setSubjectFilter("ALL");
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"
               >
                 <option value="ALL">All Years ({filterOptions.yearTotal})</option>
                 {filterOptions.years.map((yr) => (
@@ -726,14 +800,14 @@ export default function PyqStudioClient() {
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Paper</label>
+              <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">Paper</label>
               <select
                 value={paperFilter}
                 onChange={(e) => {
                   setPaperFilter(e.target.value);
                   setSubjectFilter("ALL");
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"
               >
                 <option value="ALL">All Papers ({filterOptions.paperTotal})</option>
                 {filterOptions.papers.map((pp) => (
@@ -745,11 +819,11 @@ export default function PyqStudioClient() {
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Subject</label>
+              <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">Subject</label>
               <select
                 value={subjectFilter}
                 onChange={(e) => setSubjectFilter(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"
               >
                 <option value="ALL">All Subjects ({filterOptions.subjectTotal})</option>
                 {filterOptions.subjects.map((sub) => (
@@ -759,9 +833,7 @@ export default function PyqStudioClient() {
                 ))}
               </select>
             </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          </div><div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
@@ -896,7 +968,7 @@ export default function PyqStudioClient() {
                       <button
                         type="button"
                         onClick={() => startEdit(rec)}
-                        className="rounded-lg bg-[#176b3c] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#135731]"
+                        className="rounded-lg border border-emerald-300 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-900 transition hover:bg-emerald-100"
                       >
                         Edit Full Question
                       </button>
@@ -1058,7 +1130,7 @@ export default function PyqStudioClient() {
             <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/50 p-3.5">
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Exam Name
                   </label>
                   <input
@@ -1085,7 +1157,7 @@ export default function PyqStudioClient() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Exam Year
                   </label>
                   <input
@@ -1099,7 +1171,7 @@ export default function PyqStudioClient() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Paper / Shift
                   </label>
                   <input
@@ -1115,7 +1187,7 @@ export default function PyqStudioClient() {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Subject
                   </label>
                   <input
@@ -1135,7 +1207,7 @@ export default function PyqStudioClient() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  <label className="block truncate text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Topic / Chapter
                   </label>
                   <input
@@ -1351,7 +1423,7 @@ export default function PyqStudioClient() {
                     type="button"
                     disabled={saving}
                     onClick={() => void saveQuestion(true)}
-                    className="rounded-xl bg-[#176b3c] px-5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#135731] disabled:opacity-50"
+                    className="rounded-xl bg-teal-700 px-5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-teal-800 disabled:opacity-50"
                   >
                     {saving ? "Saving..." : "Save & Next Question →"}
                   </button>
@@ -1611,7 +1683,7 @@ export default function PyqStudioClient() {
                     });
                   }
                 }}
-                className="rounded-lg bg-[#176b3c] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#135731]"
+                className="rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-1.5 text-xs font-bold text-teal-900 transition hover:bg-teal-100"
               >
                 Auto-Parse Raw Text → JSON
               </button>
@@ -1637,7 +1709,7 @@ export default function PyqStudioClient() {
               type="button"
               disabled={saving || !bulkJson.trim()}
               onClick={handleBulkImport}
-              className="rounded-xl bg-[#176b3c] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#135731] disabled:opacity-50"
+              className="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800 disabled:opacity-50"
             >
               {saving ? "Importing..." : "Import & Publish All"}
             </button>

@@ -1,9 +1,11 @@
 "use client";
 
+import { adminTabClass } from "@/lib/adminTabStyles";
 import { AdminNoticeBanner } from "@/components/admin/AdminNoticeBanner";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Printer } from "lucide-react";
 import { parseRawExamText } from "@/lib/rawQuestionParser";
+import { generateSarjomProPdf } from "@/lib/sarjomPdfGenerator";
 
 type MockQuestionItem = {
   id?: string;
@@ -43,7 +45,7 @@ function formatCleanText(val: string | undefined): string {
     .replace(/\$?(\d+)\s*\^\s*\{\\circ\}\s*(\d+)\s*\\prime\s*([NSEW])\$?/g, "$1°$2'$3")
     .replace(/\^\{\\circ\}|\\circ/g, "°")
     .replace(/\\prime/g, "'")
-    .replace(/\$([^$]+)\$/g, "$1")
+    .replace(/\$\$([^$]+)\$\$/g, "$1").replace(/\$([^$]+)\$/g, "$1")
     .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1/$2")
     .replace(/\\times/g, "×")
     .replace(/\\div/g, "÷")
@@ -330,20 +332,60 @@ export default function MockManagementPage() {
     }
   }
 
-  function triggerPrintPdf() {
-    if (typeof window !== "undefined") {
-      window.print();
-    }
+  async function triggerPrintPdf() {
+    if (typeof window === "undefined" || !selectedPrintMock) return;
+    const qs = selectedPrintMock.metadata?.questions || [];
+    const distinctSubjects = new Set(qs.map((q) => (q.subject || "").trim().toLowerCase()).filter(Boolean));
+    const showSubjectTag = distinctSubjects.size > 1;
+    await generateSarjomProPdf({
+      preview: true,
+      filename: `${selectedPrintMock.title}-SARJOM-EXAM`,
+      badgeLabel: "MOCK PRACTICE PAPER",
+      subtitle: `Odisha & Central Govt. CBT Mock Archive · Duration: ${selectedPrintMock.metadata?.durationMinutes || 60} Mins · +${selectedPrintMock.metadata?.positiveMarks ?? 1} / -${selectedPrintMock.metadata?.negativeMarks ?? 0.25}`,
+      titleLabel: selectedPrintMock.metadata?.subject || selectedPrintMock.title,
+      topicLabel: selectedPrintMock.title,
+      examSourceLabel: selectedPrintMock.metadata?.exam || "Competitive Exam",
+      modeLabel: printWithAnswers ? "Solved + Explanations" : "Practice Test Sheet",
+      withAnswers: printWithAnswers,
+      questions: qs.map((q, index) => {
+        const rawAns = q.answerIndex ?? q.correctAnswer ?? 0;
+        const ansIdx = typeof rawAns === "number" ? rawAns : 0;
+        const optsEn = Array.isArray(q.options) ? q.options : [];
+        const optsOr = Array.isArray(q.options_or) ? q.options_or : [];
+        const mergedOpts = [0, 1, 2, 3].map((i) => {
+          const en = optsEn[i] || "";
+          const or = optsOr[i] || "";
+          if (printLang === "or") return or || en;
+          if (printLang === "bilingual" && en && or) return `${en} / ${or}`;
+          return en || or;
+        }).filter(Boolean);
+        const qText =
+          printLang === "or"
+            ? q.question_or || q.question || ""
+            : printLang === "bilingual" && q.question && q.question_or
+              ? `${q.question} | ${q.question_or}`
+              : q.question || q.question_or || "";
+        return {
+          number: index + 1,
+          examBadge: showSubjectTag && q.subject ? q.subject : "",
+          topicBadge: q.topic || "",
+          question: qText,
+          options: mergedOpts,
+          answerIndex: ansIdx,
+          explanation: q.explanation || "Verified official answer key.",
+        };
+      }),
+    });
   }
 
-  return (
+    const printWithAnswers = printMode === "with_answers";
+return (
     <div className="space-y-6">
       {/* PRINT-ONLY PRO A4 WORKSHEET STYLES (100% Exact Copy of SubjectTopicBankView.tsx) */}
       <style jsx global>{`
         .sarjom-page-frame,
         .sarjom-print-footer,
         .sarjom-crest-watermark {
-            display: block !important;
           display: none;
         }
         @page {
@@ -497,9 +539,7 @@ export default function MockManagementPage() {
               type="button"
               onClick={() => setActiveTab("manage")}
               className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                activeTab === "manage"
-                  ? "bg-[#176b3c] text-white shadow-xs"
-                  : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+                adminTabClass(activeTab === "manage", "primary")
               }`}
             >
               Existing Mock Papers ({mocks.length})
@@ -514,9 +554,7 @@ export default function MockManagementPage() {
                 setActiveTab("editor");
               }}
               className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                activeTab === "editor"
-                  ? "bg-[#176b3c] text-white shadow-xs"
-                  : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+                adminTabClass(activeTab === "editor", editingId ? "warn" : "create")
               }`}
             >
               {editingId ? "Editing Mock Paper" : "+ Add New Mock Set"}
@@ -526,9 +564,7 @@ export default function MockManagementPage() {
               type="button"
               onClick={() => setActiveTab("sync")}
               className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                activeTab === "sync"
-                  ? "bg-[#176b3c] text-white shadow-xs"
-                  : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+                adminTabClass(activeTab === "sync", "sync")
               }`}
             >
               Sync to GitHub {stagedCount.mock > 0 ? `(${stagedCount.mock} Staged)` : ""}
@@ -541,9 +577,7 @@ export default function MockManagementPage() {
               type="button"
               onClick={() => setActiveTab("print")}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
-                activeTab === "print"
-                  ? "bg-[#176b3c] text-white shadow-xs"
-                  : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+                adminTabClass(activeTab === "print", "tool")
               }`}
             >
               <Printer className="h-3.5 w-3.5" />
@@ -659,7 +693,7 @@ export default function MockManagementPage() {
                     resetForm();
                     setActiveTab("editor");
                   }}
-                  className="mt-3 rounded-xl bg-[#176b3c] px-4 py-2 text-xs font-bold text-white hover:bg-[#135731]"
+                  className="mt-3 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
                 >
                   + Create First Mock Set
                 </button>
@@ -826,7 +860,7 @@ export default function MockManagementPage() {
                 <button
                   type="button"
                   onClick={() => handleAutoParse(false)}
-                  className="rounded-lg bg-[#176b3c] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#135731]"
+                  className="rounded-lg border border-teal-300 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-900 hover:bg-teal-100"
                 >
                   Auto-Parse Raw Text →
                 </button>
@@ -876,7 +910,7 @@ export default function MockManagementPage() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-[#176b3c] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#135731]"
+              className="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-bold text-white hover:bg-teal-800"
             >
               {saving ? "Publishing Mock..." : editingId ? "Save Changes & Publish Override" : "Publish Mock Test Live"}
             </button>
@@ -904,7 +938,7 @@ export default function MockManagementPage() {
               type="button"
               disabled={syncingGithub}
               onClick={() => void handleSyncGithub()}
-              className="rounded-xl bg-[#176b3c] px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#135731] disabled:opacity-60"
+              className="rounded-xl bg-sky-700 px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-sky-800 disabled:opacity-60"
             >
               {syncingGithub ? "Syncing to GitHub..." : "Sync Staged Mocks & PYQs to GitHub"}
             </button>
@@ -971,7 +1005,7 @@ export default function MockManagementPage() {
                 type="button"
                 onClick={triggerPrintPdf}
                 disabled={!selectedPrintMock}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#176b3c] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-[#125530] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-700 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-indigo-800 disabled:opacity-50"
               >
                 <Printer className="h-3.5 w-3.5" />
                 <span>Print as PDF</span>

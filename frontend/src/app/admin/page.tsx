@@ -8,6 +8,17 @@ import { TOTAL_CATALOG_PYQ_COUNT } from "@/data/pyqMasterRegistry";
 const REAL_CATALOG_PYQ_COUNT = TOTAL_CATALOG_PYQ_COUNT;
 import { fetchWithInstantCache } from "@/lib/sarjomCache";
 
+const ADMIN_CARD_TONES: Record<string, string> = {
+  "/admin/pyqs": "bg-emerald-50 text-[#176b3c] border-emerald-200/80",
+  "/admin/mocks": "bg-indigo-50 text-indigo-700 border-indigo-200/80",
+  "/admin/exams": "bg-teal-50 text-teal-700 border-teal-200/80",
+  "/admin/reported-questions": "bg-amber-50 text-amber-800 border-amber-200/80",
+  "/admin/syllabus": "bg-sky-50 text-sky-700 border-sky-200/80",
+  "/admin/home-page": "bg-slate-100 text-slate-700 border-slate-200",
+  "/admin/tools": "bg-violet-50 text-violet-700 border-violet-200/80",
+  "/admin/students-corner": "bg-rose-50 text-rose-700 border-rose-200/80",
+};
+
 export default function AdminPage() {
   const [stats, setStats] = useState<{
     totalPyqs: number;
@@ -110,49 +121,40 @@ export default function AdminPage() {
     },
   ];
 
-  return (
-    <div className="space-y-8">
-      <section className="mx-auto max-w-3xl pt-2 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#cfe3d4] bg-[#eaf5ed] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[.18em] text-[#16804a]">
-          Administrator Workspace
-        </span>
-        <h1 className="mt-3 text-3xl font-black tracking-tight text-[#142b20] sm:text-4xl lg:text-5xl">
-          Admin Command
-        </h1>
-        <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-          Manage PYQs, Mock Tests, syllabi, and student reports from separate dedicated workspaces.
-        </p>
-      </section>
-
-      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {groups.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#dce8dd] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9ec8a7] hover:shadow-md"
-            >
-              <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${item.accent} opacity-75 transition-opacity group-hover:opacity-100`} />
+    return (
+    <div className="space-y-6">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {groups.map((card) => (
+          <Link
+            key={card.href}
+            href={card.href}
+            data-admin-static-card="true"
+            className="group flex flex-col justify-between rounded-2xl border border-[#dce8dd] bg-white p-5 transition-colors hover:border-[#176b3c]/50"
+          >
+            <div className="flex h-full flex-col justify-between">
               <div>
-                <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#eaf5ed] text-base font-bold text-[#176b3c] ring-1 ring-[#d3e8d8] transition group-hover:bg-[#176b3c] group-hover:text-white">
-                    {item.icon}
+                <div className="grid grid-cols-[2.25rem_minmax(0,1fr)_2.25rem] items-center gap-2">
+                  <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm font-bold ${ADMIN_CARD_TONES[card.href] || "bg-[#edf7f0] text-[#176b3c] border-[#dce8dd]"}`}>
+                    {card.icon}
                   </span>
-                  <h2 className="px-1 text-center text-base font-extrabold leading-snug text-[#193326] group-hover:text-[#176b3c]">
-                    {item.title}
+                  <h2 className="truncate text-center text-base font-black text-[#193326]">
+                    {card.title}
                   </h2>
-                  <span className="rounded-full border border-[#d6e8da] bg-[#f1f9f3] px-2.5 py-1 text-[11px] font-bold text-[#176b3c] whitespace-nowrap">
-                    {item.badge}
-                  </span>
+                  <span aria-hidden="true" className="h-9 w-9" />
                 </div>
-                <p className="mt-3.5 text-center text-sm leading-6 text-slate-600">{item.description}</p>
+                <p className="mt-2.5 text-center text-xs leading-relaxed text-slate-600">
+                  {card.description}
+                </p>
               </div>
-              <div className="mt-5 flex items-center justify-center gap-1.5 border-t border-slate-100 pt-3.5 text-xs font-extrabold uppercase tracking-wider text-[#176b3c]">
-                <span>Open Workspace</span>
-                <span className="transition-transform group-hover:translate-x-1">→</span>
+              <div className="mt-4 flex justify-center">
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-[#176b3c]">
+                  {card.badge}
+                </span>
               </div>
-            </Link>
-          ))}
-        </section>
+            </div>
+          </Link>
+        ))}
+      </section>
     </div>
   );
 }

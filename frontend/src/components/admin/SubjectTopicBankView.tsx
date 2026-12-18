@@ -1,6 +1,8 @@
 ﻿"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { generateSarjomProPdf } from "@/lib/sarjomPdfGenerator";
+import { resolveCanonicalTopic } from "@/lib/pyqTopicNormalizer";
 import {
   BookOpen,
   ArrowLeft,
@@ -49,6 +51,10 @@ function normalizeLabel(raw: string | undefined, fallback: string): string {
 function formatCleanText(val: string | undefined): string {
   if (!val) return "";
   return val
+    .replace(/\$?(\d+)\s*\^\s*\{\\circ\}\s*(\d+)\s*\\prime\s*([NSEW])\$?/g, "$1°$2'$3")
+    .replace(/\^\{\\circ\}|\\circ/g, "°")
+    .replace(/\\prime/g, "'")
+    .replace(/\$\$([^$]+)\$\$/g, "$1")
     .replace(/\$([^$]+)\$/g, "$1")
     .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1/$2")
     .replace(/\\times/g, "×")
@@ -667,7 +673,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
     for (const rec of records) {
       const m = rec.metadata || {};
       const subj = canonicalSubject(m.subject);
-      const topic = canonicalTopic(m.topic, canonicalSubject(m.subject));
+      const topic = resolveCanonicalTopic(m.subject, m.topic, m.question || rec.title).topic || canonicalTopic(m.topic, canonicalSubject(m.subject));
       const exam = normalizeLabel(m.examName, "Canonical Exam");
 
       if (!map.has(subj)) {
@@ -727,7 +733,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
     const counts = new Map<string, number>();
     for (const rec of examScopedItems) {
       const m = rec.metadata || {};
-      const top = canonicalTopic(m.topic, canonicalSubject(m.subject));
+      const top = resolveCanonicalTopic(m.subject, m.topic, m.question || rec.title).topic || canonicalTopic(m.topic, canonicalSubject(m.subject));
       counts.set(top, (counts.get(top) || 0) + 1);
     }
     return Array.from(counts.entries())
@@ -743,7 +749,8 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
       const subj = canonicalSubject(m.subject);
       const top = canonicalTopic(m.topic, subj);
       if (selectedTopics.length > 0 && !selectedTopics.includes(top)) continue;
-      const sub = canonicalSubTopic(subj, m.topic, m.question || r.title, top);
+      const canon = resolveCanonicalTopic(m.subject, m.topic, m.question || r.title);
+      const sub = canon.subTopic || canonicalSubTopic(subj, m.topic, m.question || r.title, top);
       if (!sub) continue;
       counts.set(sub, (counts.get(sub) || 0) + 1);
     }
@@ -766,7 +773,8 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
       const top = canonicalTopic(m.topic, canonicalSubject(m.subject));
       if (selectedTopics.length > 0 && !selectedTopics.includes(top)) continue;
       if (selectedSubTopics.length > 0) {
-        const sub = canonicalSubTopic(canonicalSubject(m.subject), m.topic, m.question || rec.title, top);
+        const canonSub = resolveCanonicalTopic(m.subject, m.topic, m.question || rec.title);
+        const sub = canonSub.subTopic || canonicalSubTopic(canonicalSubject(m.subject), m.topic, m.question || rec.title, top);
         if (!sub || !selectedSubTopics.includes(sub)) continue;
       }
       const ex = normalizeLabel(m.examName, "Canonical Exam");
@@ -815,7 +823,8 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
       if (selectedExams.length > 0 && !selectedExams.includes(exam)) return false;
       if (selectedTopics.length > 0 && !selectedTopics.includes(topic)) return false;
       if (selectedSubTopics.length > 0) {
-        const sub = canonicalSubTopic(canonicalSubject(m.subject), m.topic, m.question || rec.title, topic);
+        const canonSub = resolveCanonicalTopic(m.subject, m.topic, m.question || rec.title);
+        const sub = canonSub.subTopic || canonicalSubTopic(canonicalSubject(m.subject), m.topic, m.question || rec.title, topic);
         if (!sub || !selectedSubTopics.includes(sub)) return false;
       }
 
@@ -895,19 +904,93 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
     setTimeout(() => setCopiedMsg(""), 3500);
   }
 
-  function triggerPrintPdf() {
-    if (typeof window !== "undefined") {
-      window.print();
-    }
+  // SARJOM_CTRL_P_HOOK
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p" && activeSubjectGroup) {
+        e.preventDefault();
+        triggerPrintPdf();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  useEffect(() => {
+    const onExternalPrint = (e: Event) => {
+      const detail = (e as CustomEvent<{ mode?: "with_answers" | "questions_only" }>).detail;
+      if (detail?.mode) setPrintMode(detail.mode);
+      if (activeSubjectGroup) {
+        setTimeout(() => void triggerPrintPdf(), 0);
+      }
+    };
+    window.addEventListener("sarjom:topic-bank-print", onExternalPrint);
+    return () => window.removeEventListener("sarjom:topic-bank-print", onExternalPrint);
+  });
+
+  async function triggerPrintPdf() {
+    const stripRawPdfJunk = (v: unknown) =>
+      String(v ?? "")
+        .split(String.fromCharCode(36))
+        .join("")
+        .replace(/[^\x20-\x7E]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    if (typeof window === "undefined" || !activeSubjectGroup) return;
+    await generateSarjomProPdf({
+      preview: true,
+      filename: `${activeSubjectGroup.subject}-SARJOM-EXAM`,
+      badgeLabel:
+        selectedTopics.length === 0
+          ? "SUBJECT-WISE PYQ"
+          : selectedSubTopics.length > 0
+            ? "SUB-TOPIC PYQ"
+            : "TOPIC-WISE PYQ",
+      subtitle: "Odisha & Central Govt. Competitive Exams · Topic-Wise Practice & Solved Archive",
+      titleLabel: stripRawPdfJunk(activeSubjectGroup.subject),
+      topicLabel: stripRawPdfJunk(selectedTopics.length === 0 ? "All Topics" : selectedTopics.join(", ")),
+      subTopicLabel: selectedSubTopics.length > 0 ? stripRawPdfJunk(selectedSubTopics.join(", ")) : "",
+      examSourceLabel: stripRawPdfJunk(selectedExams.length === 0 ? "All Exams" : selectedExams.join(", ")),
+      modeLabel: printMode === "with_answers" ? "Solved + Explanations" : "Practice Test Sheet",
+      withAnswers: printMode === "with_answers",
+      questions: visibleQuestions.map((rec, index) => {
+        const m = rec.metadata || {};
+        const resolvedTopic = canonicalTopic(m.topic, canonicalSubject(m.subject));
+        const resolvedSubTopic =
+          subTopicList.length > 1
+            ? canonicalSubTopic(canonicalSubject(m.subject), m.topic, m.question || rec.title, resolvedTopic)
+            : "";
+        const topicBadge =
+          selectedTopics.length !== 1
+            ? resolvedSubTopic
+              ? `${resolvedTopic} › ${resolvedSubTopic}`
+              : resolvedTopic
+            : resolvedSubTopic;
+        return {
+          number: index + 1,
+          examBadge: stripRawPdfJunk([m.examName || "Exam", m.year || "PYQ", m.paper || ""].filter(Boolean).join(" | ")),
+          topicBadge: stripRawPdfJunk(topicBadge),
+          question: stripRawPdfJunk(m.question || rec.title || ""),
+          options: Array.isArray(m.options) ? m.options.map((o) => stripRawPdfJunk(o)) : [],
+          answerIndex: Number(m.answerIndex ?? 0),
+          explanation: stripRawPdfJunk(m.explanation || "Verified official answer key."),
+        };
+      }),
+    });
   }
 
   return (
     <div className="space-y-6">
       {/* PRINT-ONLY PRO A4 WORKSHEET STYLES */}
       <style jsx global>{`
+        .sarjom-page-frame,
+        .sarjom-print-footer,
+        .sarjom-crest-watermark {
+          display: none;
+        }
         @page {
           size: A4 portrait;
-          margin: 11mm 10mm 15mm 10mm;
+          margin: 8mm 8mm 13mm 8mm;
           @bottom-center {
             content: "Page " counter(page) " of " counter(pages);
             font-size: 8.5pt;
@@ -934,15 +1017,15 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
             visibility: visible !important;
           }
           #sarjom-topic-print-sheet {
-            position: absolute !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
+            position: static !important;
+            display: block !important;
             width: 100% !important;
+            overflow: visible !important;
             background: #ffffff !important;
             color: #0f172a !important;
             margin: 0 !important;
-            padding: 0 0 11mm 0 !important;
+            padding: 4.5mm 5.5mm 11mm 5.5mm !important;
+            border: none !important;
           }
           .no-print {
             display: none !important;
@@ -950,16 +1033,71 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
           .print-only-block {
             display: block !important;
           }
-          .print-question-card {
+          .sarjom-page-frame {
             display: block !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 6.5mm !important;
+            border: 1.5px solid #176b3c !important;
+            border-bottom: none !important;
+            pointer-events: none !important;
+            z-index: 9998 !important;
+          }
+          .sarjom-crest-watermark {
+            display: block !important;
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            opacity: 0.10 !important;
+            pointer-events: none !important;
+            z-index: 0 !important;
+          }
+          .sarjom-print-footer {
+            display: flex !important;
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            height: 6.5mm !important;
+            border: 1.5px solid #176b3c !important;
+            background: #f2f9f4 !important;
+            padding: 0 5mm !important;
+            font-size: 8.5pt !important;
+            color: #334155 !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            z-index: 9999 !important;
+          }
+          .print-masthead {
+            display: block !important;
+            position: relative !important;
+            width: 100% !important;
+            clear: both !important;
             break-inside: avoid !important;
             page-break-inside: avoid !important;
-            border: 1px solid #cbd5e1 !important;
-            border-left: 3px solid #176b3c !important;
-            border-radius: 6px !important;
-            background: #ffffff !important;
-            margin-bottom: 6px !important;
-            padding: 6px 9px !important;
+            margin: 0 0 10px 0 !important;
+          }
+          .print-questions-stack {
+            display: block !important;
+            margin-top: 8px !important;
+          }
+          .print-question-card {
+            position: relative !important;
+            display: block !important;
+            width: 100% !important;
+            clear: both !important;
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
+            border: none !important;
+            border-bottom: 0.75pt solid #cbd5e1 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            margin: 0 0 6px 0 !important;
+            padding: 5px 2px 7px 2px !important;
             box-shadow: none !important;
           }
           .print-question-text {
@@ -993,46 +1131,21 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
             line-height: 1.3 !important;
             border-radius: 5px !important;
           }
-          .sarjom-crest-watermark {
-            position: fixed !important;
-            top: 50% !important;
-            left: 50% !important;
-            transform: translate(-50%, -50%) !important;
-            opacity: 0.11 !important;
-            pointer-events: none !important;
-            z-index: 0 !important;
-          }
-          .sarjom-print-footer {
-            position: fixed !important;
-            bottom: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            width: 100% !important;
-            height: 6.5mm !important;
-            border-top: 1.5px solid #176b3c !important;
-            background: #ffffff !important;
-            padding: 2px 2px 0 2px !important;
-            font-size: 8.5pt !important;
-            color: #334155 !important;
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            z-index: 9999 !important;
-          }
         }
       `}</style>
 
       {/* LEVEL 1: ALL SUBJECTS DIRECTORY */}
       {!activeSubjectGroup ? (
         <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dce8dd] bg-white p-4 shadow-xs sm:p-5">
-            <div>
-              <h2 className="text-base font-extrabold text-[#193326]">
-                Cross-Exam Subject &amp; Topic PYQ Bank ({subjectGroups.length} Subjects · {records.length} Questions)
+          <div data-admin-static-card="true" className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-[#dce8dd] bg-white px-4 py-3.5 sm:flex-row sm:px-5">
+            <div className="hidden sm:block sm:w-56" aria-hidden="true" />
+            <div className="flex flex-col items-center justify-center gap-1.5 text-center">
+              <h2 className="text-sm font-black tracking-tight text-[#193326] sm:text-base">
+                Subject &amp; Topic Bank
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Automatically aggregates every published PYQ across all exams &amp; years by Subject and Topic.
-              </p>
+              <span className="rounded-full border border-emerald-200 bg-[#edf7f0] px-2.5 py-0.5 text-[11px] font-bold text-[#176b3c]">
+                {subjectGroups.length} Subjects · {records.length} Qs
+              </span>
             </div>
             <div className="relative w-full sm:w-72">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -1056,15 +1169,15 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                   key={grp.subject}
                   type="button"
                   onClick={() => openSubject(grp.subject)}
-                  className="group flex flex-col justify-between rounded-2xl border border-[#dce8dd] bg-white p-5 text-center"
+                  data-admin-static-card="true" className="flex flex-col justify-between rounded-2xl border border-[#dce8dd] bg-white p-5 text-center transition-colors duration-150 hover:border-[#176b3c]/45 hover:bg-[#f6fbf7]"
                 >
                   <div className="w-full">
                     <div className="grid grid-cols-[auto_1fr_auto] items-start gap-2.5">
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#edf7f0] text-[#176b3c] transition group-hover:bg-[#176b3c] group-hover:text-white">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#edf7f0] text-[#176b3c] transition ">
                         <BookOpen className="h-4 w-4" />
                       </span>
 
-                      <h3 className="text-center text-base font-black tracking-tight text-[#193326] group-hover:text-[#176b3c]">
+                      <h3 className="text-center text-base font-black tracking-tight text-[#193326] ">
                         {grp.subject}
                       </h3>
 
@@ -1087,11 +1200,6 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                         </span>
                       ))}
                     </div>
-                  </div>
-
-                  <div className="mt-4 flex w-full items-center justify-center gap-1.5 border-t border-slate-100 pt-3 text-xs font-bold text-[#176b3c]">
-                    <span>Open Topic-Wise Bank</span>
-                    <span>→</span>
                   </div>
                 </button>
               );
@@ -1132,24 +1240,9 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                 </button>
               )}
 
-              <select
-                aria-label="PDF Print Mode"
-                value={printMode}
-                onChange={(e) => setPrintMode(e.target.value as "with_answers" | "questions_only")}
-                className="rounded-xl border border-[#dce8dd] bg-[#f8fbf8] px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-[#176b3c]"
-              >
-                <option value="with_answers">PDF: Questions + Answer Key &amp; Exp</option>
-                <option value="questions_only">PDF: Practice Sheet Only (No Answers)</option>
-              </select>
+              
 
-              <button
-                type="button"
-                onClick={triggerPrintPdf}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#176b3c] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-[#125530]"
-              >
-                <Printer className="h-3.5 w-3.5" />
-                <span>Print as PDF</span>
-              </button>
+              
             </div>
           </div>
 
@@ -1523,9 +1616,12 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
           </div>
 
           {/* PRINTABLE WORKSHEET CONTAINER */}
-          <div id="sarjom-topic-print-sheet" data-admin-static-card="true" className="relative divide-y divide-slate-200 overflow-hidden rounded-2xl border border-[#dce8dd] bg-white">
+          <div id="sarjom-topic-print-sheet" data-admin-static-card="true" className="relative rounded-2xl border border-[#dce8dd] bg-white">
+            {/* Full Outer A4 Page Border Frame (Every Printed Page) */}
+            <div className="sarjom-page-frame" aria-hidden="true" />
+
             {/* Subtle Center Official Brand Watermark (Print Only) */}
-            <div className="sarjom-crest-watermark hidden print-only-block" aria-hidden="true">
+            <div className="sarjom-crest-watermark" aria-hidden="true">
               <img
                 src="/logo-transparent.png"
                 alt=""
@@ -1536,7 +1632,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
             </div>
 
             {/* Running Bottom Footer on Every Page (Left: SARJOM EXAM | Center: Subject/Topic | Right: https://sarjomexam.in) */}
-            <div className="sarjom-print-footer hidden">
+            <div className="sarjom-print-footer">
               <span className="font-black tracking-wide text-[#176b3c]">
                 @SARJOM EXAM (Previous Year Question Bank)
               </span>
@@ -1552,7 +1648,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
             </div>
 
             {/* Pro Branded Masthead Header (Page 1) */}
-            <div className="hidden overflow-hidden rounded-xl border-2 border-[#176b3c] bg-white print-only-block">
+            <div className="print-masthead hidden overflow-hidden rounded-xl border-2 border-[#176b3c] bg-white">
               <div className="flex items-center justify-between gap-4 border-b border-[#176b3c]/25 bg-[#f2f9f4] px-4 py-2.5">
                 <div className="flex items-center gap-3">
                   <img
@@ -1637,7 +1733,8 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                 No questions match the selected topic/exam filter.
               </div>
             ) : (
-              visibleQuestions.map((rec, index) => {
+              <div className="print-questions-stack divide-y divide-slate-200 print:divide-y-0">
+                {visibleQuestions.map((rec, index) => {
                 const pageStart = (safeTopicPage - 1) * TOPIC_PAGE_SIZE;
                 const pageEnd = pageStart + TOPIC_PAGE_SIZE;
                 const isVisibleOnScreenPage = index >= pageStart && index < pageEnd;
@@ -1654,7 +1751,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                 return (
                   <div
                     key={rec.id}
-                    className={`print-question-card px-5 py-5 ${isVisibleOnScreenPage ? "" : "hidden print:block"} ${isChecked ? "bg-[#f4fbf6]" : "bg-white"}`}
+                    className={`print-question-card px-5 py-4 ${isVisibleOnScreenPage ? "" : "hidden print:block"} ${isChecked ? "bg-[#f4fbf6]" : "bg-white"}`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
@@ -1743,12 +1840,13 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                     )}
                   </div>
                 );
-              })
+              })}
+              </div>
             )}
 
             {/* End-of-Sheet Answer Key Summary Grid (Shown when printing Practice Sheet Only) */}
             {visibleQuestions.length > 0 && printMode === "questions_only" && (
-              <div className="print-question-card hidden rounded-xl break-before-page border-2 border-[#176b3c] bg-[#f8fbf8] p-3.5 print-only-block">
+              <div className="print-answer-key-box hidden rounded-xl break-before-page border-2 border-[#176b3c] bg-[#f8fbf8] p-3.5">
                 <div className="mb-2 flex items-center justify-between border-b border-slate-300 pb-1.5">
                   <h3 className="text-xs font-black uppercase tracking-wider text-[#176b3c]">
                     SARJOM EXAM — OFFICIAL ANSWER KEY ({visibleQuestions.length} QUESTIONS)

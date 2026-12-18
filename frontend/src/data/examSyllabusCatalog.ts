@@ -4862,6 +4862,100 @@ export const ALL_EXAM_SYLLABI: ExamSyllabusRecord[] = [
   ...SSC_EXAM_SEEDS,
   ...RAILWAY_EXAM_SEEDS,
   ...ODISHA_EXAM_SEEDS,
+  {
+    id: "ousssc-combined-uniformed-services-2026",
+    title: "OUSSSC Combined Uniformed Services (Below Graduate Level) 2026",
+    description:
+      "Indicative syllabus and exam scheme for Constable (Civil), Constable (Communication), Constable OISF, Firefighter, Firefighting Driver, Driver PMT, and Traffic Constable (Advt. No. 01-CRE-2026/OUSSSC).",
+    category: "Odisha Police & Uniformed Services",
+    stateCode: "OD",
+    conductingBody: "OUSSSC",
+    qualification: "10th / +2 (Science for Communication)",
+    officialUrl: "https://ousssc.odisha.gov.in",
+    officialSyllabusPdfUrl: "https://ousssc.odisha.gov.in",
+    stages: ["Stage-I Written (MCQ)", "PM & PET (Qualifying)", "Driving Test (Bonus)", "Medical & DV"],
+    highYieldFocus: [
+      "Odia & English Grammar",
+      "Odisha GK & Current Affairs",
+      "Quant, Reasoning & Basic Computer",
+      "Physics & CS (Communication)",
+    ],
+    pyqTopicHint: "OUSSSC Constable",
+    pattern: [
+      { stage: "Common Written", subject: "Odia, English, GK, Quant/Reasoning, Computer", paper: "Odia, English, GK, Quant/Reasoning, Computer", questions: 100, marks: 100, duration: "120 min", negative: "-0.25" },
+      { stage: "Special (Communication)", subject: "Physics & Computer Science (+2 Sci)", paper: "Physics & Computer Science (+2 Sci)", questions: 100, marks: 300, duration: "120 min", negative: "-0.75" },
+      { stage: "Special (Driver/PMT)", subject: "Vehicle Maintenance & Road Rules", paper: "Vehicle Maintenance & Road Rules", questions: 50, marks: 50, duration: "60 min", negative: "-0.25" },
+    ],
+    papers: [
+      { title: "Stage-I (A) Common Written Examination (HSC / 10th Standard)", name: "Stage-I (A) Common Written Examination (HSC / 10th Standard)", description: "Stage-I (A) Common Written Examination (HSC / 10th Standard)", units: [
+          {
+            title: "Odia Language",
+            topics: [
+              "ଶବ୍ଦ, ଲିଙ୍ଗ, ବଚନ, ପୁରୁଷ",
+              "ବିଶେଷ୍ୟ, ବିଶେଷଣ, ସର୍ବନାମ, କ୍ରିୟା, ଅବ୍ୟୟ, ଉପସର୍ଗ",
+              "ପ୍ରତିଶବ୍ଦ, ବିପରୀତାର୍ଥବୋଧକ ଶବ୍ଦ, ସମୋଚ୍ଚାରିତ ଭିନ୍ନାର୍ଥକ ଶବ୍ଦ, ଅନେକାର୍ଥବୋଧକ ଶବ୍ଦ",
+              "କାରକ ଓ ବିଭକ୍ତି, ଶତ୍ଵ ବିଧି ଓ ଷତ୍ଵ ବିଧି, ସନ୍ଧି, ସମାସ, କୃଦନ୍ତ, ତଦ୍ଧିତ",
+              "ପଦ ପରିବର୍ତ୍ତନ, ବାକ୍ୟ, ପ୍ରତ୍ୟକ୍ଷୋକ୍ତି ଓ ପରୋକ୍ଷୋକ୍ତି, କ୍ରିୟାର ବାଚ୍ୟ",
+              "ରୂଢ଼ି ପ୍ରୟୋଗ, ଲୋକବାଣୀ, ସାଧାରଣ ଅଶୁଦ୍ଧି, ପ୍ରଦତ୍ତ ପରିଚ୍ଛେଦର ଅର୍ଥବୋଧ",
+            ],
+          },
+          {
+            title: "English Language",
+            topics: [
+              "Vocabulary, Synonyms & Antonyms, One-word Substitution, Idioms & Phrases",
+              "Grammar & Usage, Articles & Determiners, Prepositions, Tenses",
+              "Subject-Verb Agreement, Active/Passive Voice, Direct/Indirect Speech",
+              "Sentence Correction, Error Detection, Rearrangement, Comprehension",
+            ],
+          },
+          {
+            title: "General Knowledge",
+            topics: [
+              "Current Affairs (Odisha, National/International, Sports, Awards, Days, Books, Science/Tech)",
+              "History (Ancient, Medieval, Modern, National Movement, Odisha History & Heritage)",
+              "Geography (India Physical/Resources/Agriculture, Odisha Geography)",
+              "Polity, Economy & General Science (Class X level, Environment)",
+            ],
+          },
+          {
+            title: "Quantitative Aptitude, Reasoning & Computer",
+            topics: [
+              "Quant: Number System, Simplification, Fractions/Decimals, HCF/LCM, Percentage, Ratio, Average, SI, Mensuration, Time & Work, Speed/Distance, Basic DI",
+              "Reasoning: Verbal & Non-Verbal (Analogy, Classification, Series, Coding-Decoding, Blood Relations, Direction, Ranking, Mirror/Water Images)",
+              "Basic Computer Literacy: Hardware/Software, OS, MS Office, Internet/Email, Digital Payments, Cyber Safety, Govt Digital Services",
+            ],
+          },
+        ],
+      },
+      { title: "Stage-I (B) Special Written — Constable (Communication)", name: "Stage-I (B) Special Written — Constable (Communication)", description: "Stage-I (B) Special Written — Constable (Communication)", units: [
+          {
+            title: "Physics (+2 Science)",
+            topics: [
+              "Electrostatics, Current & Electricity, Magnetic Effects, EMI & AC, EM Waves",
+              "Optics (Ray & Wave), Dual Nature, Atoms & Nuclei, Semiconductor Electronics, Communication Systems",
+            ],
+          },
+          {
+            title: "Computer Science",
+            topics: [
+              "Fundamentals, Hardware/Software, OS, Number Systems, Programming, Algorithms & Flowcharts",
+              "Data Structures (Arrays, Stacks, Queues), DBMS, Networks, Cyber Security, Digital Communication",
+            ],
+          },
+        ],
+      },
+      { title: "Stage-I (C) Special Written — Driver PMT & Firefighting Driver", name: "Stage-I (C) Special Written — Driver PMT & Firefighting Driver", description: "Stage-I (C) Special Written — Driver PMT & Firefighting Driver", units: [
+          {
+            title: "Vehicle Maintenance & Road Rules",
+            topics: [
+              "Engine core, fuel, transmission, braking, steering/suspension, electricals, lubrication, minor troubleshooting",
+              "Traffic signals, signs, right of way, defensive driving, Motor Vehicle Act 1988, Odisha MV Rules 1993, penalties",
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ].map((exam) => ({
   id: exam.id,
   slug: exam.id,

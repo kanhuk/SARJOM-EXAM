@@ -65,7 +65,6 @@ export async function POST(request: NextRequest) {
     content_type: "syllabus",
     title: `${examName} Complete Syllabus`,
     description: summary || `Official syllabus and topic breakdown for ${examName}.`,
-    state_code: stateCode,
     status: "published",
     metadata: {
       examName,

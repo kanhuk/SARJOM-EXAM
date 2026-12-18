@@ -37,8 +37,17 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(!isLogin);
+  const [mounted, setMounted] = useState(false);
+  const [hasCachedSession, setHasCachedSession] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    try {
+      setHasCachedSession(sessionStorage.getItem("sarjom_admin_verified") === "1");
+    } catch {}
+  }, []);
 
   useEffect(() => {
     if (isLogin) {
@@ -57,10 +66,14 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       setChecking(true);
     }
 
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 6000);
+
     fetch("/api/admin/session", {
       method: "GET",
       cache: "no-store",
       credentials: "same-origin",
+      signal: controller.signal,
     })
       .then(async (response) => {
         if (!response.ok) throw new Error("Session check failed");
@@ -78,19 +91,29 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           if (typeof window !== "undefined") {
             sessionStorage.removeItem("sarjom_admin_verified");
           }
+          setAuthenticated(false);
+          setChecking(false);
           router.replace("/login");
         }
       })
       .catch(() => {
-        if (active) {
-          if (typeof window !== "undefined") {
-            sessionStorage.removeItem("sarjom_admin_verified");
-          }
-          router.replace("/login");
+        if (!active) return;
+        if (typeof window !== "undefined") {
+          sessionStorage.removeItem("sarjom_admin_verified");
         }
+        setAuthenticated(false);
+        setChecking(false);
+        router.replace("/login");
+      })
+      .finally(() => {
+        window.clearTimeout(timer);
       });
 
-    return () => { active = false; };
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [isLogin, router]);
 
   useEffect(() => {
@@ -128,15 +151,48 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   if (isLogin) return <>{children}</>;
 
-  if (checking || !authenticated) {
+  if (!isLogin && (!mounted || (checking && !hasCachedSession) || (!checking && !authenticated))) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#f4f7f3] p-6 text-[#193326]">
-        <div className="rounded-2xl border border-[#dce7dd] bg-white p-7 text-center shadow-sm">
-          <div className="mx-auto mb-3 h-7 w-7 animate-spin rounded-full border-2 border-[#d7e6da] border-t-[#167447]" />
-          <p className="font-semibold">Checking secure admin session…</p>
-          <p className="mt-1 text-sm text-slate-500">SARJOM <span className="font-semibold text-primary">EXAM</span> Control Center</p>
+      <div className="min-h-screen bg-[#f4f7f3] text-[#193326]">
+        <div className="border-b border-[#dfe8df] bg-white/95 px-4 py-4 sm:px-7">
+          <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 animate-pulse rounded-xl bg-[#e6efe8]" />
+              <div className="h-10 w-36 animate-pulse rounded-xl bg-[#176b3c]/20" />
+              <div className="hidden h-10 w-28 animate-pulse rounded-xl bg-[#e6efe8] sm:block" />
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-10 w-28 animate-pulse rounded-xl bg-[#e6efe8]" />
+              <div className="h-10 w-24 animate-pulse rounded-xl bg-[#e6efe8]" />
+            </div>
+          </div>
         </div>
-      </main>
+
+        <div className="mx-auto max-w-[1500px] px-4 py-6 sm:px-7 lg:px-9">
+          <div className="mb-5 flex items-center justify-between">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#176b3c]">
+              Verifying admin session…
+            </p>
+            <span className="text-xs text-slate-500">SARJOM EXAM Control Center</span>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="h-36 rounded-2xl border border-[#dce8dd] bg-white p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="h-9 w-9 animate-pulse rounded-xl bg-[#edf7f0]" />
+                  <div className="h-5 w-20 animate-pulse rounded-full bg-[#edf7f0]" />
+                </div>
+                <div className="mt-4 h-4 w-40 animate-pulse rounded bg-slate-200/80" />
+                <div className="mt-2.5 h-3 w-full animate-pulse rounded bg-slate-100" />
+                <div className="mt-1.5 h-3 w-3/4 animate-pulse rounded bg-slate-100" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     );
   }
 
@@ -271,7 +327,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1500px] p-4 sm:p-7 lg:p-9">
+      <main className="mx-auto w-full max-w-[1500px] px-4 pb-6 pt-2 sm:px-7 sm:pb-7 sm:pt-3 lg:px-9 lg:pb-9 lg:pt-3">
         {children}
       </main>
     </div>

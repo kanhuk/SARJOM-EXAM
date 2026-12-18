@@ -1,5 +1,6 @@
 "use client";
 
+import { adminTabClass } from "@/lib/adminTabStyles";
 import { AdminNoticeBanner } from "@/components/admin/AdminNoticeBanner";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -206,75 +207,88 @@ export default function ReportedQuestionsPage() {
       </div>
 
       {/* UNIFIED LEFT-TO-RIGHT TOOLBAR & FILTER TABS */}
-      <div className="flex flex-wrap items-center justify-start gap-2 border-b border-[#dce8dd] pb-3">
-        <Link
-          href="/admin/pyqs"
-          className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
-        >
-          PYQ Studio
-        </Link>
-        <Link
-          href="/admin/mocks"
-          className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
-        >
-          Mock Studio
-        </Link>
-        <button
-          type="button"
-          onClick={() => void loadReports()}
-          className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
-        >
-          Refresh Inbox
-        </button>
-        <button
-          type="button"
-          onClick={() => setFilterTab("all")}
-          className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
-            filterTab === "all"
-              ? "bg-[#193326] text-white"
-              : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-slate-50"
-          }`}
-        >
-          All Reports ({reports.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setFilterTab("pending")}
-          className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
-            filterTab === "pending"
-              ? "bg-amber-600 text-white"
-              : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-slate-50"
-          }`}
-        >
-          Pending Review ({pendingCount})
-        </button>
-        <button
-          type="button"
-          onClick={() => setFilterTab("resolved")}
-          className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
-            filterTab === "resolved"
-              ? "bg-[#176b3c] text-white"
-              : "border border-[#dce8dd] bg-white text-slate-700 hover:bg-slate-50"
-          }`}
-        >
-          Resolved ({resolvedCount})
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#dce8dd] pb-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setFilterTab("all")}
+            className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              adminTabClass(filterTab === "all", "primary")
+            }`}
+          >
+            All Reports ({reports.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterTab("pending")}
+            className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              adminTabClass(filterTab === "pending", "warn")
+            }`}
+          >
+            Pending Review ({pendingCount})
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterTab("resolved")}
+            className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              adminTabClass(filterTab === "resolved", "create")
+            }`}
+          >
+            Resolved ({resolvedCount})
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/admin/pyqs"
+            className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+          >
+            PYQ Studio
+          </Link>
+          <Link
+            href="/admin/mocks"
+            className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+          >
+            Mock Studio
+          </Link>
+          <button
+            type="button"
+            onClick={() => void loadReports()}
+            className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+          >
+            Refresh Inbox
+          </button>
+        </div>
       </div>
 
-      <div className="rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
+      <div className="space-y-4">
         <AdminNoticeBanner tone="err" text={errorMsg ? `Database Warning: ${errorMsg}` : null} onClose={() => setErrorMsg(null)} />
         {loading ? (
-          <p className="text-sm text-slate-500">Loading student reports...</p>
+          <div data-admin-static-card="true" className="rounded-2xl border border-[#dce8dd] bg-white p-6 text-sm text-slate-500">
+            Loading student reports...
+          </div>
         ) : visibleReports.length === 0 ? (
-          <p className="text-sm text-slate-600">No reported questions in this view right now.</p>
+          <div data-admin-static-card="true" className="rounded-2xl border border-[#dce8dd] bg-white p-6 text-sm text-slate-600">
+            No reported questions in this view right now.
+          </div>
         ) : (
-          <div className="divide-y divide-slate-200">
+          <div className="space-y-4">
             {visibleReports.map((rep) => {
               const m = rep.metadata || {};
               const isResolved = rep.status === "resolved";
+              const opts = Array.isArray((m as { options?: unknown[] }).options)
+                ? ((m as { options?: unknown[] }).options || []).map((o) => String(o ?? ""))
+                : [];
+              const hasOpts = opts.some((o) => o.trim().length > 0);
+              const letters = ["A", "B", "C", "D"];
+
               return (
-                <div key={rep.id} className="flex flex-wrap items-start justify-between gap-4 py-4">
-                  <div className="max-w-2xl space-y-1.5">
+                <article
+                  key={rep.id}
+                  data-admin-static-card="true"
+                  className="space-y-3.5 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${
@@ -287,24 +301,47 @@ export default function ReportedQuestionsPage() {
                         {m.examName} • {m.subject} • ID: {m.questionId || "N/A"}
                       </span>
                     </div>
-                    <p className="text-sm font-bold text-slate-900">{m.questionText || rep.title}</p>
-                    <p className="text-xs font-semibold text-rose-700">Issue: {m.issueType}</p>
-                    {m.comment && (
-                      <p className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 border border-slate-200">
-                        Student Note: {m.comment}
-                      </p>
-                    )}
-                    {m.appliedFixSummary && (
-                      <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 border border-emerald-200">
-                        ✓ Fix Applied: {m.appliedFixSummary}
-                      </p>
-                    )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
+
+                  <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-3.5 py-2 text-xs font-semibold text-amber-950">
+                    Issue: {m.issueType}
+                  </div>
+
+                  <p className="text-sm font-bold leading-snug text-slate-950 sm:text-base">
+                    {m.questionText || rep.title}
+                  </p>
+
+                  {hasOpts && (
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {[0, 1, 2, 3].map((i) => (
+                        <div
+                          key={i}
+                          className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs text-slate-800"
+                        >
+                          <span className="mr-1.5 font-extrabold text-[#176b3c]">{letters[i]}.</span>
+                          <span>{opts[i] || "—"}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {m.comment && (
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-700">
+                      <span className="font-bold text-slate-900">User comment:</span> {m.comment}
+                    </div>
+                  )}
+
+                  {m.appliedFixSummary && (
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-900">
+                      ✓ Fix Applied: {m.appliedFixSummary}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
                     <button
                       type="button"
                       onClick={() => void openProFixer(rep)}
-                      className="rounded-lg bg-[#176b3c] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#135731]"
+                      className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
                     >
                       Inspect &amp; Fix Question
                     </button>
@@ -312,7 +349,7 @@ export default function ReportedQuestionsPage() {
                       <button
                         type="button"
                         onClick={() => void markResolved(rep.id)}
-                        className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+                        className="rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
                       >
                         Mark Resolved
                       </button>
@@ -320,12 +357,12 @@ export default function ReportedQuestionsPage() {
                     <button
                       type="button"
                       onClick={() => void deleteReport(rep.id)}
-                      className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100"
+                      className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
                     >
                       Delete
                     </button>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
@@ -467,7 +504,7 @@ export default function ReportedQuestionsPage() {
                   <button
                     type="submit"
                     disabled={editorSaving}
-                    className="rounded-xl bg-[#176b3c] px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#135731] disabled:opacity-60"
+                    className="rounded-xl bg-teal-700 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-teal-800 disabled:opacity-60"
                   >
                     {editorSaving ? "Saving & Resolving..." : "Save Fix & Auto-Resolve"}
                   </button>

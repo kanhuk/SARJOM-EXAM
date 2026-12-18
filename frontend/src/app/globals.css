@@ -313,7 +313,7 @@ div[class*="fixed"][class*="inset-0"] {
 /* SARJOM_SCROLL_MORPH_END */
 /* === PYQ FAST CARD RENDERING === */
 .pyq-fast-card {
-  content-visibility: auto;
+  content-visibility: visible;
   contain-intrinsic-size: auto 180px;
 }
 @media print {

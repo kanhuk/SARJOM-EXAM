@@ -23,7 +23,10 @@ export async function generateMetadata({
   const slug = record.slug || record.id;
   const canonicalUrl = `https://www.sarjomexam.in/syllabus/${encodeURIComponent(slug)}`;
   const title = `${record.title} Syllabus 2026: Exam Pattern, Negative Marking & PDF`;
-  const description = `Download ${record.title} official syllabus PDF, paper-wise exam pattern, negative marking rules, and topic-wise preparation checklist by ${record.conductingBody}.`;
+  const hasBody = record.title.toLowerCase().includes(record.conductingBody.toLowerCase());
+  const description = hasBody
+    ? `Download ${record.title} official syllabus PDF, paper-wise exam pattern, negative marking rules, and topic-wise preparation checklist.`
+    : `Download ${record.title} official syllabus PDF, paper-wise exam pattern, negative marking rules, and topic-wise preparation checklist by ${record.conductingBody}.`;
 
   return {
     title,
@@ -110,19 +113,25 @@ export default async function SyllabusDetailPage({
           <h2 className="text-sm font-black text-slate-900 dark:text-white">
             Frequently Asked Questions — {record.title}
           </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 flex flex-col gap-2.5">
             {faqs.map((faq, idx) => (
-              <div
+              <details
                 key={idx}
-                className="rounded-2xl border border-[#e4f0e7] bg-[#f7fcf8] p-4 dark:border-emerald-900/40 dark:bg-[#091510]"
+                className="group rounded-xl border border-border bg-background/60 transition open:border-[#176b3c]/40 open:bg-surface"
               >
-                <h3 className="text-xs font-extrabold text-slate-900 dark:text-white">
-                  {faq.question}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-sm font-bold text-text-primary hover:bg-emerald-500/[0.05] [&::-webkit-details-marker]:hidden">
+                  <span>{faq.question}</span>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-xs text-text-secondary transition-transform duration-200 group-open:rotate-180 group-open:text-[#176b3c]"
+                  >
+                    ▼
+                  </span>
+                </summary>
+                <div className="border-t border-border/70 px-4 py-3 text-sm leading-relaxed text-text-secondary">
                   {faq.answer}
-                </p>
-              </div>
+                </div>
+              </details>
             ))}
           </div>
         </div>

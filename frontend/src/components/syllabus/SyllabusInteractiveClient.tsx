@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { SyllabusHeroHeader } from "@/components/syllabus/SyllabusHeroHeader";
 import Link from "next/link";
 import {
   CheckSquare,
@@ -36,7 +37,7 @@ export function SyllabusInteractiveClient({ record }: { record: ExamSyllabusReco
 
   const cleanDescription =
     !record.description || /Admit Card Out|Advt\.\s*No\./i.test(record.description)
-      ? `Stage-wise exam pattern, marking scheme, and interactive topic checklist for ${cleanExamTitle}.`
+      ? `Stage-wise exam pattern, marking scheme, and interactive topic checklist.`
       : record.description.trim();
 
   const storageKey = `sarjom_syllabus_progress_${record.id}`;
@@ -257,96 +258,14 @@ export function SyllabusInteractiveClient({ record }: { record: ExamSyllabusReco
         </nav>
 
         {/* HERO HEADER (ZERO REPETITION) */}
-        <header className="rounded-3xl border border-[#d6e8da] bg-white p-6 shadow-xs dark:border-emerald-900/50 dark:bg-[#0d1c16] sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#176b3c] dark:text-emerald-400">
-              {record.conductingBody}
-            </span>
-
-            {record.officialUrl && (
-              <a
-                href={record.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="no-print inline-flex items-center gap-1.5 text-xs font-extrabold text-[#176b3c] hover:underline dark:text-emerald-400"
-              >
-                <span>Official Portal</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            )}
-          </div>
-
-          <h1 className="mt-3 text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-            {cleanExamTitle}: Syllabus &amp; Exam Pattern
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {cleanDescription}
-          </p>
-
-          {/* Action Toolbar */}
-          <div className="no-print mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-5 dark:border-slate-800/80">
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#176b3c] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#125530]"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>Print / Save Syllabus PDF</span>
-            </button>
-            <Link
-              href={`/exams/details?id=${encodeURIComponent(slugOrId)}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-800 transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
-            >
-              <Award className="h-3.5 w-3.5 text-[#176b3c]" />
-              <span>Exam Details</span>
-            </Link>
-            <Link
-              href={`/pyq?q=${encodeURIComponent(record.pyqTopicHint || cleanExamTitle)}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-800 transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
-            >
-              <BookOpen className="h-3.5 w-3.5 text-[#176b3c]" />
-              <span>Practice PYQs</span>
-            </Link>
-            <Link
-              href={`/mock-test?exam=${encodeURIComponent(cleanExamTitle)}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-800 transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
-            >
-              <PlayCircle className="h-3.5 w-3.5 text-[#176b3c]" />
-              <span>Attempt Mock Test</span>
-            </Link>
-          </div>
-
-          {/* Progress Bar (Only visible when user starts ticking topics) */}
-          {completedCount > 0 && (
-            <div className="no-print mt-5 rounded-2xl border border-[#d6e8da] bg-[#f7fcf8] p-4 dark:border-emerald-900/50 dark:bg-[#091510]">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#176b3c] dark:text-emerald-400" />
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                    Your Progress
-                  </span>
-                  <span className="rounded-md bg-[#176b3c] px-2 py-0.5 text-xs font-black text-white">
-                    {completedCount} / {totalTopics} Topics ({percentComplete}%)
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={resetProgress}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-rose-600"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                  <span>Reset</span>
-                </button>
-              </div>
-              <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                <div
-                  className="h-full rounded-full bg-[#176b3c] transition-all duration-300"
-                  style={{ width: `${percentComplete}%` }}
-                />
-              </div>
-            </div>
-          )}
-        </header>
+        <SyllabusHeroHeader
+          conductingBody={record.conductingBody}
+          cleanExamTitle={cleanExamTitle}
+          cleanDescription={cleanDescription}
+          officialUrl={record.officialUrl}
+          slugOrId={slugOrId}
+          pyqTopicHint={record.pyqTopicHint}
+        />
 
         {/* UNIFIED EXAM PATTERN & SELECTION ROADMAP */}
         {record.pattern && record.pattern.length > 0 && (
@@ -464,9 +383,11 @@ export function SyllabusInteractiveClient({ record }: { record: ExamSyllabusReco
                       {paper.name}
                     </h2>
                     {paper.description && (
-                      <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-                        {paper.description.replace(/\s+2025(?=\.)/g, "")}
-                      </p>
+                      paper.description.trim().toLowerCase() !== paper.name.trim().toLowerCase() && (
+                        <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                          {paper.description.replace(/\s+2025(?=\.)/g, "")}
+                        </p>
+                      )
                     )}
                   </div>
                   <div className="no-print flex shrink-0 items-center gap-2.5">
