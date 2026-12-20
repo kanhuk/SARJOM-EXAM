@@ -71,17 +71,43 @@ export async function POST(request: NextRequest) {
     showTrustCounters: body?.showTrustCounters !== false,
   };
 
-  const row = {
-    id: "site-home-config",
-    content_type: "site_config",
-    title: "Home Page Configuration",
+  const mode = body?.mode === "draft" ? "draft" : "publish";
+
+  const draftRow = {
+    id: "site-home-config-draft",
+    content_type: "site_config_draft",
+    title: "Home Page Configuration (Draft)",
     description: metadata.announcementText,
-    status: "published",
+    status: "draft",
+    updated_at: now,
     metadata,
   };
 
-  const { error } = await supabase.from("content").upsert(row, { onConflict: "id" });
-  if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  const { error: draftErr } = await supabase
+    .from("content")
+    .upsert(draftRow, { onConflict: "id" });
+  if (draftErr) {
+    return NextResponse.json({ success: false, error: draftErr.message }, { status: 500 });
+  }
 
-  return NextResponse.json({ success: true, config: metadata });
+  if (mode === "publish") {
+    const liveRow = {
+      id: "site-home-config",
+      content_type: "site_config",
+      title: "Home Page Configuration",
+      description: metadata.announcementText,
+      status: "published",
+      updated_at: now,
+      metadata,
+    };
+
+    const { error: liveErr } = await supabase
+      .from("content")
+      .upsert(liveRow, { onConflict: "id" });
+    if (liveErr) {
+      return NextResponse.json({ success: false, error: liveErr.message }, { status: 500 });
+    }
+  }
+
+  return NextResponse.json({ success: true, mode, config: metadata });
 }

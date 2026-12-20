@@ -1,4 +1,10 @@
 import { SYNCED_ADMIN_PYQ_DATASETS } from "./syncedAdminPyqBank";
+import { ugcNetEconomicsJune2026Paper2Questions } from "./ugcNetEconomicsJune2026Paper2";
+import { ugcNetEconomicsDec2025Paper2Questions } from "./ugcNetEconomicsDec2025Paper2";
+import { ugcNetGeneralPaperDec2025Paper1Questions } from "./ugcNetGeneralPaperDec2025Paper1";
+import { ugcNetEconomicsJune2025Paper2Questions } from "./ugcNetEconomicsJune2025Paper2";
+import { ugcNetGeneralPaperJune2025Paper1Questions } from "./ugcNetGeneralPaperJune2025Paper1";
+import { ugcNetGeneralPaperJune2026Paper1Questions } from "./ugcNetGeneralPaperJune2026Paper1";
 import { QuestionData } from "./odishaPoliceSi2023Paper1";
 import { cuetPgSociology2023Shift3Questions } from "./cuetPgSociology2023Shift3";
 import { cuetPgSociology2024Shift1Questions } from "./cuetPgSociology2024Shift1";
@@ -71,6 +77,7 @@ export interface PyqDatasetEntry {
 }
 
 export const ALL_PYQ_DATASETS: PyqDatasetEntry[] = [
+  { examName: "UGC NET", year: "2026", paper: "Economics Paper II", questions: ugcNetEconomicsJune2026Paper2Questions },
   ...SYNCED_ADMIN_PYQ_DATASETS,
   { examName: "CUET PG", year: "2023", paper: "Sociology Shift3", questions: cuetPgSociology2023Shift3Questions },
   { examName: "CUET PG", year: "2024", paper: "Sociology Shift1", questions: cuetPgSociology2024Shift1Questions },

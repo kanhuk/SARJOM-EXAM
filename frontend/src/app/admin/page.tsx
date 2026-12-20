@@ -9,14 +9,13 @@ const REAL_CATALOG_PYQ_COUNT = TOTAL_CATALOG_PYQ_COUNT;
 import { fetchWithInstantCache } from "@/lib/sarjomCache";
 
 const ADMIN_CARD_TONES: Record<string, string> = {
-  "/admin/pyqs": "bg-emerald-50 text-[#176b3c] border-emerald-200/80",
-  "/admin/mocks": "bg-indigo-50 text-indigo-700 border-indigo-200/80",
-  "/admin/exams": "bg-teal-50 text-teal-700 border-teal-200/80",
-  "/admin/reported-questions": "bg-amber-50 text-amber-800 border-amber-200/80",
-  "/admin/syllabus": "bg-sky-50 text-sky-700 border-sky-200/80",
-  "/admin/home-page": "bg-slate-100 text-slate-700 border-slate-200",
-  "/admin/tools": "bg-violet-50 text-violet-700 border-violet-200/80",
-  "/admin/students-corner": "bg-rose-50 text-rose-700 border-rose-200/80",
+  "/admin/exams": "border-[#dce8dd] hover:border-[#176b3c]",
+  "/admin/updates": "border-[#dce8dd] hover:border-[#176b3c]",
+  "/admin/pyqs": "border-[#dce8dd] hover:border-[#176b3c]",
+  "/admin/mocks": "border-[#dce8dd] hover:border-[#176b3c]",
+  "/admin/reported-questions": "border-amber-200 hover:border-amber-500",
+  "/admin/students-corner": "border-[#dce8dd] hover:border-[#176b3c]",
+  "/admin/syllabus": "border-[#dce8dd] hover:border-[#176b3c]",
 };
 
 export default function AdminPage() {
@@ -94,14 +93,6 @@ export default function AdminPage() {
       icon: "▧",
       badge: stats ? `${stats.totalSyllabi} Syllabi` : "Active Studio",
       accent: "from-indigo-500 to-violet-600",
-    },
-    {
-      title: "Home Page Management",
-      description: "Review homepage presentation, announcements, and featured exam sections.",
-      href: "/admin/home-page",
-      icon: "⌂",
-      badge: "Site Editor",
-      accent: "from-emerald-600 to-green-700",
     },
     {
       title: "Health & JSON Backup",

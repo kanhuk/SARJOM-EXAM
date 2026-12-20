@@ -142,6 +142,21 @@ type QuestionReport = {
 
 
 const curatedCatalog: PaperCard[] = [
+  { id: "ugc-net-gp-2026-p1-full", exam: "UGC NET", title: "UGC NET June 2026 Paper I (General Paper)", subject: "Paper I", category: "pyq", year: "2026", paper: "Paper I (General Paper)", shift: "June 2026 Official", questionsCount: 50, durationMinutes: 60, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-gp-2025-jun-p1-full", exam: "UGC NET", title: "UGC NET June 2025 Paper I (General Paper)", subject: "Paper I", category: "pyq", year: "2025", paper: "Paper I (June 2025)", shift: "29 June 2025 Shift 2 Official", questionsCount: 50, durationMinutes: 60, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: true },
+  { id: "ugc-net-econ-2025-jun-p2-full", exam: "UGC NET", title: "UGC NET June 2025 Economics Paper II", subject: "Economics", category: "pyq", year: "2025", paper: "Economics Paper II (June 2025)", shift: "29 June 2025 Shift 2 Official", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: true },
+  { id: "ugc-net-gp-2025-dec-p1-full", exam: "UGC NET", title: "UGC NET Dec 2025 Paper I (General Paper)", subject: "Paper I", category: "pyq", year: "2025", paper: "Paper I (Dec 2025)", shift: "07 Jan 2026 Shift 1 Official", questionsCount: 50, durationMinutes: 60, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2025-dec-p2-full", exam: "UGC NET", title: "UGC NET Dec 2025 Economics Paper II", subject: "Economics", category: "pyq", year: "2025", paper: "Economics Paper II (Dec 2025)", shift: "07 Jan 2026 Shift 1 Official", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-public", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - Public Economics", subject: "Public Economics", category: "topic", year: "2026", paper: "Paper II - Public Economics", shift: "June 2026 Official", questionsCount: 6, durationMinutes: 15, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-indian-econ", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - Indian Economy", subject: "Indian Economy", category: "topic", year: "2026", paper: "Paper II - Indian Economy", shift: "June 2026 Official", questionsCount: 18, durationMinutes: 30, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-money", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - Money and Banking", subject: "Money and Banking", category: "topic", year: "2026", paper: "Paper II - Money and Banking", shift: "June 2026 Official", questionsCount: 4, durationMinutes: 15, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-growth", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - Growth and Development Economics", subject: "Growth and Development Economics", category: "topic", year: "2026", paper: "Paper II - Growth and Development Economics", shift: "June 2026 Official", questionsCount: 10, durationMinutes: 20, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-macro", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - Macro Economics", subject: "Macro Economics", category: "topic", year: "2026", paper: "Paper II - Macro Economics", shift: "June 2026 Official", questionsCount: 13, durationMinutes: 25, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-stats", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - Statistics and Econometrics", subject: "Statistics and Econometrics", category: "topic", year: "2026", paper: "Paper II - Statistics and Econometrics", shift: "June 2026 Official", questionsCount: 10, durationMinutes: 20, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-micro", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - Micro Economics", subject: "Micro Economics", category: "topic", year: "2026", paper: "Paper II - Micro Economics", shift: "June 2026 Official", questionsCount: 18, durationMinutes: 30, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-intl", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - International Economics", subject: "International Economics", category: "topic", year: "2026", paper: "Paper II - International Economics", shift: "June 2026 Official", questionsCount: 11, durationMinutes: 22, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-env", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - Environmental Economics and Demography", subject: "Environmental Economics and Demography", category: "topic", year: "2026", paper: "Paper II - Environmental Economics and Demography", shift: "June 2026 Official", questionsCount: 7, durationMinutes: 15, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
+  { id: "ugc-net-econ-2026-p2-s-math", exam: "UGC NET", title: "UGC NET Economics June 2026 Paper II - Mathematical Economics", subject: "Mathematical Economics", category: "topic", year: "2026", paper: "Paper II - Mathematical Economics", shift: "June 2026 Official", questionsCount: 3, durationMinutes: 15, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
   { id: "ossc-cgl-2022-shift1-full", exam: "OSSC CGL", title: "OSSC CGL 2021 Official Paper: 18 Oct 2022 (Shift 1 Full Paper)", subject: "All Subjects (Full Shift)", category: "pyq", year: "2022", paper: "Shift 1", shift: "18 Oct 2022 Official", questionsCount: 200, durationMinutes: 180, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
   { id: "ossc-cgl-2022-shift2-full", exam: "OSSC CGL", title: "OSSC CGL 2021 Official Paper: 18 Oct 2022 (Shift 2 Full Paper)", subject: "All Subjects (Full Shift)", category: "pyq", year: "2022", paper: "Shift 2", shift: "18 Oct 2022 Official", questionsCount: 200, durationMinutes: 180, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
   { id: "ossc-cgl-2022-s1-math", exam: "OSSC CGL", title: "OSSC CGL 2022 Shift 1 Mathematics Official PYQ Set", subject: "Mathematics", category: "subject", year: "2022", paper: "Shift 1 - Mathematics", shift: "18 Oct 2022 Official", questionsCount: 50, durationMinutes: 45, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
@@ -2004,7 +2019,13 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   const currentExamCatalog = useMemo(() => {
 
-    return mergedCatalog.filter((item) => item.exam.toLowerCase() === selectedExam.toLowerCase());
+    return mergedCatalog
+      .filter((item) => item.exam.toLowerCase() === selectedExam.toLowerCase())
+      .sort((a, b) => {
+        const aTop = /paper i|general paper/i.test(`${a.paper} ${a.title}`) ? 0 : 1;
+        const bTop = /paper i|general paper/i.test(`${b.paper} ${b.title}`) ? 0 : 1;
+        return aTop - bTop;
+      });
 
   }, [mergedCatalog, selectedExam]);
 
@@ -2029,76 +2050,72 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   const displayCards = useMemo(() => {
 
     return currentExamCatalog.filter((item) => {
-
       if (item.category !== activeTab) return false;
-
-      if (activeTab === "pyq" && selectedYear !== "All" && item.year !== selectedYear) return false;
-
-      if ((activeTab === "subject" || activeTab === "topic") && selectedSubjectFilter !== "All" && !item.subject.toLowerCase().includes(selectedSubjectFilter.toLowerCase())) return false;
-
+      if (activeTab === "pyq" && selectedYear !== "All" && String(item.year) !== String(selectedYear)) return false;
+      if (selectedSubjectFilter !== "All") {
+        const hay = `${item.subject || ""} ${item.paper || ""} ${item.title || ""}`.toLowerCase();
+        const sub = selectedSubjectFilter.toLowerCase();
+        if (sub === "paper i") {
+          if (!/paper\s*(i|1)\b|general paper/i.test(hay)) return false;
+        } else if (!hay.includes(sub)) {
+          return false;
+        }
+      }
       return true;
-
     });
-
   }, [currentExamCatalog, activeTab, selectedYear, selectedSubjectFilter]);
 
+  const availableExamYears = useMemo<string[]>(() => {
+    const years = Array.from(
+      new Set(
+        currentExamCatalog
+          .filter((item: any) => item.category === activeTab)
+          .map((item: any) => String(item.year || "").trim())
+          .filter((y: string) => /^\d{4}$/.test(y))
+      )
+    ).sort((a: string, b: string) => Number(b) - Number(a));
+    return ["All", ...years];
+  }, [currentExamCatalog, activeTab]);
 
-
-  const activeQuestions = useMemo(() => {
-
-    if (!activePaper) return questions;
-
-
-
-    if (activePaper.id.startsWith("smart-quiz-mistake-")) {
-
-      const targetPaperId = activePaper.id.slice("smart-quiz-mistake-".length);
-
-      const targetIds = new Set(
-
-        mistakesHistory
-
-          .filter((m) => m.paperId === targetPaperId)
-
-          .map((m) => m.questionId)
-
-      );
-
-
-
-      return questions.filter((question) => targetIds.has(question.id));
-
+  const availableExamSubjects = useMemo<string[]>(() => {
+    if (selectedExam.toLowerCase() === "ugc net") {
+      const extra = new Set<string>();
+      for (const item of currentExamCatalog as any[]) {
+        const hay = `${item.paper || ""} ${item.title || ""} ${item.subject || ""}`;
+        for (const s of [
+          "History",
+          "Political Science",
+          "Sociology",
+          "Geography",
+          "Commerce",
+          "English",
+          "Psychology",
+          "Education",
+          "Philosophy",
+          "Law",
+          "Computer Science",
+        ]) {
+          if (new RegExp(`\\b${s}\\b`, "i").test(hay)) extra.add(s);
+        }
+      }
+      return ["All", "Paper I", "Economics", ...Array.from(extra).sort((a, b) => a.localeCompare(b))];
     }
+    const found = new Set<string>();
+    for (const item of currentExamCatalog as any[]) {
+      if (item.subject && !/^all subjects/i.test(String(item.subject).trim())) {
+        found.add(String(item.subject).trim());
+      }
+    }
+    return ["All", ...Array.from(found).sort((a, b) => a.localeCompare(b))];
+  }, [currentExamCatalog, selectedExam]);
 
-
-
-    return questions.filter((item) => {
-
-      const matchExam = item.metadata.examName
-
-        ? item.metadata.examName.toLowerCase() === activePaper.exam.toLowerCase()
-
-        : false;
-
-      const matchYear = activePaper.year
-
-        ? item.metadata.year === activePaper.year
-
-        : true;
-
-      const matchPaper = activePaper.paper
-
-        ? item.metadata.paper?.toLowerCase() === activePaper.paper.toLowerCase()
-
-        : true;
-
-
-
-      return matchExam && matchYear && matchPaper;
-
-    });
-
-  }, [questions, activePaper, mistakesHistory]);
+  const activeQuestions = useMemo<typeof questions>(() => {
+    if (!activePaper) return questions;
+    const paperKey = (activePaper as unknown as { datasetKey?: string }).datasetKey;
+    if (!paperKey) return questions;
+    const pool = (questions as Array<{ datasetKey?: string }>).filter((q) => q.datasetKey === paperKey);
+    return (pool.length > 0 ? pool : questions) as typeof questions;
+  }, [questions, activePaper]);
 
 
 
@@ -3079,9 +3096,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
                             onClick={() => {
 
                               setSelectedExam(exam);
-
+                              setSelectedSubjectFilter("All");
+                              setSelectedYear("All");
                               setExamDropdownOpen(false);
-
                               setExamSearch("");
 
                             }}
@@ -3106,6 +3123,22 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   )}
 
+                </div>
+                <div data-testid="TopSelectSubjectDropdown" className="flex items-center gap-2 ml-2">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-400">
+                    SELECT SUBJECT:
+                  </span>
+                  <select
+                    value={selectedSubjectFilter}
+                    onChange={(e) => setSelectedSubjectFilter(e.target.value)}
+                    className="rounded-xl border border-border bg-background px-3.5 py-1.5 text-xs font-bold text-text-primary outline-none transition hover:border-emerald-500 dark:hover:border-amber-400"
+                  >
+                    {availableExamSubjects.map((sub) => (
+                      <option key={sub} value={sub}>
+                        {sub === "All" ? "All Subjects" : sub}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
               </div>
@@ -3240,7 +3273,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 <span className="font-bold text-slate-400 mr-2 uppercase text-[11px]">FILTER BY YEAR:</span>
 
-                {["All", "2025", "2024", "2023", "2022", "2019", "2018"].map((yr) => (
+                {availableExamYears.map((yr) => (
 
                   <button
 

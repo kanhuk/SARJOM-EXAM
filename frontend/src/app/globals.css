@@ -340,3 +340,27 @@ div[class*="fixed"][class*="inset-0"] {
   border-left-width: 1px !important;
   border-left-color: #dce8dd !important;
 }
+
+/* ADMIN_CARDS_NO_HOVER */
+[data-admin-static-card="true"],
+[data-admin-static-card="true"]:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+:root {
+  --brand-primary: #059669;
+  --brand-primary-dark: #047857;
+  --brand-accent: var(--brand-primary);
+  --site-bg: #f8fafc;
+  --site-surface: #ffffff;
+  --site-radius: 16px;
+}
+
+[data-card-elevation="flat"] [data-admin-static-card="true"] {
+  box-shadow: none;
+}
+[data-card-elevation="elevated"] [data-admin-static-card="true"] {
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.18);
+}

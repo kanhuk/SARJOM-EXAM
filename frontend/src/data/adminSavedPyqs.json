@@ -277,5 +277,36 @@
       "verified": true,
       "updatedAt": "2026-12-02T06:28:45.889Z"
     }
+  },
+  {
+    "id": "cuet-pg-soc-2023-s3-12",
+    "content_type": "pyq",
+    "title": "Simplify: 0.9 - [2.3 - 3.2(7.3 - 5.4 - 3.7)] (with vinculum over 5.4 - 3.7 => 7.3 - 1.7 = 5.6 -> 3.2 - ... = 0)",
+    "description": "NTA Key: (2) 0. Evaluating with standard bar/grouping: 0.9 - [2.3 - 3.2 - (7.3 - 5.4 - 3.7)] = 0.9 - [-0.9 - (-1.8)] = 0.9 - 0.9 = 0.",
+    "status": "published",
+    "metadata": {
+      "question": "Simplify: 0.9 - [2.3 - 3.2(7.3 - 5.4 - 3.7)] (with vinculum over 5.4 - 3.7 => 7.3 - 1.7 = 5.6 -> 3.2 - ... = 0)",
+      "options": [
+        "0.18",
+        "0",
+        "1.8",
+        "-2.6"
+      ],
+      "answerIndex": 1,
+      "examName": "CUET PG",
+      "year": "2023",
+      "paper": "Sociology Shift3",
+      "subject": "Mathematics",
+      "topic": "Simplification (BODMAS)",
+      "explanation": "NTA Key: (2) 0. Evaluating with standard bar/grouping: 0.9 - [2.3 - 3.2 - (7.3 - 5.4 - 3.7)] = 0.9 - [-0.9 - (-1.8)] = 0.9 - 0.9 = 0.",
+      "optionExplanations": [
+        "Incorrect (0.18): NTA CUET-PG final key confirms '0' rather than '0.18' (NTA Key: (2) 0. Evaluating with standard bar/grouping: 0.9 - [2.3 - 3.2 - (7.3 - 5.4 - 3.7)] = 0.9 - [-0.9 - (-1.8)] = 0.9 - 0.9 = 0.).",
+        "Correct (0): NTA Key: (2) 0. Evaluating with standard bar/grouping: 0.9 - [2.3 - 3.2 - (7.3 - 5.4 - 3.7)] = 0.9 - [-0.9 - (-1.8)] = 0.9 - 0.9 = 0.",
+        "Incorrect (1.8): NTA CUET-PG final key confirms '0' rather than '1.8' (NTA Key: (2) 0. Evaluating with standard bar/grouping: 0.9 - [2.3 - 3.2 - (7.3 - 5.4 - 3.7)] = 0.9 - [-0.9 - (-1.8)] = 0.9 - 0.9 = 0.).",
+        "Incorrect (-2.6): NTA CUET-PG final key confirms '0' rather than '-2.6' (NTA Key: (2) 0. Evaluating with standard bar/grouping: 0.9 - [2.3 - 3.2 - (7.3 - 5.4 - 3.7)] = 0.9 - [-0.9 - (-1.8)] = 0.9 - 0.9 = 0.)."
+      ],
+      "verified": true,
+      "updatedAt": "2026-12-18T15:59:02.925Z"
+    }
   }
 ]

@@ -8,7 +8,6 @@ import AdminCommandPalette from "@/components/admin/AdminCommandPalette";
 
 const adminLinks = [
   { href: "/admin", label: "Dashboard", icon: "▦" },
-  { href: "/admin/home-page", label: "Home Page Management", icon: "⌂" },
   { href: "/admin/exams", label: "Exams Management", icon: "◎" },
   { href: "/admin/updates", label: "Exam Updates & Alerts", icon: "✦" },
   { href: "/admin/pyqs", label: "PYQ Management", icon: "▤" },
@@ -19,13 +18,12 @@ const adminLinks = [
 ];
 
 const editingLinks = [
-  { href: "/site-editing", label: "Page Design", icon: "▦" },
-  { href: "/site-editing/text", label: "Text & Headings", icon: "T" },
+  { href: "/site-editing", label: "Dashboard", icon: "▦" },
+  { href: "/site-editing/home-page", label: "Home Page", icon: "⌂" },
   { href: "/site-editing/theme", label: "Colors & Theme", icon: "◐" },
-  { href: "/site-editing/sections", label: "Sections & Cards", icon: "▤" },
-  { href: "/site-editing/navigation", label: "Navigation & Buttons", icon: "↗" },
-  { href: "/site-editing/preview", label: "Responsive Preview", icon: "▣" },
-  { href: "/site-editing/history", label: "Version History", icon: "↺" },
+  { href: "/site-editing/studio", label: "Brand & Studio", icon: "✦" },
+  { href: "/site-editing/preview", label: "Preview", icon: "▣" },
+  { href: "/site-editing/history", label: "History", icon: "↺" },
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
