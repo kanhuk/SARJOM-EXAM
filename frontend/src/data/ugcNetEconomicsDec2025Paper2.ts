@@ -1001,7 +1001,7 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Not an error-free expectation"
     ],
     "correctAnswer": 0,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494692): Option 1.",
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494692): Option 1. | Solved fallback: Hansen is NOT the developer of rational expectations (Muth 1961).",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -1079,7 +1079,7 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Average cost keeps decreasing over the relevant range of output"
     ],
     "correctAnswer": 3,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494758): Option 4.",
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494758): Option 4. | Solved fallback: Natural monopoly occurs when AC falls continuously over the relevant output range.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -1104,8 +1104,8 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Kaldor's Growth Laws",
       "Harrod's Knife-edged Instability"
     ],
-    "correctAnswer": 0,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494762): Option 1.",
+    "correctAnswer": 1,
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494762): Option 1. | Solved fallback: Big-Push links to Low-Level Equilibrium Trap & Critical Minimum Effort.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -1208,8 +1208,8 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Preferential Trade Agreement",
       "Free Trade Agreement"
     ],
-    "correctAnswer": 2,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494715): Option 3.",
+    "correctAnswer": 1,
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494715): Option 3. | Solved fallback: Replacing higher-cost domestic output with lower-cost member imports is Trade Creation.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -1365,7 +1365,7 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Interest rate decreases from trap"
     ],
     "correctAnswer": 2,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494727): Option 3.",
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494727): Option 3. | Solved fallback: In a liquidity trap, additional money is absorbed as idle cash balances.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -1417,7 +1417,7 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Vertical inequality"
     ],
     "correctAnswer": 0,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494702): Option 1.",
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494702): Option 1. | Solved fallback: Headcount index measures the share/count below the poverty line.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -1494,8 +1494,8 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Pareto-Bains",
       "Kaldor-Hicks"
     ],
-    "correctAnswer": 2,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494742): Option 3.",
+    "correctAnswer": 3,
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494742): Option 3. | Solved fallback: Compensation criterion is Kaldor-Hicks.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -1572,8 +1572,8 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Underwriting new capital issues",
       "Regulating portfolio managers"
     ],
-    "correctAnswer": 3,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494753): Option 4.",
+    "correctAnswer": 2,
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494753): Option 4. | Solved fallback: Underwriting new capital issues is not SEBI's regulatory function.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -1728,8 +1728,8 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "M zero",
       "O zero"
     ],
-    "correctAnswer": 1,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494721): Option 2.",
+    "correctAnswer": 2,
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494721): Option 2. | Solved fallback: Dalton's M = (A - O)/O is 0 at optimum population.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -1754,8 +1754,8 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Ministry of Industry & Commerce",
       "MoSPI"
     ],
-    "correctAnswer": 0,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494722): Option 1.",
+    "correctAnswer": 3,
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494722): Option 1. | Solved fallback: NSSO and CSO fall under MoSPI.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -2066,8 +2066,8 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Stackelberg",
       "Sweezy"
     ],
-    "correctAnswer": 0,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494717): Option 1.",
+    "correctAnswer": 3,
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494717): Option 1. | Solved fallback: Kinked demand curve model is associated with Paul Sweezy.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -2196,8 +2196,8 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Persian",
       "Sanskrit"
     ],
-    "correctAnswer": 0,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494700): Option 1.",
+    "correctAnswer": 1,
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494700): Option 1. | Solved fallback: Etymologically 'money' traces to Latin (Moneta).",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -2300,8 +2300,8 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "(P - AC)/P",
       "(P + AC)/P"
     ],
-    "correctAnswer": 2,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494766): Option 3.",
+    "correctAnswer": 0,
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494766): Option 3. | Solved fallback: Lerner index of monopoly power is (P - MC)/P.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
@@ -2327,7 +2327,7 @@ export const ugcNetEconomicsDec2025Paper2Questions: Array<QuestionData & { metad
       "Adolf Wagner"
     ],
     "correctAnswer": 3,
-    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494767): Option 4.",
+    "explanation": "UGC NET Dec 2025 AK (07.01.2026 Shift 1, QId 4324494767): Option 4. | Solved fallback: Increasing public expenditure / state activity law is Adolf Wagner.",
     "optionExplanations": [
       "Synced from Dec 2025 QP/AK PDF.",
       "Synced from Dec 2025 QP/AK PDF.",
