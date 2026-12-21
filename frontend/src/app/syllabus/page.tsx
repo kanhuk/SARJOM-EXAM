@@ -234,21 +234,21 @@ export default function SyllabusDirectoryPage() {
   return (
     <div className="min-h-screen bg-background pb-24 text-text-primary transition-colors">
       {/* HERO HEADER (MATCHING /EXAMS & /UPDATES) */}
-      <header className="relative overflow-hidden border-b border-border bg-surface/85 px-4 py-10 shadow-xs sm:py-12">
+      <header className="relative overflow-hidden bg-transparent px-4 py-2 sm:py-4 sm:py-5.5">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(18,107,61,0.10),transparent_65%)]" />
         <div className="relative z-10 mx-auto max-w-6xl text-center">
           <h1 className="text-2xl font-black tracking-tight text-text-primary sm:text-4xl lg:text-[40px]">
-            Complete Exam Syllabus &amp; Subject Breakdown
+            Exam Syllabus
           </h1>
-          <p className="mx-auto mt-3 max-w-5xl text-sm leading-relaxed text-text-secondary sm:text-[15px] lg:whitespace-nowrap">
-            Track unit-by-unit completion, check paper-wise marking schemes, and print official A4 syllabus checklists.
+          <p className="mx-auto mt-2 max-w-5xl text-sm leading-relaxed text-text-secondary sm:text-[15px] lg:whitespace-nowrap">
+            Unit-wise tracking, marking schemes, and printable checklists.
           </p>
         </div>
       </header>
 
       {/* UNIFIED FILTER TOOLBAR + 3-COLUMN GRID */}
-      <main className="mx-auto max-w-7xl px-4 pt-7 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-xs">
+      <main className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+        <div data-admin-static-card="true" className="rounded-2xl border border-border bg-surface p-3.5 shadow-xs">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             {/* Search Input */}
             <div className="relative flex-1">
@@ -383,7 +383,7 @@ export default function SyllabusDirectoryPage() {
 
         {/* 3-COLUMN SYLLABUS DIRECTORY GRID */}
         {filteredRecords.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-border bg-surface p-12 text-center">
+          <div data-admin-static-card="true" className="mt-3 rounded-2xl border border-border bg-surface p-8 text-center">
             <h2 className="text-base font-extrabold text-text-primary">
               No matching syllabus found
             </h2>
@@ -404,7 +404,7 @@ export default function SyllabusDirectoryPage() {
             </button>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filteredRecords.map((item) => {
               const cleanTitle = item.title
                 .replace(/\s*[—–-]\s*Syllabus\s*$/i, "")
@@ -424,7 +424,7 @@ export default function SyllabusDirectoryPage() {
               return (
                 <article
                   key={item.id}
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-5 shadow-2xs transition hover:-translate-y-0.5 hover:border-emerald-600/60 hover:shadow-md"
+                  data-admin-static-card="true" className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-2xs"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -434,7 +434,7 @@ export default function SyllabusDirectoryPage() {
                     </div>
 
                     <div className="mt-3 min-h-[64px]">
-                      <h2 className="line-clamp-2 text-base font-extrabold leading-snug text-text-primary transition-colors group-hover:text-[#126b3d] dark:group-hover:text-emerald-400">
+                      <h2 className="line-clamp-2 text-base font-extrabold leading-snug text-text-primary">
                         <Link href={`/syllabus/${encodeURIComponent(slugOrId)}`}>
                           {cleanTitle}
                         </Link>

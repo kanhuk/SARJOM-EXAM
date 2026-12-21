@@ -501,6 +501,41 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
     }
   }
 
+
+  /* SARJOM_CBT_SHORTCUTS */
+  useEffect(() => {
+    if (mode === "catalog" || mode === "result") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select" || (e.target as HTMLElement | null)?.isContentEditable) {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const activeQ = activeQuestions[current];
+      if (!activeQ) return;
+
+      const key = e.key.toLowerCase();
+      if (key === "1" || key === "2" || key === "3" || key === "4") {
+        const idx = Number(key) - 1;
+        setAnswers((prev) => ({ ...prev, [activeQ.id]: idx }));
+        e.preventDefault();
+      } else if (key === "n" || e.key === "ArrowRight") {
+        setCurrent((c) => Math.min(activeQuestions.length - 1, c + 1));
+        e.preventDefault();
+      } else if (key === "p" || e.key === "ArrowLeft") {
+        setCurrent((c) => Math.max(0, c - 1));
+        e.preventDefault();
+      } else if (key === "m") {
+        toggleReviewFlag(activeQ.id);
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mode, current, activeQuestions]);
+
   function toggleReviewFlag(qid: string) {
     setReview((prev) => (prev.includes(qid) ? prev.filter((id) => id !== qid) : [...prev, qid]));
   }
@@ -734,10 +769,10 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
               type="button"
               data-pyq-feature="rose"
               onClick={() => setActiveToolView("bookmarks-page")}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-rose-200/80 border-l-4 border-l-rose-400 bg-gradient-to-br from-[#FFE4E6]/85 via-[#FFF1F2]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(225,29,72,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-300 hover:border-l-rose-500 hover:from-[#FFE4E6] hover:via-[#FFF1F2] hover:to-[#FFF8F9] hover:shadow-[0_14px_30px_-6px_rgba(225,29,72,0.24)] dark:border-rose-500/30 dark:border-l-rose-400 dark:from-rose-950/60 dark:via-rose-950/30 dark:to-slate-900 dark:text-slate-100"
+              className="relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-rose-200/80 border-l-4 border-l-rose-400 bg-gradient-to-br from-[#FFE4E6]/85 via-[#FFF1F2]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(225,29,72,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:border-rose-500/30 dark:border-l-rose-400 dark:from-rose-950/60 dark:via-rose-950/30 dark:to-slate-900 dark:text-slate-100 group transition-colors duration-200 hover:border-rose-300 hover:border-l-rose-500 dark:hover:border-rose-400/60"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100 text-xl text-rose-700 shadow-xs ring-1 ring-rose-300/70 transition-transform duration-200 group-hover:scale-105 dark:bg-rose-500/20 dark:text-rose-300 dark:ring-rose-400/30">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100 text-xl text-rose-700 shadow-xs ring-1 ring-rose-300/70 - dark:bg-rose-500/20 dark:text-rose-300 dark:ring-rose-400/30 transition-transform duration-200 group-hover:scale-[1.06]">
                   🔖
                 </span>
                 <span className="rounded-full border border-rose-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-800 shadow-2xs dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-200">
@@ -745,7 +780,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                 </span>
               </div>
               <div className="mt-3.5">
-                <h4 className="text-sm font-bold text-slate-900 transition-colors group-hover:text-rose-900 dark:text-slate-100 dark:group-hover:text-rose-300">
+                <h4 className="text-sm font-bold text-slate-900 - dark:text-slate-100 dark:- transition-colors duration-200 group-hover:text-rose-800 dark:group-hover:text-rose-300">
                   My Bookmark
                 </h4>
                 <p className="mt-1 min-h-[2.5rem] font-mono text-[11px] leading-snug text-slate-600 dark:text-slate-400">
@@ -758,10 +793,10 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
               type="button"
               data-pyq-feature="amber"
               onClick={() => setActiveToolView("smart-quiz-hub")}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-amber-200/85 border-l-4 border-l-amber-400 bg-gradient-to-br from-[#FEF3C7]/90 via-[#FFFBEB]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(217,119,6,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:border-l-amber-500 hover:from-[#FEF3C7] hover:via-[#FFFBEB] hover:to-[#FFFDF5] hover:shadow-[0_14px_30px_-6px_rgba(217,119,6,0.24)] dark:border-amber-500/30 dark:border-l-amber-400 dark:from-amber-950/60 dark:via-amber-950/30 dark:to-slate-900 dark:text-slate-100"
+              className="relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-amber-200/85 border-l-4 border-l-amber-400 bg-gradient-to-br from-[#FEF3C7]/90 via-[#FFFBEB]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(217,119,6,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:border-amber-500/30 dark:border-l-amber-400 dark:from-amber-950/60 dark:via-amber-950/30 dark:to-slate-900 dark:text-slate-100 group transition-colors duration-200 hover:border-amber-300 hover:border-l-amber-500 dark:hover:border-amber-400/60"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-xl text-[#78350F] shadow-xs ring-1 ring-amber-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-amber-500/20 dark:text-amber-200 dark:ring-amber-400/30">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-xl text-[#78350F] shadow-xs ring-1 ring-amber-300/75 - dark:bg-amber-500/20 dark:text-amber-200 dark:ring-amber-400/30 transition-transform duration-200 group-hover:scale-[1.06]">
                   ⚡
                 </span>
                 <span className="rounded-full border border-amber-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-900 shadow-2xs dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200">
@@ -769,7 +804,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                 </span>
               </div>
               <div className="mt-3.5">
-                <h4 className="text-sm font-bold text-slate-900 transition-colors group-hover:text-amber-950 dark:text-slate-100 dark:group-hover:text-amber-300">
+                <h4 className="text-sm font-bold text-slate-900 - dark:text-slate-100 dark:- transition-colors duration-200 group-hover:text-amber-900 dark:group-hover:text-amber-300">
                   Smart Quiz
                 </h4>
                 <p className="mt-1 min-h-[2.5rem] font-mono text-[11px] leading-snug text-slate-600 dark:text-slate-400">
@@ -782,10 +817,10 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
               type="button"
               data-pyq-feature="violet"
               onClick={() => setActiveToolView("mistakes-notebook")}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-violet-200/85 border-l-4 border-l-violet-400 bg-gradient-to-br from-[#EDE9FE]/85 via-[#F5F3FF]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(124,58,237,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:border-l-violet-500 hover:from-[#EDE9FE] hover:via-[#F5F3FF] hover:to-[#FAF8FF] hover:shadow-[0_14px_30px_-6px_rgba(124,58,237,0.24)] dark:border-violet-500/30 dark:border-l-violet-400 dark:from-violet-950/60 dark:via-violet-950/30 dark:to-slate-900 dark:text-slate-100"
+              className="relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-violet-200/85 border-l-4 border-l-violet-400 bg-gradient-to-br from-[#EDE9FE]/85 via-[#F5F3FF]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(124,58,237,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:border-violet-500/30 dark:border-l-violet-400 dark:from-violet-950/60 dark:via-violet-950/30 dark:to-slate-900 dark:text-slate-100 group transition-colors duration-200 hover:border-violet-300 hover:border-l-violet-500 dark:hover:border-violet-400/60"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-xl text-violet-800 shadow-xs ring-1 ring-violet-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-violet-500/20 dark:text-violet-300 dark:ring-violet-400/30">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-xl text-violet-800 shadow-xs ring-1 ring-violet-300/75 - dark:bg-violet-500/20 dark:text-violet-300 dark:ring-violet-400/30 transition-transform duration-200 group-hover:scale-[1.06]">
                   📓
                 </span>
                 <span className="rounded-full border border-violet-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-violet-900 shadow-2xs dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-200">
@@ -793,7 +828,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                 </span>
               </div>
               <div className="mt-3.5">
-                <h4 className="text-sm font-bold text-slate-900 transition-colors group-hover:text-violet-950 dark:text-slate-100 dark:group-hover:text-violet-300">
+                <h4 className="text-sm font-bold text-slate-900 - dark:text-slate-100 dark:- transition-colors duration-200 group-hover:text-violet-900 dark:group-hover:text-violet-300">
                   Mistakes Notebook
                 </h4>
                 <p className="mt-1 min-h-[2.5rem] font-mono text-[11px] leading-snug text-slate-600 dark:text-slate-400">
@@ -806,10 +841,10 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
               type="button"
               data-pyq-feature="sky"
               onClick={() => setActiveToolView("memory-heatmap")}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-sky-200/85 border-l-4 border-l-sky-400 bg-gradient-to-br from-[#E0F2FE]/85 via-[#F0F9FF]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(2,132,199,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:border-l-sky-500 hover:from-[#E0F2FE] hover:via-[#F0F9FF] hover:to-[#F7FCFF] hover:shadow-[0_14px_30px_-6px_rgba(2,132,199,0.24)] dark:border-sky-500/30 dark:border-l-sky-400 dark:from-sky-950/60 dark:via-sky-950/30 dark:to-slate-900 dark:text-slate-100"
+              className="relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-sky-200/85 border-l-4 border-l-sky-400 bg-gradient-to-br from-[#E0F2FE]/85 via-[#F0F9FF]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(2,132,199,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:border-sky-500/30 dark:border-l-sky-400 dark:from-sky-950/60 dark:via-sky-950/30 dark:to-slate-900 dark:text-slate-100 group transition-colors duration-200 hover:border-sky-300 hover:border-l-sky-500 dark:hover:border-sky-400/60"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-xl text-sky-800 shadow-xs ring-1 ring-sky-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-sky-500/20 dark:text-sky-300 dark:ring-sky-400/30">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-xl text-sky-800 shadow-xs ring-1 ring-sky-300/75 - dark:bg-sky-500/20 dark:text-sky-300 dark:ring-sky-400/30 transition-transform duration-200 group-hover:scale-[1.06]">
                   🧠
                 </span>
                 <span className="rounded-full border border-sky-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-sky-900 shadow-2xs dark:border-sky-400/30 dark:bg-sky-500/15 dark:text-sky-200">
@@ -817,7 +852,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                 </span>
               </div>
               <div className="mt-3.5">
-                <h4 className="text-sm font-bold text-slate-900 transition-colors group-hover:text-sky-950 dark:text-slate-100 dark:group-hover:text-sky-300">
+                <h4 className="text-sm font-bold text-slate-900 - dark:text-slate-100 dark:- transition-colors duration-200 group-hover:text-sky-900 dark:group-hover:text-sky-300">
                   Memory Heatmap
                 </h4>
                 <p className="mt-1 min-h-[2.5rem] font-mono text-[11px] leading-snug text-slate-600 dark:text-slate-400">
@@ -1018,7 +1053,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                 <div
                   key={card.id}
                   data-mock-card="paper"
-                  className="group flex flex-col justify-between rounded-[18px] border border-slate-200/90 bg-white p-5 text-slate-900 shadow-[0_2px_8px_rgba(15,23,42,0.03),0_12px_28px_-8px_rgba(15,23,42,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300/90 hover:shadow-[0_6px_16px_rgba(15,23,42,0.05),0_18px_34px_-10px_rgba(5,150,105,0.14)] dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100 dark:shadow-[0_10px_26px_-8px_rgba(2,6,23,0.45)]"
+                  className="flex flex-col justify-between rounded-[18px] border border-slate-200/90 bg-surface p-5 text-slate-900 shadow-[0_2px_8px_rgba(15,23,42,0.03),0_12px_28px_-8px_rgba(15,23,42,0.07)] dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100 dark:shadow-[0_10px_26px_-8px_rgba(2,6,23,0.45)]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -1286,116 +1321,111 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
       {/* VIEW: EXAM INSTRUCTIONS */}
       {mode === "instructions" && activePaper && (
-        <div className="mx-auto max-w-4xl space-y-6 rounded-2xl border border-border bg-surface p-6 text-white shadow-2xl sm:p-10">
-          <div className="border-b border-white/10 pb-4">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-400">
+        <div
+          data-admin-static-card="true"
+          className="mx-auto max-w-4xl space-y-6 rounded-2xl border border-border bg-surface p-6 text-text-primary shadow-sm sm:p-8"
+        >
+          <div className="border-b border-border pb-4">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-amber-400">
               Examination Instructions
             </span>
-            <h2 className="mt-1 text-2xl font-black text-white">{activePaper.title}</h2>
-            <p className="mt-0.5 min-h-[2.5rem] font-mono text-xs leading-snug text-text-secondary">
+            <h2 className="mt-1 text-2xl font-black text-text-primary">{activePaper.title}</h2>
+            <p className="mt-1 font-mono text-xs leading-snug text-text-secondary">
               {activePaper.exam} • {activePaper.code} • {activePaper.sessionLabel} •{" "}
               {targetPracticeType === "cbt" ? "CBT Mode" : "Tutor Mode"}
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 font-mono text-xs sm:grid-cols-4">
-            <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
-              <span className="block text-slate-400">Total Questions</span>
-              <span className="mt-1 block text-lg font-bold text-white">{activePaper.questionsCount}</span>
+            <div className="rounded-xl border border-border bg-background p-3.5">
+              <span className="block text-text-secondary">Total Questions</span>
+              <span className="mt-1 block text-lg font-black text-text-primary">{activePaper.questionsCount}</span>
             </div>
-
-            <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
-              <span className="block text-slate-400">Total Duration</span>
-              <span className="mt-1 block text-lg font-bold text-white">{activePaper.durationMinutes} Minutes</span>
+            <div className="rounded-xl border border-border bg-background p-3.5">
+              <span className="block text-text-secondary">Total Duration</span>
+              <span className="mt-1 block text-lg font-black text-text-primary">{activePaper.durationMinutes} Minutes</span>
             </div>
-
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
-              <span className="block text-emerald-400">Correct Answer</span>
-              <span className="mt-1 block text-lg font-bold text-emerald-300">+{activePaper.positiveMarks} Mark</span>
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-950/30">
+              <span className="block font-semibold text-emerald-700 dark:text-emerald-400">Correct Answer</span>
+              <span className="mt-1 block text-lg font-black text-emerald-800 dark:text-emerald-300">+{activePaper.positiveMarks} Mark</span>
             </div>
-
-            <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-3.5">
-              <span className="block text-red-400">Negative Mark</span>
-              <span className="mt-1 block text-lg font-bold text-red-300">-{activePaper.negativeMarks} Mark</span>
+            <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 dark:border-rose-500/30 dark:bg-rose-950/30">
+              <span className="block font-semibold text-rose-700 dark:text-rose-400">Negative Mark</span>
+              <span className="mt-1 block text-lg font-black text-rose-800 dark:text-rose-300">-{activePaper.negativeMarks} Mark</span>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-xl border border-white/10 bg-slate-900/80 p-5 font-mono text-xs">
-            <span className="block font-bold uppercase tracking-wider text-slate-300">
+          <div className="space-y-3 rounded-xl border border-border bg-background p-5 font-mono text-xs">
+            <span className="block font-bold uppercase tracking-wider text-text-primary">
               Question Palette Color Codes
             </span>
-
-            <div className="grid grid-cols-1 gap-3 text-slate-300 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 text-text-secondary sm:grid-cols-2">
               <div className="flex items-center gap-3">
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-[11px] font-bold text-slate-950">
-                  1
-                </span>
-                <span>
-                  <strong>Answered</strong>: You have selected an answer.
-                </span>
+                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-[11px] font-bold text-white">1</span>
+                <span><strong className="text-text-primary">Answered</strong>: You have selected an answer.</span>
               </div>
-
               <div className="flex items-center gap-3">
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-red-500 text-[11px] font-bold text-white">
-                  2
-                </span>
-                <span>
-                  <strong>Not Answered</strong>: You have visited but not answered.
-                </span>
+                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-rose-600 text-[11px] font-bold text-white">2</span>
+                <span><strong className="text-text-primary">Not Answered</strong>: You have visited but not answered.</span>
               </div>
-
               <div className="flex items-center gap-3">
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg border border-amber-400 bg-amber-400/20 text-[11px] font-bold text-amber-200">
-                  3
-                </span>
-                <span>
-                  <strong>Marked for Review</strong>: Flagged for later checking.
-                </span>
+                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-amber-500 text-[11px] font-bold text-slate-950">3</span>
+                <span><strong className="text-text-primary">Marked for Review</strong>: Flagged for later checking.</span>
               </div>
-
               <div className="flex items-center gap-3">
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg border border-white/15 bg-slate-900 text-[11px] font-bold text-slate-400">
-                  4
-                </span>
-                <span>
-                  <strong>Not Visited</strong>: Question has not been opened yet.
-                </span>
+                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-[11px] font-bold text-text-secondary">4</span>
+                <span><strong className="text-text-primary">Not Visited</strong>: Question has not been opened yet.</span>
               </div>
             </div>
           </div>
 
-          <div className="space-y-1.5 rounded-xl border border-white/10 bg-slate-900/60 p-4 font-mono text-xs leading-relaxed text-slate-300">
+          <div className="space-y-1.5 rounded-xl border border-border bg-background p-4 font-mono text-xs leading-relaxed text-text-secondary">
             <p>• Test will launch in full screen mode to simulate examination conditions.</p>
             <p>• Each wrong answer carries negative marking of -{activePaper.negativeMarks} marks.</p>
             <p>• Use Question Palette, Bookmark, and Mark for Review to manage your attempt.</p>
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-slate-200">
-            <input
-              type="checkbox"
-              checked={instructionsAccepted}
-              onChange={(e) => setInstructionsAccepted(e.target.checked)}
-              className="h-4 w-4 rounded border-border"
-            />
-            <span>I have read and understood all examination instructions and marking rules.</span>
-          </label>
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-background px-4 py-3 font-mono text-[11px] text-text-secondary">
+            <span className="font-bold uppercase tracking-wider text-text-primary mr-1">Shortcuts:</span>
+            <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-text-primary">1–4</span> Select Option
+            <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-text-primary ml-2">N / →</span> Next
+            <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-text-primary ml-2">P / ←</span> Previous
+            <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-text-primary ml-2">M</span> Mark Review
+          </div>
 
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="button"
-              disabled={!instructionsAccepted}
-              onClick={() => launchPracticeSession(activePaper, targetPracticeType)}
-              className="rounded-xl bg-[#00DDB0] px-5 py-2.5 font-mono text-xs font-bold text-slate-950 transition disabled:opacity-40"
-            >
-              Start Test
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("catalog")}
-              className="rounded-xl border border-white/15 bg-slate-900 px-4 py-2.5 font-mono text-xs font-semibold text-slate-300 hover:text-white"
-            >
-              Back
-            </button>
+          <div className="space-y-4 border-t border-border pt-4">
+            <label className="flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-text-secondary">
+              <input
+                type="checkbox"
+                checked={instructionsAccepted}
+                onChange={(e) => setInstructionsAccepted(e.target.checked)}
+                className="h-4 w-4 rounded border-border accent-emerald-600 dark:accent-amber-400"
+              />
+              <span>I have read and understood all examination instructions and marking rules.</span>
+            </label>
+
+            <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-3">
+              <div className="flex justify-start">
+                <button
+                  type="button"
+                  onClick={() => setMode("catalog")}
+                  className="rounded-xl border border-border bg-background px-5 py-2.5 font-mono text-xs font-semibold text-text-secondary transition-colors hover:border-emerald-500 hover:text-text-primary"
+                >
+                  Back
+                </button>
+              </div>
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  disabled={!instructionsAccepted}
+                  onClick={() => launchPracticeSession(activePaper, targetPracticeType)}
+                  className="rounded-xl bg-emerald-600 px-6 py-2.5 font-mono text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
+                >
+                  Start Test
+                </button>
+              </div>
+              <div className="hidden sm:block" />
+            </div>
           </div>
         </div>
       )}
@@ -1753,7 +1783,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
               <button
                 type="button"
                 onClick={() => setMode("catalog")}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0E1524] px-4 py-2 font-mono text-xs font-semibold text-slate-300 transition hover:border-emerald-500 hover:text-white dark:hover:border-amber-400"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-[#0E1524] px-4 py-2 font-mono text-xs font-semibold text-text-secondary transition hover:border-emerald-500 hover:text-white dark:hover:border-amber-400"
               >
                 Back to Practice
               </button>
@@ -1784,20 +1814,20 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-400">
                   Exam Evaluation and Pace Analysis
                 </span>
-                <span className="rounded-full border border-indigo-500/30 bg-indigo-500/20 px-3 py-0.5 font-mono text-xs font-bold text-indigo-300">
+                <span className="rounded-full border border-indigo-500/30 bg-indigo-500/20 px-3 py-0.5 font-mono text-xs font-bold text-indigo-600 dark:text-indigo-300">
                   Attempt {attemptsCount}
                 </span>
               </div>
-              <h1 className="mt-1 text-3xl font-black text-white">Session summary</h1>
+              <h1 className="mt-1 text-3xl font-black text-text-primary">Session summary</h1>
               <p className="mt-0.5 min-h-[2.5rem] font-mono text-xs leading-snug text-text-secondary">
                 {activePaper.title} • {activePaper.sessionLabel}
               </p>
             </div>
 
             <div className="space-y-5 rounded-2xl border border-border bg-surface p-6 shadow-xl">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <div>
-                  <h3 className="text-base font-bold text-white">Cut off and Comparative Standing</h3>
+                  <h3 className="text-base font-bold text-text-primary">Cut off and Comparative Standing</h3>
                   <p className="mt-0.5 min-h-[2.5rem] font-mono text-xs leading-snug text-text-secondary">
                     Estimated based on official benchmark scores and peer performance.
                   </p>
@@ -1823,28 +1853,28 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
               </div>
 
               <div className="grid grid-cols-2 gap-4 font-mono text-xs md:grid-cols-4">
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-4">
-                  <span className="block text-slate-400">Your Net Score</span>
-                  <span className="mt-1 block text-2xl font-black text-white">{netScore.toFixed(2)}</span>
-                  <span className="text-[11px] text-slate-500">out of {totalMaxMarks} marks</span>
+                <div className="rounded-xl border border-border bg-background p-4">
+                  <span className="block text-text-secondary">Your Net Score</span>
+                  <span className="mt-1 block text-2xl font-black text-text-primary">{netScore.toFixed(2)}</span>
+                  <span className="text-[11px] text-text-secondary/80">out of {totalMaxMarks} marks</span>
                 </div>
 
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-4">
-                  <span className="block text-slate-400">Expected Cut off</span>
+                <div className="rounded-xl border border-border bg-background p-4">
+                  <span className="block text-text-secondary">Expected Cut off</span>
                   <span className="mt-1 block text-2xl font-black text-amber-400">{cutoffMarks}</span>
-                  <span className="text-[11px] text-slate-500">{cutoffPercent}% benchmark score</span>
+                  <span className="text-[11px] text-text-secondary/80">{cutoffPercent}% benchmark score</span>
                 </div>
 
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-4">
-                  <span className="block text-slate-400">Percentile</span>
+                <div className="rounded-xl border border-border bg-background p-4">
+                  <span className="block text-text-secondary">Percentile</span>
                   <span className="mt-1 block text-2xl font-black text-emerald-600 dark:text-amber-400">{percentile}%</span>
-                  <span className="text-[11px] text-slate-500">higher than {percentile}% students</span>
+                  <span className="text-[11px] text-text-secondary/80">higher than {percentile}% students</span>
                 </div>
 
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-4">
-                  <span className="block text-slate-400">Estimated Rank</span>
-                  <span className="mt-1 block text-2xl font-black text-indigo-300">Rank {estimatedRank}</span>
-                  <span className="text-[11px] text-slate-500">among 14500 peers</span>
+                <div className="rounded-xl border border-border bg-background p-4">
+                  <span className="block text-text-secondary">Estimated Rank</span>
+                  <span className="mt-1 block text-2xl font-black text-indigo-600 dark:text-indigo-300">Rank {estimatedRank}</span>
+                  <span className="text-[11px] text-text-secondary/80">among 14500 peers</span>
                 </div>
               </div>
             </div>
@@ -1866,8 +1896,8 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
               <div className="rounded-2xl border border-border bg-surface p-4">
                 <p className="min-h-[2.5rem] font-mono text-[11px] leading-snug text-text-secondary">Skipped</p>
-                <p className="mt-1 min-h-[2.5rem] font-mono text-2xl font-black leading-snug text-slate-300">
-                  {unanswered} <span className="text-xs font-normal text-slate-500">/ {activeQuestions.length}</span>
+                <p className="mt-1 min-h-[2.5rem] font-mono text-2xl font-black leading-snug text-text-secondary">
+                  {unanswered} <span className="text-xs font-normal text-text-secondary/80">/ {activeQuestions.length}</span>
                 </p>
               </div>
 
@@ -1881,7 +1911,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
               <div className="rounded-2xl border border-border bg-surface p-4">
                 <p className="min-h-[2.5rem] font-mono text-[11px] leading-snug text-text-secondary">Score</p>
                 <p className="mt-1 min-h-[2.5rem] font-mono text-2xl font-black leading-snug text-white">
-                  {netScore.toFixed(2)} <span className="text-xs font-normal text-slate-500">/ {totalMaxMarks}</span>
+                  {netScore.toFixed(2)} <span className="text-xs font-normal text-text-secondary/80">/ {totalMaxMarks}</span>
                 </p>
               </div>
 
@@ -1905,7 +1935,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
             {/* FULL SOLUTIONS */}
             <div className="space-y-6 rounded-2xl border border-border bg-surface p-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
                 <div>
                   <h3 className="text-xl font-bold text-white">Solutions and Explanations</h3>
                   <p className="mt-0.5 min-h-[2.5rem] font-mono text-xs leading-snug text-text-secondary">
@@ -1918,7 +1948,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                     type="button"
                     onClick={() => setSolutionFilter("all")}
                     className={`rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
-                      solutionFilter === "all" ? "bg-[#00DDB0] font-bold text-slate-950" : "bg-slate-900 text-slate-400"
+                      solutionFilter === "all" ? "bg-[#00DDB0] font-bold text-slate-950" : "bg-slate-900 text-text-secondary"
                     }`}
                   >
                     All ({activeQuestions.length})
@@ -1927,7 +1957,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                     type="button"
                     onClick={() => setSolutionFilter("correct")}
                     className={`rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
-                      solutionFilter === "correct" ? "bg-emerald-500 font-bold text-white" : "bg-slate-900 text-slate-400"
+                      solutionFilter === "correct" ? "bg-emerald-500 font-bold text-white" : "bg-slate-900 text-text-secondary"
                     }`}
                   >
                     Correct ({correct})
@@ -1936,7 +1966,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                     type="button"
                     onClick={() => setSolutionFilter("incorrect")}
                     className={`rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
-                      solutionFilter === "incorrect" ? "bg-red-500 font-bold text-white" : "bg-slate-900 text-slate-400"
+                      solutionFilter === "incorrect" ? "bg-red-500 font-bold text-white" : "bg-slate-900 text-text-secondary"
                     }`}
                   >
                     Incorrect ({incorrect})
@@ -1945,7 +1975,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                     type="button"
                     onClick={() => setSolutionFilter("skipped")}
                     className={`rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
-                      solutionFilter === "skipped" ? "bg-amber-400 font-bold text-slate-950" : "bg-slate-900 text-slate-400"
+                      solutionFilter === "skipped" ? "bg-amber-400 font-bold text-slate-950" : "bg-slate-900 text-text-secondary"
                     }`}
                   >
                     Skipped ({unanswered})
@@ -1961,17 +1991,17 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                   const boxClass = isRight
                     ? "rounded-2xl border border-emerald-500/30 bg-[#0C1717] p-6 transition"
                     : isSkipped
-                    ? "rounded-2xl border border-white/10 bg-[#0A0F1A] p-6 transition"
+                    ? "rounded-2xl border border-border bg-[#0A0F1A] p-6 transition"
                     : "rounded-2xl border border-red-500/30 bg-[#1A1015] p-6 transition";
                   const badgeClass = isRight
                     ? "rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300"
                     : isSkipped
-                    ? "rounded bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-400"
+                    ? "rounded bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-text-secondary"
                     : "rounded bg-red-500/20 px-2 py-0.5 text-[10px] font-bold text-red-300";
 
                   return (
                     <div key={`sol-${item.id}`} className={boxClass}>
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                         <div className="flex items-center gap-2 font-mono text-xs">
                           <span className="font-bold text-emerald-600 dark:text-amber-400">
                             Question {originalIdx + 1}
@@ -1979,7 +2009,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                           <span className={badgeClass}>
                             {isRight ? "CORRECT" : isSkipped ? "SKIPPED" : "INCORRECT"}
                           </span>
-                          <span className="text-slate-400">
+                          <span className="text-text-secondary">
                             {item.subject} • {item.topic}
                           </span>
                         </div>
@@ -2013,7 +2043,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                             ? "border-emerald-500 bg-emerald-500/15 text-emerald-200 font-bold ring-1 ring-emerald-500/40"
                             : isYourChoice && !isCorrectKey
                             ? "border-red-500 bg-red-500/15 text-red-200 font-bold"
-                            : "border-white/5 bg-slate-950/40 text-slate-400";
+                            : "border-border bg-slate-950/40 text-text-secondary";
 
                           return (
                             <div
@@ -2030,7 +2060,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                         })}
                       </div>
 
-                      <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-950/20 p-4 font-mono text-xs text-slate-300">
+                      <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-950/20 p-4 font-mono text-xs text-text-secondary">
                         <p className="mb-1 min-h-[2.5rem] font-bold leading-snug text-emerald-400">
                           Verified Explanation:
                         </p>

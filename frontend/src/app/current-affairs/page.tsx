@@ -111,8 +111,8 @@ export default function CurrentAffairsPage() {
 
   return (
     <div className="min-h-screen bg-[#f4faf6] text-slate-900 dark:bg-[#09120e] dark:text-slate-100">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-xs dark:border-emerald-500/15 dark:bg-[#0e1b15] sm:p-8">
+      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+        <div className="bg-transparent py-2 sm:py-3">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
@@ -162,7 +162,7 @@ export default function CurrentAffairsPage() {
           </div>
 
           {viewTab === "feed" && (
-            <div className="mt-6 space-y-4 border-t border-slate-100 pt-5 dark:border-emerald-500/10">
+            <div className="mt-4 space-y-3 border-t border-slate-100 pt-3 dark:border-emerald-500/10">
               <div className="flex flex-wrap items-center gap-2">
                 {PERIODS.map((item) => {
                   const active = period === item;
@@ -206,10 +206,10 @@ export default function CurrentAffairsPage() {
           )}
         </div>
 
-        <div className="mt-7 grid gap-6 lg:grid-cols-[1.65fr_1fr]">
+        <div className="mt-4 grid gap-5 lg:grid-cols-[1.65fr_1fr]">
           <div className="space-y-5">
             {filteredEntries.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#0e1b15]">
+              <div data-admin-static-card="true" className="rounded-2xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#0e1b15]">
                 <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                   {viewTab === "revision"
                     ? "No saved items or quiz mistakes in your revision list yet."
@@ -241,7 +241,7 @@ export default function CurrentAffairsPage() {
                 return (
                   <article
                     key={entry.id}
-                    className="rounded-2xl border border-emerald-900/10 bg-white p-6 shadow-xs transition hover:border-emerald-700/30 dark:border-emerald-500/15 dark:bg-[#0e1b15]"
+                    data-admin-static-card="true" className="rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-xs dark:border-emerald-500/15 dark:bg-[#0e1b15]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
@@ -311,7 +311,7 @@ export default function CurrentAffairsPage() {
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-20 lg:self-start">
-            <div className="rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-xs dark:border-emerald-500/15 dark:bg-[#0e1b15]">
+            <div data-admin-static-card="true" className="rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-xs dark:border-emerald-500/15 dark:bg-[#0e1b15]">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">

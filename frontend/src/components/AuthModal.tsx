@@ -211,7 +211,7 @@ export default function AuthModal() {
           type="button"
           onClick={continueWithGoogle}
           disabled={busy}
-          className="mt-6 flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200/90 bg-white px-4 text-[14px] font-bold text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-slate-300 hover:bg-slate-50/70 disabled:opacity-60"
+          className="mt-6 flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200/90 bg-surface px-4 text-[14px] font-bold text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-slate-300 hover:bg-slate-50/70 disabled:opacity-60"
         >
           <svg viewBox="0 0 48 48" aria-hidden="true" className="h-[18px] w-[18px] shrink-0">
             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" transform="translate(0 4)" />
@@ -235,7 +235,7 @@ export default function AuthModal() {
                 <label htmlFor="auth-full-name" className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-600">
                   FULL NAME
                 </label>
-                <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
+                <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-surface px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632Z" />
                   </svg>
@@ -255,7 +255,7 @@ export default function AuthModal() {
                 <label htmlFor="auth-mobile" className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-600">
                   MOBILE NUMBER (OPTIONAL)
                 </label>
-                <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
+                <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-surface px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
                   </svg>
@@ -277,7 +277,7 @@ export default function AuthModal() {
             <label htmlFor="auth-email" className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-600">
               EMAIL
             </label>
-            <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
+            <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-surface px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
               <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
               </svg>
@@ -310,7 +310,7 @@ export default function AuthModal() {
                 </button>
               )}
             </div>
-            <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
+            <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-surface px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
               <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
               </svg>
@@ -353,7 +353,7 @@ export default function AuthModal() {
                     CONFIRM PASSWORD
                   </label>
                 </div>
-                <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
+                <div className="flex h-12 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-surface px-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition focus-within:border-[#0f8a5f] focus-within:ring-4 focus-within:ring-[#0f8a5f]/10">
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
                   </svg>

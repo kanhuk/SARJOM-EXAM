@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
 import { getDistractorReason } from "../utils/distractorExplanation";
 
@@ -2111,10 +2111,61 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   const activeQuestions = useMemo<typeof questions>(() => {
     if (!activePaper) return questions;
-    const paperKey = (activePaper as unknown as { datasetKey?: string }).datasetKey;
-    if (!paperKey) return questions;
-    const pool = (questions as Array<{ datasetKey?: string }>).filter((q) => q.datasetKey === paperKey);
-    return (pool.length > 0 ? pool : questions) as typeof questions;
+
+    const norm = (s?: string) => (s || "").toLowerCase().trim();
+    const pExam = norm(activePaper.exam);
+    const pYear = norm(activePaper.year);
+    const pPaper = norm(activePaper.paper);
+    const pSubj = norm(activePaper.subject);
+    const isAllSubj = !pSubj || pSubj.includes("all subject") || pSubj.includes("full shift");
+
+    const matchesSubject = (qSubj: string) => {
+      if (isAllSubj) return true;
+      if (!qSubj) return false;
+      if (pSubj.includes(qSubj) || qSubj.includes(pSubj)) return true;
+      const parts = pSubj.split(/\band\b|,|&|\//).map((x) => x.trim()).filter(Boolean);
+      return parts.some((part) => qSubj.includes(part) || part.includes(qSubj));
+    };
+
+    const matchesExam = (qExam: string) => {
+      if (!pExam) return true;
+      if (!qExam) return false;
+      return qExam === pExam || qExam.includes(pExam) || pExam.includes(qExam);
+    };
+
+    // 1. Strict match: exam + year + paper + subject
+    let pool = questions.filter((item) => {
+      const m = item.metadata || {};
+      const qExam = norm(m.examName);
+      const qYear = norm(m.year);
+      const qPaper = norm(m.paper);
+      const qSubj = norm(m.subject);
+      return (
+        matchesExam(qExam) &&
+        (!pYear || qYear === pYear) &&
+        (!pPaper || qPaper === pPaper || qPaper.includes(pPaper) || pPaper.includes(qPaper)) &&
+        matchesSubject(qSubj)
+      );
+    });
+
+    // 2. Fallback: exam + subject (ignore paper/year mismatch)
+    if (pool.length === 0) {
+      pool = questions.filter((item) => {
+        const m = item.metadata || {};
+        return matchesExam(norm(m.examName)) && matchesSubject(norm(m.subject));
+      });
+    }
+
+    // 3. Fallback: exam only
+    if (pool.length === 0 && pExam) {
+      pool = questions.filter((item) => matchesExam(norm(item.metadata?.examName)));
+    }
+
+    const finalPool = pool.length > 0 ? pool : questions;
+    if (activePaper.questionsCount > 0 && finalPool.length > activePaper.questionsCount) {
+      return finalPool.slice(0, activePaper.questionsCount);
+    }
+    return finalPool;
   }, [questions, activePaper]);
 
 
@@ -2771,7 +2822,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   return (
 
-    <div className={mode === "cbt" || mode === "tutor" ? "fixed inset-0 z-[9999] h-screen w-screen overflow-hidden bg-[#07090E] text-slate-100" : "min-h-screen w-full bg-background text-text-primary transition-colors py-6 px-4 sm:px-6"}>
+    <div className={mode === "cbt" || mode === "tutor" ? "fixed inset-0 z-[9999] h-screen w-screen overflow-hidden bg-background text-text-primary transition-colors" : "min-h-screen w-full bg-background text-text-primary transition-colors py-6 px-4 sm:px-6"}>
 
       <div className={mode === "cbt" || mode === "tutor" ? "h-full w-full flex flex-col" : "max-w-[1380px] mx-auto"}>
 
@@ -3361,7 +3412,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     data-pyq-card="paper"
 
-                    className="group flex flex-col justify-between rounded-[18px] border border-slate-200/90 bg-white p-5 text-slate-900 shadow-[0_2px_8px_rgba(15,23,42,0.03),0_12px_28px_-8px_rgba(15,23,42,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300/90 hover:shadow-[0_6px_16px_rgba(15,23,42,0.05),0_18px_34px_-10px_rgba(5,150,105,0.14)] dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100 dark:shadow-[0_10px_26px_-8px_rgba(2,6,23,0.45)]"
+                    className="group flex flex-col justify-between rounded-[18px] border border-slate-200/90 bg-surface p-5 text-slate-900 shadow-[0_2px_8px_rgba(15,23,42,0.03),0_12px_28px_-8px_rgba(15,23,42,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300/90 hover:shadow-[0_6px_16px_rgba(15,23,42,0.05),0_18px_34px_-10px_rgba(5,150,105,0.14)] dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100 dark:shadow-[0_10px_26px_-8px_rgba(2,6,23,0.45)]"
 
                   >
 
@@ -4200,181 +4251,109 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
         {/* VIEW 2: CANDIDATE INSTRUCTIONS SCREEN */}
-
         {mode === "instructions" && activePaper && (
-
-          <div className="mx-auto max-w-4xl rounded-2xl border border-border bg-surface p-6 sm:p-10 text-white shadow-2xl space-y-6">
-
-            <div className="border-b border-white/10 pb-4">
-
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-400">
-
+          <div
+            data-admin-static-card="true"
+            className="mx-auto max-w-4xl space-y-6 rounded-2xl border border-border bg-surface p-6 text-text-primary shadow-sm sm:p-8"
+          >
+            <div className="border-b border-border pb-4">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-amber-400">
                 Examination Instructions
-
               </span>
-
-              <h2 className="text-2xl font-black text-white mt-1">{activePaper.title}</h2>
-
-              <p className="font-mono text-xs text-text-secondary mt-0.5 min-h-[2.5rem] leading-snug">
-
+              <h2 className="mt-1 text-2xl font-black text-text-primary">{activePaper.title}</h2>
+              <p className="mt-1 font-mono text-xs leading-snug text-text-secondary">
                 {activePaper.exam} • {activePaper.paper} • {activePaper.shift}
-
               </p>
-
             </div>
 
-
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
-
-              <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
-
-                <span className="text-slate-400 block">Total Questions</span>
-
-                <span className="text-lg font-bold text-white mt-1 block">{activePaper.questionsCount}</span>
-
+            <div className="grid grid-cols-2 gap-3 font-mono text-xs sm:grid-cols-4">
+              <div className="rounded-xl border border-border bg-background p-3.5">
+                <span className="block text-text-secondary">Total Questions</span>
+                <span className="mt-1 block text-lg font-black text-text-primary">{activePaper.questionsCount}</span>
               </div>
-
-              <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
-
-                <span className="text-slate-400 block">Total Duration</span>
-
-                <span className="text-lg font-bold text-white mt-1 block">{activePaper.durationMinutes} Minutes</span>
-
+              <div className="rounded-xl border border-border bg-background p-3.5">
+                <span className="block text-text-secondary">Total Duration</span>
+                <span className="mt-1 block text-lg font-black text-text-primary">{activePaper.durationMinutes} Minutes</span>
               </div>
-
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
-
-                <span className="text-emerald-400 block">Correct Answer</span>
-
-                <span className="text-lg font-bold text-emerald-300 mt-1 block">+{activePaper.marksPerQuestion} Mark</span>
-
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-950/30">
+                <span className="block font-semibold text-emerald-700 dark:text-emerald-400">Correct Answer</span>
+                <span className="mt-1 block text-lg font-black text-emerald-800 dark:text-emerald-300">+{activePaper.marksPerQuestion} Mark</span>
               </div>
-
-              <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-3.5">
-
-                <span className="text-red-400 block">Negative Mark</span>
-
-                <span className="text-lg font-bold text-red-300 mt-1 block">-{activePaper.negativeMark} Mark</span>
-
+              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 dark:border-rose-500/30 dark:bg-rose-950/30">
+                <span className="block font-semibold text-rose-700 dark:text-rose-400">Negative Mark</span>
+                <span className="mt-1 block text-lg font-black text-rose-800 dark:text-rose-300">-{activePaper.negativeMark} Mark</span>
               </div>
-
             </div>
 
-
-
-            <div className="rounded-xl border border-white/10 bg-slate-900/80 p-5 space-y-3 font-mono text-xs">
-
-              <span className="font-bold text-slate-300 uppercase tracking-wider block">
-
+            <div className="space-y-3 rounded-xl border border-border bg-background p-5 font-mono text-xs">
+              <span className="block font-bold uppercase tracking-wider text-text-primary">
                 Question Palette Color Codes
-
               </span>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-300">
-
+              <div className="grid grid-cols-1 gap-3 text-text-secondary sm:grid-cols-2">
                 <div className="flex items-center gap-3">
-
-                  <span className="h-6 w-6 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-slate-950 text-[11px] flex-shrink-0">1</span>
-
-                  <span><strong>Answered</strong>: You have selected an answer.</span>
-
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-[11px] font-bold text-white">1</span>
+                  <span><strong className="text-text-primary">Answered</strong>: You have selected an answer.</span>
                 </div>
-
                 <div className="flex items-center gap-3">
-
-                  <span className="h-6 w-6 rounded-lg bg-red-500 flex items-center justify-center font-bold text-white text-[11px] flex-shrink-0">2</span>
-
-                  <span><strong>Not Answered</strong>: You have visited but not answered.</span>
-
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-rose-600 text-[11px] font-bold text-white">2</span>
+                  <span><strong className="text-text-primary">Not Answered</strong>: You have visited but not answered.</span>
                 </div>
-
                 <div className="flex items-center gap-3">
-
-                  <span className="h-6 w-6 rounded-lg bg-purple-600 flex items-center justify-center font-bold text-white text-[11px] flex-shrink-0">3</span>
-
-                  <span><strong>Review Later</strong>: Marked for later review.</span>
-
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-purple-600 text-[11px] font-bold text-white">3</span>
+                  <span><strong className="text-text-primary">Review Later</strong>: Marked for later review.</span>
                 </div>
-
                 <div className="flex items-center gap-3">
-
-                  <span className="h-6 w-6 rounded-lg bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-[11px] flex-shrink-0">4</span>
-
-                  <span><strong>Not Visited</strong>: Not visited yet.</span>
-
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-[11px] font-bold text-text-secondary">4</span>
+                  <span><strong className="text-text-primary">Not Visited</strong>: Not visited yet.</span>
                 </div>
-
               </div>
-
             </div>
 
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-background px-4 py-3 font-mono text-[11px] text-text-secondary">
+              <span className="font-bold uppercase tracking-wider text-text-primary mr-1">Shortcuts:</span>
+              <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-text-primary">1–4</span> Select Option
+              <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-text-primary ml-2">N / →</span> Next
+              <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-text-primary ml-2">P / ←</span> Previous
+              <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-text-primary ml-2">M</span> Mark Review
+            </div>
 
-
-            <div className="border-t border-white/10 pt-4 flex flex-wrap items-center justify-between gap-4">
-
-              <label className="flex items-center gap-3 cursor-pointer">
-
+            <div className="space-y-4 border-t border-border pt-4">
+              <label className="flex cursor-pointer items-center gap-3">
                 <input
-
                   type="checkbox"
-
                   checked={instructionsAccepted}
-
                   onChange={(e) => setInstructionsAccepted(e.target.checked)}
-
-                  className="h-4 w-4 rounded border-white/20 bg-slate-900 text-emerald-600 dark:text-amber-400 focus:ring-0"
-
+                  className="h-4 w-4 rounded border-border accent-emerald-600 dark:accent-amber-400"
                 />
-
-                <span className="font-mono text-xs text-slate-300">
-
+                <span className="font-mono text-xs font-medium text-text-secondary">
                   I have read and understood all the instructions and confirm to proceed.
-
                 </span>
-
               </label>
 
-
-
-              <div className="flex items-center gap-3">
-
-                <button
-
-                  type="button"
-
-                  onClick={() => setMode("catalog")}
-
-                  className="rounded-xl border border-white/10 bg-slate-900 px-4 py-2 font-mono text-xs font-semibold text-slate-400 hover:text-white"
-
-                >
-
-                  Back
-
-                </button>
-
-                <button
-
-                  type="button"
-
-                  onClick={() => { enterBrowserFullscreen(); launchExamSession(); }}
-
-                  disabled={!instructionsAccepted}
-
-                  className="rounded-xl bg-[#00DDB0] px-6 py-2.5 font-mono text-xs font-bold text-slate-950 disabled:opacity-40 shadow-lg hover:bg-[#00f2c3] transition"
-
-                >
-
-                  I am ready to begin
-
-                </button>
-
+              <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-3">
+                <div className="flex justify-start">
+                  <button
+                    type="button"
+                    onClick={() => setMode("catalog")}
+                    className="rounded-xl border border-border bg-background px-5 py-2.5 font-mono text-xs font-semibold text-text-secondary transition-colors hover:border-emerald-500 hover:text-text-primary"
+                  >
+                    Back
+                  </button>
+                </div>
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => { enterBrowserFullscreen(); launchExamSession(); }}
+                    disabled={!instructionsAccepted}
+                    className="rounded-xl bg-emerald-600 px-6 py-2.5 font-mono text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
+                  >
+                    I am ready to begin
+                  </button>
+                </div>
+                <div className="hidden sm:block" />
               </div>
-
             </div>
-
           </div>
-
         )}
 
 
@@ -4383,7 +4362,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
         {(mode === "cbt" || mode === "tutor") && (
 
-          <div className="fixed inset-0 z-[9999] h-screen w-screen overflow-hidden flex flex-col bg-[#07090E] text-slate-100 select-none">
+          <div className="fixed inset-0 z-[9999] h-screen w-screen overflow-hidden flex flex-col bg-background text-text-primary select-none transition-colors">
 
             {reportSuccessToast && (
 
@@ -4397,7 +4376,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            <header className="w-full h-14 border-b border-white/10 bg-[#0B0F19] px-4 sm:px-6 flex items-center justify-between flex-shrink-0 z-20">
+            <header className="w-full h-14 border-b border-border bg-surface px-4 sm:px-6 flex items-center justify-between flex-shrink-0 z-20 transition-colors">
 
               <div className="flex items-center gap-3 min-w-0">
 
@@ -4405,13 +4384,13 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   <span className="h-2.5 w-2.5 rounded-full bg-[#00DDB0] animate-pulse" />
 
-                  <span className="font-mono text-sm font-black tracking-wider text-white">SARJOM <span className="font-semibold text-primary">EXAM</span></span>
+                  <span className="font-mono text-sm font-black tracking-wider text-text-primary">SARJOM <span className="font-semibold text-primary">EXAM</span></span>
 
                 </div>
 
                 <span className="text-slate-600 hidden sm:inline">|</span>
 
-                <span className="font-mono text-xs text-slate-300 font-semibold ">
+                <span className="font-mono text-xs text-text-secondary font-semibold truncate">
 
                   {activePaper?.title}
 
@@ -4435,7 +4414,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 {activePaper?.isBilingual && (
 
-                  <div className="flex items-center rounded-lg border border-white/15 bg-slate-900/80 p-0.5 font-mono text-xs font-bold">
+                  <div className="flex items-center rounded-lg border border-border bg-surface p-0.5 font-mono text-xs font-bold">
 
                     <button
 
@@ -4443,7 +4422,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       onClick={() => setExamLanguage("en")}
 
-                      className={`px-2.5 py-1 rounded-md transition ${examLanguage === "en" ? "bg-[#00DDB0] text-slate-950" : "text-slate-400 hover:text-white"}`}
+                      className={`px-2.5 py-1 rounded-md transition ${examLanguage === "en" ? "bg-[#00DDB0] text-slate-950" : "text-text-secondary hover:text-white"}`}
 
                     >
 
@@ -4457,7 +4436,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       onClick={() => setExamLanguage("or")}
 
-                      className={`px-2.5 py-1 rounded-md transition ${examLanguage === "or" ? "bg-[#00DDB0] text-slate-950" : "text-slate-400 hover:text-white"}`}
+                      className={`px-2.5 py-1 rounded-md transition ${examLanguage === "or" ? "bg-[#00DDB0] text-slate-950" : "text-text-secondary hover:text-white"}`}
 
                     >
 
@@ -4469,19 +4448,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 )}
 
-
-
-                {syncStatus === "synced" && (
-
-                  <span className="hidden md:inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-
-                    ✓ Saved
-
-                  </span>
-
-                )}
-
-                <div className="flex items-center gap-1.5 rounded-lg bg-white/5 border border-white/10 px-3 py-1 font-mono text-xs font-bold text-emerald-600 dark:text-amber-400">
+                <div className="flex items-center gap-1.5 rounded-lg bg-white/5 border border-border px-3 py-1 font-mono text-xs font-bold text-emerald-600 dark:text-amber-400">
 
                   <span>⏱</span>
 
@@ -4495,7 +4462,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
                   className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-bold transition ${
                     isPaused
                       ? "border-amber-400 bg-amber-400/20 text-amber-300 hover:bg-amber-400/30"
-                      : "border-white/15 bg-slate-900 text-slate-200 hover:border-amber-400/60 hover:text-white"
+                      : "border-border bg-background text-text-primary hover:border-amber-400/60 hover:text-white"
                   }`}
                 >
                   <span>{isPaused ? "▶" : "⏸"}</span>
@@ -4532,7 +4499,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     <div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
 
                         <div className="flex items-center gap-3">
 
@@ -4568,7 +4535,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                           {(q.metadata?.question_or || (q.metadata?.options_or && q.metadata.options_or.length > 0)) && (
 
-                            <div className="flex items-center rounded-lg border border-white/15 bg-slate-900 p-0.5 font-mono text-[11px] font-bold">
+                            <div className="flex items-center rounded-lg border border-border bg-background p-0.5 font-mono text-[11px] font-bold">
 
                               <button
 
@@ -4576,7 +4543,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                                 onClick={() => setQuestionLang((prev) => ({ ...prev, [q.id]: "en" }))}
 
-                                className={`px-2 py-0.5 rounded transition ${activeQLang === "en" ? "bg-[#00DDB0] text-slate-950" : "text-slate-400 hover:text-white"}`}
+                                className={`px-2 py-0.5 rounded transition ${activeQLang === "en" ? "bg-[#00DDB0] text-slate-950" : "text-text-secondary hover:text-white"}`}
 
                               >
 
@@ -4590,7 +4557,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                                 onClick={() => setQuestionLang((prev) => ({ ...prev, [q.id]: "or" }))}
 
-                                className={`px-2 py-0.5 rounded transition ${activeQLang === "or" ? "bg-[#00DDB0] text-slate-950" : "text-slate-400 hover:text-white"}`}
+                                className={`px-2 py-0.5 rounded transition ${activeQLang === "or" ? "bg-[#00DDB0] text-slate-950" : "text-text-secondary hover:text-white"}`}
 
                               >
 
@@ -4614,7 +4581,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                                 ? "border-amber-400 bg-amber-400/20 text-amber-300"
 
-                                : "border-white/10 bg-slate-900 text-slate-300 hover:border-amber-400/60"
+                                : "border-border bg-background text-text-secondary hover:border-amber-400/60"
 
                             }`}
 
@@ -4634,7 +4601,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                             onClick={() => setReportModalOpen(true)}
 
-                            className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-900 px-3 py-1 font-mono text-xs font-bold text-slate-300 hover:border-red-400 hover:text-red-300 transition"
+                            className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1 font-mono text-xs font-bold text-text-secondary hover:border-red-400 hover:text-red-300 transition"
 
                           >
 
@@ -4670,7 +4637,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                           </div>
 
-                          <div className="max-h-52 overflow-y-auto pr-1 text-sm leading-relaxed text-slate-200 whitespace-pre-line">
+                          <div className="max-h-52 overflow-y-auto pr-1 text-sm leading-relaxed text-text-primary whitespace-pre-line">
 
                             {examLanguage === "or"
 
@@ -4686,7 +4653,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                      <div className="mt-5 text-base sm:text-lg font-medium text-slate-100 leading-relaxed font-sans whitespace-pre-line">
+                      <div className="mt-5 text-base sm:text-lg font-medium text-text-primary leading-relaxed font-sans whitespace-pre-line">
 
                         {activeQuestionText}
 
@@ -4708,7 +4675,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                          let btnStyle = "border-white/10 bg-[#0B0F19] text-slate-300 hover:border-white/30";
+                          let btnStyle = "border-border bg-surface text-text-secondary hover:border-white/30";
 
 
 
@@ -4746,7 +4713,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                             >
 
-                              <span className="h-6 w-6 rounded-full border border-white/20 flex items-center justify-center font-mono text-xs text-slate-300 flex-shrink-0">
+                              <span className="h-6 w-6 rounded-full border border-border flex items-center justify-center font-mono text-xs text-text-secondary flex-shrink-0">
 
                                 {String.fromCharCode(65 + i)}
 
@@ -4820,7 +4787,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                           {showExplanation[q.id] && (
 
-                            <div className="pt-3 border-t border-white/10 font-mono text-xs space-y-2 animate-in fade-in duration-150">
+                            <div className="pt-3 border-t border-border font-mono text-xs space-y-2 animate-in fade-in duration-150">
 
                               <div className="flex items-center gap-2 text-emerald-400 font-bold">
 
@@ -4834,7 +4801,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                               </div>
 
-                              <p className="font-sans text-xs text-slate-300 leading-relaxed pt-1 min-h-[2.5rem] leading-snug">
+                              <p className="font-sans text-xs text-text-secondary leading-relaxed pt-1 min-h-[2.5rem] leading-snug">
 
                                 <strong>Explanation:</strong> {q.metadata.explanation || "Official question key verified by examination authorities."}
 
@@ -4852,7 +4819,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                    <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
 
                       <div className="flex flex-wrap items-center gap-2">
 
@@ -4878,7 +4845,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                           onClick={() => setCurrent((i) => i - 1)}
 
-                          className="rounded-xl border border-white/10 bg-slate-900 px-4 py-2 font-mono text-xs font-bold text-slate-300 hover:text-white disabled:opacity-30"
+                          className="rounded-xl border border-border bg-background px-4 py-2 font-mono text-xs font-bold text-text-secondary hover:text-white disabled:opacity-30"
 
                         >
 
@@ -4904,7 +4871,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                           }}
 
-                          className="rounded-xl border border-white/10 bg-slate-900 px-3.5 py-2 font-mono text-xs font-bold text-slate-400 hover:text-white"
+                          className="rounded-xl border border-border bg-background px-3.5 py-2 font-mono text-xs font-bold text-text-secondary hover:text-white"
 
                         >
 
@@ -4924,7 +4891,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                               ? "border-purple-400 bg-purple-500/20 text-purple-300"
 
-                              : "border-white/10 bg-slate-900 text-slate-300"
+                              : "border-border bg-background text-text-secondary"
 
                           }`}
 
@@ -4972,13 +4939,13 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   <div className="flex min-h-64 flex-col items-center justify-center p-8 text-center">
 
-                    <h3 className="text-lg font-bold text-white">
+                    <h3 className="text-lg font-bold text-text-primary">
 
                       {activeQuestions.length === 0 ? "No Matching Questions Available" : "Question Not Available"}
 
                     </h3>
 
-                    <p className="mt-2 max-w-lg text-sm text-slate-400 min-h-[2.5rem] leading-snug">
+                    <p className="mt-2 max-w-lg text-sm text-text-secondary min-h-[2.5rem] leading-snug">
 
                       {activeQuestions.length === 0
 
@@ -5018,11 +4985,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-              <aside className="hidden lg:flex w-80 flex-shrink-0 border-l border-white/10 bg-[#090D16] flex-col justify-between p-4 overflow-hidden">
+              <aside className="hidden lg:flex w-80 flex-shrink-0 border-l border-border bg-[#090D16] flex-col justify-between p-4 overflow-hidden">
 
                 <div className="flex flex-col h-full overflow-hidden">
 
-                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 flex-shrink-0">
+                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-text-secondary mb-3 flex-shrink-0">
 
                     Question Palette
 
@@ -5030,7 +4997,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                  <div className="grid grid-cols-2 gap-2 text-[11px] font-mono text-slate-400 mb-4 flex-shrink-0">
+                  <div className="grid grid-cols-2 gap-2 text-[11px] font-mono text-text-secondary mb-4 flex-shrink-0">
 
                     <div className="flex items-center gap-1.5">
 
@@ -5058,7 +5025,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     <div className="flex items-center gap-1.5">
 
-                      <span className="h-2.5 w-2.5 rounded bg-slate-700" />
+                      <span className="h-2.5 w-2.5 rounded bg-text-secondary/50" />
 
                       <span>Total ({activeQuestions.length})</span>
 
@@ -5082,7 +5049,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                        let bg = "bg-slate-800 text-slate-400 hover:bg-slate-700";
+                        let bg = "bg-background text-text-secondary hover:bg-slate-700";
 
                         if (isAns && isRev) bg = "bg-purple-600 text-white font-bold ring-2 ring-emerald-400";
 
@@ -5134,7 +5101,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                <div className="pt-3 border-t border-white/10 flex-shrink-0 mt-3">
+                <div className="pt-3 border-t border-border flex-shrink-0 mt-3">
 
                   <button
 
@@ -5142,7 +5109,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     onClick={() => submitAttempt()}
 
-                    className="w-full rounded-xl bg-gradient-to-r from-red-600 to-rose-600 py-2.5 font-mono text-xs font-bold text-white transition hover:opacity-90"
+                    className="w-full rounded-xl bg-gradient-to-r from-red-600 to-rose-600 py-2.5 font-mono text-xs font-bold text-text-primary transition hover:opacity-90"
 
                   >
 
@@ -5164,21 +5131,21 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
               <div className="fixed inset-0 z-[10000] flex flex-col justify-end bg-black/75 backdrop-blur-sm lg:hidden">
 
-                <div className="max-h-[78vh] w-full rounded-t-3xl border-t border-white/15 bg-[#090D16] p-5 text-white shadow-2xl flex flex-col">
+                <div className="max-h-[78vh] w-full rounded-t-3xl border-t border-border bg-surface p-5 text-text-primary shadow-2xl flex flex-col transition-colors">
 
-                  <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-700" />
+                  <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-border" />
 
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
 
                     <div>
 
-                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-white">
+                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-text-primary">
 
                         Question Palette
 
                       </h4>
 
-                      <p className="font-mono text-[11px] text-slate-400 min-h-[2.5rem] leading-snug">
+                      <p className="font-mono text-[11px] text-text-secondary min-h-[2.5rem] leading-snug">
 
                         Answered {answered} • Unanswered {unanswered} • Review {review.length}
 
@@ -5192,7 +5159,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       onClick={() => setMobilePaletteOpen(false)}
 
-                      className="rounded-lg border border-white/10 bg-slate-900 px-3 py-1 font-mono text-xs text-slate-300"
+                      className="rounded-lg border border-border bg-background px-3 py-1 font-mono text-xs text-text-secondary"
 
                     >
 
@@ -5218,7 +5185,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                        let bg = "bg-slate-800 text-slate-400";
+                        let bg = "bg-background text-text-secondary";
 
                         if (isAns && isRev) bg = "bg-purple-600 text-white font-bold ring-2 ring-emerald-400";
 
@@ -5274,7 +5241,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                  <div className="mt-4 border-t border-white/10 pt-3">
+                  <div className="mt-4 border-t border-border pt-3">
 
                     <button
 
@@ -5288,7 +5255,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       }}
 
-                      className="w-full rounded-xl bg-gradient-to-r from-red-600 to-rose-600 py-3 font-mono text-xs font-bold text-white"
+                      className="w-full rounded-xl bg-gradient-to-r from-red-600 to-rose-600 py-3 font-mono text-xs font-bold text-text-primary"
 
                     >
 
@@ -5312,9 +5279,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
               <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
 
-                <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#0D1322] p-6 text-white shadow-2xl">
+                <div className="w-full max-w-md rounded-2xl border border-border bg-[#0D1322] p-6 text-white shadow-2xl">
 
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
 
                     <h3 className="text-base font-extrabold text-white">Submit Examination?</h3>
 
@@ -5324,7 +5291,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       onClick={() => setSubmitModalOpen(false)}
 
-                      className="rounded-lg px-2 py-1 font-mono text-xs text-slate-400 hover:bg-white/10 hover:text-white"
+                      className="rounded-lg px-2 py-1 font-mono text-xs text-text-secondary hover:bg-white/10 hover:text-white"
 
                     >
 
@@ -5336,7 +5303,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                  <p className="mt-3 text-xs leading-relaxed text-slate-300 min-h-[2.5rem] leading-snug">
+                  <p className="mt-3 text-xs leading-relaxed text-text-secondary min-h-[2.5rem] leading-snug">
 
                     Review your attempt summary before final submission. Wrong answers will automatically be saved to your Mistakes Notebook and Smart Quiz.
 
@@ -5370,9 +5337,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     </div>
 
-                    <div className="rounded-xl border border-white/10 bg-slate-900/70 p-3">
+                    <div className="rounded-xl border border-border bg-surface p-3">
 
-                      <span className="text-slate-400 block text-[11px]">Time Remaining</span>
+                      <span className="text-text-secondary block text-[11px]">Time Remaining</span>
 
                       <span className="text-xl font-black text-emerald-600 dark:text-amber-400 mt-0.5 block">{fmt(seconds)}</span>
 
@@ -5382,7 +5349,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                  <div className="mt-5 flex items-center justify-end gap-2.5 border-t border-white/10 pt-4">
+                  <div className="mt-5 flex items-center justify-end gap-2.5 border-t border-border pt-4">
 
                     <button
 
@@ -5390,7 +5357,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       onClick={() => setSubmitModalOpen(false)}
 
-                      className="rounded-xl border border-white/15 bg-slate-900 px-4 py-2 font-mono text-xs font-semibold text-slate-300 hover:text-white"
+                      className="rounded-xl border border-border bg-background px-4 py-2 font-mono text-xs font-semibold text-text-secondary hover:text-white"
 
                     >
 
@@ -5473,37 +5440,23 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            <div>
-
-              <div className="flex items-center gap-3">
-
-                <span className="font-mono text-xs font-bold text-emerald-600 dark:text-amber-400 uppercase tracking-wider">
-
-                  Exam Evaluation and Pace Analysis
-
-                </span>
-
-                <span className="rounded-full bg-indigo-500/20 border border-indigo-500/30 px-3 py-0.5 font-mono text-xs font-bold text-indigo-300">
-
+            <div className="relative flex flex-col items-center text-center pb-1">
+              <div className="w-full flex items-center justify-end sm:absolute sm:right-0 sm:top-0">
+                <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/20 dark:text-indigo-300">
                   Attempt {attemptsCount}
-
                 </span>
-
               </div>
-
-              <h1 className="w-full text-center text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white my-2">Session Summary</h1>
-
-              <p className="font-mono text-xs text-text-secondary mt-0.5 min-h-[2.5rem] leading-snug">
-
+              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                Session Summary
+              </h1>
+              <p className="font-mono text-xs text-text-secondary mt-0.5">
                 {activePaper?.title} • {activePaper?.shift || "Official Mode"}
-
               </p>
-
             </div>
 
 
 
-            <div className="rounded-2xl border border-border bg-surface p-6 shadow-xl space-y-5">
+            <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm space-y-3">
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
 
@@ -5547,54 +5500,27 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono text-xs">
-
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-4">
-
-                  <span className="text-slate-400 block">Your Net Score</span>
-
-                  <span className="text-2xl font-black text-white mt-1 block">{netScore.toFixed(2)}</span>
-
-                  <span className="text-[11px] text-slate-500">out of {totalMaxMarks} marks</span>
-
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 font-mono text-xs">
+                <div className="rounded-xl border border-border bg-background px-3 py-2.5">
+                  <span className="text-[11px] text-text-secondary block">Your Net Score</span>
+                  <span className="text-lg font-black text-text-primary mt-0.5 block">{netScore.toFixed(2)}</span>
+                  <span className="text-[10px] text-text-secondary">out of {totalMaxMarks}</span>
                 </div>
-
-
-
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-4">
-
-                  <span className="text-slate-400 block">Expected Cut off</span>
-
-                  <span className="text-2xl font-black text-amber-400 mt-1 block">{cutoffMarks}</span>
-
-                  <span className="text-[11px] text-slate-500">{cutoffPercent}% benchmark score</span>
-
+                <div className="rounded-xl border border-border bg-background px-3 py-2.5">
+                  <span className="text-[11px] text-text-secondary block">Expected Cut off</span>
+                  <span className="text-lg font-black text-amber-600 dark:text-amber-400 mt-0.5 block">{cutoffMarks}</span>
+                  <span className="text-[10px] text-text-secondary">{cutoffPercent}% benchmark</span>
                 </div>
-
-
-
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-4">
-
-                  <span className="text-slate-400 block">Percentile</span>
-
-                  <span className="text-2xl font-black text-emerald-600 dark:text-amber-400 mt-1 block">{percentile}%</span>
-
-                  <span className="text-[11px] text-slate-500">higher than {percentile}% students</span>
-
+                <div className="rounded-xl border border-border bg-background px-3 py-2.5">
+                  <span className="text-[11px] text-text-secondary block">Percentile</span>
+                  <span className="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-0.5 block">{percentile}%</span>
+                  <span className="text-[10px] text-text-secondary">higher than {percentile}%</span>
                 </div>
-
-
-
-                <div className="rounded-xl border border-white/5 bg-slate-900/60 p-4">
-
-                  <span className="text-slate-400 block">Estimated Rank</span>
-
-                  <span className="text-2xl font-black text-indigo-300 mt-1 block">Rank {estimatedRank}</span>
-
-                  <span className="text-[11px] text-slate-500">among 14500 peers</span>
-
+                <div className="rounded-xl border border-border bg-background px-3 py-2.5">
+                  <span className="text-[11px] text-text-secondary block">Estimated Rank</span>
+                  <span className="text-lg font-black text-indigo-600 dark:text-indigo-300 mt-0.5 block">#{estimatedRank}</span>
+                  <span className="text-[10px] text-text-secondary">among 14,500 peers</span>
                 </div>
-
               </div>
 
             </div>
@@ -5976,7 +5902,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
     <div className="flex flex-wrap items-center gap-1.5">
 
-      {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (<button key={`sol-page-${pageNum}`} type="button" onClick={() => setSolutionPage(pageNum)} className={`h-8 w-8 rounded-lg font-bold transition ${pageNum === safePage ? "bg-[#00DDB0] text-slate-950" : "bg-slate-900 text-slate-400 hover:text-white"}`}>{pageNum}</button>))}
+      <span className="rounded-xl border border-border bg-surface px-3 py-1.5 font-mono text-xs font-bold text-text-primary">Page {safePage} of {totalPages}</span>
 
     </div>
 

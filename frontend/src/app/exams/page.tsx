@@ -660,22 +660,22 @@ export default function ExamsPage() {
   return (
     <div className="min-h-screen bg-background pb-24 text-text-primary transition-colors">
       {/* HERO HEADER (CLEAN, NO EXTRA PILL) */}
-      <div className="relative overflow-hidden border-b border-border bg-surface/85 px-4 py-10 shadow-xs sm:py-12">
+      <div data-admin-static-card="true" className="relative overflow-hidden bg-transparent px-4 py-4 sm:py-5">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(18,107,61,0.10),transparent_65%)]" />
         <div className="relative z-10 mx-auto max-w-6xl text-center">
           <h1 className="text-2xl font-black tracking-tight text-text-primary sm:text-4xl lg:text-[40px]">
-            Competitive Exams Directory &amp; Cut-Offs
+            Competitive Exams
           </h1>
-          <p className="mx-auto mt-3 max-w-5xl text-sm leading-relaxed text-text-secondary sm:text-[15px] lg:whitespace-nowrap">
-            Check eligibility criteria, selection stages, category cut-offs, and direct links to syllabus trackers, PYQs, and mock tests.
+          <p className="mx-auto mt-2.5 max-w-5xl text-sm leading-relaxed text-text-secondary sm:text-[15px] lg:whitespace-nowrap">
+            Eligibility, selection stages, cut-offs, and study resources.
           </p>
 
         </div>
       </div>
 
       {/* UNIFIED FILTER TOOLBAR + 3-COLUMN GRID */}
-      <main className="mx-auto max-w-7xl px-4 pt-7 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-xs">
+      <main className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+        <div data-admin-static-card="true" className="rounded-2xl border border-border bg-surface p-3.5 shadow-xs">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             {/* Search Input */}
             <div className="relative flex-1">
@@ -738,7 +738,7 @@ export default function ExamsPage() {
                     className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
                       active
                         ? "bg-[#126b3d] text-white shadow-2xs"
-                        : "border border-border bg-background text-text-secondary hover:border-emerald-600 hover:text-text-primary"
+                        : "border border-border bg-background text-text-secondary hover:text-text-primary"
                     }`}
                   >
                     {sc.label}
@@ -767,22 +767,21 @@ export default function ExamsPage() {
 
         {/* 3-COLUMN EXAM CARDS */}
         {filteredExams.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-border bg-surface py-16 text-center">
+          <div data-admin-static-card="true" className="mt-1.5 rounded-2xl border border-border bg-surface py-1.5 text-center">
             <p className="text-sm font-semibold text-text-secondary">
               No matching exams found. Try another keyword or reset filters.
             </p>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filteredExams.map((exam) => {
               const cleanTitle = exam.title.replace(/\s*\(Exam:\s*[^)]+\)/i, "").trim();
               const matchedUpdate = findLiveUpdateForExam(exam, liveUpdates);
               const streamBadge = SHORT_STREAM_TAG[exam.category] || "COMPETITIVE EXAM";
 
               return (
-                <article
-                  key={exam.id}
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-5 shadow-2xs transition hover:-translate-y-0.5 hover:border-emerald-600/60 hover:shadow-md"
+                <article data-admin-static-card="true" key={exam.id}
+                  className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-2xs"
                 >
                   <div className="flex flex-1 flex-col">
                     {/* Top Row: Real Live Update Pill (ONLY if live update exists) OR Clean Stream Tag */}
@@ -807,8 +806,8 @@ export default function ExamsPage() {
                       </span>
                     </div>
 
-                    <div className="mt-3 min-h-[64px]">
-                      <h2 className="line-clamp-2 text-base font-extrabold leading-snug text-text-primary transition-colors group-hover:text-[#126b3d] dark:group-hover:text-emerald-400">
+                    <div className="mt-1.5 min-h-[64px]">
+                      <h2 className="line-clamp-2 text-base font-extrabold leading-snug text-text-primary">
                         <Link href={`/exams/details?id=${encodeURIComponent(exam.id)}`}>
                           {cleanTitle}
                         </Link>
@@ -818,7 +817,7 @@ export default function ExamsPage() {
                       </p>
                     </div>
 
-                    <div className="mt-3.5 flex flex-1 flex-col justify-between space-y-3 rounded-xl border border-border bg-background/80 p-3.5 text-xs">
+                    <div className="mt-2 flex flex-1 flex-col justify-between space-y-3 rounded-xl border border-border bg-background/80 p-3.5 text-xs">
                       <div>
                         <span className="block text-[10px] font-bold uppercase tracking-wider text-text-secondary">
                           Minimum Eligibility
@@ -855,7 +854,7 @@ export default function ExamsPage() {
                   </div>
 
                   {/* Clean Zero-Overflow Action Footer */}
-                  <div className="mt-5 space-y-2 border-t border-border pt-3.5">
+                  <div className="mt-1.5 space-y-2 border-t border-border pt-2.5">
                     <Link
                       href={`/exams/details?id=${encodeURIComponent(exam.id)}`}
                       className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#126b3d] px-3.5 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0e5731]"
@@ -867,20 +866,20 @@ export default function ExamsPage() {
                     <div className="grid grid-cols-3 gap-1.5">
                       <Link
                         href={`/syllabus/${encodeURIComponent(exam.id)}`}
-                        className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:border-emerald-600 hover:text-[#126b3d]"
+                        className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:text-[#126b3d]"
                       >
                         Syllabus
                       </Link>
                       <button
                         type="button"
                         onClick={() => handlePyqClick(exam)}
-                        className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:border-emerald-600 hover:text-[#126b3d]"
+                        className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:text-[#126b3d]"
                       >
                         PYQs
                       </button>
                       <Link
                         href={`/mock-test?exam=${encodeURIComponent(cleanTitle)}`}
-                        className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:border-emerald-600 hover:text-[#126b3d]"
+                        className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:text-[#126b3d]"
                       >
                         Mock Test
                       </Link>
@@ -893,7 +892,7 @@ export default function ExamsPage() {
         )}
 
         {/* COMPACT LINK TO DEDICATED UPDATES HUB */}
-        <section className="mt-12 rounded-2xl border border-emerald-600/25 bg-surface p-5 shadow-xs sm:flex sm:items-center sm:justify-between sm:p-6">
+        <section data-admin-static-card="true" className="mt-1.5 rounded-2xl border border-emerald-600/25 bg-surface p-5 shadow-xs sm:flex sm:items-center sm:justify-between sm:p-6">
           <div>
             <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
               LIVE EXAM ALERTS &amp; STUDY GUIDES
@@ -907,7 +906,7 @@ export default function ExamsPage() {
           </div>
           <Link
             href="/updates"
-            className="mt-4 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#126b3d] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#059669] sm:mt-0"
+            className="mt-1.5 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#126b3d] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#059669] sm:mt-0"
           >
             <span>Explore Updates Hub</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -917,7 +916,7 @@ export default function ExamsPage() {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-md rounded-2xl border border-border bg-surface p-6 text-text-primary shadow-2xl">
+          <div data-admin-static-card="true" className="relative w-full max-w-md rounded-2xl border border-border bg-surface p-6 text-text-primary shadow-2xl">
             <button
               type="button"
               onClick={() => setModalOpen(false)}
@@ -927,11 +926,11 @@ export default function ExamsPage() {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="mb-6 text-center">
+            <div className="mb-1.5 text-center">
               <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-bold uppercase text-amber-700 dark:text-amber-300">
                 Paper Update Alert
               </span>
-              <h3 className="mt-3 text-xl font-extrabold text-text-primary">
+              <h3 className="mt-1.5 text-xl font-extrabold text-text-primary">
                 Explore 56 Verified PYQ Papers
               </h3>
               <p className="mt-1 text-xs text-text-secondary">
@@ -956,13 +955,13 @@ export default function ExamsPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="mt-3 rounded-xl bg-[#126b3d] px-4 py-2 text-xs font-bold text-white"
+                  className="mt-1.5 rounded-xl bg-[#126b3d] px-4 py-2 text-xs font-bold text-white"
                 >
                   Close Window
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleFormSubmit} className="space-y-4">
+              <form onSubmit={handleFormSubmit} className="space-y-2.5">
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-text-secondary">
                     Your Email Address
@@ -990,7 +989,7 @@ export default function ExamsPage() {
                 </div>
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#126b3d] py-3 text-xs font-bold text-white shadow-xs transition hover:bg-[#059669]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#126b3d] py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#059669]"
                 >
                   <span>Notify Me When Available</span>
                   <ArrowRight className="h-3.5 w-3.5" />

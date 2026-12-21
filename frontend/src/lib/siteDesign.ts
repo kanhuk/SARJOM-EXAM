@@ -62,8 +62,8 @@ export const DEFAULT_SITE_DESIGN: SiteDesignConfig = {
     sectionSpacing: "balanced",
   },
   text: {
-    announcementEnabled: true,
-    announcementText: "OPSC ASO & Odisha Police SI Verified PYQ & CBT Mock Series Now Live!",
+    announcementEnabled: false,
+    announcementText: "",
     announcementLink: "/pyq",
     brandTagline: "Verified PYQs, Syllabus & CBT Mock Platform",
     footerNote: "Built for serious Odisha & Central Government exam aspirants.",

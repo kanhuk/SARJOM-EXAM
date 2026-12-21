@@ -85,22 +85,22 @@ export default function ExamUpdatesHubPage() {
   return (
     <div className="min-h-screen bg-background pb-24 text-text-primary transition-colors">
       {/* HERO HEADER */}
-      <div className="relative overflow-hidden border-b border-border bg-surface/85 px-4 py-10 shadow-xs sm:py-12">
+      <div data-admin-static-card="true" className="relative overflow-hidden bg-transparent px-4 py-1.5 sm:py-4 sm:py-5.5">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(18,107,61,0.10),transparent_65%)]" />
         <div className="relative z-10 mx-auto max-w-6xl text-center">
           <h1 className="text-2xl font-black tracking-tight text-text-primary sm:text-4xl lg:text-[40px]">
-            Exam Notifications, Admit Cards &amp; Study Guides
+            Exam Updates
           </h1>
-          <p className="mx-auto mt-3 max-w-5xl text-sm leading-relaxed text-text-secondary sm:text-[15px] lg:whitespace-nowrap">
-            Latest recruitment notices, admit cards, exam dates, results, and study roadmaps for Odisha, Jharkhand, and Central exams.
+          <p className="mx-auto mt-2.5 max-w-5xl text-sm leading-relaxed text-text-secondary sm:text-[15px] lg:whitespace-nowrap">
+            Notices, admit cards, results, and exam dates.
           </p>
         </div>
       </div>
 
       {/* UNIFIED CLEAN FILTER TOOLBAR + FULL-WIDTH 3-COLUMN GRID */}
-      <main className="mx-auto max-w-7xl px-4 pt-7 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
         {/* Unified Filter Bar (Search + Category Dropdown + State Tabs) */}
-        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-xs">
+        <div data-admin-static-card="true" className="rounded-2xl border border-border bg-surface p-3.5 shadow-xs">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             {/* Search Box */}
             <div className="relative flex-1">
@@ -158,7 +158,7 @@ export default function ExamUpdatesHubPage() {
                     className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
                       active
                         ? "bg-[#126b3d] text-white shadow-2xs"
-                        : "border border-border bg-background text-text-secondary hover:border-emerald-600 hover:text-text-primary"
+                        : "border border-border bg-background text-text-secondary hover:text-text-primary"
                     }`}
                   >
                     {st}
@@ -187,7 +187,7 @@ export default function ExamUpdatesHubPage() {
 
         {/* 3-Column Editorial Update Cards */}
         {filteredUpdates.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-border bg-surface p-12 text-center">
+          <div data-admin-static-card="true" className="mt-1.5 rounded-2xl border border-border bg-surface p-12 text-center">
             <h2 className="text-base font-extrabold text-text-primary">No matching updates found</h2>
             <p className="mt-1 text-xs text-text-secondary">
               Try clearing your search term or switching back to All Categories.
@@ -199,17 +199,17 @@ export default function ExamUpdatesHubPage() {
                 setSelectedState("All");
                 setSearchQuery("");
               }}
-              className="mt-4 rounded-xl bg-[#126b3d] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#0e5731]"
+              className="mt-1.5 rounded-xl bg-[#126b3d] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#0e5731]"
             >
               Reset All Filters
             </button>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filteredUpdates.map((item) => (
               <article
                 key={item.id}
-                className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-5 shadow-2xs transition hover:-translate-y-0.5 hover:border-emerald-600/60 hover:shadow-md"
+                data-admin-static-card="true" className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-5 shadow-2xs"
               >
                 <div>
                   {/* Badges */}
@@ -223,7 +223,7 @@ export default function ExamUpdatesHubPage() {
                   </div>
 
                   {/* Title */}
-                  <h2 className="mt-3 text-base font-extrabold leading-snug text-text-primary transition-colors group-hover:text-[#126b3d] dark:group-hover:text-emerald-400">
+                  <h2 className="mt-1.5 text-base font-extrabold leading-snug text-text-primary ">
                     <Link href={`/exams/updates/${encodeURIComponent(item.slug)}`}>
                       {item.title}
                     </Link>
@@ -248,7 +248,7 @@ export default function ExamUpdatesHubPage() {
                 </div>
 
                 {/* Clean Zero-Overflow Action Footer */}
-                <div className="mt-5 space-y-2 border-t border-border pt-3.5">
+                <div className="mt-1.5 space-y-2 border-t border-border pt-2.5">
                   <Link
                     href={`/exams/updates/${encodeURIComponent(item.slug)}`}
                     className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#126b3d] px-3.5 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0e5731]"
@@ -261,19 +261,19 @@ export default function ExamUpdatesHubPage() {
                   <div className="grid grid-cols-3 gap-1.5">
                     <Link
                       href={`/syllabus/${encodeURIComponent(item.syllabusSlug)}`}
-                      className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:border-emerald-600 hover:text-[#126b3d]"
+                      className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:text-[#126b3d]"
                     >
                       Syllabus
                     </Link>
                     <Link
                       href={`/pyq?q=${encodeURIComponent(item.pyqQuery || item.examTag)}`}
-                      className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:border-emerald-600 hover:text-[#126b3d]"
+                      className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:text-[#126b3d]"
                     >
                       PYQs
                     </Link>
                     <Link
                       href={`/mock-test?exam=${encodeURIComponent(item.examTag)}`}
-                      className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:border-emerald-600 hover:text-[#126b3d]"
+                      className="flex items-center justify-center rounded-lg border border-border bg-background px-2 py-1.5 text-[11px] font-bold text-text-primary transition hover:text-[#126b3d]"
                     >
                       Mock Test
                     </Link>

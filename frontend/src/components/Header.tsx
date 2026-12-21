@@ -165,8 +165,8 @@ export function Header() {
   };
 
   return (
-    <header className={`sticky top-2.5 z-50 mx-auto rounded-2xl border px-2 text-text-primary transition-all duration-300 ease-out sm:px-3 ${scrolled ? "w-[calc(100%-1rem)] max-w-4xl border-border/75 bg-surface/90 shadow-sm backdrop-blur-xl" : "w-[calc(100%-1.5rem)] max-w-6xl border-border/65 bg-surface/85 shadow-xs backdrop-blur-md sm:w-[calc(100%-2.5rem)]"}`}>
-      <div className={`mx-auto grid items-center gap-3 transition-all duration-300 ease-out md:px-4 ${scrolled ? "max-w-4xl grid-cols-[auto_1fr_auto] px-2.5 py-1" : "max-w-6xl grid-cols-[auto_1fr_auto] px-3 py-1.5"}`}>
+    <header className={`sticky top-2.5 z-50 mx-auto rounded-2xl border px-2 text-text-primary transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-out sm:px-3 ${scrolled ? "w-[calc(100%-1.5rem)] max-w-6xl border-border/70 bg-surface shadow-sm sm:w-[calc(100%-2.5rem)]" : "w-[calc(100%-1.5rem)] max-w-6xl border-border/50 bg-surface shadow-none sm:w-[calc(100%-2.5rem)]"}`}>
+      <div className={`mx-auto grid items-center gap-3 transition-all duration-300 ease-out md:px-4 ${scrolled ? "max-w-6xl grid-cols-[auto_1fr_auto] px-3 py-1.5" : "max-w-6xl grid-cols-[auto_1fr_auto] px-3 py-1.5"}`}>
         <div className="flex items-center gap-2 justify-self-start">
           <button
             type="button"
@@ -199,7 +199,7 @@ export function Header() {
         </div>
 
         <nav
-          className="hidden items-center justify-center gap-5 md:flex lg:gap-7"
+          className="hidden items-center justify-center gap-3 md:flex lg:gap-4 xl:gap-5"
           aria-label="Primary navigation"
         >
           {navItems.map((item) => {
@@ -209,7 +209,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative py-1 text-[13px] font-medium tracking-tight transition-colors duration-150 ${
+                className={`relative whitespace-nowrap py-1 text-[13px] font-medium tracking-tight transition-colors duration-150 ${
                   active
                     ? "font-semibold text-text-primary"
                     : "text-text-secondary hover:text-text-primary"
@@ -230,7 +230,7 @@ export function Header() {
               onClick={() => window.dispatchEvent(new Event("sarjom:open-search"))}
               aria-label="Search exams (Ctrl + K)"
               title="Search exams (Ctrl + K)"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-bold text-text-secondary transition-colors hover:border-[#176b3c] hover:text-[#176b3c]"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-border bg-surface px-3 text-xs font-bold text-text-secondary transition-colors hover:border-[#176b3c] hover:text-[#176b3c]"
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden lg:inline">Search</span>
@@ -257,7 +257,7 @@ export function Header() {
                 onClick={() => setMenuOpen((value) => !value)}
                 aria-expanded={menuOpen}
                 aria-label="Admin account menu"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-primary transition hover:border-primary/60"
+                className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-border bg-surface px-2.5 text-xs font-semibold text-text-primary transition hover:border-primary/60"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 font-mono text-[11px] font-bold text-white dark:bg-white dark:text-slate-950">
                   {initials}

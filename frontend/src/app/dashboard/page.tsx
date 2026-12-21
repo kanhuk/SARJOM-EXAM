@@ -2,8 +2,9 @@
 
 import { supabase } from "@/lib/supabase";
 import { toShortExamLabel } from "@/lib/shortExamLabel";
-import PyqPageView from "@/components/PyqPageView";
-import MockTestPageView from "@/components/MockTestPageView";
+import dynamic from "next/dynamic";
+const PyqPageView = dynamic(() => import("@/components/PyqPageView"), { loading: () => <div className="min-h-[360px] w-full animate-pulse rounded-[18px] border border-border bg-surface p-6" /> });
+const MockTestPageView = dynamic(() => import("@/components/MockTestPageView"), { loading: () => <div className="min-h-[360px] w-full animate-pulse rounded-[18px] border border-border bg-surface p-6" /> });
 import { ALL_EXAM_SYLLABI, type ExamSyllabusRecord } from "@/data/examSyllabusCatalog";
 import Link from "next/link";
 import Image from "next/image";

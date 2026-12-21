@@ -87,7 +87,7 @@ export default function GlobalCommandSearch() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: -10 }}
               transition={{ duration: 0.16 }}
-              className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-[#d6e8da] bg-white shadow-2xl dark:border-emerald-900/60 dark:bg-[#0d1c16]"
+              className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-[#d6e8da] bg-surface shadow-2xl dark:border-emerald-900/60 dark:bg-[#0d1c16]"
             >
               <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3.5 dark:border-slate-800">
                 <Search className="h-4 w-4 text-[#176b3c] dark:text-emerald-400" />
@@ -175,7 +175,7 @@ export default function GlobalCommandSearch() {
                             <Link
                               href={`/exams/details?id=${encodeURIComponent(exam.id)}`}
                               onClick={() => setOpen(false)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-surface px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
                             >
                               <FileText className="h-3 w-3" /> Blueprint
                             </Link>
@@ -189,7 +189,7 @@ export default function GlobalCommandSearch() {
                             <Link
                               href={`/pyq?exam=${encodeURIComponent(exam.title)}`}
                               onClick={() => setOpen(false)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-surface px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
                             >
                               <CheckSquare className="h-3 w-3" /> PYQ
                             </Link>

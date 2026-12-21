@@ -850,10 +850,10 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
               key={t.id}
               type="button"
               onClick={() => switchTab(t.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-extrabold transition ${
+              className={`group inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-extrabold transition-colors duration-200 ${
                 active
                   ? "border-[#176b3c] bg-[#176b3c] text-white shadow-sm"
-                  : "border-border bg-surface text-text-primary hover:border-[#176b3c]/60"
+                  : "border-border bg-surface text-text-primary hover:border-[#176b3c]"
               }`}
             >
               {t.icon}
@@ -865,7 +865,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 1: AGE ELIGIBILITY */}
       {activeTab === "age" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="block font-mono text-xs font-extrabold uppercase tracking-wider text-text-secondary">
@@ -905,7 +905,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
             {ageResults.map((r) => (
               <div
                 key={r.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4"
+                data-admin-static-card="true" className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -943,7 +943,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 2: SCORE & NEGATIVE CALCULATOR */}
       {activeTab === "score" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
             <div className="md:col-span-2">
               <label className="block font-mono text-xs font-extrabold uppercase tracking-wider text-text-secondary">
@@ -990,7 +990,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-background p-4">
+            <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
               <div className="flex justify-between text-xs font-extrabold">
                 <span className="text-emerald-700 dark:text-emerald-400">Correct Answers</span>
                 <span className="font-mono text-sm">{scoreSummary.safeCorrect}</span>
@@ -1005,7 +1005,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
               />
             </div>
 
-            <div className="rounded-2xl border border-border bg-background p-4">
+            <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
               <div className="flex justify-between text-xs font-extrabold">
                 <span className="text-rose-600 dark:text-rose-400">Wrong Answers</span>
                 <span className="font-mono text-sm">{scoreSummary.safeWrong}</span>
@@ -1022,21 +1022,21 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] p-4 dark:border-emerald-900 dark:bg-emerald-950/40">
+            <div data-admin-static-card="true" className="rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] p-4 dark:border-emerald-900 dark:bg-emerald-950/40">
               <span className="font-mono text-[11px] font-bold text-text-secondary">NET SCORE</span>
               <p className="mt-1 font-mono text-2xl font-black text-[#176b3c] dark:text-emerald-300">
                 {scoreSummary.netScore.toFixed(2)} <span className="text-xs font-semibold">/ {scoreSummary.maxScore}</span>
               </p>
             </div>
-            <div className="rounded-2xl border border-border bg-background p-4">
+            <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
               <span className="font-mono text-[11px] font-bold text-text-secondary">POSITIVE MARKS</span>
               <p className="mt-1 font-mono text-2xl font-black text-text-primary">+{scoreSummary.positiveMarks.toFixed(2)}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-background p-4">
+            <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
               <span className="font-mono text-[11px] font-bold text-text-secondary">NEGATIVE DEDUCTED</span>
               <p className="mt-1 font-mono text-2xl font-black text-rose-600">-{scoreSummary.negativeMarks.toFixed(2)}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-background p-4">
+            <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
               <span className="font-mono text-[11px] font-bold text-text-secondary">ACCURACY</span>
               <p className="mt-1 font-mono text-2xl font-black text-text-primary">{scoreSummary.accuracy}%</p>
             </div>
@@ -1046,7 +1046,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 3: ANSWER KEY HTML PARSER */}
       {activeTab === "keyparser" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div>
               <label className="block font-mono text-xs font-extrabold uppercase tracking-wider text-text-secondary">
@@ -1100,25 +1100,25 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
           {parsedSheet && (
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-              <div className="rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] p-4 dark:border-emerald-900 dark:bg-emerald-950/40">
+              <div data-admin-static-card="true" className="rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] p-4 dark:border-emerald-900 dark:bg-emerald-950/40">
                 <span className="font-mono text-[11px] font-bold text-text-secondary">NET SCORE</span>
                 <p className="mt-1 font-mono text-2xl font-black text-[#176b3c] dark:text-emerald-300">
                   {(parsedSheet.right * keyScheme.rightMark - parsedSheet.wrong * keyScheme.wrongPenalty).toFixed(2)}
                 </p>
               </div>
-              <div className="rounded-2xl border border-border bg-background p-4">
+              <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
                 <span className="font-mono text-[11px] font-bold text-text-secondary">TOTAL QS</span>
                 <p className="mt-1 font-mono text-2xl font-black text-text-primary">{parsedSheet.total}</p>
               </div>
-              <div className="rounded-2xl border border-border bg-background p-4">
+              <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
                 <span className="font-mono text-[11px] font-bold text-text-secondary">CORRECT</span>
                 <p className="mt-1 font-mono text-2xl font-black text-emerald-700 dark:text-emerald-400">{parsedSheet.right}</p>
               </div>
-              <div className="rounded-2xl border border-border bg-background p-4">
+              <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
                 <span className="font-mono text-[11px] font-bold text-text-secondary">WRONG</span>
                 <p className="mt-1 font-mono text-2xl font-black text-rose-600">{parsedSheet.wrong}</p>
               </div>
-              <div className="rounded-2xl border border-border bg-background p-4">
+              <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
                 <span className="font-mono text-[11px] font-bold text-text-secondary">UNATTEMPTED</span>
                 <p className="mt-1 font-mono text-2xl font-black text-text-secondary">{parsedSheet.skipped}</p>
               </div>
@@ -1129,7 +1129,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 4: PHOTO & SIGNATURE STUDIO */}
       {activeTab === "photo" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div className="space-y-4">
               <div>
@@ -1199,7 +1199,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
               </div>
 
               {sourceImageUrl && (
-                <div className="grid grid-cols-3 gap-2.5 rounded-2xl border border-border bg-background p-3">
+                <div data-admin-static-card="true" className="grid grid-cols-3 gap-2.5 rounded-2xl border border-border bg-background p-3">
                   <div>
                     <label className="block font-mono text-[10px] font-bold text-text-secondary">
                       Zoom ({zoom.toFixed(1)}x)
@@ -1298,7 +1298,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
               )}
             </div>
 
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-background p-5 text-center">
+            <div data-admin-static-card="true" className="flex flex-col items-center justify-center rounded-2xl border border-border bg-background p-5 text-center">
               <canvas ref={canvasRef} className="hidden" />
               {outputDataUrl ? (
                 <>
@@ -1330,7 +1330,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 5: DIGITAL OMR SHEET */}
       {activeTab === "omr" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div className="flex flex-wrap items-center gap-2">
               {[50, 100, 150].map((cnt) => (
@@ -1460,7 +1460,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
                 className="mt-1 w-full rounded-xl border border-border bg-background px-3.5 py-2 font-mono text-xs font-bold text-text-primary"
               />
             </div>
-            <div className="flex items-center justify-between rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] px-4 py-2.5 dark:border-emerald-900 dark:bg-emerald-950/40">
+            <div data-admin-static-card="true" className="flex items-center justify-between rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] px-4 py-2.5 dark:border-emerald-900 dark:bg-emerald-950/40">
               <div>
                 <span className="font-mono text-[10px] font-bold text-text-secondary">
                   MARKED: {omrStats.answered}/{omrCount}
@@ -1478,7 +1478,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 6: MAINS WRITING PAD */}
       {activeTab === "mains" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div className="flex flex-wrap items-center gap-2">
               {[
@@ -1577,9 +1577,9 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 7: ACTIVE RECALL FLASHCARDS (ANKI STYLE) */}
       {activeTab === "flashcards" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
-            <div className="flex flex-col justify-between rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] p-6 dark:border-emerald-900 dark:bg-emerald-950/30 lg:col-span-3">
+            <div data-admin-static-card="true" className="flex flex-col justify-between rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] p-6 dark:border-emerald-900 dark:bg-emerald-950/30 lg:col-span-3">
               <div className="flex items-center justify-between font-mono text-xs font-bold text-text-secondary">
                 <span>
                   CARD {(cardIdx % Math.max(1, cards.length)) + 1} OF {cards.length}
@@ -1590,7 +1590,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
               <button
                 type="button"
                 onClick={() => setCardFlipped((f) => !f)}
-                className="my-6 flex min-h-[150px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-surface p-6 text-center shadow-xs transition hover:border-[#176b3c]"
+                className="my-6 flex min-h-[150px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-surface p-6 text-center shadow-xs"
               >
                 <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#176b3c]">
                   {cardFlipped ? "ANSWER" : "PROMPT · CLICK TO FLIP"}
@@ -1641,7 +1641,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
               </div>
             </div>
 
-            <div className="space-y-3 rounded-2xl border border-border bg-background p-5 lg:col-span-2">
+            <div data-admin-static-card="true" className="space-y-3 rounded-2xl border border-border bg-background p-5 lg:col-span-2">
               <h3 className="font-mono text-xs font-extrabold uppercase text-text-secondary">Add New Recall Card</h3>
               <input
                 type="text"
@@ -1676,7 +1676,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 8: DEEP-FOCUS POMODORO + BROWN NOISE */}
       {activeTab === "focus" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div className="flex flex-wrap gap-2">
               {[25, 50, 90].map((m) => (
@@ -1711,7 +1711,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
             </button>
           </div>
 
-          <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-border bg-background p-8 text-center">
+          <div data-admin-static-card="true" className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-border bg-background p-8 text-center">
             <input
               type="text"
               value={focusSubject}
@@ -1753,7 +1753,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 9: TYPING SPEED TEST (35 WPM) */}
       {activeTab === "typing" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div className="flex gap-2">
               {TYPING_PASSAGES.map((_, idx) => (
@@ -1793,7 +1793,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
             </div>
           </div>
 
-          <div className="mt-4 rounded-2xl border border-border bg-background p-4 font-mono text-sm leading-relaxed">
+          <div data-admin-static-card="true" className="mt-4 rounded-2xl border border-border bg-background p-4 font-mono text-sm leading-relaxed">
             {typingStats.target.split("").map((ch, idx) => {
               let cls = "text-text-secondary";
               if (idx < typedText.length) {
@@ -1825,8 +1825,8 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 10: QUANT SPEED DRILL */}
       {activeTab === "mathdrill" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-background p-8 text-center">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+          <div data-admin-static-card="true" className="flex flex-col items-center justify-center rounded-2xl border border-border bg-background p-8 text-center">
             <div className="flex items-center gap-4 font-mono text-xs font-extrabold">
               <span className="rounded-xl bg-surface px-3 py-1.5 text-text-primary">Time: {drillSecLeft}s</span>
               <span className="rounded-xl bg-emerald-500/15 px-3 py-1.5 text-[#176b3c]">
@@ -1884,7 +1884,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 11: DV DOCUMENT CHECKLIST */}
       {activeTab === "dv" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div className="flex flex-wrap gap-2">
               {Object.keys(DV_PROFILES).map((k) => (
@@ -1923,7 +1923,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
                   key={item}
                   type="button"
                   onClick={() => setDvChecked((prev) => ({ ...prev, [key]: !prev[key] }))}
-                  className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left text-xs font-bold transition ${
+                  className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left text-xs font-bold ${
                     checked
                       ? "border-[#176b3c] bg-[#f4faf5] text-[#176b3c] dark:bg-emerald-950/30 dark:text-emerald-300"
                       : "border-border bg-background text-text-primary"
@@ -1940,7 +1940,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
 
       {/* TAB 12: STUDY PLANNER */}
       {activeTab === "planner" && (
-        <section className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap gap-1.5 pb-4">
             {PLANNER_EXAMS.map((ex) => (
               <button
@@ -1997,24 +1997,24 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] p-4 dark:border-emerald-900 dark:bg-emerald-950/40">
+            <div data-admin-static-card="true" className="rounded-2xl border border-[#c5dfcc] bg-[#f4faf5] p-4 dark:border-emerald-900 dark:bg-emerald-950/40">
               <span className="font-mono text-[11px] font-bold text-text-secondary">DAYS REMAINING</span>
               <p className="mt-1 font-mono text-2xl font-black text-[#176b3c] dark:text-emerald-300">
                 {plannerSummary.daysLeft} Days
               </p>
               <p className="mt-0.5 font-mono text-[11px] text-text-secondary">{plannerSummary.totalHours} Total Hrs</p>
             </div>
-            <div className="rounded-2xl border border-border bg-background p-4">
+            <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
               <span className="font-mono text-[11px] font-bold text-text-secondary">PHASE 1 · SYLLABUS</span>
               <p className="mt-1 font-mono text-xl font-black text-text-primary">{plannerSummary.syllabusDays} Days</p>
               <p className="mt-0.5 font-mono text-[11px] text-text-secondary">{plannerSummary.coreHrs}h/day Core</p>
             </div>
-            <div className="rounded-2xl border border-border bg-background p-4">
+            <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
               <span className="font-mono text-[11px] font-bold text-text-secondary">PHASE 2 · PYQ DRILL</span>
               <p className="mt-1 font-mono text-xl font-black text-text-primary">{plannerSummary.pyqDays} Days</p>
               <p className="mt-0.5 font-mono text-[11px] text-text-secondary">{plannerSummary.pyqHrs}h/day PYQs</p>
             </div>
-            <div className="rounded-2xl border border-border bg-background p-4">
+            <div data-admin-static-card="true" className="rounded-2xl border border-border bg-background p-4">
               <span className="font-mono text-[11px] font-bold text-text-secondary">PHASE 3 · CBT MOCKS</span>
               <p className="mt-1 font-mono text-xl font-black text-text-primary">{plannerSummary.mockDays} Days</p>
               <p className="mt-0.5 font-mono text-[11px] text-text-secondary">{plannerSummary.revHrs}h/day Revision</p>

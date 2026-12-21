@@ -120,12 +120,12 @@ export default function AdminPage() {
             key={card.href}
             href={card.href}
             data-admin-static-card="true"
-            className="group flex flex-col justify-between rounded-2xl border border-[#dce8dd] bg-white p-5"
+            className="group flex flex-col justify-between rounded-2xl border border-[#dce8dd] bg-white p-5 transition-colors duration-200 hover:border-[#176b3c]"
           >
             <div className="flex h-full flex-col justify-between">
               <div>
                 <div className="grid grid-cols-[2.25rem_minmax(0,1fr)_2.25rem] items-center gap-2">
-                  <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm font-bold ${ADMIN_CARD_TONES[card.href] || "bg-[#edf7f0] text-[#176b3c] border-[#dce8dd]"}`}>
+                  <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm font-bold transition-transform duration-200 group-hover:scale-[1.06] ${ADMIN_CARD_TONES[card.href] || "bg-[#edf7f0] text-[#176b3c] border-[#dce8dd]"}`}>
                     {card.icon}
                   </span>
                   <h2 className="truncate text-center text-base font-black text-[#193326]">

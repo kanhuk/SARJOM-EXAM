@@ -384,8 +384,7 @@ export default function HomePage() {
         )}
 
         {/* HERO SECTION */}
-        <header className="sarjom-hero-matrix">
-          <span className="sarjom-kicker-sm">{siteConfig?.heroKicker || "UPSC, OPSC OAS, Defence, SSC, Banking, Railway & CUET PG"}</span>
+        <header className="sarjom-hero-matrix !pt-3 !pb-4 sm:!pt-4 sm:!pb-5 !bg-transparent !border-0 !shadow-none">
 
           <h1 className="sarjom-core-heading">
             <span className="sarjom-muted-line">Target Your Exam,</span>
@@ -396,7 +395,7 @@ export default function HomePage() {
 
           <p className="sarjom-descriptor">{siteConfig?.heroSubtitle || "Complete official syllabus, authentic previous year question papers, and full-length mock tests with timely exam alerts—built for serious aspirants."}</p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <Link
               href={siteConfig?.primaryCtaLink || "/pyq"}
               className="rounded-xl bg-[#126b3d] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#059669]"
@@ -599,7 +598,7 @@ export default function HomePage() {
       </div>
     
         <section className="mx-auto mt-10 max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-xs dark:border-emerald-500/15 dark:bg-[#0e1b15] sm:p-8">
+          <div className="rounded-3xl border border-emerald-900/10 bg-surface p-6 shadow-xs dark:border-emerald-500/15 dark:bg-[#0e1b15] sm:p-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">

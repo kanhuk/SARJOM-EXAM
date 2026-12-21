@@ -1,10 +1,10 @@
 export const DEFAULT_HOME_CONFIG = {
   announcementEnabled: false,
   announcementBadge: "LIVE",
-  announcementText: "OPSC ASO & Odisha Police SI Verified PYQ & CBT Mock Series Now Live!",
+  announcementText: "",
   announcementLink: "/pyq",
   featuredExamTag: "Odisha Police SI & OPSC ASO",
-  heroKicker: "UPSC, OPSC OAS, Defence, SSC, Banking, Railway & CUET PG",
+  heroKicker: "",
   heroSubtitle:
     "Complete official syllabus, authentic previous year question papers, and full-length mock tests with timely exam alerts—built for serious aspirants.",
   primaryCtaLabel: "Start PYQ Practice",

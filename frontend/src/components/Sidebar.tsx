@@ -37,7 +37,7 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="hidden w-[250px] shrink-0 border-r border-[#dfe4ed] bg-white md:flex md:min-h-[calc(100vh-112px)] md:flex-col">
+    <aside className="hidden w-[250px] shrink-0 border-r border-[#dfe4ed] bg-surface md:flex md:min-h-[calc(100vh-112px)] md:flex-col">
 
       <div className="flex-1 overflow-y-auto px-3 py-5">
 
@@ -63,7 +63,7 @@ export default function Sidebar() {
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-base transition ${
                     active
                       ? "bg-[#3568ff] text-white shadow-sm"
-                      : "bg-[#f1f3f7] text-slate-500 group-hover:bg-white"
+                      : "bg-[#f1f3f7] text-slate-500 group-hover:bg-surface"
                   }`}
                 >
                   {item.icon}

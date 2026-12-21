@@ -100,7 +100,7 @@ export function StickyPrepStack() {
             <article
               key={step}
               style={{ top: `${topPx}px`, zIndex }}
-              className="sticky rounded-3xl border border-[#c5dfcc] bg-white p-6 shadow-[0_-10px_30px_-15px_rgba(15,23,42,0.14),0_12px_32px_-12px_rgba(23,107,60,0.12)] transition-shadow duration-300 dark:border-emerald-900/70 dark:bg-[#0d1c16] sm:p-8"
+              className="sticky rounded-3xl border border-[#c5dfcc] bg-surface p-6 shadow-[0_-10px_30px_-15px_rgba(15,23,42,0.14),0_12px_32px_-12px_rgba(23,107,60,0.12)] transition-shadow duration-300 dark:border-emerald-900/70 dark:bg-[#0d1c16] sm:p-8"
             >
               <div className="grid items-center gap-6 lg:grid-cols-12">
                 {/* Left Narrative Column */}
@@ -149,7 +149,7 @@ export function StickyPrepStack() {
                     {previewItems.map((row) => (
                       <div
                         key={row.label}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-white px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#0d1c16]"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-surface px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#0d1c16]"
                       >
                         <span className="font-semibold text-slate-600 dark:text-slate-400">
                           {row.label}
