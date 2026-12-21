@@ -587,7 +587,7 @@ export default async function ExamUpdateArticlePage({ params }: PageProps) {
 
         {/* STICKY RIGHT SIDEBAR (4 COLS) */}
         <aside className="space-y-6 lg:col-span-4">
-          <div className="sticky top-24 space-y-6">
+          <div className="space-y-6">
             {/* ON THIS PAGE (TABLE OF CONTENTS) */}
             <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
               <div className="flex items-center gap-2 font-mono text-xs font-extrabold uppercase tracking-wider text-text-primary">
