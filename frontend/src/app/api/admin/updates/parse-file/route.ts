@@ -227,7 +227,7 @@ export async function POST(request: NextRequest) {
     parts.push({ text: EXTRACTION_PROMPT });
 
     const primaryModel = (process.env.GEMINI_MODEL || "gemini-3.6-flash").trim();
-    const modelsToTry = Array.from(new Set([primaryModel, "gemini-3.5-flash"]));
+    const modelsToTry = Array.from(new Set([primaryModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash"]));
     let modelName = primaryModel;
     let geminiRes: Response | null = null;
     let lastErrTxt = "";
