@@ -122,7 +122,7 @@ export default function AdminUpdatesStudioPage() {
     if (looksLikeJsScript) {
       setStatusMsg({
         type: "err",
-        text: "Is box mein JavaScript code (const payload / fetch / console.log) detect hua hai. Form safe rakha gaya hai — sirf clean JSON { ... }, [SECTION] block, ya raw official notice text paste karein.",
+        text: "JavaScript code detected (const / fetch / console.log). Form was not modified—paste only valid JSON or notice text.",
       });
       return;
     }
@@ -242,7 +242,7 @@ export default function AdminUpdatesStudioPage() {
       const faqCount = incomingFaqs ? incomingFaqs.split(/\r?\n\r?\n/).filter(Boolean).length : 0;
       setStatusMsg({
         type: "ok",
-        text: `JSON se form auto-fill ho gaya (${incomingTitle ? "Title OK" : "Title missing"}, ${faqCount} FAQs). Neeche Pre-Publish Check dekhkar Publish dabayein.`,
+        text: `Form auto-filled from JSON (${incomingTitle ? "Title OK" : "Title missing"}, ${faqCount} FAQs). Review the Pre-Publish Check before publishing.`,
       });
       return;
     }
@@ -606,12 +606,12 @@ export default function AdminUpdatesStudioPage() {
     setUploadedFileStatus("processing");
     setUploadedFileMsg(
       file.size > 3.5 * 1024 * 1024
-        ? `Badi file (${formatFileSize(file.size)}) compress karke read ho rahi hai...`
-        : "Gemini se notice read karke form auto-fill ho raha hai...",
+        ? `Badi file (${formatFileSize(file.size)}) compress karke is being read...`
+        : "Gemini se notice read karke form is auto-filling...",
     );
     setStatusMsg({
       type: "ok",
-      text: `"${file.name}" (${formatFileSize(file.size)}) process ho rahi hai...`,
+      text: `"${file.name}" (${formatFileSize(file.size)}) is being processed...`,
     });
 
     try {
@@ -633,7 +633,7 @@ export default function AdminUpdatesStudioPage() {
           }
           metaNote = compressed.summaryNote;
           setUploadedFileMeta(metaNote);
-          setUploadedFileMsg("Compressed PDF bhejkar Gemini se extract ho raha hai...");
+          setUploadedFileMsg("Extracting notice details from the compressed PDF...");
         } catch (compErr) {
           const cMsg = compErr instanceof Error ? compErr.message : "PDF compress failed";
           setUploadedFileStatus("error");
@@ -808,7 +808,7 @@ export default function AdminUpdatesStudioPage() {
     if (looksLikeCodeTitle) {
       setStatusMsg({
         type: "err",
-        text: "Title mein JavaScript code detect hua hai — publish roka gaya. Sahi headline daalein.",
+        text: "JavaScript code detected in title — publish blocked. Enter a valid headline.",
       });
       return;
     }
