@@ -120,7 +120,7 @@ export default function AdminPage() {
             key={card.href}
             href={card.href}
             data-admin-static-card="true"
-            className="group flex flex-col justify-between rounded-2xl border border-[#dce8dd] bg-white p-5 transition-colors hover:border-[#176b3c]/50"
+            className="group flex flex-col justify-between rounded-2xl border border-[#dce8dd] bg-white p-5"
           >
             <div className="flex h-full flex-col justify-between">
               <div>

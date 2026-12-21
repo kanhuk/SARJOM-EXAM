@@ -364,3 +364,16 @@ div[class*="fixed"][class*="inset-0"] {
 [data-card-elevation="elevated"] [data-admin-static-card="true"] {
   box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.18);
 }
+
+/* ADMIN_ALL_CARDS_NO_HOVER */
+main[data-admin-shell="true"] :is(div, section, article, form, a)[class*="rounded-2xl"][class*="border"],
+main[data-admin-shell="true"] :is(div, section, article, form, a)[class*="rounded-2xl"][class*="border"]:hover,
+main[data-admin-shell="true"] :is(div, section, article, form, a)[class*="rounded-3xl"][class*="border"],
+main[data-admin-shell="true"] :is(div, section, article, form, a)[class*="rounded-3xl"][class*="border"]:hover,
+main[data-admin-shell="true"] .ui-card,
+main[data-admin-shell="true"] .ui-card:hover,
+main[data-admin-shell="true"] [data-admin-static-card],
+main[data-admin-shell="true"] [data-admin-static-card]:hover {
+  transform: none !important;
+  translate: none !important;
+}

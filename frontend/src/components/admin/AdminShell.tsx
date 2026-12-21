@@ -325,7 +325,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1500px] px-4 pb-6 pt-2 sm:px-7 sm:pb-7 sm:pt-3 lg:px-9 lg:pb-9 lg:pt-3">
+      <main data-admin-shell="true" className="mx-auto w-full max-w-[1500px] px-4 pb-6 pt-2 sm:px-7 sm:pb-7 sm:pt-3 lg:px-9 lg:pb-9 lg:pt-3">
         {children}
       </main>
     </div>
