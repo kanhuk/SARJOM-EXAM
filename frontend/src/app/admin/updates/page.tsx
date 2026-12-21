@@ -408,7 +408,7 @@ export default function AdminUpdatesStudioPage() {
     if (!silent) {
       setStatusMsg({
         type: "ok",
-        text: "PDF / image card se remove & clean kar di gayi hai (aapka filled form safe hai).",
+        text: "Attachment removed. Your form data is preserved.",
       });
     }
   }
@@ -592,10 +592,10 @@ export default function AdminUpdatesStudioPage() {
       setUploadedFileName(file.name);
       setUploadedFileMeta(formatFileSize(file.size));
       setUploadedFileStatus("error");
-      setUploadedFileMsg("Sirf PDF, JPG, PNG, ya WebP notice file upload karein.");
+      setUploadedFileMsg("Please upload a valid PDF, JPG, PNG, or WebP file.");
       setStatusMsg({
         type: "err",
-        text: "Sirf PDF, JPG, PNG, ya WebP notice file upload karein.",
+        text: "Please upload a valid PDF, JPG, PNG, or WebP file.",
       });
       return;
     }
@@ -750,17 +750,17 @@ export default function AdminUpdatesStudioPage() {
       const faqCount = nextFaqs ? nextFaqs.split(/\r?\n\r?\n/).filter(Boolean).length : 0;
 
       setUploadedFileStatus("done");
-      setUploadedFileMsg(`Extracted ✓ (${hlCount} highlights · ${ovCount} overview · ${faqCount} FAQs). Chaahein toh ab Delete PDF kar sakte hain.`);
+      setUploadedFileMsg(`Extracted ✓ (${hlCount} highlights · ${ovCount} overview · ${faqCount} FAQs). You can remove the file anytime.`);
       setStatusMsg({
         type: "ok",
-        text: `"${file.name}" (${metaNote}) se form auto-fill ho gaya. Pre-Publish Check dekhkar Publish dabayein.`,
+        text: `"${file.name}" (${metaNote}) auto-filled successfully. Review the Pre-Publish Check before publishing.`,
       });
     } catch {
       setUploadedFileStatus("error");
-      setUploadedFileMsg("File upload/extract ke dauran network error aayi.");
+      setUploadedFileMsg("Network error while extracting the file. Please try again.");
       setStatusMsg({
         type: "err",
-        text: "File upload/extract ke dauran network error aayi.",
+        text: "Network error while extracting the file. Please try again.",
       });
     } finally {
       setExtractingFile(false);
