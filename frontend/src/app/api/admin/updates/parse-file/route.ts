@@ -226,31 +226,48 @@ export async function POST(request: NextRequest) {
     }
     parts.push({ text: EXTRACTION_PROMPT });
 
-    const modelName = (process.env.GEMINI_MODEL || "gemini-3.6-flash").trim();
-    const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: {
-            temperature: 0,
-            responseMimeType: "application/json",
-          },
-        }),
-      },
-    );
+    const primaryModel = (process.env.GEMINI_MODEL || "gemini-3.6-flash").trim();
+    const modelsToTry = Array.from(new Set([primaryModel, "gemini-3.5-flash"]));
+    let modelName = primaryModel;
+    let geminiRes: Response | null = null;
+    let lastErrTxt = "";
 
-    if (!geminiRes.ok) {
-      const errTxt = await geminiRes.text();
+    for (const candidate of modelsToTry) {
+      modelName = candidate;
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              temperature: 0,
+              responseMimeType: "application/json",
+            },
+          }),
+        },
+      );
+      if (res.ok) {
+        geminiRes = res;
+        break;
+      }
+      lastErrTxt = await res.text();
+      if (res.status !== 503 && res.status !== 429) {
+        geminiRes = res;
+        break;
+      }
+    }
+
+    if (!geminiRes || !geminiRes.ok) {
+      const code = geminiRes ? geminiRes.status : 503;
       return jsonRes(
         {
           success: false,
-          error: `Gemini extract failed (${geminiRes.status}, model: ${modelName}): ${errTxt.slice(0, 220)}`,
+          error: `Gemini extract failed (${code}, model: ${modelName}): ${lastErrTxt.slice(0, 220)}`,
         },
         502,
       );
