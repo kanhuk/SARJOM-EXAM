@@ -309,11 +309,7 @@ export default async function ExamUpdateArticlePage({ params }: PageProps) {
             </Link>
             <span className="inline-flex items-center gap-1.5">
               <CalendarClock className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>Updated: {article.publishedOn}</span>
-            </span>
-            <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span className="font-semibold">{resolvedAuthor.verifiedLabel}</span>
+              <span>Updated: {String(article.publishedOn || "").replace(/\s+IST\b/i, "")}</span>
             </span>
           </div>
 
