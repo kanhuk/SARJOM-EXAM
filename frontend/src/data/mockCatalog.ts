@@ -10,6 +10,8 @@ import { SYNCED_ADMIN_MOCK_PAPERS } from "./syncedAdminMockBank";
   correctIndex: number;
   explanation: string;
   optionExplanations?: string[];
+  options_or?: string[];
+  question_or?: string;
 }
 
 export interface MockPaperItem {
