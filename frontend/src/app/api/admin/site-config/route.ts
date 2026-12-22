@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { isValidAdminSession } from "@/lib/admin-session";
@@ -37,7 +38,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   if (!isValidAdminSession(request)) {
-    return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
+    revalidatePath("/");
+      return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
   }
   const supabase = getSupabase();
   if (!supabase) return NextResponse.json({ success: false, error: "Database unavailable." }, { status: 500 });

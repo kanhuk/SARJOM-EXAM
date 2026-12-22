@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -194,6 +195,7 @@ export async function POST(req: Request) {
   try {
     const supabase = getSupabase();
     if (!supabase) {
+      revalidatePath("/"); revalidatePath("/pyq");
       return NextResponse.json({ success: false, error: "Supabase admin client not configured." }, { status: 500 });
     }
     const body = await req.json();
@@ -229,6 +231,7 @@ export async function POST(req: Request) {
           { status: 201 }
         );
       }
+      revalidatePath("/"); revalidatePath("/pyq");
       return NextResponse.json({ success: false, error: error.message }, { status: 500 });
     }
 
@@ -242,7 +245,8 @@ export async function POST(req: Request) {
 
 export async function DELETE(request: NextRequest) {
   if (!isValidAdminSession(request)) {
-    return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
+    revalidatePath("/"); revalidatePath("/pyq");
+      return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
   }
 
   const supabase = getSupabase();

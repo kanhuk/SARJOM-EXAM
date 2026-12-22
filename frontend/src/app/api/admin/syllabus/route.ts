@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 ﻿import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -36,7 +37,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   if (!isValidAdminSession(request)) {
-    return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
+    revalidatePath("/"); revalidatePath("/exams"); revalidatePath("/sitemap.xml");
+      return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
   }
   const supabase = getSupabase();
   if (!supabase) return NextResponse.json({ success: false, error: "Database unavailable." }, { status: 500 });
@@ -82,7 +84,8 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   if (!isValidAdminSession(request)) {
-    return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
+    revalidatePath("/"); revalidatePath("/exams"); revalidatePath("/sitemap.xml");
+      return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
   }
   const supabase = getSupabase();
   if (!supabase) return NextResponse.json({ success: false, error: "Database unavailable." }, { status: 500 });

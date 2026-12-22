@@ -164,7 +164,7 @@ export default function PyqStudioClient() {
     setSyncingGithub(true);
     setBanner(null);
     try {
-      const res = await fetch("/api/admin/sync-to-github", {
+      /* disabled: Supabase is primary live DB */ alert("Disabled: Supabase is now your primary live database."); return; const res = await fetch("/api/admin/sync-to-github", {
         method: "POST",
         credentials: "include",
       });
@@ -630,7 +630,7 @@ export default function PyqStudioClient() {
             >
               {syncingGithub
                 ? "Syncing to GitHub..."
-                : `Sync & Clear Supabase (Staging: ${stagedCount.pyq + stagedCount.mock})`}
+                : `Supabase Live (${stagedCount.pyq + stagedCount.mock})`}
             </button>
           </div>
         </div>
