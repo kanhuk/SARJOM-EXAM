@@ -146,6 +146,7 @@ export default function AuthModal() {
       const adminResponse = await fetch("/api/admin/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify({ accessToken: data.session.access_token }),
         cache: "no-store",
       });

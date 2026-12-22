@@ -42,8 +42,20 @@ export async function POST(request: NextRequest) {
       return json({ success: false, error: "Admin authentication is not configured on the server." }, 500);
     }
 
-    const body = await request.json().catch(() => null);
-    const accessToken = typeof body?.accessToken === "string" ? body.accessToken : "";
+    const rawBody = await request.text().catch(() => "");
+    let body: { accessToken?: unknown } | null = null;
+    try {
+      body = rawBody ? JSON.parse(rawBody) : null;
+    } catch {
+      body = null;
+    }
+    const authHeader = request.headers.get("authorization") || "";
+    const bearerToken = authHeader.toLowerCase().startsWith("bearer ")
+      ? authHeader.slice(7).trim()
+      : "";
+    const accessToken =
+      (typeof body?.accessToken === "string" ? body.accessToken.trim() : "") ||
+      bearerToken;
     if (!accessToken || accessToken.length > 10000) {
       return clearAdminCookie(json({ success: false, error: "A valid signed-in session is required." }, 401));
     }

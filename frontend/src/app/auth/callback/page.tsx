@@ -44,6 +44,7 @@ export default function AuthCallbackPage() {
         const adminRes = await fetch("/api/admin/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
           body: JSON.stringify({ accessToken: retry.session.access_token }),
           cache: "no-store",
         });
