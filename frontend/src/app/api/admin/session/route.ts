@@ -36,9 +36,11 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const url = (process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^[\uFEFF\s]+|[\s]+$/g, ""));
-    const key =
+    const key = (
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      ""
+    ).replace(/^[\uFEFF\s]+|[\s]+$/g, "");
     const expectedEmail = process.env.SARJOM_ADMIN_EMAIL?.trim().toLowerCase();
 
     if (!url || !key || !expectedEmail || !process.env.SARJOM_ADMIN_TOKEN) {
@@ -69,7 +71,7 @@ export async function POST(request: NextRequest) {
     const { data, error } = await supabase.auth.getUser(accessToken);
 
     if (error || !data.user?.email) {
-      return clearAdminCookie(json({ success: false, error: "Your sign-in session is invalid or expired." }, 401));
+      return clearAdminCookie(json({ success: false, error: error?.message ? `Invalid session: ${error.message}` : "Your sign-in session is invalid or expired." }, 401));
     }
 
     if (data.user.email.trim().toLowerCase() !== expectedEmail) {
