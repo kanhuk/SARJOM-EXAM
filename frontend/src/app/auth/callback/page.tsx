@@ -52,8 +52,11 @@ export default function AuthCallbackPage() {
         if (!active) return;
         if (adminRes.ok) {
           router.replace("/admin");
-        } else {
+        } else if (adminRes.status === 403) {
           router.replace(next.startsWith("/") && next !== "/" ? next : "/dashboard");
+        } else {
+          const errJson = await adminRes.json().catch(() => null);
+          throw new Error(errJson?.error || `Admin verification failed (${adminRes.status})`);
         }
         router.refresh();
       } catch (e) {

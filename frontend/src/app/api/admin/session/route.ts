@@ -22,7 +22,7 @@ function clearAdminCookie(response: NextResponse, secure = false) {
   response.cookies.set(SARJOM_ADMIN_COOKIE, "", {
     httpOnly: true,
     secure,
-    sameSite: "strict",
+    sameSite: "lax",
     path: "/",
     maxAge: 0
   });
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
     response.cookies.set(SARJOM_ADMIN_COOKIE, session.value, {
       httpOnly: true,
       secure: isHttpsRequest(request),
-      sameSite: "strict",
+      sameSite: "lax",
       path: "/",
       maxAge: session.maxAge
     });
@@ -96,7 +96,7 @@ export async function DELETE(request: NextRequest) {
   response.cookies.set(SARJOM_ADMIN_COOKIE, "", {
     httpOnly: true,
     secure: request.headers.get("x-forwarded-proto") === "https" || request.nextUrl.protocol === "https:",
-    sameSite: "strict",
+    sameSite: "lax",
     path: "/",
     maxAge: 0
   });
