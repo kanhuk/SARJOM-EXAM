@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
     const accessToken =
       (typeof body?.accessToken === "string" ? body.accessToken.trim() : "") ||
       bearerToken;
-    if (!accessToken || accessToken.length > 10000) {
+    if (!accessToken) {
       return clearAdminCookie(json({ success: false, error: "A valid signed-in session is required." }, 401));
     }
 
