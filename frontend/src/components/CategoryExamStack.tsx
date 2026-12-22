@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BookOpen, CheckSquare, PlayCircle, ArrowRight } from "lucide-react";
 import type { ExamSyllabusRecord } from "@/data/examSyllabusCatalog";
