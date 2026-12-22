@@ -1500,7 +1500,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   useEffect(() => {
     let active = true;
-    void fetch("/api/pyqs", { cache: "no-store" })
+    void fetch("/api/pyqs?page=1&limit=200", { cache: "no-store" })
       .then((r) => r.json())
       .then((data) => {
         if (!active || !data?.success || !Array.isArray(data.records) || data.records.length === 0) return;
@@ -1660,6 +1660,36 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   const [activeTab, setActiveTab] = useState<"pyq" | "subject" | "topic">("pyq");
 
   const [selectedYear, setSelectedYear] = useState<string>("All");
+
+  useEffect(() => {
+    let active = true;
+    const qs = new URLSearchParams();
+    if (selectedExam && selectedExam !== "All") qs.set("exam", selectedExam);
+    if (selectedYear && selectedYear !== "All") qs.set("year", selectedYear);
+    if (!qs.toString()) return;
+    void fetch(`/api/pyqs?${qs.toString()}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!active || !data?.success || !Array.isArray(data.records) || data.records.length === 0) return;
+        setQuestions((prev) => {
+          const seen = new Set(prev.map((q) => String(q.id)));
+          const merged = [...prev];
+          for (const rec of data.records) {
+            if (rec?.id && rec?.metadata?.question && !seen.has(String(rec.id))) {
+              seen.add(String(rec.id));
+              merged.push({
+                id: String(rec.id),
+                title: rec.title || rec.metadata.question,
+                metadata: rec.metadata,
+              } as Question);
+            }
+          }
+          return merged;
+        });
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [selectedExam, selectedYear]);
 
   const [selectedSubjectFilter, setSelectedSubjectFilter] = useState<string>("All");
 
