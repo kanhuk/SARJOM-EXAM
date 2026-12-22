@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
 "use client";
 
 import Link from "next/link";
 import { BookOpen, CheckSquare, PlayCircle, ArrowRight } from "lucide-react";
-import { ALL_EXAM_SYLLABI, type ExamSyllabusRecord } from "@/data/examSyllabusCatalog";
+import type { ExamSyllabusRecord } from "@/data/examSyllabusCatalog";
 
 const CORE_CATEGORIES = [
   {
@@ -68,8 +69,30 @@ function shortBoard(body: string, stateCode: string): string {
 }
 
 export function CategoryExamStack() {
+  const [syllabi, setSyllabi] = useState<ExamSyllabusRecord[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/syllabus")
+      .then((res) => res.json())
+      .then((json) => {
+        if (!active || !Array.isArray(json?.records)) return;
+        const mapped: ExamSyllabusRecord[] = json.records.map((r: any) => ({
+          id: String(r.id || "").replace(/^syllabus-/, ""),
+          title: r.title || r.metadata?.examName || "",
+          conductingBody: r.metadata?.conductingBody || "",
+          state: r.metadata?.stateCode || "",
+          overview: r.metadata?.summary || r.description || "",
+          sections: r.metadata?.topics || [],
+        }));
+        setSyllabi(mapped);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
   const groupedMap = new Map<string, ExamSyllabusRecord[]>();
-  for (const item of ALL_EXAM_SYLLABI) {
+  for (const item of syllabi) {
     const cat = classifyExam(item);
     if (!cat) continue;
     const list = groupedMap.get(cat) ?? [];
