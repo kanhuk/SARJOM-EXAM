@@ -621,17 +621,7 @@ export default function PyqStudioClient() {
             </p>
           </div>
           <div className="flex justify-center sm:justify-end" id="pyq-studio-sync-slot">
-            <button
-              type="button"
-              onClick={handleSyncAndClearSupabase}
-              disabled={syncingGithub}
-              title="Commits temporary Supabase PYQs & Mocks into GitHub TS files and clears Supabase storage"
-              className="rounded-xl border border-emerald-400 bg-emerald-50 px-4 py-2 text-xs font-extrabold text-emerald-800 shadow-xs transition hover:bg-emerald-100 disabled:opacity-60"
-            >
-              {syncingGithub
-                ? "Syncing to GitHub..."
-                : `Supabase Live (${stagedCount.pyq + stagedCount.mock})`}
-            </button>
+            
           </div>
         </div>
 
