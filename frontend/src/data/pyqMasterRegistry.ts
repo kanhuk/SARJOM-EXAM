@@ -15,6 +15,8 @@ import { odishaPoliceSi2019Paper1Questions } from "./odishaPoliceSi2019Paper1";
 import { odishaPoliceSi2019Paper2Questions } from "./odishaPoliceSi2019Paper2";
 import { odishaPoliceSi2023Paper1Questions } from "./odishaPoliceSi2023Paper1";
 import { odishaPoliceSi2023Paper2Questions } from "./odishaPoliceSi2023Paper2";
+import { odishaPoliceConstable2023Questions } from "./odishaPoliceConstable2023";
+import { odishaPoliceConstable2018Questions } from "./odishaPoliceConstable2018";
 import { opscAgAso2025Paper1Questions } from "./opscAgAso2025Paper1";
 import { opscAgAso2025Paper2Questions } from "./opscAgAso2025Paper2";
 import { opscAgAso2025Paper3Questions } from "./opscAgAso2025Paper3";
@@ -88,6 +90,8 @@ export const ALL_PYQ_DATASETS: PyqDatasetEntry[] = [
   { examName: "Odisha Police SI", year: "2019", paper: "Paper 2", questions: odishaPoliceSi2019Paper2Questions },
   { examName: "Odisha Police SI", year: "2023", paper: "Paper 1", questions: odishaPoliceSi2023Paper1Questions },
   { examName: "Odisha Police SI", year: "2023", paper: "Paper 2", questions: odishaPoliceSi2023Paper2Questions },
+  { examName: "Odisha Police Constable", year: "2023", paper: "Written Test", questions: odishaPoliceConstable2023Questions },
+  { examName: "Odisha Police Constable", year: "2018", paper: "Written Test", questions: odishaPoliceConstable2018Questions },
   { examName: "OPSC AG ASO", year: "2025", paper: "Paper 1", questions: opscAgAso2025Paper1Questions },
   { examName: "OPSC AG ASO", year: "2025", paper: "Paper 2", questions: opscAgAso2025Paper2Questions },
   { examName: "OPSC AG ASO", year: "2025", paper: "Paper 3", questions: opscAgAso2025Paper3Questions },
