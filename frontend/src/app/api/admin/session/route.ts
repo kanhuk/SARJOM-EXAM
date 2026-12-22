@@ -15,10 +15,13 @@ function json(body: unknown, status = 200) {
     headers: { "Cache-Control": "no-store" }
   });
 }
-function clearAdminCookie(response: NextResponse) {
+function isHttpsRequest(request: NextRequest) {
+  return request.headers.get("x-forwarded-proto") === "https" || request.nextUrl.protocol === "https:";
+}
+function clearAdminCookie(response: NextResponse, secure = false) {
   response.cookies.set(SARJOM_ADMIN_COOKIE, "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure,
     sameSite: "strict",
     path: "/",
     maxAge: 0
@@ -77,7 +80,7 @@ export async function POST(request: NextRequest) {
     const response = json({ success: true });
     response.cookies.set(SARJOM_ADMIN_COOKIE, session.value, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttpsRequest(request),
       sameSite: "strict",
       path: "/",
       maxAge: session.maxAge
@@ -88,11 +91,11 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function DELETE() {
+export async function DELETE(request: NextRequest) {
   const response = json({ success: true });
   response.cookies.set(SARJOM_ADMIN_COOKIE, "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: request.headers.get("x-forwarded-proto") === "https" || request.nextUrl.protocol === "https:",
     sameSite: "strict",
     path: "/",
     maxAge: 0
