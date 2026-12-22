@@ -5,13 +5,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, FileText, BookOpen, CheckSquare, Calculator, ArrowUpRight } from "lucide-react";
-import { ALL_EXAM_SYLLABI } from "@/data/examSyllabusCatalog";
-import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
+import type { ALL_EXAM_SYLLABI as ExamSyllabiType } from "@/data/examSyllabusCatalog";
+import type { ALL_PYQ_DATASETS as PyqDatasetsType } from "@/data/pyqMasterRegistry";
 
 export default function GlobalCommandSearch() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [syllabi, setSyllabi] = useState<typeof ExamSyllabiType>([]);
+  const [pyqDatasets, setPyqDatasets] = useState<typeof PyqDatasetsType>([]);
+  const [loaded, setLoaded] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -43,7 +46,7 @@ export default function GlobalCommandSearch() {
   const filteredPyqPapers = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return ALL_PYQ_DATASETS.filter(
+    return pyqDatasets.filter(
       (ds) =>
         ds.examName.toLowerCase().includes(q) ||
         ds.paper.toLowerCase().includes(q) ||
@@ -53,8 +56,8 @@ export default function GlobalCommandSearch() {
 
   const filteredExams = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return ALL_EXAM_SYLLABI.slice(0, 8);
-    return ALL_EXAM_SYLLABI.filter(
+    if (!q) return syllabi.slice(0, 8);
+    return syllabi.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.conductingBody.toLowerCase().includes(q) ||

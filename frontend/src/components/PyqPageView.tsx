@@ -1,5 +1,4 @@
 ﻿"use client";
-import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
 import { getDistractorReason } from "../utils/distractorExplanation";
 
 
@@ -1478,30 +1477,7 @@ function PyqContentInner({ defaultExam, allowedExams }: { defaultExam?: string; 
 
 
 
-  const localOdishaSiQuestions: Question[] = [
-  ...ALL_PYQ_DATASETS.flatMap((ds) =>
-    ds.questions.map((item) => ({
-      id: item.id,
-      title: item.question,
-      metadata: {
-        examName: ds.examName,
-        year: ds.year,
-        paper: ds.paper,
-        passage: item.passage,
-        question: item.question,
-        question_or: item.question_or,
-        options: item.options,
-        options_or: item.options_or,
-        answerIndex: item.correctAnswer,
-        subject: item.subject,
-        topic: item.topic,
-        explanation: item.explanation,
-        optionExplanations: item.optionExplanations,
-      },
-    }))
-  ),
-
-];
+  const localOdishaSiQuestions: Question[] = [];
 
 
 
@@ -1628,7 +1604,6 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
     () =>
       Array.from(
         new Set([
-          ...ALL_PYQ_DATASETS.map((d) => d.examName),
           "OPSC OCS",
           ...mergedCatalog.map((item) => item.exam),
         ])

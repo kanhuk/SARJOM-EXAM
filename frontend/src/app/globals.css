@@ -19,16 +19,16 @@
 /* --- LIGHT THEME (DEFAULT) --- */
 :root,
 .light {
-  --bg: #BDD0C6;
-  --surface: #DCE7E2;
-  --border: #9DB5A9;
+  --bg: #F3F7F5;
+  --surface: #FFFFFF;
+  --border: #DCE6E1;
   --primary: #059669;
   --primary-dark: #047857;
   --accent: #047857;
   --danger: #DC2626;
   --warning: #D97706;
   --text-primary: #0F241A;
-  --text-secondary: #3E594D;
+  --text-secondary: #475E53;
 
   /* --- UNIFIED DESIGN TOKENS --- */
   --page-max: 72rem;       /* 1152px (max-w-6xl) */
@@ -71,7 +71,6 @@
     font-family: var(--font-sans);
     position: relative;
     overflow-x: clip;
-    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   .dark body,
@@ -87,7 +86,7 @@
 
 @layer components {
   .ui-card {
-    background: linear-gradient(180deg, rgba(236, 253, 245, 0.35) 0%, #FFFFFF 28%);
+    background: var(--surface);
     border: 1px solid #E2E8F0;
     border-left: 3px solid rgba(5, 150, 105, 0.32);
     border-radius: 18px;

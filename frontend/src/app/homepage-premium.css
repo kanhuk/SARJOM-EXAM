@@ -7,22 +7,22 @@ div[class*="nextjs-toast"] {
 }
 
 .sarjom-viewport {
-  --hp-bg: #F8FAFC;
+  --hp-bg: var(--bg);
   --hp-bg-gradient: transparent;
-  --hp-surface: #FFFFFF;
+  --hp-surface: var(--surface);
   --hp-hero-bg: rgba(255, 255, 255, 0.96);
-  --hp-hero-border: #E2E8F0;
-  --hp-card-bg: #FFFFFF;
-  --hp-card-hover: #FFFFFF;
-  --hp-card-border: #E2E8F0;
-  --hp-text: #0F172A;
-  --hp-text-muted: #475569;
+  --hp-hero-border: var(--border);
+  --hp-card-bg: var(--surface);
+  --hp-card-hover: var(--surface);
+  --hp-card-border: var(--border);
+  --hp-text: var(--text-primary);
+  --hp-text-muted: var(--text-secondary);
   --hp-kicker: #047857;
   --hp-pill-bg: #F1F6F3;
   --hp-pill-text: #0F172A;
   --hp-pill-border: #DCE5E0;
-  --hp-roadmap-bg: #FFFFFF;
-  --hp-roadmap-border: #E2E8F0;
+  --hp-roadmap-bg: var(--surface);
+  --hp-roadmap-border: var(--border);
   --hp-primary: #059669;
   --hp-primary-dark: #047857;
   --hp-accent: #047857;
@@ -34,7 +34,6 @@ div[class*="nextjs-toast"] {
   min-height: 100vh;
   position: relative;
   overflow-x: clip;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .sarjom-viewport::before {

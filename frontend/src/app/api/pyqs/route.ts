@@ -22,7 +22,7 @@ export async function GET() {
 
   try {
     const records: Array<Record<string, unknown>> = [];
-    for (let from = 0; from < 4000; from += 1000) {
+    for (let from = 0; ; from += 1000) {
       const { data, error } = await supabase
         .from("content")
         .select("id,title,metadata")
