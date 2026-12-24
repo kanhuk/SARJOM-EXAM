@@ -4179,9 +4179,14 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
               </div>
             ) : (
               <div className="space-y-3.5">
-                {questions
-                  .filter((q) => bookmarkedIds.includes(q.id))
-                  .map((item, i) => {
+                {bookmarkedIds.map((bmId, i) => {
+                  const matchedQ = questions.find((q) => q.id === bmId);
+                  const matchedMistake = !matchedQ
+                    ? mistakesHistory.find((m) => String(m.questionId) === String(bmId))
+                    : undefined;
+
+                  if (matchedQ) {
+                    const item = matchedQ;
                     const tag = resolveCanonicalTopic(
                       item.metadata?.subject,
                       item.metadata?.topic,
@@ -4265,7 +4270,109 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
                         </div>
                       </div>
                     );
-                  })}
+                  }
+
+                  if (matchedMistake) {
+                    const mistakeMeta = matchedMistake as unknown as {
+                      questionText?: string;
+                      options?: string[];
+                      answerIndex?: number;
+                      explanation?: string;
+                    };
+                    const opts = Array.isArray(mistakeMeta.options) ? mistakeMeta.options : [];
+                    return (
+                      <div
+                        key={bmId}
+                        className="rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-sm transition"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 font-mono text-xs">
+                          <div className="flex flex-wrap items-center gap-2 min-w-0">
+                            <span className="rounded-md bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-200 px-2 py-0.5 font-bold shrink-0">
+                              Q{i + 1}
+                            </span>
+                            {matchedMistake.subject && (
+                              <span className="rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 font-semibold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 shrink-0">
+                                {matchedMistake.subject}
+                              </span>
+                            )}
+                            {matchedMistake.topic && (
+                              <span className="text-text-secondary">{matchedMistake.topic}</span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => toggleBookmark(bmId)}
+                            className="rounded-lg border border-amber-400/50 bg-amber-50 px-2.5 py-1 font-bold text-amber-800 transition hover:bg-amber-100 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-300 dark:hover:bg-amber-400/20 shrink-0 whitespace-nowrap"
+                          >
+                            {"\u2605"} Bookmarked
+                          </button>
+                        </div>
+                        <p className="mt-3 text-sm sm:text-base font-semibold text-text-primary leading-relaxed whitespace-pre-line">
+                          {mistakeMeta.questionText || `Saved ID: ${bmId}`}
+                        </p>
+                        {opts.length > 0 && (
+                          <div className="mt-3.5 grid gap-2 sm:grid-cols-2 font-mono text-xs">
+                            {opts.map((opt, oIdx) => {
+                              const isCorrect = oIdx === mistakeMeta.answerIndex;
+                              return (
+                                <div
+                                  key={`${bmId}-m-opt-${oIdx}`}
+                                  className={`rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2 ${
+                                    isCorrect
+                                      ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold ring-1 ring-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200"
+                                      : "border-border bg-background text-text-secondary dark:border-white/10 dark:bg-slate-950/40 dark:text-slate-300"
+                                  }`}
+                                >
+                                  <span className="leading-snug">
+                                    {String.fromCharCode(65 + oIdx)}. {opt}
+                                  </span>
+                                  {isCorrect && (
+                                    <span className="text-emerald-700 dark:text-emerald-400 font-bold shrink-0 whitespace-nowrap">
+                                      {"\u2713"} Correct
+                                    </span>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                        {mistakeMeta.explanation && (
+                          <div className="mt-3.5 rounded-xl border border-emerald-500/25 bg-emerald-50/70 p-3 sm:p-3.5 font-mono text-xs text-text-secondary dark:border-emerald-500/20 dark:bg-emerald-950/20">
+                            <p className="font-bold text-emerald-700 dark:text-emerald-400 mb-1">
+                              Explanation and Concept:
+                            </p>
+                            <p className="font-sans text-xs sm:text-[13px] text-text-primary leading-relaxed whitespace-pre-line">
+                              {mistakeMeta.explanation}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  }
+                  return (
+                    <div
+                      key={bmId}
+                      className="rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0 font-mono text-xs">
+                        <span className="rounded-md bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-200 px-2 py-0.5 font-bold">
+                          Q{i + 1}
+                        </span>
+                        <span className="ml-2 text-text-primary font-semibold">Saved ID: {bmId}</span>
+                        <p className="mt-1 text-[11px] text-text-secondary">
+                          Question is not in the currently loaded PYQ set.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => toggleBookmark(bmId)}
+                        className="rounded-lg border border-amber-400/50 bg-amber-50 px-2.5 py-1 font-mono text-xs font-bold text-amber-800 transition hover:bg-amber-100 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-300"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
