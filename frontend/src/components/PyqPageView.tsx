@@ -1,4 +1,37 @@
 "use client";
+import { ALL_PYQ_DATASETS } from "../data/pyqMasterRegistry";
+
+const REGISTRY_QUESTIONS: Question[] = ALL_PYQ_DATASETS.flatMap((ds) =>
+  (ds.questions || []).map((q: any, idx: number) => {
+    const m = q.metadata || {};
+    const ans =
+      typeof m.answerIndex === "number"
+        ? m.answerIndex
+        : typeof q.answerIndex === "number"
+          ? q.answerIndex
+          : typeof q.correctAnswer === "number"
+            ? q.correctAnswer
+            : 0;
+    return {
+      id: q.id || `${ds.examName}-${ds.year}-${ds.paper}-${idx + 1}`,
+      title: q.title || m.question || q.question || "",
+      metadata: {
+        ...m,
+        examName: ds.examName,
+        year: String(ds.year || ""),
+        paper: ds.paper,
+        subject: m.subject || q.subject || ds.paper,
+        topic: m.topic || q.topic || "",
+        question: m.question || q.question || "",
+        options: m.options || q.options || [],
+        answerIndex: ans,
+        explanation: m.explanation || q.explanation || "",
+        optionExplanations: m.optionExplanations || q.optionExplanations || [],
+      },
+    };
+  })
+) as Question[];
+
 
 /* DEDUP_UPSC_2023_CARD */
 function dedupePaperCards<T extends { exam?: string; year?: string; paper?: string; questionsCount?: number }>(list: T[]): T[] {
@@ -162,6 +195,9 @@ const curatedCatalog: PaperCard[] = [
   { id: "upsc-cse-2026-csat-full", exam: "UPSC CSE", title: "UPSC CSE CSAT Paper-2 2026", subject: "CSAT", category: "pyq", year: "2026", paper: "CSAT (Paper 2)", shift: "", questionsCount: 80, durationMinutes: 120, marksPerQuestion: 2.5, negativeMark: 0.833, expectedCutoffPercent: 33, isBilingual: false },
   { id: "upsc-cse-2025-p1-full", exam: "UPSC CSE", title: "UPSC CSE Paper-1 2025", subject: "General Studies", category: "pyq", year: "2025", paper: "Paper-1", shift: "", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0.66, expectedCutoffPercent: 45, isBilingual: false },
   { id: "upsc-cse-2025-csat-full", exam: "UPSC CSE", title: "UPSC CSE CSAT Paper-2 2025", subject: "CSAT", category: "pyq", year: "2025", paper: "CSAT (Paper 2)", shift: "", questionsCount: 80, durationMinutes: 120, marksPerQuestion: 2.5, negativeMark: 0.833, expectedCutoffPercent: 33, isBilingual: false },
+  { id: "upsc-cse-2024-p1-full", exam: "UPSC CSE", title: "UPSC CSE Paper-1 2024", subject: "General Studies", category: "pyq", year: "2024", paper: "GS Paper 1", shift: "Series B Official", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0.666, expectedCutoffPercent: 45, isBilingual: false },
+  { id: "upsc-cse-2024-csat-full", exam: "UPSC CSE", title: "UPSC CSE CSAT Paper-2 2024", subject: "CSAT", category: "pyq", year: "2024", paper: "CSAT (Paper 2)", shift: "Series A Official", questionsCount: 80, durationMinutes: 120, marksPerQuestion: 2.5, negativeMark: 0.833, expectedCutoffPercent: 33, isBilingual: false },
+  { id: "upsc-cse-2023-csat-full", exam: "UPSC CSE", title: "UPSC CSE CSAT Paper-2 2023", subject: "CSAT", category: "pyq", year: "2023", paper: "CSAT (Paper 2)", shift: "", questionsCount: 80, durationMinutes: 120, marksPerQuestion: 2.5, negativeMark: 0.833, expectedCutoffPercent: 33, isBilingual: false },
   { id: "upsc-cse-2023-p1-full", exam: "UPSC CSE", title: "UPSC CSE Paper-1 2023", subject: "General Studies", category: "pyq", year: "2023", paper: "Paper-1", shift: "", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0.66, expectedCutoffPercent: 45, isBilingual: false },
   { id: "ugc-net-gp-2026-p1-full", exam: "UGC NET", title: "UGC NET June 2026 Paper I (General Paper)", subject: "Paper I", category: "pyq", year: "2026", paper: "Paper I (General Paper)", shift: "June 2026 Official", questionsCount: 50, durationMinutes: 60, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
   { id: "ugc-net-gp-2025-jun-p1-full", exam: "UGC NET", title: "UGC NET June 2025 Paper I (General Paper)", subject: "Paper I", category: "pyq", year: "2025", paper: "Paper I (June 2025)", shift: "29 June 2025 Shift 2 Official", questionsCount: 50, durationMinutes: 60, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: true },
@@ -1275,6 +1311,48 @@ const curatedCatalog: PaperCard[] = [
   }
 
 ];
+/* AUTO_REGISTRY_CARDS_ENABLED */
+(() => {
+  const normKey = (s: string) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const existingKeys = new Set(
+    curatedCatalog.map((c: any) => `${normKey(c.exam)}|${normKey(c.year)}|${normKey(c.paper)}`)
+  );
+  for (const ds of ALL_PYQ_DATASETS as any[]) {
+    const key = `${normKey(ds.examName)}|${normKey(ds.year)}|${normKey(ds.paper)}`;
+    if (existingKeys.has(key)) continue;
+    // Skip if an existing card already covers this exam + year + paper (e.g. legacy long titles)
+    const alreadyCovered = curatedCatalog.some((c: any) => {
+      if (normKey(c.exam) !== normKey(ds.examName)) return false;
+      if (normKey(c.year) !== normKey(ds.year)) return false;
+      const cp = normKey(c.paper);
+      const dp = normKey(ds.paper);
+      return cp === dp || cp.includes(dp) || dp.includes(cp);
+    });
+    if (alreadyCovered) continue;
+
+    const meta = ds.cardMeta || {};
+    const qCount = Array.isArray(ds.questions) ? ds.questions.length : 0;
+    const slug = `${ds.examName}-${ds.year}-${ds.paper}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    curatedCatalog.push({
+      id: meta.id || `auto-${slug}`,
+      exam: ds.examName,
+      title: meta.title || `${ds.examName} ${ds.paper} (${ds.year})`,
+      subject: meta.subject || ds.questions?.[0]?.subject || ds.paper,
+      category: "pyq",
+      year: String(ds.year || ""),
+      paper: ds.paper,
+      shift: meta.shift || "",
+      questionsCount: qCount,
+      durationMinutes: meta.durationMinutes ?? (qCount >= 150 ? 150 : qCount >= 100 ? 120 : 60),
+      marksPerQuestion: meta.marksPerQuestion ?? 1,
+      negativeMark: meta.negativeMark ?? 0.25,
+      expectedCutoffPercent: meta.expectedCutoffPercent ?? 50,
+      isBilingual: meta.isBilingual ?? false,
+    });
+    existingKeys.add(key);
+  }
+})();
+
 
 
 
@@ -1505,93 +1583,16 @@ function PyqContentInner({ defaultExam, allowedExams }: { defaultExam?: string; 
 
 const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolean>>({});
   const [questions, setQuestions] = useState<Question[]>([
-
+    ...REGISTRY_QUESTIONS,
     ...fallbackExtractedQuestions.filter((item) => !(
-
       item.metadata.examName?.toLowerCase() === "odisha police si" &&
-
       ["2023", "2019", "2017", "2016"].includes(item.metadata.year || "") &&
-
       ["paper 1", "paper 2", "prelim paper"].includes(item.metadata.paper?.toLowerCase() || "")
-
-    )),
-
-    ...upscCse2026Paper1Questions.map((q) => ({
-      id: q.id,
-      title: q.question.slice(0, 80),
-      metadata: {
-        examName: "UPSC CSE",
-        year: "2026",
-        paper: "Paper-1",
-        subject: q.subject,
-        topic: q.topic,
-        question: q.question,
-        options: q.options,
-        answerIndex: q.correctAnswer,
-        explanation: q.explanation,
-        optionExplanations: q.optionExplanations,
-      },
-    })),
-
-    ...upscCse2025Paper1Questions.map((q) => ({
-      id: q.id,
-      title: q.question.slice(0, 80),
-      metadata: {
-        examName: "UPSC CSE",
-        year: "2025",
-        paper: "Paper-1",
-        subject: q.subject,
-        topic: q.topic,
-        question: q.question,
-        options: q.options,
-        answerIndex: q.correctAnswer,
-        explanation: q.explanation,
-        optionExplanations: q.optionExplanations,
-      },
-    })),
-    ...localOdishaSiQuestions,
-
+    ))
   ]);
 
   useEffect(() => {
     let active = true;
-    void fetch("/api/pyqs?page=1&limit=200", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((data) => {
-        if (!active || !data?.success || !Array.isArray(data.records) || data.records.length === 0) return;
-        const overrideMap = new Map<string, any>();
-        for (const rec of data.records) {
-          if (rec?.id && rec?.metadata) overrideMap.set(String(rec.id), rec);
-        }
-        if (overrideMap.size === 0) return;
-        setQuestions((prev) => {
-          const seen = new Set<string>();
-          const merged = prev.map((item) => {
-            seen.add(String(item.id));
-            const dbRec = overrideMap.get(String(item.id));
-            if (!dbRec) return item;
-            return {
-              ...item,
-              title: dbRec.title || item.title,
-              metadata: {
-                ...item.metadata,
-                ...dbRec.metadata,
-              },
-            };
-          });
-          for (const [id, dbRec] of overrideMap.entries()) {
-            if (!seen.has(id) && dbRec.metadata?.question) {
-              merged.push({
-                id,
-                title: dbRec.title || dbRec.metadata.question,
-                metadata: dbRec.metadata,
-              } as Question);
-            }
-          }
-          return merged;
-        });
-      })
-      .catch(() => {});
     return () => {
       active = false;
     };
@@ -2441,6 +2442,69 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
       return parts.some((part) => qSubj.includes(part) || part.includes(qSubj));
     };
 
+    const canonPaperTokens = (s: string) => {
+      const cleaned = norm(s)
+        .replace(/mains([a-z]+)/g, "mains $1")
+        .replace(/([a-z])(\d)/g, "$1 $2")
+        .replace(/(\d)([a-z])/g, "$1 $2")
+        .replace(/\b(official|complete|exam|test|prelims?|sociology)\b/g, " ")
+        .replace(/\b20\d\d\b/g, " ")
+        .replace(/paper[\s-]*iii\b/g, " paper3 ")
+        .replace(/paper[\s-]*ii\b/g, " paper2 ")
+        .replace(/paper[\s-]*i\b/g, " paper1 ")
+        .replace(/paper[\s-]*([123])\b/g, " paper$1 ")
+        .replace(/shift[\s-]*([123])\b/g, " shift$1 ")
+        .replace(/\bs([123])\b/g, " shift$1 ")
+        .replace(/\bmathematics\b/g, " math ")
+        .replace(/\b(general\s+studies|general\s+awareness|gs|gk)\b/g, " gs ")
+        .replace(/\b(odia\s*&\s*english|odiaeng|language)\b/g, " lang ")
+        .replace(/\bcomputer(\s+skill)?\b/g, " comp ")
+        .replace(/\b(january|jan)\b/g, " jan ")
+        .replace(/\b(february|feb)\b/g, " feb ")
+        .replace(/\b(march|mar)\b/g, " mar ")
+        .replace(/\b(april|apr)\b/g, " apr ")
+        .replace(/\b(june|jun)\b/g, " jun ")
+        .replace(/\b(july|jul)\b/g, " jul ")
+        .replace(/\b(august|aug)\b/g, " aug ")
+        .replace(/\b(september|sep|sept)\b/g, " sep ")
+        .replace(/\b(october|oct)\b/g, " oct ")
+        .replace(/\b(november|nov)\b/g, " nov ")
+        .replace(/\b(december|dec)\b/g, " dec ")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+      return [...new Set(cleaned.split(/\s+/).filter(Boolean).map((t) => (/^\d+$/.test(t) ? String(Number(t)) : t)))];
+    };
+    const pPaperToks = canonPaperTokens(pPaper);
+    const isMonthTok = (t: string) => /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)$/.test(t);
+    const isDateOrShift = (t: string) => /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|shift[123]|paper[123]|\d+)$/.test(t);
+    const matchesPaper = (qPaper: string) => {
+      if (!pPaper) return true;
+      if (!qPaper) return false;
+      if (qPaper === pPaper) return true;
+      const qToks = canonPaperTokens(qPaper);
+      if (pPaperToks.length === 0 || qToks.length === 0) {
+        return qPaper.includes(pPaper) || pPaper.includes(qPaper);
+      }
+      const pSet = new Set(pPaperToks);
+      const qSet = new Set(qToks);
+      // OSSSC RI 2021 Complete Paper-I (GK+Math) & Paper-II (English+Computer+Odia)
+      if (pExam === "osssc ri" && pYear === "2021") {
+        if (pSet.size === 1 && pSet.has("paper1")) return qSet.has("gs") || qSet.has("math");
+        if (pSet.size === 1 && pSet.has("paper2")) return qSet.has("english") || qSet.has("comp") || qSet.has("odia");
+      }
+      // Prevent generic "Shift 1"/"Shift 2" from leaking into dated shift cards (e.g., OSSC CGL 2022 19 Oct Shift 1)
+      if ([...pSet].some(isMonthTok) && qSet.size === 1 && /^shift[123]$/.test([...qSet][0]) && /^shift[\s-]*[123]$/.test(norm(qPaper))) {
+        return false;
+      }
+      if (pSet.size === qSet.size && [...pSet].every((t) => qSet.has(t))) return true;
+      if ([...qSet].every((t) => pSet.has(t))) return true;
+      if ([...pSet].every((t) => qSet.has(t))) {
+        const extraSensitive = [...qSet].filter((t) => !pSet.has(t) && isDateOrShift(t));
+        if (extraSensitive.length === 0) return true;
+      }
+      return false;
+    };
+
     const matchesExam = (qExam: string) => {
       if (!pExam) return true;
       if (!qExam) return false;
@@ -2457,7 +2521,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
       return (
         matchesExam(qExam) &&
         (!pYear || qYear === pYear) &&
-        (!pPaper || qPaper === pPaper || qPaper.includes(pPaper) || pPaper.includes(qPaper)) &&
+        matchesPaper(qPaper) &&
         matchesSubject(qSubj)
       );
     });
@@ -2472,24 +2536,47 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
         return (
           matchesExam(qExam) &&
           qYear === pYear &&
-          (!pPaper || qPaper === pPaper || qPaper.includes(pPaper) || pPaper.includes(qPaper))
+          matchesPaper(qPaper)
         );
       });
     }
-    // 2. Fallback: exam + subject (ignore paper/year mismatch)
-    if (pool.length === 0) {
-      pool = questions.filter((item) => {
-        const m = item.metadata || {};
-        return matchesExam(norm(m.examName)) && matchesSubject(norm(m.subject));
-      });
-    }
+    const isStrictPyq = activePaper.category === "pyq";
+    // 2. Fallback disabled for PYQ cards to prevent cross-paper leakage
+    if (!isStrictPyq) {
+      // 2. Fallback: exam + subject (ignore paper/year mismatch)
+      if (pool.length === 0) {
+        pool = questions.filter((item) => {
+          const m = item.metadata || {};
+          return matchesExam(norm(m.examName)) && matchesSubject(norm(m.subject));
+        });
+      }
+  
+      // 3. Fallback: exam only
+      if (pool.length === 0 && pExam) {
+        pool = questions.filter((item) => matchesExam(norm(item.metadata?.examName)));
+      }
+  
+      const isCsatCard = pSubj.includes("csat") || pPaper.includes("csat") || pPaper.includes("paper 2") || pPaper.includes("paper-2");
+      const isGs1Card = pPaper.includes("paper 1") || pPaper.includes("gs paper 1") || pSubj.includes("gs");
+      if (isCsatCard && pool.length > 0) {
+        const strictCsat = pool.filter((item) => {
+          const m = item.metadata || {};
+          const tag = (norm(m.subject) + " " + norm(m.paper) + " " + norm(item.id));
+          return tag.includes("csat") || tag.includes("paper 2") || tag.includes("paper-2");
+        });
+        if (strictCsat.length > 0) pool = strictCsat;
+      } else if (isGs1Card && pool.length > 0) {
+        const strictGs = pool.filter((item) => {
+          const m = item.metadata || {};
+          const tag = (norm(m.subject) + " " + norm(m.paper) + " " + norm(item.id));
+          return !tag.includes("csat");
+        });
+        if (strictGs.length > 0) pool = strictGs;
+      }
+      }
 
-    // 3. Fallback: exam only
-    if (pool.length === 0 && pExam) {
-      pool = questions.filter((item) => matchesExam(norm(item.metadata?.examName)));
-    }
-
-    const finalPool = pool.length > 0 ? pool : questions;
+    const isCsatCardFinal = pSubj.includes("csat") || pPaper.includes("csat") || pPaper.includes("paper 2") || pPaper.includes("paper-2");
+    const finalPool = pool.length > 0 ? pool : (isStrictPyq ? [] : questions);
     if (activePaper.questionsCount > 0 && finalPool.length > activePaper.questionsCount) {
       return finalPool.slice(0, activePaper.questionsCount);
     }

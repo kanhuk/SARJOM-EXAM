@@ -6,6 +6,7 @@ import { generateSarjomProPdf, type SarjomPdfQuestion } from "@/lib/sarjomPdfGen
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { parseRawExamText } from "@/lib/rawQuestionParser";
+import PyqPdfExtractorCard from "@/components/admin/PyqPdfExtractorCard";
 const SubjectTopicBankView = dynamic(() => import("@/components/admin/SubjectTopicBankView"), { ssr: false, loading: () => <div className="rounded-2xl border border-[#dce8dd] bg-white p-6 text-xs font-bold text-slate-500">Loading Topic Bank…</div> });
 import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
 
@@ -499,7 +500,22 @@ export default function PyqStudioClient() {
 
     try {
       const parsed = JSON.parse(bulkJson);
-      const items = Array.isArray(parsed) ? parsed : [parsed];
+      const rawItems = Array.isArray(parsed) ? parsed : [parsed];
+      const items = rawItems.map((q) => {
+        if (!q || typeof q !== "object") return q;
+        const obj = { ...(q as Record<string, unknown>) };
+        if (form.examName.trim()) obj.examName = form.examName.trim();
+        if (form.year.trim()) obj.year = form.year.trim();
+        if (form.paper.trim()) obj.paper = form.paper.trim();
+        if (form.subject.trim()) obj.subject = form.subject.trim();
+        if (typeof obj.question === "string") {
+          obj.question = obj.question.replace(/\\n/g, "\n").replace(/([^\n])Select the correct answer/g, "$1\nSelect the correct answer");
+        }
+        if (Array.isArray(obj.options)) {
+          obj.options = obj.options.map((o) => (typeof o === "string" ? o.replace(/\bonlv\b/gi, "only") : o));
+        }
+        return obj;
+      });
       const res = await fetch("/api/admin/pyqs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1616,76 +1632,97 @@ export default function PyqStudioClient() {
       {/* TAB 3: BULK JSON IMPORT */}
       {activeTab === "bulk" && (
         <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
-          <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="mb-3">
-                <p className="text-sm font-bold text-[#193326]">Step 1: Paste Raw PDF / Exam Text (Auto-Convert to JSON)</p>
-                {/* Bulk Target Metadata */}
-                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <input
-                    list="exam-suggestions"
-                    value={form.examName}
-                    onChange={(e) => setForm({ ...form, examName: e.target.value })}
-                    placeholder="Target Exam (e.g. OPSC ASO)"
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
-                  />
-                  <input
-                    value={form.year}
-                    onChange={(e) => setForm({ ...form, year: e.target.value })}
-                    placeholder="Year (e.g. 2022)"
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
-                  />
-                  <input
-                    value={form.paper}
-                    onChange={(e) => setForm({ ...form, paper: e.target.value })}
-                    placeholder="Paper (e.g. Paper 1)"
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
-                  />
-                  <input
-                    list="subject-suggestions"
-                    value={form.subject}
-                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                    placeholder="Subject (e.g. General Studies)"
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
-                  />
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  const parsed = parseRawExamText(rawExamText, {
-                    examName: form.examName,
-                    year: form.year,
-                    paper: form.paper,
-                    subject: form.subject,
-                    topic: form.topic,
-                  });
-                  if (parsed.length === 0) {
-                    setBanner({
-                      type: "err",
-                      text: "Could not detect questions. Format: 1. Question (A) Opt1 (B) Opt2 (C) Opt3 (D) Opt4 Ans: C",
-                    });
-                  } else {
-                    setBulkJson(JSON.stringify(parsed, null, 2));
-                    setBanner({
-                      type: "ok",
-                      text: `Converted ${parsed.length} raw questions into structured JSON with 4 option explanations!`,
-                    });
-                  }
-                }}
-                className="rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-1.5 text-xs font-bold text-teal-900 transition hover:bg-teal-100"
-              >
-                Auto-Parse Raw Text → JSON
-              </button>
+          {/* Shared Target Metadata for Both Raw Text & PDF AI Extractor */}
+          <div className="rounded-xl border border-[#dce8dd] bg-[#f8fbf8] p-3.5">
+            <p className="text-xs font-bold uppercase tracking-wide text-[#193326]">
+              Target Paper Metadata (Applied to Raw Text &amp; PDF Extract)
+            </p>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <input
+                list="exam-suggestions"
+                value={form.examName}
+                onChange={(e) => setForm({ ...form, examName: e.target.value })}
+                placeholder="Target Exam (e.g. UPSC CSE)"
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+              />
+              <input
+                value={form.year}
+                onChange={(e) => setForm({ ...form, year: e.target.value })}
+                placeholder="Year (e.g. 2025)"
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+              />
+              <input
+                value={form.paper}
+                onChange={(e) => setForm({ ...form, paper: e.target.value })}
+                placeholder="Paper (e.g. Paper-1)"
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+              />
+              <input
+                list="subject-suggestions"
+                value={form.subject}
+                onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                placeholder="Subject (e.g. General Studies)"
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+              />
             </div>
-            <textarea
-              rows={6}
-              value={rawExamText}
-              onChange={(e) => setRawExamText(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white p-3 text-xs"
-              placeholder={"1. Which article deals with Supreme Court original jurisdiction?\n(A) Article 124 (B) Article 131 (C) Article 136 (D) Article 143\nAns: B\nExp: Article 131 grants original jurisdiction in federal disputes."}
+          </div>
+
+          {/* 2-Card Side-by-Side Extraction Grid */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {/* Left Card: Raw Text Auto-Convert */}
+            <div className="flex flex-col justify-between space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm font-bold text-[#193326]">Raw Text → JSON</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const parsed = parseRawExamText(rawExamText, {
+                        examName: form.examName,
+                        year: form.year,
+                        paper: form.paper,
+                        subject: form.subject,
+                        topic: form.topic,
+                      });
+                      if (parsed.length === 0) {
+                        setBanner({
+                          type: "err",
+                          text: "Could not detect questions. Format: 1. Question (A) Opt1 (B) Opt2 (C) Opt3 (D) Opt4 Ans: C",
+                        });
+                      } else {
+                        setBulkJson(JSON.stringify(parsed, null, 2));
+                        setBanner({
+                          type: "ok",
+                          text: `Converted ${parsed.length} raw questions into structured JSON with 4 option explanations!`,
+                        });
+                      }
+                    }}
+                    className="rounded-lg border border-teal-300 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-900 transition hover:bg-teal-100"
+                  >
+                    Auto-Parse Raw Text → JSON
+                  </button>
+                </div>
+                <textarea
+                  rows={7}
+                  value={rawExamText}
+                  onChange={(e) => setRawExamText(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 bg-white p-3 text-xs"
+                  placeholder={"1. Which article deals with Supreme Court original jurisdiction?\n(A) Article 124 (B) Article 131 (C) Article 136 (D) Article 143\nAns: B\nExp: Article 131 grants original jurisdiction in federal disputes."}
+                />
+              </div>
+            </div>
+
+            {/* Right Card: PDF / Image Gemini AI Extractor */}
+            <PyqPdfExtractorCard
+              examName={form.examName}
+              year={form.year}
+              paper={form.paper}
+              subject={form.subject}
+              onQuestionsExtracted={(items) => setBulkJson(JSON.stringify(items, null, 2))}
+              onStatusBanner={(b) => setBanner(b)}
             />
           </div>
+
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-bold text-[#193326]">Step 2: Review Structured JSON &amp; Publish</p>
             {bulkJson.trim() && (() => {

@@ -139,6 +139,8 @@ function mapCatalogSet(
     title: String(q.question || ""),
     source: "catalog",
     metadata: {
+          questionNumber: (q.questionNumber ?? (q.metadata && typeof q.metadata === "object" ? (q.metadata as Record<string, unknown>).questionNumber : null) ?? null),
+          isCancelled: Boolean(q.isCancelled ?? (q.metadata && typeof q.metadata === "object" ? (q.metadata as Record<string, unknown>).isCancelled : false) ?? false),
       question: String(q.question || ""),
       ...(q.question_or ? { question_or: String(q.question_or) } : {}),
       options: Array.isArray(q.options) ? q.options : [],

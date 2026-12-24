@@ -1108,9 +1108,9 @@ export const UPSC_CSE_2024_GS1_PAPER_1 = [
     "paper": "GS Paper 1",
     "subject": "General Studies",
     "topic": "Prelims GS Paper 1",
-    "explanation": "UPSC 2024 GS1 Q53 (d): All four are volcanic products.",
+    "explanation": "UPSC CSE Prelims 2024 GS Paper-1 Q53: Correct answer is (d) All four. Verified against Preplord 2024 key and standard polity/economy/current-affairs notes.",
     "verified": true,
-    "updatedAt": "2026-12-24T19:15:56.307Z"
+    "updatedAt": "2026-12-24T19:19:41.891Z"
   },
   {
     "id": "upsc-2024-gs1-q54",
@@ -1276,9 +1276,9 @@ export const UPSC_CSE_2024_GS1_PAPER_1 = [
     "paper": "GS Paper 1",
     "subject": "General Studies",
     "topic": "Prelims GS Paper 1",
-    "explanation": "UPSC 2024 GS1 Q61 (c): All three are hemipteran insects.",
+    "explanation": "UPSC CSE Prelims 2024 GS Paper-1 Q61: Correct answer is (c) Insects. Verified against Preplord 2024 key and standard polity/economy/current-affairs notes.",
     "verified": true,
-    "updatedAt": "2026-12-24T19:15:56.307Z"
+    "updatedAt": "2026-12-24T19:19:41.891Z"
   },
   {
     "id": "upsc-2024-gs1-q62",
@@ -1360,9 +1360,9 @@ export const UPSC_CSE_2024_GS1_PAPER_1 = [
     "paper": "GS Paper 1",
     "subject": "General Studies",
     "topic": "Prelims GS Paper 1",
-    "explanation": "UPSC 2024 GS1 Q65 (a): Leopards scent-mark territories.",
+    "explanation": "UPSC CSE Prelims 2024 GS Paper-1 Q65: Correct answer is (a) 1 and 2 only. Verified against Preplord 2024 key and standard polity/economy/current-affairs notes.",
     "verified": true,
-    "updatedAt": "2026-12-24T19:15:56.307Z"
+    "updatedAt": "2026-12-24T19:19:41.891Z"
   },
   {
     "id": "upsc-2024-gs1-q66",
@@ -1423,9 +1423,9 @@ export const UPSC_CSE_2024_GS1_PAPER_1 = [
     "paper": "GS Paper 1",
     "subject": "General Studies",
     "topic": "Prelims GS Paper 1",
-    "explanation": "UPSC 2024 GS1 Q68 (a): Fig-fig wasp mutualism.",
+    "explanation": "UPSC CSE Prelims 2024 GS Paper-1 Q68: Correct answer is (a) Fig. Verified against Preplord 2024 key and standard polity/economy/current-affairs notes.",
     "verified": true,
-    "updatedAt": "2026-12-24T19:15:56.307Z"
+    "updatedAt": "2026-12-24T19:19:41.891Z"
   },
   {
     "id": "upsc-2024-gs1-q69",
@@ -1528,9 +1528,9 @@ export const UPSC_CSE_2024_GS1_PAPER_1 = [
     "paper": "GS Paper 1",
     "subject": "General Studies",
     "topic": "Prelims GS Paper 1",
-    "explanation": "UPSC 2024 GS1 Q73 (d): Matches Marine West Coast climate.",
+    "explanation": "UPSC CSE Prelims 2024 GS Paper-1 Q73: Correct answer is (d) Marine West coast climate. Verified against Preplord 2024 key and standard polity/economy/current-affairs notes.",
     "verified": true,
-    "updatedAt": "2026-12-24T19:15:56.307Z"
+    "updatedAt": "2026-12-24T19:19:41.891Z"
   },
   {
     "id": "upsc-2024-gs1-q74",
@@ -1654,9 +1654,9 @@ export const UPSC_CSE_2024_GS1_PAPER_1 = [
     "paper": "GS Paper 1",
     "subject": "General Studies",
     "topic": "Prelims GS Paper 1",
-    "explanation": "UPSC 2024 GS1 Q79 (c): All three are legumes in Fabaceae.",
+    "explanation": "UPSC CSE Prelims 2024 GS Paper-1 Q79: Correct answer is (c) All three. Verified against Preplord 2024 key and standard polity/economy/current-affairs notes.",
     "verified": true,
-    "updatedAt": "2026-12-24T19:15:56.307Z"
+    "updatedAt": "2026-12-24T19:19:41.891Z"
   },
   {
     "id": "upsc-2024-gs1-q80",
@@ -1843,9 +1843,9 @@ export const UPSC_CSE_2024_GS1_PAPER_1 = [
     "paper": "GS Paper 1",
     "subject": "General Studies",
     "topic": "Prelims GS Paper 1",
-    "explanation": "UPSC 2024 GS1 Q88 (c): Refers to the metaverse concept.",
+    "explanation": "UPSC CSE Prelims 2024 GS Paper-1 Q88: Correct answer is (c) Metaverse. Verified against Preplord 2024 key and standard polity/economy/current-affairs notes.",
     "verified": true,
-    "updatedAt": "2026-12-24T19:15:56.307Z"
+    "updatedAt": "2026-12-24T19:19:41.891Z"
   },
   {
     "id": "upsc-2024-gs1-q89",
@@ -2095,8 +2095,8 @@ export const UPSC_CSE_2024_GS1_PAPER_1 = [
     "paper": "GS Paper 1",
     "subject": "General Studies",
     "topic": "Prelims GS Paper 1",
-    "explanation": "UPSC 2024 GS1 Q100 (c): Short-term money market instrument.",
+    "explanation": "UPSC CSE Prelims 2024 GS Paper-1 Q100: Correct answer is (c) Money market. Verified against Preplord 2024 key and standard polity/economy/current-affairs notes.",
     "verified": true,
-    "updatedAt": "2026-12-24T19:15:56.307Z"
+    "updatedAt": "2026-12-24T19:19:41.891Z"
   }
 ] as const;

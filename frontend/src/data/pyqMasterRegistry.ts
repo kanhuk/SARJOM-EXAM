@@ -1,3 +1,7 @@
+import { AUTO_DROPIN_PYQ_DATASETS } from "./autoPyqRegistry";
+import { UPSC_CSE_2023_CSAT_PAPER_2 } from "./upscCsat2023Paper2";
+import { UPSC_CSE_2022_GS1_PAPER_1 } from "./upscGs12022Paper1";
+import { UPSC_CSE_2024_GS1_PAPER_1 } from "./upscGs12024Paper1";
 import { UPSC_CSE_2025_CSAT_PAPER_2 } from "./upscCsat2025Paper2";
 import { UPSC_CSE_2026_CSAT_PAPER_2 } from "./upscCsat2026Paper2";
 import { UPSC_CSE_2023_PAPER_1 } from "./upscCse2023Paper1";
@@ -29,7 +33,6 @@ import { opscAso2015Paper3Questions } from "./opscAso2015Paper3";
 import { opscAso2019Paper2Questions } from "./opscAso2019Paper2";
 import { opscAso2019Paper3Questions } from "./opscAso2019Paper3";
 import { upscCse2026Paper1Questions } from "./upscCse2026Paper1";
-import { upscCse2024Paper1Questions } from "./upscCse2024Paper1";
 import { upscCse2025Paper1Questions } from "./upscCse2025Paper1";
 import { opscAso2022Paper1Questions } from "./opscAso2022Paper1";
 import { opscAso2022Paper2Questions } from "./opscAso2022Paper2";
@@ -82,9 +85,32 @@ export interface PyqDatasetEntry {
   year: string;
   paper: string;
   questions: QuestionData[];
+  cardMeta?: {
+    id?: string;
+    title?: string;
+    subject?: string;
+    shift?: string;
+    durationMinutes?: number;
+    marksPerQuestion?: number;
+    negativeMark?: number;
+    expectedCutoffPercent?: number;
+    isBilingual?: boolean;
+  };
 }
 
 export const ALL_PYQ_DATASETS: PyqDatasetEntry[] = [
+  ...AUTO_DROPIN_PYQ_DATASETS,
+  { examName: "UPSC CSE", year: "2022", paper: "GS Paper 1", questions: UPSC_CSE_2022_GS1_PAPER_1 as unknown as QuestionData[] },
+  { examName: "UPSC CSE", year: "2023", paper: "Paper-1", questions: UPSC_CSE_2023_PAPER_1 as unknown as QuestionData[] },
+  { examName: "UGC NET", year: "2025", paper: "Economics Paper II (Dec 2025)", questions: ugcNetEconomicsDec2025Paper2Questions },
+  { examName: "UGC NET", year: "2025", paper: "Paper I (Dec 2025)", questions: ugcNetGeneralPaperDec2025Paper1Questions },
+  { examName: "UGC NET", year: "2025", paper: "Economics Paper II (June 2025)", questions: ugcNetEconomicsJune2025Paper2Questions },
+  { examName: "UGC NET", year: "2025", paper: "Paper I (June 2025)", questions: ugcNetGeneralPaperJune2025Paper1Questions },
+  { examName: "UGC NET", year: "2026", paper: "Paper I (General Paper)", questions: ugcNetGeneralPaperJune2026Paper1Questions },
+  { examName: "UPSC CSE", year: "2023", paper: "CSAT (Paper 2)", questions: UPSC_CSE_2023_CSAT_PAPER_2 as unknown as QuestionData[] },
+  { examName: "UPSC CSE", year: "2024", paper: "GS Paper 1", questions: UPSC_CSE_2024_GS1_PAPER_1 as unknown as QuestionData[] },
+  { examName: "UPSC CSE", year: "2025", paper: "CSAT (Paper 2)", questions: UPSC_CSE_2025_CSAT_PAPER_2 as unknown as QuestionData[] },
+  { examName: "UPSC CSE", year: "2026", paper: "CSAT (Paper 2)", questions: UPSC_CSE_2026_CSAT_PAPER_2 as unknown as QuestionData[] },
   { examName: "UGC NET", year: "2026", paper: "Economics Paper II", questions: ugcNetEconomicsJune2026Paper2Questions },
   ...SYNCED_ADMIN_PYQ_DATASETS,
   { examName: "CUET PG", year: "2023", paper: "Sociology Shift3", questions: cuetPgSociology2023Shift3Questions },

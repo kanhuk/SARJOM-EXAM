@@ -79,9 +79,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Neither extreme claim is presupposed by the passage.",
+    "explanation": "UPSC CSAT 2024 Q4 (Reading Comprehension): Correct answer is (d) Neither 1 nor 2. Reasoning: Neither extreme claim is presupposed by the passage. Context: Passage-2: Higher interest rates without fiscal backup can lose monetary traction and become inflationary as governments borrow more to serv",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q5",
@@ -100,9 +100,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "64 = 4 x 4 x 4, so 3 + 3 + 3 = 9 cuts are required.",
+    "explanation": "UPSC CSAT 2024 Q5 (Quantitative Aptitude): Correct answer is (b) 9. Reasoning: 64 = 4 x 4 x 4, so 3 + 3 + 3 = 9 cuts are required. Context: What is the least possible number of cuts required to cut a cube into 64 identical pieces?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q6",
@@ -142,9 +142,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Men scale by 6/5, so increase = (1/5) * 100 = 20%.",
+    "explanation": "UPSC CSAT 2024 Q7 (Quantitative Aptitude): Correct answer is (c) 20%. Reasoning: Men scale by 6/5, so increase = (1/5) * 100 = 20%. Context: A certain number of men finish work in 6k days. By what percent must men increase to finish in 5k days?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q8",
@@ -163,9 +163,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Scheduling to avoid idle gaps gives 6 hours 30 minutes.",
+    "explanation": "UPSC CSAT 2024 Q8 (Quantitative Aptitude): Correct answer is (c) 6 hours 45 minutes. Reasoning: Scheduling to avoid idle gaps gives 6 hours 30 minutes. Context: X, Y, Z finish work alone in 6, 8, 8 hours. One works per hour, no two consecutive hours by the same person. Minimum time?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q9",
@@ -205,9 +205,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Sum after n days is n^2; check sixth powers.",
+    "explanation": "UPSC CSAT 2024 Q10 (Quantitative Aptitude): Correct answer is (b) 8th January, 2023. Reasoning: Sum after n days is n^2; check sixth powers. Context: Saved Rs 1 on Jan 1, 2023, increasing by Rs 2 each day. On which date are total savings both a perfect square and a perfect cube?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q11",
@@ -268,9 +268,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Paid reach and engagement incentives drive social media.",
+    "explanation": "UPSC CSAT 2024 Q13 (Reading Comprehension): Correct answer is (b) Social media are profit-driven products, not ideal or moral institutions. Reasoning: Paid reach and engagement incentives drive social media. Context: Passage-2: Paid amplification and engagement-driven social media can distort political discourse and hurt the quality of politics. Central i",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q14",
@@ -289,9 +289,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Digital political discourse hurting politics aligns with 2.",
+    "explanation": "UPSC CSAT 2024 Q14 (Reading Comprehension): Correct answer is (c) Both 1 and 2. Reasoning: Digital political discourse hurting politics aligns with 2. Context: Passage-2: Paid amplification and engagement-driven social media can distort political discourse and hurt the quality of politics. Assumptio",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q15",
@@ -331,9 +331,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Water/honey ratio = 1/5 = 20%.",
+    "explanation": "UPSC CSAT 2024 Q16 (Quantitative Aptitude): Correct answer is (a) 20%. Reasoning: Water/honey ratio = 1/5 = 20%. Context: What percent of water must be mixed with honey to gain 20% by selling at cost price of honey?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q17",
@@ -352,9 +352,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "30^30 = 3^30 * 10^30; unit digit of 3^30 is 9.",
+    "explanation": "UPSC CSAT 2024 Q17 (Quantitative Aptitude): Correct answer is (d) 9. Reasoning: 30^30 = 3^30 * 10^30; unit digit of 3^30 is 9. Context: What is the rightmost digit preceding the zeros in the value of 30^30?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q18",
@@ -394,9 +394,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "gcd(399, 532) = 133 = 7 * 19; positive divisors > 1.",
+    "explanation": "UPSC CSAT 2024 Q19 (Quantitative Aptitude): Correct answer is (b) 4. Reasoning: gcd(399, 532) = 133 = 7 * 19; positive divisors > 1. Context: 399 L petrol and 532 L diesel bottled in equal integer-litre bottles. How many bottle sizes are possible?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q20",
@@ -415,9 +415,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Primes < 10 are 2, 3, 5, 7; sums allow unit digits 0 and 5.",
+    "explanation": "UPSC CSAT 2024 Q20 (Quantitative Aptitude): Correct answer is (c) 1 and 3 only. Reasoning: Primes < 10 are 2, 3, 5, 7; sums allow unit digits 0 and 5. Context: S = x + y + z for distinct primes < 10. 1. Unit digit 0. 2. Unit digit 9. 3. Unit digit 5.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q21",
@@ -436,9 +436,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Neither assumption is warranted by the passage.",
+    "explanation": "UPSC CSAT 2024 Q21 (Reading Comprehension): Correct answer is (d) Neither 1 nor 2. Reasoning: Neither assumption is warranted by the passage. Context: Passage-1: Many class 8 students struggle with reading and basic division; academic competencies lag curricular expectations. Assumptions: 1",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q22",
@@ -478,9 +478,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Combines truth-seeking with modern social responsibility.",
+    "explanation": "UPSC CSAT 2024 Q23 (Reading Comprehension): Correct answer is (d) Pursue truth and be responsible for social welfare. Reasoning: Combines truth-seeking with modern social responsibility. Context: Passage-2: Science began as truth-seeking, and since the Industrial Revolution it also carries a social responsibility. Best reflection of a",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q24",
@@ -499,9 +499,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Logical Reasoning",
-    "explanation": "Follows the repeating block pattern.",
+    "explanation": "UPSC CSAT 2024 Q24 (Logical Reasoning): Correct answer is (c) A, A, C, D. Reasoning: Follows the repeating block pattern. Context: Complete the sequence A_BCD_BBCDABC_DABC_D.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q25",
@@ -520,9 +520,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Solve investment-time profit shares for P.",
+    "explanation": "UPSC CSAT 2024 Q25 (Quantitative Aptitude): Correct answer is (a) 30,000. Reasoning: Solve investment-time profit shares for P. Context: P puts Rs 14,000 more than Q; P for 8 months, Q for 10 months. Profit diff Rs 400 of Rs 2,000. Capital of P?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q26",
@@ -541,9 +541,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "P = 0.64R => R/P = 1/0.64 = 1.5625 (56.25% more).",
+    "explanation": "UPSC CSAT 2024 Q26 (Quantitative Aptitude): Correct answer is (b) 56.25%. Reasoning: P = 0.64R => R/P = 1/0.64 = 1.5625 (56.25% more). Context: P is 20% lower than Q; Q is 20% lower than R. By how much % is R more than P?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q27",
@@ -562,9 +562,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "(4x - x/4)/(4x) = 15/16 = 93.75%.",
+    "explanation": "UPSC CSAT 2024 Q27 (Quantitative Aptitude): Correct answer is (d) 93.75%. Reasoning: (4x - x/4)/(4x) = 15/16 = 93.75%. Context: Dividing by 4 instead of multiplying by 4. Percentage change in result?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q28",
@@ -583,9 +583,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Total failed union = 35%; subtract 2*15% overlap => 20%.",
+    "explanation": "UPSC CSAT 2024 Q28 (Quantitative Aptitude): Correct answer is (b) 20%. Reasoning: Total failed union = 35%; subtract 2*15% overlap => 20%. Context: 80% passed English, 70% passed Hindi, 15% failed both. % who failed in only one subject?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q29",
@@ -604,9 +604,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Linear age equations yield 30 years difference.",
+    "explanation": "UPSC CSAT 2024 Q29 (Quantitative Aptitude): Correct answer is (a) 30 years. Reasoning: Linear age equations yield 30 years difference. Context: Father-son ages sum to 130; n years ago father was son's present age, now 4x son's past age. Age difference?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q30",
@@ -625,9 +625,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "General Aptitude",
-    "explanation": "All three SI/metric conversions are standard and correct.",
+    "explanation": "UPSC CSAT 2024 Q30 (General Aptitude): Correct answer is (d) 1, 2 and 3. Reasoning: All three SI/metric conversions are standard and correct. Context: Check: 1. 1000 L = 1 m^3. 2. 1 metric ton = 1000 kg. 3. 1 hectare = 10000 m^2.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q31",
@@ -646,9 +646,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Neither fatalistic claim is emphatically asserted.",
+    "explanation": "UPSC CSAT 2024 Q31 (Reading Comprehension): Correct answer is (d) Neither 1 nor 2. Reasoning: Neither fatalistic claim is emphatically asserted. Context: Passage-1: Science and mankind cannot be separated conveniently; international conflict is not simply an inevitable result of science. Empha",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q32",
@@ -688,9 +688,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Explicitly contrasts parochial/local with universal values.",
+    "explanation": "UPSC CSAT 2024 Q33 (Reading Comprehension): Correct answer is (c) Local values and universal values. Reasoning: Explicitly contrasts parochial/local with universal values. Context: Passage-2: Travel helps distinguish local and universal values and teaches fundamental common values. When we meet other people while travel",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q34",
@@ -709,9 +709,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "1 and 2 align with the text; 3 overreaches.",
+    "explanation": "UPSC CSAT 2024 Q34 (Reading Comprehension): Correct answer is (a) 1 and 2 only. Reasoning: 1 and 2 align with the text; 3 overreaches. Context: Passage-2: Travel helps distinguish local and universal values and teaches fundamental common values. Assumptions: 1. Travel leads to unders",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q35",
@@ -751,9 +751,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Total weight ratio matches counts; boys average is 42 kg.",
+    "explanation": "UPSC CSAT 2024 Q36 (Quantitative Aptitude): Correct answer is (b) 42 kg. Reasoning: Total weight ratio matches counts; boys average is 42 kg. Context: 6 boys = 7 girls = 3 men = 4 women in weight. Women avg 63 kg. Boys avg weight?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q37",
@@ -772,9 +772,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Coincidences occur near 10:55, 12:00, and 1:05 (3 times).",
+    "explanation": "UPSC CSAT 2024 Q37 (Quantitative Aptitude): Correct answer is (a) 3 times. Reasoning: Coincidences occur near 10:55, 12:00, and 1:05 (3 times). Context: How many times do hour and minute hands coincide between 10:00 a.m. and 2:00 p.m.?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q38",
@@ -793,9 +793,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Odd-day accumulation from 2025 matches 2031.",
+    "explanation": "UPSC CSAT 2024 Q38 (Quantitative Aptitude): Correct answer is (c) 2031. Reasoning: Odd-day accumulation from 2025 matches 2031. Context: The calendar for 2025 is the same as which year?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q39",
@@ -814,9 +814,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Parity analysis confirms all three statements.",
+    "explanation": "UPSC CSAT 2024 Q39 (Quantitative Aptitude): Correct answer is (d) 1, 2 and 3. Reasoning: Parity analysis confirms all three statements. Context: Distinct positive integers p, q odd; r, s even. 1. (p-r)^2*(q+s) even. 2. (q-s)*q^2*s even. 3. (q+r)^2*(p+s) odd.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q40",
@@ -835,9 +835,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "|30*4 - 5.5*25| = |120 - 137.5| = 17.5 deg.",
+    "explanation": "UPSC CSAT 2024 Q40 (Quantitative Aptitude): Correct answer is (c) 17.5 deg. Reasoning: |30*4 - 5.5*25| = |120 - 137.5| = 17.5 deg. Context: Angle between minute and hour hands at 4:25?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:35.874Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q41",
@@ -877,9 +877,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Both assumptions contradict the passage.",
+    "explanation": "UPSC CSAT 2024 Q42 (Reading Comprehension): Correct answer is (d) Neither 1 nor 2. Reasoning: Both assumptions contradict the passage. Context: Passage-1: Conventional classrooms emphasize fixed duration over learning effectiveness, leading to low employability. Assumptions: 1. No ne",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q43",
@@ -898,9 +898,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "1 aligns with the conflict described; 2 is unsupported.",
+    "explanation": "UPSC CSAT 2024 Q43 (Reading Comprehension): Correct answer is (a) 1 only. Reasoning: 1 aligns with the conflict described; 2 is unsupported. Context: Passage-2: Adolescent-parent conflict often stems from dogmatic advice and lack of trust. Assumptions: 1. Adolescents feel uncomfortable wit",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q44",
@@ -940,9 +940,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Count 5s in units and tens places up to 260.",
+    "explanation": "UPSC CSAT 2024 Q45 (Quantitative Aptitude): Correct answer is (b) 56. Reasoning: Count 5s in units and tens places up to 260. Context: How many fives are used in numbering a 260-page book?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q46",
@@ -961,9 +961,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Sum blocks 1, 1..2, 1..3, 1..4, 1..5, 1..6 up to 28 terms.",
+    "explanation": "UPSC CSAT 2024 Q46 (Quantitative Aptitude): Correct answer is (b) 84. Reasoning: Sum blocks 1, 1..2, 1..3, 1..4, 1..5, 1..6 up to 28 terms. Context: Sum of first 28 terms of 1, 1, 2, 1, 3, 2, 1, 4, 3, 2, 1, 5, 4, 3, 2, ...?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q47",
@@ -982,9 +982,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Let Q = x => R = 1.2x, P = 1.5x; solve for P.",
+    "explanation": "UPSC CSAT 2024 Q47 (Quantitative Aptitude): Correct answer is (d) 1,350. Reasoning: Let Q = x => R = 1.2x, P = 1.5x; solve for P. Context: P, Q, R cost Rs 3,330 total. P is 25% more than R; R is 20% more than Q. Cost of P?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q48",
@@ -1003,9 +1003,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Logical Reasoning",
-    "explanation": "Carry from units/tens digits forces A = 9.",
+    "explanation": "UPSC CSAT 2024 Q48 (Logical Reasoning): Correct answer is (a) 9. Reasoning: Carry from units/tens digits forces A = 9. Context: AB + CD = 1CE with distinct digits A..E. Value of A?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q49",
@@ -1024,9 +1024,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Check z = 1 (and 2) values satisfying inequalities.",
+    "explanation": "UPSC CSAT 2024 Q49 (Quantitative Aptitude): Correct answer is (d) Four triplets. Reasoning: Check z = 1 (and 2) values satisfying inequalities. Context: Distinct triplets (x, y, z) from 1..7 with x > 2y > 3z?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q50",
@@ -1045,9 +1045,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "Simplify linear cost equation to test both statements.",
+    "explanation": "UPSC CSAT 2024 Q50 (Quantitative Aptitude): Correct answer is (c) Both 1 and 2. Reasoning: Simplify linear cost equation to test both statements. Context: 4 oranges + 6 mangoes + 8 apples = 2*(1 orange + 2 mangoes + 5 apples). Check statements 1 and 2.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q51",
@@ -1066,9 +1066,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Converting CO2 into rock points to carbon sequestration.",
+    "explanation": "UPSC CSAT 2024 Q51 (Reading Comprehension): Correct answer is (b) Carbon sequestration. Reasoning: Converting CO2 into rock points to carbon sequestration. Context: Passage-1: Pumping CO2 and water into basalt converts carbon into stone. Most logical, rational, and practical suggestion?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q52",
@@ -1087,9 +1087,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Both follow from phytoplankton and carbon storage effects.",
+    "explanation": "UPSC CSAT 2024 Q52 (Reading Comprehension): Correct answer is (c) Both 1 and 2. Reasoning: Both follow from phytoplankton and carbon storage effects. Context: Passage-2: Melting icebergs supply iron and nutrients supporting phytoplankton growth. Assumptions: 1. Bear on primary productivity and food",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q53",
@@ -1150,9 +1150,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Quantitative Aptitude",
-    "explanation": "k = 5 allows (1,4) and (2,3).",
+    "explanation": "UPSC CSAT 2024 Q55 (Quantitative Aptitude): Correct answer is (c) 5. Reasoning: k = 5 allows (1,4) and (2,3). Context: Positive integers p < q, p + q = k. Smallest k not uniquely determining p and q?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q56",
@@ -1192,9 +1192,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Logical Reasoning",
-    "explanation": "South + 225 deg clockwise = North-East.",
+    "explanation": "UPSC CSAT 2024 Q57 (Logical Reasoning): Correct answer is (d) North-East. Reasoning: South + 225 deg clockwise = North-East. Context: 100m West, left 100m (South), then 225 deg clockwise. Current direction?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q58",
@@ -1234,9 +1234,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Data Sufficiency",
-    "explanation": "Combine constraints to narrow down m and n.",
+    "explanation": "UPSC CSAT 2024 Q59 (Data Sufficiency): Correct answer is (c) Both together. Reasoning: Combine constraints to narrow down m and n. Context: Natural m, n. I. m + n > mn and m > n. II. mn = 24.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q60",
@@ -1255,9 +1255,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Data Sufficiency",
-    "explanation": "Both size and transfer rate are needed.",
+    "explanation": "UPSC CSAT 2024 Q60 (Data Sufficiency): Correct answer is (c) Both together. Reasoning: Both size and transfer rate are needed. Context: Download time. I. Size 12 MB. II. Rate 2.4 KB/s.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q61",
@@ -1276,9 +1276,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Matches normative responsibility of media.",
+    "explanation": "UPSC CSAT 2024 Q61 (Reading Comprehension): Correct answer is (a) Responsible media should not distort reality. Reasoning: Matches normative responsibility of media. Context: Passage-1: Responsible media in a democracy should circulate reality without distortion. Crux of the passage?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q62",
@@ -1339,9 +1339,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Data Sufficiency",
-    "explanation": "Both statements together narrow down the pair.",
+    "explanation": "UPSC CSAT 2024 Q64 (Data Sufficiency): Correct answer is (c) Both together. Reasoning: Both statements together narrow down the pair. Context: Unique natural x != y. I. x/y is odd. II. xy = 12.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q65",
@@ -1360,9 +1360,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Data Sufficiency",
-    "explanation": "Both ratios together determine relative shares.",
+    "explanation": "UPSC CSAT 2024 Q65 (Data Sufficiency): Correct answer is (c) Both together. Reasoning: Both ratios together determine relative shares. Context: Least share among X, Y, Z. I. X = 4/5(Y+Z). II. Y = 2/7(X+Z).",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q66",
@@ -1381,9 +1381,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Data Sufficiency",
-    "explanation": "Neither alone nor together fixes total student count.",
+    "explanation": "UPSC CSAT 2024 Q66 (Data Sufficiency): Correct answer is (d) Neither together. Reasoning: Neither alone nor together fixes total student count. Context: Class size (avg 60). I. Max 70, min 50. II. Dropping max & min keeps avg 60.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q67",
@@ -1402,9 +1402,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Data Sufficiency",
-    "explanation": "Statement I alone restricts the prime triple.",
+    "explanation": "UPSC CSAT 2024 Q67 (Data Sufficiency): Correct answer is (a) One alone. Reasoning: Statement I alone restricts the prime triple. Context: Three distinct primes whose sum is prime. I. Sum < 23. II. One is 5.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q68",
@@ -1423,9 +1423,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Data Sufficiency",
-    "explanation": "Adding I and II gives 3(x+y), not necessarily x+y.",
+    "explanation": "UPSC CSAT 2024 Q68 (Data Sufficiency): Correct answer is (d) Neither together. Reasoning: Adding I and II gives 3(x+y), not necessarily x+y. Context: Is x + y an integer? I. 2x + y integer. II. x + 2y integer.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q69",
@@ -1444,9 +1444,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Data Sufficiency",
-    "explanation": "Both inequalities force p = r = 17.",
+    "explanation": "UPSC CSAT 2024 Q69 (Data Sufficiency): Correct answer is (c) Both together. Reasoning: Both inequalities force p = r = 17. Context: p + q + r = 50, q = 16 (least). I. p <= r. II. r <= p.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q70",
@@ -1465,9 +1465,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Data Sufficiency",
-    "explanation": "Insufficient to isolate P vs Q.",
+    "explanation": "UPSC CSAT 2024 Q70 (Data Sufficiency): Correct answer is (d) Neither together. Reasoning: Insufficient to isolate P vs Q. Context: Did P score more than Q? I. P+Q = R+S. II. P+S > Q+R.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q71",
@@ -1486,9 +1486,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Reading Comprehension",
-    "explanation": "Poetry resists tyranny and hierarchy as dynamic resistance.",
+    "explanation": "UPSC CSAT 2024 Q71 (Reading Comprehension): Correct answer is (d) Dynamic resistance. Reasoning: Poetry resists tyranny and hierarchy as dynamic resistance. Context: Passage-1: Poetry embraces plurality and defiance against absolute truth claims. Most logical and rational message?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q72",
@@ -1570,9 +1570,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Logical Reasoning",
-    "explanation": "Apply swapped operations left-to-right per standard rule.",
+    "explanation": "UPSC CSAT 2024 Q75 (Logical Reasoning): Correct answer is (d) -25. Reasoning: Apply swapped operations left-to-right per standard rule. Context: Evaluate 10 + 30 - 100 x 50 / 25 with simultaneous symbol swap.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q76",
@@ -1591,9 +1591,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Logical Reasoning",
-    "explanation": "Neither inequality chain holds unconditionally.",
+    "explanation": "UPSC CSAT 2024 Q76 (Logical Reasoning): Correct answer is (d) Neither 1 nor 2. Reasoning: Neither inequality chain holds unconditionally. Context: Symbolic inequalities with P, Q, R, S, T. Check statements 1 and 2.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q77",
@@ -1612,9 +1612,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Logical Reasoning",
-    "explanation": "Follows the positional product/encoding rule.",
+    "explanation": "UPSC CSAT 2024 Q77 (Logical Reasoning): Correct answer is (a) 11880. Reasoning: Follows the positional product/encoding rule. Context: ABCD -> 24, EFGH -> 1680. IJKL -> ?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q78",
@@ -1633,9 +1633,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Logical Reasoning",
-    "explanation": "Matches the prefix-reversal encoding pattern.",
+    "explanation": "UPSC CSAT 2024 Q78 (Logical Reasoning): Correct answer is (d) AANERA. Reasoning: Matches the prefix-reversal encoding pattern. Context: POT -> ATOP, TRAP -> APART. ARENA -> ?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q79",
@@ -1654,9 +1654,9 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Logical Reasoning",
-    "explanation": "Second/third difference progression gives 155.",
+    "explanation": "UPSC CSAT 2024 Q79 (Logical Reasoning): Correct answer is (b) 155. Reasoning: Second/third difference progression gives 155. Context: Sequence 3, 14, 39, 84, *, 258. Missing term?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   },
   {
     "id": "upsc-2024-csat-q80",
@@ -1675,8 +1675,8 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
     "topic": "Logical Reasoning",
-    "explanation": "Deduce mapping from the given equations.",
+    "explanation": "UPSC CSAT 2024 Q80 (Logical Reasoning): Correct answer is (b) 2. Reasoning: Deduce mapping from the given equations. Context: P,Q,R,S,T represent {4,5,10,12,15}. Q-S=2S, T=R+S+3. Value of P+R-T?",
     "verified": true,
-    "updatedAt": "2026-12-24T18:52:59.634Z"
+    "updatedAt": "2026-12-24T19:14:40.560Z"
   }
 ] as const;
