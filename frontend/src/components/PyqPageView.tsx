@@ -1935,19 +1935,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
       if (savedMistakes) setMistakesHistory(JSON.parse(savedMistakes));
 
       supabase.auth.getUser().then(({ data }) => {
-
-        if (!data?.user) {
-
+        if (!data?.user && !localStorage.getItem("sarjom_mistakes_history")) {
           setMistakesHistory([]);
-
-          try {
-
-            localStorage.removeItem("sarjom_mistakes_history");
-
-          } catch {}
-
         }
-
       }).catch(() => {});
 
 
@@ -3393,7 +3383,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   >
 
-                    <span>{selectedExam}</span>
+                    <span>{selectedExam || "Select Exam"}</span>
 
                     <span className="text-xs text-text-secondary">▼</span>
 
@@ -3403,7 +3393,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   {examDropdownOpen && (
 
-                    <div className="absolute left-0 top-full z-[999] mt-2 w-72 sm:w-80 rounded-xl border border-border bg-surface p-2 shadow-xl">
+                    <div className="absolute left-0 top-full z-[9999] mt-2 w-72 sm:w-80 rounded-xl border border-border bg-surface p-2 shadow-2xl">
 
                       <input
 
