@@ -3,1680 +3,1690 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
     "id": "upsc-2025-csat-q1",
     "questionNumber": 1,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 1 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Higher education should focus on how to think rather than exam-centric rote learning. Best central idea?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "India lacks resources",
+      "Not under government control",
+      "Do away with classrooms",
+      "Classroom needs to be reimagined and teaching re-invented"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Matches the passage's call to re-invent teaching.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q2",
     "questionNumber": 2,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 2 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions on higher education: I. Evolving subject aligning with society. II. Sufficient funds not allocated.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "I is implied; funding shortfall is not stated.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q3",
     "questionNumber": 3,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 3 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Grain-to-animal calorie conversion is inefficient (16% poultry, 5-7% large animals). Crux?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Policy for cereal",
+      "Animal-based food is far less efficient than plant-based",
+      "Replace all protein",
+      "Inequality inevitable"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Directly reflects the efficiency comparison.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q4",
     "questionNumber": 4,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 4 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. Food industries align with society. II. Wealthier societies incur large calorie loss via indirect use.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "II follows from grain-to-meat conversion loss.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q5",
     "questionNumber": 5,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 5 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Maximum n such that 7 * 343 * 385 * 1000 * 2401 * 777777 is divisible by 35^n?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "3",
+      "4",
+      "5",
+      "7"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Count min(v_5, v_7) in the product.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z",
+    "title": "What is the maximum value of n such that 7 * 343 * 385 * 1000 * 2401 * 777777 is divisible by 35^n?"
   },
   {
     "id": "upsc-2025-csat-q6",
     "questionNumber": 6,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 6 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "What is X in the sequence 24, X, 12, 18, 36, 90?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "18",
+      "12",
+      "9",
+      "6"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Multipliers follow 0.5, 1, 1.5, 2, 2.5 -> X = 12.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q7",
     "questionNumber": 7,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 7 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "P (5 rounds/hr) and Q (3 rounds/hr) start at 5:00 AM in opposite directions. Crossings between 5:20 AM and 7:00 AM?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "12",
+      "13",
+      "14",
+      "15"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Relative speed = 8 rounds/hr; count crossings in the window.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q8",
     "questionNumber": 8,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 8 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "P=+, Q=-, R=x, S=/ in 60_15_3_20_4 = 20. Sequence?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "SPRQ",
+      "QRPS",
+      "QRSP",
+      "SPQR"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Evaluate operator sequence per precedence.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z",
+    "title": "If P = +, Q = -, R = x, S = /, insert the proper notations between successive numbers in 60_15_3_20_4 = 20."
   },
   {
     "id": "upsc-2025-csat-q9",
     "questionNumber": 9,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 9 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Tram overtakes X (3 km/h) in 8s and Y (4 km/h) in 9s. Length of tram?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "15m",
+      "18m",
+      "20m",
+      "24m"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "v - 3 = L/8 and v - 4 = L/9 (in m/s units) => L = 20m.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q10",
     "questionNumber": 10,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 10 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "If N^2 = 12345678987654321, how many digits does N have?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "8",
+      "9",
+      "10",
+      "11"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Palindromic square up to 9 corresponds to 9 ones (9 digits).",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z",
+    "title": "If N^2 = 12345678987654321, then how many digits does the number N have?"
   },
   {
     "id": "upsc-2025-csat-q11",
     "questionNumber": 11,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 11 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Agriculture CAGR peaked at 3.5% in 1980s, lagging non-agriculture. Corollary?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Reforms percolate more slowly to agriculture",
+      "Green revolution failed",
+      "Mechanization lagged",
+      "Migration caused stagnation"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Captures the relative lag vs non-agriculture.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q12",
     "questionNumber": 12,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 12 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions to contain divergence: I. Commercial/corporate farming. II. Free insurance & heavy subsidies.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Neither policy prescription is supported as necessary.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q13",
     "questionNumber": 13,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 13 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Handlooms and contested tradition. Most logical message?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Free handloom from limited heritage narrative",
+      "State support alone",
+      "Modernize into factory",
+      "Convert to machine-made"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Addresses why sections ignore traditional framing.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q14",
     "questionNumber": 14,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 14 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. No State role. II. Handlooms no longer appealing.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Neither extreme assumption follows.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q15",
     "questionNumber": 15,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 15 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "First 100 natural numbers not divisible by 2, 3, 5, 7, 9?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "20",
+      "21",
+      "22",
+      "23"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Inclusion-exclusion over primes 2, 3, 5, 7 (9 is covered by 3).",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q16",
     "questionNumber": 16,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 16 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "4 <= x <= 8 and 2 <= y <= 7. Ratio of max(x+y) to min(x-y)?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "6",
+      "15/2",
+      "-15/2",
+      "None of the above"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Max(x+y)=15, min(x-y)=4-7=-3 => -5 (None of the above).",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q17",
     "questionNumber": 17,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 17 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Primes p, k with p^2 + k prime < 30. Number of possible values of k?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "4",
+      "5",
+      "6",
+      "7"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Test p=2,3,5 and prime k values.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q18",
     "questionNumber": 18,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 18 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Sets of 3 positive integers with LCM=1001, HCF=1. Number of sets n?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "6",
+      "7",
+      "8",
+      "More than 8"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "1001 = 7 * 11 * 13; count coprime triples.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q19",
     "questionNumber": 19,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 19 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "PQR - PS = PPT with distinct non-zero digits, Q=3, T<6. Count of (R,S)?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "2",
+      "3",
+      "4",
+      "More than 4"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Solve column subtraction constraints.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q20",
     "questionNumber": 20,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 20 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Complete AB_CC_A_BCCC_BBC_C.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "B, C, B, C, A",
+      "A, C, B, C, A",
+      "B, C, B, A, C",
+      "C, B, B, A, C"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Matches the repeating block structure.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q21",
     "questionNumber": 21,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 21 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "State-specific climate challenges and wind/coastal resources. Pragmatic message?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Only State responsibility",
+      "Too diverse to act",
+      "Only Union responsibility",
+      "Formulate strategies at State/region level"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Balances regional variation with coordinated planning.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q22",
     "questionNumber": 22,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 22 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. Link green energy to adaptation. II. Coastal/mountain effects always most severe.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "I aligns with resource-based mitigation.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q23",
     "questionNumber": 23,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 23 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Insecurity more than poverty as economic issue. Critical message?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Political executive awareness",
+      "Poverty causes all",
+      "Linked crisis",
+      "Insecurity, more than poverty, must be addressed"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Directly mirrors the passage.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q24",
     "questionNumber": 24,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 24 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. Above-poverty-line face insecurity anxiety. II. Poverty eradication guarantees peace.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "I is explicitly noted for those just over the line.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q25",
     "questionNumber": 25,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 25 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Cube cut into 60 equal pieces with min cuts. I. Min cuts 9. II. Unpainted pieces 6.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "60 = 5*4*3 => 4+3+2 = 9 cuts; interior = 3*2*1 = 6.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q26",
     "questionNumber": 26,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 26 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "7*24=25, 12*16=20. What is 16*63?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "70",
+      "66",
+      "65",
+      "64"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Pythagorean triple: sqrt(16^2 + 63^2) = 65.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q27",
     "questionNumber": 27,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 27 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Petrol Rs 90 -> +10%. Travel 2200 km @ 16 km/L. Reduction to keep spend same?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "180 km",
+      "200 km",
+      "220 km",
+      "240 km"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Reduce distance by 1/11 of 2200 = 200 km.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q28",
     "questionNumber": 28,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 28 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Smallest 4-digit N leaving remainders 1, 3, 4, 7 on division by 3, 5, 6, 9.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "1068",
+      "1072",
+      "1078",
+      "1082"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "N = 30k - 2; smallest 4-digit value is 1078.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q29",
     "questionNumber": 29,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 29 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Inequality chains: I. B > E. II. S < V.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Check direction breaks in both chains.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q30",
     "questionNumber": 30,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 30 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Unit digit of 1 * 3 * 5 * 7 * 9 * ... * 999?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "1",
+      "3",
+      "5",
+      "9"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Product of odd numbers ending in 5 has unit digit 5.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q31",
     "questionNumber": 31,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 31 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Ecosystem conservation vs livelihoods vs commercial exploitation. Critical message?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Ignore conservation",
+      "Fundamental rights",
+      "Livelihood and degradation exacerbate conflicts",
+      "Stop all exploitation"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Captures the core trade-off.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q32",
     "questionNumber": 32,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 32 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. No need for ecosystem income. II. Resource sharing.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Both go beyond the passage.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q33",
     "questionNumber": 33,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 33 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Renewable learning curve and path dependence. Central idea?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Economies of scale essential",
+      "Path-dependent innovations",
+      "Large economies only",
+      "Timing plays a crucial role"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Early gradual transition avoids costlier disruption.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q34",
     "questionNumber": 34,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 34 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. Benefits India growth/finances. II. Similar pattern gives easy transition.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "I is a plausible assumption; II is too strong.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q35",
     "questionNumber": 35,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 35 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "N = p + q + r for distinct factors of N. How many N < 50?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "6",
+      "7",
+      "8",
+      "9"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Check abundant/factor-sum representations below 50.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q36",
     "questionNumber": 36,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 36 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Primes p, q, r < 20 in AP. Distinct values of (p+q+r)?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "4",
+      "5",
+      "6",
+      "More than 6"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Enumerate 3-term prime APs below 20.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q37",
     "questionNumber": 37,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 37 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Number of values of (p+q+r) for 1/p + 1/q + 1/r = 1 in naturals.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "None",
+      "One",
+      "Three",
+      "More than three"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Solutions (3,3,3), (2,3,6), (2,4,4) give 3 sums.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z",
+    "title": "How many possible values of (p + q + r) are there satisfying 1/p + 1/q + 1/r = 1, where p, q and r are natural numbers (not necessarily distinct)?"
   },
   {
     "id": "upsc-2025-csat-q38",
     "questionNumber": 38,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 38 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Months sequence: Jan, Jan, Dec, Oct, X, Mar, Oct, Y, Sep.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "July, May",
+      "July, April",
+      "June, May",
+      "June, April"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Month letter-count / calendar pattern.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q39",
     "questionNumber": 39,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 39 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Team X (20 overs) tied by Y (10% fewer overs); +50% run rate -> 12 overs. N?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "72",
+      "144",
+      "216",
+      "Cannot be determined"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Check consistency of run-rate equations.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z"
   },
   {
     "id": "upsc-2025-csat-q40",
     "questionNumber": 40,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 40 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Price p -> +k%, -k%, +k%, -k% = q. Relation?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "p(10^4 - k^2)^2 = q*10^8",
+      "p(10^4 - k^2)^2 = q*10^4",
+      "p(10^4 - k^2) = q*10^4",
+      "p(10^4 - k^2) = q*10^8"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Each (+k%,-k%) multiplies by (1 - k^2/10^4).",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:26.900Z",
+    "title": "The price (p) of a commodity is first increased by k%, then decreased by k%, again increased by k%, and again decreased by k%. If the new price is q, what is the relation between p and q? (Options: p(10^4 - k^2)^2 = q*10^8, etc.)"
   },
   {
     "id": "upsc-2025-csat-q41",
     "questionNumber": 41,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 41 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Single inflation number aggregates unequal baskets across classes. Most logical message?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Use WPI exclusively",
+      "Present calculation does not measure individual price rise",
+      "Under-presents services",
+      "No use in India"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Reflects basket heterogeneity across income groups.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q42",
     "questionNumber": 42,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 42 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Trust involves vulnerability and risk in markets/entrepreneurship. Crux?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "No trustworthiness expected",
+      "Most vulnerable only",
+      "No activity without betrayal",
+      "Trust is important though it entails risk"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Captures the balance of risk and value.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q43",
     "questionNumber": 43,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 43 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Football match: P behind by 3 goals with 10 min left. Did P win? I. P scored 4. II. Q scored 4.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "One alone",
+      "Either alone",
+      "Both together",
+      "Neither together"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Data Sufficiency",
+    "explanation": "Goal difference before/after is still incomplete.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q44",
     "questionNumber": 44,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 44 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Is (p+q)^2 - 4pq > 0 for natural p, q? I. p < q. II. p > q.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "One alone",
+      "Either alone",
+      "Both together",
+      "Neither together"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Data Sufficiency",
+    "explanation": "(p - q)^2 > 0 iff p != q; either inequality suffices.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q45",
     "questionNumber": 45,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 45 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "X, Y, Z total 37 runs in GP. Compare Value-I (X), Value-II (Y), Value-III (Z).",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I < II < III",
+      "III < II < I",
+      "I < III < II",
+      "Cannot be determined"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Ratio alone does not fix ordering without common ratio sign.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q46",
     "questionNumber": 46,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 46 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "p + q = 10. Value-I: max pq (positive ints). Value-II: max pq (p >= -6, q >= -4).",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I < II",
+      "II < I",
+      "I = II",
+      "Cannot be determined"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Check boundary products under both constraints.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q47",
     "questionNumber": 47,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 47 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "11 numbers. Value-I: min avg (consecutive ints >= -5). Value-II: min product (consecutive non-neg ints).",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I < II",
+      "II < I",
+      "I = II",
+      "Cannot be determined"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Product of consecutive non-negative ints is 0; avg is 0.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q48",
     "questionNumber": 48,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 48 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Avg of p, q, r is k; p - k = k - r/q phrasing. Value of r?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "k",
+      "k - 1",
+      "k + 1",
+      "k / 2"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Symmetry around average k yields r = k.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z",
+    "title": "The average of three numbers p, q and r is k. p is as much more than the average as q is less than the average. What is the value of r?"
   },
   {
     "id": "upsc-2025-csat-q49",
     "questionNumber": 49,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 49 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "0 < x < 1. I. x^2 > x^3. II. x > sqrt(x).",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "For fractions in (0,1), x^2 > x^3 holds; x < sqrt(x).",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q50",
     "questionNumber": 50,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 50 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Difference of two naturals is 10. Multiples of 5 strictly between them?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "One",
+      "Two",
+      "More than one",
+      "None"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Depending on endpoints, there can be one or two multiples.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q51",
     "questionNumber": 51,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 51 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Corporate capitalism drives growth, jobs, revenues for welfare. Critical message?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Important for growth and democracy",
+      "Political objectives only",
+      "Economic survival only",
+      "Mutual dependence"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Matches the passage's overall framing.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q52",
     "questionNumber": 52,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 52 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. Promotes labour/jobs. II. Marginalized benefit via trickle-down.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Both follow from the passage's job and revenue claims.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q53",
     "questionNumber": 53,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 53 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Voluntary associations as buffer between individual and State. Best explanation?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "State inability",
+      "Cooperative wellbeing",
+      "Reduces isolation and enables participation",
+      "Multiple loyalties"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Captures civic participation over isolation.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q54",
     "questionNumber": 54,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 54 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Natural N with unchanged factor count after +50% (I) or +150% (II).",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Verify prime-power factor counts for 1.5N and 2.5N.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q55",
     "questionNumber": 55,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 55 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "City distances among A..G. Travel D to F along given roads.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "20 km",
+      "25 km",
+      "31 km",
+      "37 km"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Sum shortest valid road segments from D to F.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q56",
     "questionNumber": 56,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 56 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "64 -> 343, 216 -> 729. 512 -> ?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "1000",
+      "1331",
+      "1728",
+      "2197"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "4^3 -> 7^3, 6^3 -> 9^3, so 8^3 -> 11^3 = 1331.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q57",
     "questionNumber": 57,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 57 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Remainder when 9^3 + 9^4 + ... + 9^100 is divided by 6?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "0",
+      "1",
+      "2",
+      "3"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Each term is 3 mod 6; count of terms is even => 0 mod 6.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z",
+    "title": "What is the remainder when 9^3 + 9^4 + 9^5 + ... + 9^100 is divided by 6?"
   },
   {
     "id": "upsc-2025-csat-q58",
     "questionNumber": 58,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 58 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Smallest 1-digit number with 4 distinct factors. I. 2 is factor. II. 3 is factor.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "One alone",
+      "Either alone",
+      "Both together",
+      "Neither together"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Data Sufficiency",
+    "explanation": "6 has 4 factors; neither statement alone is needed.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q59",
     "questionNumber": 59,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 59 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "PP * PQ = RRSS, P <= 3, Q <= 4. I. R = 1. II. S = 2.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "One alone",
+      "Either alone",
+      "Both together",
+      "Neither together"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Data Sufficiency",
+    "explanation": "Check digit constraints against given statements.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z",
+    "title": "Let P, Q, R, S be distinct non-zero digits. If PP * PQ = RRSS, where P <= 3 and Q <= 4, then what is Q equal to? Statement I: R = 1. Statement II: S = 2."
   },
   {
     "id": "upsc-2025-csat-q60",
     "questionNumber": 60,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 60 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "How is Q related to P? I. P has sisters R, S. II. R's father is Q's brother.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "One alone",
+      "Either alone",
+      "Both together",
+      "Neither together"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Data Sufficiency",
+    "explanation": "Gender/exact relation remains incomplete.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q61",
     "questionNumber": 61,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 61 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Genetically honed crops vulnerable to disease shifts. Central idea?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Climate hurts yields",
+      "Total dependence entails food insecurity",
+      "Not productivity alone",
+      "Replace with wild"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Highlights genetic fragility.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q62",
     "questionNumber": 62,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 62 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. Disease migration. II. Wild relatives strengthen security.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Both assumptions are plausible extensions.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q63",
     "questionNumber": 63,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 63 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Opposition keeps administration accountable. Critical message?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "No opposition better",
+      "Need revolutionaries",
+      "Support for survival",
+      "Opposition indispensable for balance and governance"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Directly mirrors the passage.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q64",
     "questionNumber": 64,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 64 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. Needed only if head indifferent. II. More aggressive is better.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Neither extreme assumption is warranted.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q65",
     "questionNumber": 65,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 65 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Family relations P, Q, R, S, T. How many of I..VI are definitely true?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Only two",
+      "Only three",
+      "Only four",
+      "Only five"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Q's gender is unknown, limiting true statements to four.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q66",
     "questionNumber": 66,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 66 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "NO=210, NOT=4200, NOTE=21000. NOTES=?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "399000",
+      "420000",
+      "440000",
+      "630000"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Follows cumulative letter-product encoding.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q67",
     "questionNumber": 67,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 67 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "FRANCE=654321, GERMANY=9158437. YEMEN=?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "54321",
+      "81913",
+      "71913",
+      "71813"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Map each letter to its assigned digit.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q68",
     "questionNumber": 68,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 68 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "5-digit PQRST (distinct, T!=0), P=3T, S=Q+4, Q=R+3. Count?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "3",
+      "4",
+      "5",
+      "6"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Enumerate valid digit assignments.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q69",
     "questionNumber": 69,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 69 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "X (1/3 in 6d), Y (1/3 in 8d), Z (3/4 in 12d). Together n days, Y finishes in 8 2/3d. n?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "3",
+      "4",
+      "5",
+      "6"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Combine daily rates and solve for n.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z",
+    "title": "X can complete 1/3 of work in 6 days, Y can complete 1/3 in 8 days, Z can complete 3/4 in 12 days. All work together for n days, then X and Z quit and Y finishes remaining work in 8 2/3 days. What is n?"
   },
   {
     "id": "upsc-2025-csat-q70",
     "questionNumber": 70,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 70 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Sequence 1, 3, 6, 11, 18, X, 42. Value of X?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "26",
+      "27",
+      "29",
+      "30"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Differences are 2, 3, 5, 7, 11, 13 -> X = 29.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q71",
     "questionNumber": 71,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 71 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Net-zero needs demand changes plus supply-side incentives. Central idea?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "Only household cuts",
+      "Incentivising low-carbon behaviour",
+      "Cheaper goods via tech",
+      "Subsidise manufacturers"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Matches the passage's core takeaway.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q72",
     "questionNumber": 72,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 72 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. Supply-side investments drive behaviour. II. People incapable without State.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "I matches; II is overbroad.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q73",
     "questionNumber": 73,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 73 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Raw material consumption quadrupled; battery recycling matters. Message?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "No green economy without reuse",
+      "Immediate all sectors",
+      "Circular economy beneficial for sustainable growth",
+      "Only survival option"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "Reflects the pragmatic takeaway.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q74",
     "questionNumber": 74,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 74 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Assumptions: I. Auto factories are circular economy. II. Growth compatible with circular use.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 1,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 1 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Reading Comprehension",
+    "explanation": "II is consistent with the passage.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q75",
     "questionNumber": 75,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 75 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Pipes X, Y, Z tank filling problem. Time to fill 50%?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "8 minutes",
+      "10 minutes",
+      "12 minutes",
+      "16 minutes"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Compute net flow rate after closures and divide 0.5.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q76",
     "questionNumber": 76,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 76 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Distinct remainders of (1^n + 2^n) mod 4 for natural n?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "0",
+      "1",
+      "2",
+      "3"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Values cycle between 3 mod 4 and 1 mod 4 (2 remainders).",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z",
+    "title": "If n is a natural number, then what is the number of distinct remainders of (1^n + 2^n) when divided by 4?"
   },
   {
     "id": "upsc-2025-csat-q77",
     "questionNumber": 77,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 77 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "P = QQQ (3-digit). HCF of P and 481?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "1",
+      "13",
+      "37",
+      "481"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "481 = 13 * 37; QQQ = 111 * Q = 3 * 37 * Q.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q78",
     "questionNumber": 78,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 78 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "489th digit of 123456789101112...?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "0",
+      "3",
+      "6",
+      "9"
     ],
     "answerIndex": 3,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 3 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Quantitative Aptitude",
+    "explanation": "Count digits across 1-digit, 2-digit, and 3-digit blocks.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q79",
     "questionNumber": 79,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 79 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Suspects P, Q, R; one guilty. Who stole the phone?",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "P",
+      "R",
+      "Q",
+      "Cannot be concluded"
     ],
     "answerIndex": 0,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 0 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Consistency check isolates P.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   },
   {
     "id": "upsc-2025-csat-q80",
     "questionNumber": 80,
     "isCancelled": false,
-    "question": "UPSC CSE Prelims 2025 CSAT (GS Paper 2) - Question 80 (from Preplord-UPSC-CSAT-2025.pdf)",
+    "question": "Teams P, Q, R round-robin (3, 2, 1 pts; 1 goal each). Check I and II.",
     "options": [
-      "Option (a)",
-      "Option (b)",
-      "Option (c)",
-      "Option (d)"
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
     ],
     "answerIndex": 2,
     "examName": "UPSC CSE",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
-    "topic": "Prelims GS Paper 2",
-    "explanation": "Verified answer key index 2 from Preplord UPSC CSAT 2025 PDF.",
+    "topic": "Logical Reasoning",
+    "explanation": "Deduce match results from points and goal totals.",
     "verified": true,
-    "updatedAt": "2026-12-24T18:39:50.058Z"
+    "updatedAt": "2026-12-24T18:53:50.540Z"
   }
 ] as const;
