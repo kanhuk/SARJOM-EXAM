@@ -77,7 +77,7 @@ interface QuestionReport {
 }
 
 const REPORT_ISSUE_OPTIONS = [
-  { title: "Incorrect answer key", desc: "The marked correct option looks wrong." },
+  { title: "Wrong Answer Key", desc: "The marked correct option looks wrong." },
   { title: "Unclear or ambiguous question", desc: "Wording is confusing or has multiple interpretations." },
   { title: "Formatting display issue", desc: "Broken text, font problem, or layout overlap." },
   { title: "Wrong topic section", desc: "Question tagged under the wrong syllabus area." },
@@ -175,7 +175,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
   const [showExplanation, setShowExplanation] = useState<Record<string, boolean>>({});
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
   const [reportModalOpen, setReportModalOpen] = useState(false);
-  const [selectedIssueType, setSelectedIssueType] = useState("Incorrect answer key");
+  const [selectedIssueType, setSelectedIssueType] = useState("Wrong Answer Key");
   const [reportComment, setReportComment] = useState("");
   const [reportsList, setReportsList] = useState<QuestionReport[]>([]);
   const [reportSuccessToast, setReportSuccessToast] = useState(false);
@@ -189,6 +189,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
   const [mistakesHistory, setMistakesHistory] = useState<MistakeEntry[]>([]);
+  const [attemptHistory, setAttemptHistory] = useState<Record<string, { subject: string; topic: string; correct: boolean }>>({});
   const [pendingTest, setPendingTest] = useState<{
     paperId: string;
     paperTitle: string;
@@ -203,10 +204,12 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
       const mh = JSON.parse(window.localStorage.getItem("sarjom_mock_mh") || "[]");
       const rl = JSON.parse(window.localStorage.getItem("sarjom_mock_reports") || "[]");
       const pt = JSON.parse(window.localStorage.getItem("sarjom_mock_pending") || "null");
+      const ah = JSON.parse(window.localStorage.getItem("sarjom_mock_attempt_history") || "{}");
       if (Array.isArray(bm)) setBookmarkedIds(bm);
       if (Array.isArray(mh)) setMistakesHistory(mh);
       if (Array.isArray(rl)) setReportsList(rl);
       if (pt && pt.paperId) setPendingTest(pt);
+      if (ah && typeof ah === "object" && !Array.isArray(ah)) setAttemptHistory(ah);
     } catch {
       // Ignore storage errors
     }
@@ -401,7 +404,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
     setShowExplanation({});
     setMobilePaletteOpen(false);
     setReportModalOpen(false);
-    setSelectedIssueType("Incorrect answer key");
+    setSelectedIssueType("Wrong Answer Key");
     setReportComment("");
     setReportSuccessToast(false);
     setSolutionFilter("all");
@@ -470,6 +473,19 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
       }
     });
 
+    const nextAttempts: Record<string, { subject: string; topic: string; correct: boolean }> = { ...attemptHistory };
+    activeQuestions.forEach((item) => {
+      const picked = answers[item.id];
+      if (picked !== undefined) {
+        nextAttempts[String(item.id)] = {
+          subject: String(item.subject || activePaper.subject || "General Studies").trim(),
+          topic: String(item.topic || activePaper.topic || "General").trim(),
+          correct: picked === item.correctIndex,
+        };
+      }
+    });
+    setAttemptHistory(nextAttempts);
+
     const merged = [...newMistakes, ...mistakesHistory.filter((m) => m.paperId !== activePaper.id)].slice(0, 40);
     setMistakesHistory(merged);
     setPendingTest(null);
@@ -483,6 +499,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
     try {
       window.localStorage.setItem("sarjom_mock_mh", JSON.stringify(merged));
+      window.localStorage.setItem("sarjom_mock_attempt_history", JSON.stringify(nextAttempts));
       window.localStorage.removeItem("sarjom_mock_pending");
     } catch {
       // Ignore storage errors
@@ -551,7 +568,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
   function openReportForQuestion(qid: string) {
     const foundIdx = activeQuestions.findIndex((item) => item.id === qid);
     if (foundIdx >= 0) setCurrent(foundIdx);
-    setSelectedIssueType("Incorrect answer key");
+    setSelectedIssueType("Wrong Answer Key");
     setReportComment("");
     setReportModalOpen(true);
   }
@@ -1219,26 +1236,34 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
           return entry;
         };
 
-        examPapers.forEach((p) => {
-          if (Array.isArray(p.questions) && p.questions.length > 0) {
-            p.questions.forEach((item) => {
-              const entry = getOrCreateTopic(item.subject || p.subject, item.topic || p.topic);
-              entry.qIds.add(String(item.id));
-            });
-          } else if (p.topic) {
-            const entry = getOrCreateTopic(p.subject, p.topic);
-            entry.qIds.add(String(p.id));
-          }
-        });
-
-        mistakesHistory.forEach((m) => {
-          const entry = getOrCreateTopic(m.subject, m.topic);
-          entry.qIds.add(String(m.questionId));
-          entry.wrongIds.add(String(m.questionId));
-        });
+        const attemptEntries = Object.entries(attemptHistory);
+        if (attemptEntries.length > 0) {
+          attemptEntries.forEach(([qid, rec]) => {
+            const entry = getOrCreateTopic(rec.subject, rec.topic);
+            entry.qIds.add(String(qid));
+            if (!rec.correct) entry.wrongIds.add(String(qid));
+          });
+        } else {
+          examPapers.forEach((p) => {
+            if (Array.isArray(p.questions) && p.questions.length > 0) {
+              p.questions.forEach((item) => {
+                const entry = getOrCreateTopic(item.subject || p.subject, item.topic || p.topic);
+                entry.qIds.add(String(item.id));
+              });
+            } else if (p.topic) {
+              const entry = getOrCreateTopic(p.subject, p.topic);
+              entry.qIds.add(String(p.id));
+            }
+          });
+          mistakesHistory.forEach((m) => {
+            const entry = getOrCreateTopic(m.subject, m.topic);
+            entry.qIds.add(String(m.questionId));
+            entry.wrongIds.add(String(m.questionId));
+          });
+        }
 
         const topicsData = Array.from(topicAgg.values())
-          .filter((entry) => entry.wrongIds.size > 0)
+          .filter((entry) => (attemptEntries.length > 0 ? entry.qIds.size > 0 : entry.wrongIds.size > 0))
           .map((entry) => {
             const questions = Math.max(entry.qIds.size, entry.wrongIds.size);
             const misses = entry.wrongIds.size;
