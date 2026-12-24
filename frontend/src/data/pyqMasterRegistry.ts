@@ -1,3 +1,6 @@
+import { UPSC_CSE_2025_CSAT_PAPER_2 } from "./upscCsat2025Paper2";
+import { UPSC_CSE_2026_CSAT_PAPER_2 } from "./upscCsat2026Paper2";
+import { UPSC_CSE_2023_PAPER_1 } from "./upscCse2023Paper1";
 import { SYNCED_ADMIN_PYQ_DATASETS } from "./syncedAdminPyqBank";
 import { ugcNetEconomicsJune2026Paper2Questions } from "./ugcNetEconomicsJune2026Paper2";
 import { ugcNetEconomicsDec2025Paper2Questions } from "./ugcNetEconomicsDec2025Paper2";
@@ -26,6 +29,8 @@ import { opscAso2015Paper3Questions } from "./opscAso2015Paper3";
 import { opscAso2019Paper2Questions } from "./opscAso2019Paper2";
 import { opscAso2019Paper3Questions } from "./opscAso2019Paper3";
 import { upscCse2026Paper1Questions } from "./upscCse2026Paper1";
+import { upscCse2024Paper1Questions } from "./upscCse2024Paper1";
+import { upscCse2025Paper1Questions } from "./upscCse2025Paper1";
 import { opscAso2022Paper1Questions } from "./opscAso2022Paper1";
 import { opscAso2022Paper2Questions } from "./opscAso2022Paper2";
 import { opscAso2022Paper3Questions } from "./opscAso2022Paper3";
@@ -102,6 +107,7 @@ export const ALL_PYQ_DATASETS: PyqDatasetEntry[] = [
   { examName: "OPSC ASO", year: "2019", paper: "Paper 2", questions: opscAso2019Paper2Questions },
   { examName: "OPSC ASO", year: "2019", paper: "Paper 3", questions: opscAso2019Paper3Questions },
   { examName: "UPSC CSE", year: "2026", paper: "Paper-1", questions: upscCse2026Paper1Questions },
+  { examName: "UPSC CSE", year: "2025", paper: "Paper-1", questions: upscCse2025Paper1Questions },
   { examName: "OPSC ASO", year: "2022", paper: "Paper 1", questions: opscAso2022Paper1Questions },
   { examName: "OPSC ASO", year: "2022", paper: "Paper 2", questions: opscAso2022Paper2Questions },
   { examName: "OPSC ASO", year: "2022", paper: "Paper 3", questions: opscAso2022Paper3Questions },
@@ -154,3 +160,4 @@ export const ALL_CATALOG_PYQ_QUESTIONS: Array<QuestionData & { examName: string;
 );
 
 export const TOTAL_CATALOG_PYQ_COUNT: number = new Set(ALL_CATALOG_PYQ_QUESTIONS.map((q) => String(q.id))).size;
+
