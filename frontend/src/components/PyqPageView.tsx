@@ -2027,6 +2027,42 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
+  // sarjom_bookmarks_hydrate_effect
+  useEffect(() => {
+    if (activeToolView !== "bookmarks-page" || bookmarkedIds.length === 0) return;
+    const existingIds = new Set(questions.map((q) => String(q.id)));
+    const hasMissing = bookmarkedIds.some((id) => !existingIds.has(String(id)));
+    if (!hasMissing) return;
+
+    let active = true;
+    void fetch("/api/pyqs?page=1&limit=500", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!active || !data?.success || !Array.isArray(data.records) || data.records.length === 0) return;
+        const wanted = new Set(bookmarkedIds.map((id) => String(id)));
+        setQuestions((prev) => {
+          const seen = new Set(prev.map((q) => String(q.id)));
+          const merged = [...prev];
+          for (const rec of data.records) {
+            const recId = String(rec?.id || "");
+            if (recId && wanted.has(recId) && rec?.metadata?.question && !seen.has(recId)) {
+              seen.add(recId);
+              merged.push({
+                id: recId,
+                title: rec.title || rec.metadata.question,
+                metadata: rec.metadata,
+              } as Question);
+            }
+          }
+          return merged;
+        });
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [activeToolView, bookmarkedIds, questions]);
   function toggleBookmark(questionId: string) {
 
     setBookmarkedIds((prev) => {
