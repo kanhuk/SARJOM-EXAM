@@ -1645,16 +1645,13 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   const initialResolvedExam = useMemo(() => {
 
-    const rawInitial = defaultExam || params.get("exam") || "Odisha Police SI";
+    const rawInitial = (defaultExam || params.get("exam") || "").trim();
 
+    if (!rawInitial) return "";
     const resolved = resolveCanonicalExamName(rawInitial, catalogExamNames);
-
     if (allowedExams && allowedExams.length > 0) {
-
-      return availableExams.find((e) => e.toLowerCase() === resolved.toLowerCase()) || availableExams[0] || resolved;
-
+      return availableExams.find((e) => e.toLowerCase() === resolved.toLowerCase()) || "";
     }
-
     return resolved;
 
   }, [defaultExam, params, catalogExamNames, allowedExams, availableExams]);
@@ -2306,7 +2303,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   const currentExamCatalog = useMemo(() => {
 
     return mergedCatalog
-      .filter((item) => item.exam.toLowerCase() === selectedExam.toLowerCase())
+      .filter((item) => !selectedExam || item.exam.toLowerCase() === selectedExam.toLowerCase())
       .sort((a, b) => {
         const aTop = /paper i|general paper/i.test(`${a.paper} ${a.title}`) ? 0 : 1;
         const bTop = /paper i|general paper/i.test(`${b.paper} ${b.title}`) ? 0 : 1;
@@ -3400,7 +3397,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   {examDropdownOpen && (
 
-                    <div className="absolute left-0 top-full z-50 mt-2 w-72 rounded-xl border border-border bg-surface p-2 shadow-xl">
+                    <div className="absolute left-0 top-full z-[999] mt-2 w-72 sm:w-80 rounded-xl border border-border bg-surface p-2 shadow-xl">
 
                       <input
 
@@ -3418,7 +3415,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       />
 
-                      <div className="mt-2 max-h-56 space-y-1 overflow-y-auto">
+                      <div className="mt-2 max-h-60 space-y-1 overflow-y-auto pr-0.5">
 
                         {availableExams.filter((ex) => !examSearch.trim() || ex.toLowerCase().includes(examSearch.trim().toLowerCase())).map((exam) => (
 
@@ -3440,7 +3437,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                             className={`w-full rounded-lg px-3 py-1.5 text-left text-xs font-semibold ${
 
-                              selectedExam === exam ? "bg-[#00DDB0]/15 text-emerald-600 dark:text-amber-400" : "text-slate-300 hover:bg-slate-900"
+                              selectedExam === exam ? "bg-emerald-500/15 text-emerald-900 font-bold ring-1 ring-emerald-500/30 dark:bg-amber-400/15 dark:text-amber-300 dark:ring-amber-400/30" : "text-text-primary hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
 
                             }`}
 
