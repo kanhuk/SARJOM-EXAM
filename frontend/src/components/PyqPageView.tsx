@@ -2028,11 +2028,16 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   useEffect(() => {
     if (activeToolView !== "bookmarks-page" || bookmarkedIds.length === 0) return;
     const existingIds = new Set(questions.map((q) => String(q.id)));
-    const hasMissing = bookmarkedIds.some((id) => !existingIds.has(String(id)));
-    if (!hasMissing) return;
+    const missingIds = Array.from(new Set(bookmarkedIds.map((id) => String(id).trim()).filter((id) => id && !existingIds.has(id))));
+    if (missingIds.length === 0) return;
 
     let active = true;
-    void fetch("/api/pyqs?page=1&limit=500", { cache: "no-store" })
+    void fetch("/api/pyqs/by-ids", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      cache: "no-store",
+      body: JSON.stringify({ ids: missingIds }),
+    })
       .then((r) => r.json())
       .then((data) => {
         if (!active || !data?.success || !Array.isArray(data.records) || data.records.length === 0) return;
@@ -2059,7 +2064,8 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
     return () => {
       active = false;
     };
-  }, [activeToolView, bookmarkedIds, questions]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeToolView, bookmarkedIds]);
   function toggleBookmark(questionId: string) {
 
     setBookmarkedIds((prev) => {
