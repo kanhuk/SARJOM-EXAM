@@ -352,6 +352,27 @@ export function resolveCanonicalTopic(
   const key = normKey(rawTopic);
   const subjKey = subject.toLowerCase();
 
+  /* SPLIT_HIERARCHY_TOPIC */
+  if (rawTopic && /(?:->|\u203A|\s+>\s+)/.test(rawTopic)) {
+    const parts = rawTopic
+      .split(/\s*(?:->|\u203A)\s*|\s+>\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (parts.length >= 2) {
+      const first = parts[0];
+      const isSameAsSubject =
+        first.toLowerCase() === subjKey ||
+        normalizeSubjectAlias(first).toLowerCase() === subjKey;
+      if (isSameAsSubject) {
+        if (parts.length >= 3) {
+          return { subject, topic: parts[1], subTopic: parts.slice(2).join(" \u203A ") };
+        }
+        return { subject, topic: parts[1], subTopic: "" };
+      }
+      return { subject, topic: first, subTopic: parts.slice(1).join(" \u203A ") };
+    }
+  }
+
   if (subjKey.includes("english") && EXTRA_ENGLISH_MAP[key]) {
     const hit = EXTRA_ENGLISH_MAP[key];
     return { subject, topic: hit.topic, subTopic: hit.subTopic || "" };

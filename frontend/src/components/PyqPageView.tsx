@@ -1,4 +1,7 @@
-﻿"use client";
+"use client";
+
+import { resolveCanonicalTopic } from "@/lib/pyqTopicNormalizer";
+import { upscCse2026Paper1Questions } from "@/data/upscCse2026Paper1";
 import { getDistractorReason } from "../utils/distractorExplanation";
 
 
@@ -141,6 +144,7 @@ type QuestionReport = {
 
 
 const curatedCatalog: PaperCard[] = [
+    { id: "upsc-cse-2026-p1-full", exam: "UPSC CSE", title: "UPSC CSE Paper-1 2026", subject: "General Studies", category: "pyq", year: "2026", paper: "Paper-1", shift: "", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0.66, expectedCutoffPercent: 45, isBilingual: false },
   { id: "ugc-net-gp-2026-p1-full", exam: "UGC NET", title: "UGC NET June 2026 Paper I (General Paper)", subject: "Paper I", category: "pyq", year: "2026", paper: "Paper I (General Paper)", shift: "June 2026 Official", questionsCount: 50, durationMinutes: 60, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
   { id: "ugc-net-gp-2025-jun-p1-full", exam: "UGC NET", title: "UGC NET June 2025 Paper I (General Paper)", subject: "Paper I", category: "pyq", year: "2025", paper: "Paper I (June 2025)", shift: "29 June 2025 Shift 2 Official", questionsCount: 50, durationMinutes: 60, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: true },
   { id: "ugc-net-econ-2025-jun-p2-full", exam: "UGC NET", title: "UGC NET June 2025 Economics Paper II", subject: "Economics", category: "pyq", year: "2025", paper: "Economics Paper II (June 2025)", shift: "29 June 2025 Shift 2 Official", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: true },
@@ -1459,7 +1463,7 @@ function PyqPage({ defaultExam, allowedExams }: { defaultExam?: string; allowedE
 
   return (
 
-    <Suspense fallback={<div className="min-h-screen bg-[#07090E] px-6 py-16 text-center text-slate-300"><p className="text-lg font-semibold text-white min-h-[2.5rem] leading-snug">Previous Year Questions (PYQ) Practice</p><p className="mt-2 text-sm text-slate-400 min-h-[2.5rem] leading-snug">Timed practice sets, syllabus wise questions, and exam archives for competitive exam preparation.</p></div>}>
+    <Suspense fallback={<div className="min-h-screen bg-background px-6 py-16 text-center text-text-secondary"><p className="text-lg font-semibold text-text-primary leading-snug">Previous Year Questions (PYQ) Practice</p><p className="mt-2 text-sm text-text-secondary leading-snug">Timed practice sets, syllabus wise questions, and exam archives for competitive exam preparation.</p></div>}>
 
       <PyqContentInner defaultExam={defaultExam} allowedExams={allowedExams} />
 
@@ -1494,6 +1498,22 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
     )),
 
+    ...upscCse2026Paper1Questions.map((q) => ({
+      id: q.id,
+      title: q.question.slice(0, 80),
+      metadata: {
+        examName: "UPSC CSE",
+        year: "2026",
+        paper: "Paper-1",
+        subject: q.subject,
+        topic: q.topic,
+        question: q.question,
+        options: q.options,
+        answerIndex: q.correctAnswer,
+        explanation: q.explanation,
+        optionExplanations: q.optionExplanations,
+      },
+    })),
     ...localOdishaSiQuestions,
 
   ]);
@@ -1587,7 +1607,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
         category: "pyq",
         year: g.year,
         paper: g.paper,
-        shift: "Official / Live Paper",
+        shift: "",
         questionsCount: g.count,
         durationMinutes: Math.max(30, Math.round(g.count * 0.9)),
         marksPerQuestion: 1,
@@ -1762,8 +1782,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   const [reportModalOpen, setReportModalOpen] = useState(false);
   const [reportTargetQuestion, setReportTargetQuestion] = useState<any>(null);
 
-  const [selectedIssueType, setSelectedIssueType] = useState("Incorrect answer key");
+  const [selectedIssueType, setSelectedIssueType] = useState("Wrong Answer Key");
 
+    const [reportIssueType, setReportIssueType] = useState("Wrong Answer Key");
   const [reportComment, setReportComment] = useState("");
 
   const [reportsList, setReportsList] = useState<QuestionReport[]>([]);
@@ -3065,11 +3086,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
             {pendingTest && (
 
-              <div className="mb-6 rounded-2xl border border-amber-400/30 bg-[#0E1626] p-4 text-white shadow-xl flex flex-wrap items-center justify-between gap-4">
+              <div className="mb-6 rounded-2xl border border-amber-300/80 bg-amber-50/80 p-4 text-text-primary shadow-sm dark:border-amber-400/30 dark:bg-[#0E1626] dark:text-white flex flex-wrap items-center justify-between gap-4">
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-1.5">
 
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/20 text-[#78350F] text-base">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/20 text-[#78350F] dark:text-amber-300 text-base">
 
                     ⏳
 
@@ -3077,19 +3098,17 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   <div>
 
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
 
                       Resume Incomplete Test
 
                     </span>
 
-                    <h3 className="text-sm font-bold text-white mt-0.5">
-
-                      {pendingTest.paperTitle}
-
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                      {pendingTest?.paperTitle || "Incomplete Test"}
                     </h3>
 
-                    <p className="font-mono text-[11px] text-text-secondary mt-0.5 min-h-[2.5rem] leading-snug">
+                    <p className="font-mono text-[11px] text-text-secondary mt-0.5 leading-snug">
 
                       {pendingTest.exam} • Attempted {Object.keys(pendingTest.savedAnswers || {}).length} Questions • {pendingTest.dateStr}
 
@@ -3109,7 +3128,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     onClick={dismissPendingTest}
 
-                    className="rounded-xl border border-white/10 bg-slate-900/80 px-3 py-1.5 font-mono text-xs font-semibold text-slate-400 hover:text-white"
+                    className="rounded-xl border border-border bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-text-secondary hover:text-text-primary dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-400 dark:hover:text-white transition"
 
                   >
 
@@ -3175,7 +3194,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   <h4 className="text-sm font-bold text-slate-900 group-hover:text-rose-900 transition-colors dark:text-slate-100 dark:group-hover:text-rose-300">My Bookmark</h4>
 
-                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-relaxed dark:text-slate-400 min-h-[2.5rem] leading-snug">Your pinned tricky questions</p>
+                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-snug dark:text-slate-400">Your pinned tricky questions</p>
 
                 </div>
 
@@ -3215,7 +3234,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   <h4 className="text-sm font-bold text-slate-900 group-hover:text-amber-950 transition-colors dark:text-slate-100 dark:group-hover:text-amber-300">Smart Quiz</h4>
 
-                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-relaxed dark:text-slate-400 min-h-[2.5rem] leading-snug">Re-attempt wrong questions by paper</p>
+                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-snug dark:text-slate-400">Re-attempt wrong questions by paper</p>
 
                 </div>
 
@@ -3259,7 +3278,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   <h4 className="text-sm font-bold text-slate-900 group-hover:text-violet-950 transition-colors dark:text-slate-100 dark:group-hover:text-violet-300">Mistakes Notebook</h4>
 
-                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-relaxed dark:text-slate-400 min-h-[2.5rem] leading-snug">Review wrong & skipped queries</p>
+                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-snug dark:text-slate-400">Review wrong & skipped queries</p>
 
                 </div>
 
@@ -3299,7 +3318,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-950 transition-colors dark:text-slate-100 dark:group-hover:text-sky-300">Memory Heatmap</h4>
 
-                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-relaxed dark:text-slate-400 min-h-[2.5rem] leading-snug">Strong, average & weak areas</p>
+                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-snug dark:text-slate-400">Strong, average & weak areas</p>
 
                 </div>
 
@@ -3345,7 +3364,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   {examDropdownOpen && (
 
-                    <div className="absolute left-0 top-full z-50 mt-2 w-72 rounded-xl border border-white/20 bg-slate-950 p-2 shadow-2xl">
+                    <div className="absolute left-0 top-full z-50 mt-2 w-72 rounded-xl border border-border bg-surface p-2 shadow-xl">
 
                       <input
 
@@ -3357,7 +3376,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                         placeholder="Search exam..."
 
-                        className="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-1.5 text-xs text-white outline-none focus:border-emerald-500 dark:focus:border-amber-400"
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-text-primary outline-none focus:border-emerald-500 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:focus:border-amber-400"
 
                         autoFocus
 
@@ -3640,42 +3659,46 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
                     key={card.id}
 
                     data-pyq-card="paper"
-
-                    className="group flex flex-col justify-between rounded-[18px] border border-slate-200/90 bg-surface p-5 text-slate-900 shadow-[0_2px_8px_rgba(15,23,42,0.03),0_12px_28px_-8px_rgba(15,23,42,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300/90 hover:shadow-[0_6px_16px_rgba(15,23,42,0.05),0_18px_34px_-10px_rgba(5,150,105,0.14)] dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100 dark:shadow-[0_10px_26px_-8px_rgba(2,6,23,0.45)]"
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-surface p-5 text-slate-900 shadow-sm dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100"
 
                   >
 
                     <div>
 
-                      <div className="flex items-start justify-between gap-2">
-
-                        <span className="inline-flex items-center whitespace-nowrap shrink-0 rounded-lg border border-emerald-600/20 bg-emerald-50 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300">
-
-                          {card.paper} • {card.year}
-
-                        </span>
-
-                        <span className="inline-flex items-center whitespace-nowrap shrink-0 rounded-lg bg-slate-100 border border-slate-200/80 px-2.5 py-1 font-mono text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400">
-
-                          {card.shift}
-
-                        </span>
-
-                      </div>
-
-
-
-                      <h3 className="mt-3.5 text-[15px] font-extrabold text-slate-900 tracking-tight leading-snug  overflow-hidden no-scrollbar dark:text-white">
-
-                        {card.title}
-
+                      <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-[15px] font-extrabold text-slate-900 tracking-tight leading-snug dark:text-white">
+                        {(() => {
+                          const exam = String(card.exam || "OPSC ASO").trim();
+                          const paper = String(card.paper || "").trim();
+                          const year = String(card.year || "").trim();
+                          return [exam, paper, year].filter(Boolean).join(" ");
+                        })()}
                       </h3>
+                      {(() => {
+                        const cleanDate = String(card.shift || "")
+                          .replace(/\b(Official|Live Paper|Official\s*\/\s*Live Paper)\b/gi, "")
+                          .replace(/\s*\/\s*/g, " ")
+                          .trim();
+                        return cleanDate ? (
+                          <span className="inline-flex items-center whitespace-nowrap shrink-0 rounded-lg bg-slate-100 border border-slate-200/80 px-2.5 py-1 font-mono text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400">
+                            {cleanDate}
+                          </span>
+                        ) : null;
+                      })()}
+                    </div>
 
 
 
-                      <p className="mt-1.5 font-mono text-[11px] font-medium text-slate-500  dark:text-slate-400 min-h-[2.5rem] leading-snug">
+                      <p className="mt-1 text-[12.5px] font-medium text-slate-500 dark:text-slate-400 leading-snug">
 
-                        {card.subject}
+                        {(() => {
+                          const s = String(card.subject || "").trim();
+                          if (/all subjects|full paper/i.test(s)) return "Full Paper";
+                          if (/language core|english\s*&\s*odia|odia\s*&\s*english/i.test(s)) return "Odia & English";
+                          if (/^english language$/i.test(s)) return "English";
+                          if (/reasoning\s*&\s*mathematics/i.test(s)) return "Reasoning & Maths";
+                          return s;
+                        })()}
 
                       </p>
 
@@ -3695,7 +3718,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                    <div className="mt-4.5 flex items-center gap-2.5 border-t border-slate-100 pt-3.5 dark:border-slate-800">
+                    <div className="mt-4 flex items-center gap-2.5 border-t border-slate-100 pt-3.5 dark:border-slate-800">
 
                       <button
 
@@ -3703,7 +3726,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                         onClick={() => triggerInstructions(card, "cbt")}
 
-                        className="flex-1 rounded-xl bg-[#059669] py-2.5 text-center font-mono text-[11px] font-bold text-white shadow-[0_3px_10px_-2px_rgba(5,150,105,0.35)] transition-all duration-150 hover:bg-[#047857] hover:shadow-[0_6px_14px_-2px_rgba(5,150,105,0.42)]"
+                        className="flex-1 rounded-xl bg-[#059669] py-2.5 text-center font-mono text-[11px] font-bold text-white shadow-[0_3px_10px_-2px_rgba(5,150,105,0.35)] transition-colors hover:bg-[#047857] "
 
                       >
 
@@ -3717,7 +3740,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                         onClick={() => triggerInstructions(card, "tutor")}
 
-                        className="flex-1 rounded-xl border border-slate-200 bg-slate-50 py-2.5 text-center font-mono text-[11px] font-bold text-slate-700 transition-all duration-150 hover:border-emerald-600/40 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:text-emerald-300"
+                        className="flex-1 rounded-xl border border-slate-200 bg-slate-50 py-2.5 text-center font-mono text-[11px] font-bold text-slate-700 transition-colors hover:border-emerald-600/40 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:text-emerald-300"
 
                       >
 
@@ -3745,51 +3768,48 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
         {mode === "catalog" && activeToolView === "smart-quiz-hub" && (
 
-          <div className="py-2 space-y-6">
+          <div className="py-1 space-y-4">
 
-            <div>
+            <div className="grid grid-cols-2 items-center gap-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
+              <div className="flex justify-start">
+                <button
+                  type="button"
+                  onClick={() => setActiveToolView("catalog")}
+                  className="inline-flex items-center rounded-xl border border-border bg-surface px-3.5 py-1.5 font-mono text-xs font-semibold text-text-primary transition hover:border-emerald-500 dark:hover:border-amber-400 whitespace-nowrap"
+                >
+                  Back to Practice
+                </button>
+              </div>
 
-              <button
+              <div className="col-span-2 order-3 text-center md:col-span-1 md:order-none min-w-0">
+                <h2 className="text-xl sm:text-2xl font-black text-text-primary tracking-tight leading-tight">
+                  Smart Quiz Hub
+                </h2>
+                <p className="font-mono text-[11px] text-text-secondary mt-0.5 leading-tight">
+                  Reattempt questions you got wrong across previous tests, grouped by examination paper.
+                </p>
+              </div>
 
-                type="button"
-
-                onClick={() => setActiveToolView("catalog")}
-
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0E1524] px-4 py-2 font-mono text-xs font-semibold text-slate-300 hover:border-emerald-500 dark:hover:border-amber-400 hover:text-white transition"
-
-              >
-
-                Back to Practice
-
-              </button>
-
-            </div>
-
-
-
-            <div>
-
-              <h2 className="text-3xl font-black text-white">Smart Quiz Hub</h2>
-
-              <p className="font-mono text-xs text-text-secondary mt-1 min-h-[2.5rem] leading-snug">
-
-                Reattempt questions you got wrong across previous tests, grouped by examination paper.
-
-              </p>
-
+              <div className="flex justify-end">
+                {mistakesGroupedByPaper.length > 0 && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 font-mono text-[11px] font-bold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300 whitespace-nowrap">
+                    {mistakesGroupedByPaper.reduce((sum, g) => sum + g.count, 0)} Total Mistakes
+                  </span>
+                )}
+              </div>
             </div>
 
 
 
             {mistakesGroupedByPaper.length === 0 ? (
 
-              <div className="rounded-2xl border border-border bg-surface p-12 text-center">
+              <div className="rounded-2xl border border-border bg-surface p-10 text-center shadow-sm">
 
                 <span className="text-4xl">🌟</span>
 
-                <h3 className="text-base font-bold text-white mt-3">No Mistakes Recorded Yet</h3>
+                <h3 className="text-base font-bold text-text-primary mt-3">No Mistakes Recorded Yet</h3>
 
-                <p className="font-mono text-xs text-text-secondary mt-1 min-h-[2.5rem] leading-snug">
+                <p className="font-mono text-xs text-text-secondary mt-1 max-w-md mx-auto leading-relaxed">
 
                   Whenever you get a question wrong in any CBT or Tutor practice test, it will automatically appear here.
 
@@ -3813,7 +3833,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
             ) : (
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 
                 {mistakesGroupedByPaper.map((g) => (
 
@@ -3821,39 +3841,34 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     key={g.paperId}
 
-                    className="rounded-2xl border border-danger/35 bg-surface p-6 text-text-primary shadow-xl flex flex-col justify-between"
+                    className="group rounded-xl border border-border bg-surface p-3.5 text-text-primary shadow-sm flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-md dark:hover:border-rose-500/50"
 
                   >
 
                     <div>
 
-                      <div className="flex items-center justify-between">
-
-                        <span className="rounded-full bg-red-500/20 border border-red-500/30 px-3 py-0.5 font-mono text-[11px] font-bold text-red-300">
-
-                          {g.count} Mistakes to Fix
-
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate max-w-[62%] rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-text-secondary">
+                          {g.exam}
                         </span>
-
-                        <span className="font-mono text-xs text-text-secondary">{g.exam}</span>
-
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 font-mono text-[10px] font-bold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300 whitespace-nowrap">
+                          <span className="h-1.5 w-1.5 rounded-full bg-rose-500 dark:bg-rose-400" />
+                          {g.count} {g.count === 1 ? "Mistake" : "Mistakes"}
+                        </span>
                       </div>
 
-                      <h3 className="mt-3.5 text-base font-bold text-white leading-snug">{g.paperTitle}</h3>
+                      <h3 className="mt-2.5 text-sm font-bold text-text-primary leading-snug line-clamp-2">{g.paperTitle}</h3>
 
-                      <p className="mt-1.5 font-mono text-xs text-text-secondary min-h-[2.5rem] leading-snug">
-
-                        Targeted drill containing only your previously incorrect attempts.
-
-                      </p>
 
                     </div>
 
 
 
-                    <div className="mt-6 pt-4 border-t border-white/10">
-
-                      <button
+                    <div className="mt-3 pt-2.5 border-t border-border/70 flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-medium text-text-secondary whitespace-nowrap">
+                          {g.count} {g.count === 1 ? "Q" : "Qs"} to review
+                        </span>
+                        <button
 
                         type="button"
 
@@ -3915,13 +3930,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                         }}
 
-                        className="w-full rounded-xl bg-gradient-to-r from-red-600 to-rose-600 py-2.5 font-mono text-xs font-bold text-white transition hover:opacity-90 shadow-md"
+                        className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-1.5 font-mono text-[11px] font-bold text-white shadow-xs transition hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-400 dark:hover:text-slate-950 whitespace-nowrap shrink-0"
 
                       >
-
-                        Start Smart Quiz ({g.count} Questions)
-
-                      </button>
+                          Start Quiz →
+                        </button>
 
                     </div>
 
@@ -3940,541 +3953,394 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
         {/* VIEW: MEMORY HEATMAP */}
+        {mode === "catalog" && activeToolView === "heatmap-page" && (() => {
+          const overallPct = Math.min(100, Math.max(0, Number(heatmapMetrics.overallAcc || 0)));
+          const overallBarClass = overallPct >= 70 ? "bg-emerald-500" : overallPct >= 50 ? "bg-amber-500" : "bg-rose-500";
+          const overallTextClass = overallPct >= 70 ? "text-emerald-700 dark:text-emerald-400" : overallPct >= 50 ? "text-amber-700 dark:text-amber-400" : "text-rose-700 dark:text-rose-400";
+          const formatHeatmapTopic = (subjectInput: string | undefined, rawName: string | undefined) => {
+            const raw = String(rawName || "").trim();
+            const tag = resolveCanonicalTopic(subjectInput, raw);
+            const topicVal = String(tag.topic || "").trim();
+            const subVal = String(tag.subTopic || "").trim();
+            if (topicVal && topicVal !== "Uncategorized") {
+              return [topicVal, subVal].filter(Boolean).join(" \u203A ");
+            }
+            return raw.replace(/\s*(?:->|>)\s*/g, " \u203A ");
+          };
+          const focusAcc = Math.min(100, Math.max(0, Number(heatmapMetrics.focusTopic.accuracy || 0)));
+          const focusTone = focusAcc >= 70
+            ? { box: "border-emerald-200 bg-emerald-50/75 dark:border-emerald-500/30 dark:bg-emerald-950/25", bar: "border-l-emerald-500", pct: "text-emerald-700 bg-emerald-500/15 border-emerald-500/30 dark:text-emerald-300" }
+            : focusAcc >= 50
+            ? { box: "border-amber-200 bg-amber-50/75 dark:border-amber-400/30 dark:bg-amber-950/25", bar: "border-l-amber-500", pct: "text-amber-700 bg-amber-500/15 border-amber-500/30 dark:text-amber-300" }
+            : { box: "border-rose-200 bg-rose-50/75 dark:border-red-500/30 dark:bg-red-950/25", bar: "border-l-rose-500", pct: "text-rose-700 bg-rose-500/15 border-rose-500/30 dark:text-red-300" };
+          const focusLabel = formatHeatmapTopic(heatmapMetrics.focusTopic.subject, heatmapMetrics.focusTopic.name);
 
-        {mode === "catalog" && activeToolView === "heatmap-page" && (
-
-          <div className="py-2 space-y-6">
-
-            <div>
-
-              <button
-
-                type="button"
-
-                onClick={() => setActiveToolView("catalog")}
-
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0E1524] px-4 py-2 font-mono text-xs font-semibold text-slate-300 hover:border-emerald-500 dark:hover:border-amber-400 hover:text-white transition"
-
-              >
-
-                Back to Practice
-
-              </button>
-
-            </div>
-
-
-
-            <div>
-
-              <h2 className="text-3xl font-black text-white">Memory Heatmap</h2>
-
-              <p className="font-mono text-xs text-text-secondary mt-1 min-h-[2.5rem] leading-snug">
-
-                Based on your latest answer to every question you have attempted.
-
-              </p>
-
-            </div>
-
-
-
-            <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
-
-              <div className="rounded-2xl border border-border bg-surface p-6 shadow-xl">
-
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">
-
-                  OVERALL ACCURACY
-
-                </span>
-
-                <div className="mt-2 text-4xl font-black text-white">
-
-                  {heatmapMetrics.overallAcc}%
-
+          return (
+            <div className="py-1 space-y-4">
+              <div className="grid grid-cols-2 items-center gap-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
+                <div className="flex justify-start">
+                  <button
+                    type="button"
+                    onClick={() => setActiveToolView("catalog")}
+                    className="inline-flex items-center rounded-xl border border-border bg-surface px-3.5 py-1.5 font-mono text-xs font-semibold text-text-primary transition hover:border-emerald-500 dark:hover:border-amber-400 whitespace-nowrap"
+                  >
+                    Back to Practice
+                  </button>
                 </div>
 
-                <p className="font-mono text-xs text-text-secondary mt-1 min-h-[2.5rem] leading-snug">
-
-                  {heatmapMetrics.totalCorrect} of {heatmapMetrics.totalAttempted} questions correct
-
-                </p>
-
-
-
-                <div className="mt-6 space-y-3 font-mono text-xs border-t border-white/10 pt-4">
-
-                  <div className="flex items-center justify-between">
-
-                    <div className="flex items-center gap-2">
-
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-
-                      <span>Strong topics</span>
-
-                    </div>
-
-                    <span className="font-bold text-white">{heatmapMetrics.strongCount}</span>
-
-                  </div>
-
-                  <div className="flex items-center justify-between">
-
-                    <div className="flex items-center gap-2">
-
-                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-
-                      <span>Average topics</span>
-
-                    </div>
-
-                    <span className="font-bold text-white">{heatmapMetrics.avgCount}</span>
-
-                  </div>
-
-                  <div className="flex items-center justify-between">
-
-                    <div className="flex items-center gap-2">
-
-                      <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-
-                      <span>Weak topics</span>
-
-                    </div>
-
-                    <span className="font-bold text-white">{heatmapMetrics.weakCount}</span>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-
-
-              <div className="rounded-2xl border border-border bg-surface p-6 shadow-xl flex flex-col justify-between">
-
-                <div>
-
-                  <div className="flex items-center gap-2 text-amber-400 font-mono text-xs font-bold uppercase tracking-wider">
-
-                    <span>◎</span>
-
-                    <span>Focus next</span>
-
-                  </div>
-
-                  <div className="mt-4 rounded-xl border border-red-500/30 bg-red-950/20 p-4 flex flex-wrap items-center justify-between gap-4">
-
-                    <div className="border-l-4 border-red-500 pl-3">
-
-                      <h4 className="text-base font-bold text-white">{heatmapMetrics.focusTopic.name}</h4>
-
-                      <p className="font-mono text-xs text-text-secondary mt-0.5 min-h-[2.5rem] leading-snug">
-
-                        {heatmapMetrics.focusTopic.subject} • {heatmapMetrics.focusTopic.accuracy}% Accuracy
-
-                      </p>
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-
-
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-xs text-text-secondary">
-
-                  <span>Priority algorithm suggests revision for sub 50% accuracy areas.</span>
-
-                </div>
-
-              </div>
-
-            </div>
-
-
-
-            <div className="rounded-2xl border border-border bg-surface p-6 shadow-xl">
-
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
-
-                <div>
-
-                  <h3 className="text-lg font-bold text-white">Topics you have attempted</h3>
-
-                  <p className="font-mono text-xs text-text-secondary mt-0.5 min-h-[2.5rem] leading-snug">
-
-                    {heatmapMetrics.topicsData.length} topics across subjects
-
+                <div className="col-span-2 order-3 text-center md:col-span-1 md:order-none min-w-0">
+                  <h2 className="text-xl sm:text-2xl font-black text-text-primary tracking-tight leading-tight">
+                    Memory Heatmap
+                  </h2>
+                  <p className="font-mono text-[11px] text-text-secondary mt-0.5 leading-tight">
+                    Based on your latest answer to every question you have attempted.
                   </p>
-
                 </div>
 
+                <div className="flex justify-end">
+                  <span className="inline-flex items-center rounded-full border border-border bg-surface px-2.5 py-1 font-mono text-[11px] font-bold text-text-secondary whitespace-nowrap">
+                    {heatmapMetrics.topicsData.length} {heatmapMetrics.topicsData.length === 1 ? "Topic" : "Topics"}
+                  </span>
+                </div>
               </div>
 
+              <div className="grid gap-3.5 lg:grid-cols-[320px_1fr]">
+                <div className="rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+                      Overall Accuracy
+                    </span>
+                    <div className="mt-1.5 flex items-baseline justify-between gap-2">
+                      <span className={`text-3xl sm:text-4xl font-black tracking-tight ${overallTextClass}`}>
+                        {overallPct}%
+                      </span>
+                      <span className="font-mono text-[11px] text-text-secondary">
+                        {heatmapMetrics.totalCorrect} / {heatmapMetrics.totalAttempted} correct
+                      </span>
+                    </div>
+                    <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
+                      <div className={`h-full rounded-full transition-all ${overallBarClass}`} style={{ width: `${overallPct}%` }} />
+                    </div>
+                  </div>
 
+                  <div className="mt-3.5 grid grid-cols-3 gap-2 border-t border-border pt-3 font-mono text-xs">
+                    <div className="rounded-lg border border-emerald-200/80 bg-emerald-50/70 px-2.5 py-1.5 dark:border-emerald-500/25 dark:bg-emerald-950/25">
+                      <div className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+                        <span>Strong</span>
+                      </div>
+                      <div className="mt-0.5 text-sm font-black text-text-primary">{heatmapMetrics.strongCount}</div>
+                    </div>
+                    <div className="rounded-lg border border-amber-200/80 bg-amber-50/70 px-2.5 py-1.5 dark:border-amber-400/25 dark:bg-amber-950/25">
+                      <div className="flex items-center gap-1.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                        <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" />
+                        <span>Average</span>
+                      </div>
+                      <div className="mt-0.5 text-sm font-black text-text-primary">{heatmapMetrics.avgCount}</div>
+                    </div>
+                    <div className="rounded-lg border border-rose-200/80 bg-rose-50/70 px-2.5 py-1.5 dark:border-red-500/25 dark:bg-red-950/25">
+                      <div className="flex items-center gap-1.5 text-[10px] font-semibold text-rose-700 dark:text-red-300">
+                        <span className="h-2 w-2 rounded-full bg-rose-500 shrink-0" />
+                        <span>Weak</span>
+                      </div>
+                      <div className="mt-0.5 text-sm font-black text-text-primary">{heatmapMetrics.weakCount}</div>
+                    </div>
+                  </div>
+                </div>
 
-              <div className="mt-6 space-y-4">
+                <div className="rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                      <span>{"\u25CE"}</span>
+                      <span>Focus Next</span>
+                    </div>
+                    <div className={`mt-2.5 rounded-xl border border-l-4 p-3.5 flex flex-wrap items-center justify-between gap-3 ${focusTone.box} ${focusTone.bar}`}>
+                      <div className="min-w-0">
+                        <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-text-secondary">
+                          {heatmapMetrics.focusTopic.subject}
+                        </span>
+                        <h4 className="mt-0.5 text-sm sm:text-base font-extrabold text-text-primary leading-snug" title={focusLabel}>
+                          {focusLabel}
+                        </h4>
+                      </div>
+                      <span className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-xs font-black whitespace-nowrap ${focusTone.pct}`}>
+                        {focusAcc}% Accuracy
+                      </span>
+                    </div>
+                  </div>
 
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="border-t border-border pt-2.5 font-mono text-[11px] text-text-secondary">
+                    Priority algorithm suggests revision for sub-50% accuracy areas first.
+                  </div>
+                </div>
+              </div>
 
+              <div className="rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
+                  <div>
+                    <h3 className="text-base font-bold text-text-primary leading-tight">Topics you have attempted</h3>
+                    <p className="font-mono text-[11px] text-text-secondary mt-0.5 leading-tight">
+                      {heatmapMetrics.topicsData.length} {heatmapMetrics.topicsData.length === 1 ? "topic" : "topics"} across subjects
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 font-mono text-[10px] font-semibold text-text-secondary">
+                    <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-500" />70%+</span>
+                    <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-500" />50–69%</span>
+                    <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-rose-500" />&lt;50%</span>
+                  </div>
+                </div>
+
+                <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                   {heatmapMetrics.topicsData.map((item) => {
-
-                    let cellStyle = "border-red-500/30 bg-red-950/20 text-red-300";
-
-                    if (item.accuracy >= 70) cellStyle = "border-emerald-500/30 bg-emerald-950/20 text-emerald-300";
-
-                    else if (item.accuracy >= 50) cellStyle = "border-amber-400/30 bg-amber-950/20 text-amber-300";
-
-
-
+                    const acc = Math.min(100, Math.max(0, Number(item.accuracy || 0)));
+                    let cellStyle = "border-rose-200/90 bg-rose-50/75 text-rose-700 hover:border-rose-300 dark:border-red-500/30 dark:bg-red-950/25 dark:text-red-300";
+                    let barStyle = "bg-rose-500 dark:bg-red-400";
+                    if (acc >= 70) {
+                      cellStyle = "border-emerald-200/90 bg-emerald-50/75 text-emerald-700 hover:border-emerald-300 dark:border-emerald-500/30 dark:bg-emerald-950/25 dark:text-emerald-300";
+                      barStyle = "bg-emerald-500 dark:bg-emerald-400";
+                    } else if (acc >= 50) {
+                      cellStyle = "border-amber-200/90 bg-amber-50/75 text-amber-700 hover:border-amber-300 dark:border-amber-400/30 dark:bg-amber-950/25 dark:text-amber-300";
+                      barStyle = "bg-amber-500 dark:bg-amber-400";
+                    }
+                    const displayTopic = formatHeatmapTopic(item.subject, item.name);
                     return (
-
                       <div
-
                         key={item.name}
-
-                        className={`rounded-xl border p-4 flex flex-col justify-between transition hover:scale-[1.01] ${cellStyle}`}
-
+                        className={`rounded-xl border p-3.5 flex flex-col justify-between transition ${cellStyle}`}
                       >
-
                         <div>
-
-                          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">
-
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-text-secondary block truncate">
                             {item.subject}
-
                           </span>
-
-                          <h4 className="mt-1 text-sm font-bold text-white">{item.name}</h4>
-
+                          <h4 className="mt-1 text-[13px] font-bold text-text-primary leading-snug line-clamp-2" title={displayTopic}>
+                            {displayTopic}
+                          </h4>
                         </div>
-
-                        <div className="mt-4 flex items-end justify-between font-mono">
-
-                          <span className="text-2xl font-black">{item.accuracy}%</span>
-
-                          <span className="text-xs text-text-secondary">{item.questions} Questions</span>
-
+                        <div className="mt-2.5">
+                          <div className="flex items-end justify-between gap-2 font-mono">
+                            <span className="text-xl font-black leading-none">{acc}%</span>
+                            <span className="text-[11px] font-medium text-text-secondary whitespace-nowrap">
+                              {item.questions} {item.questions === 1 ? "Question" : "Questions"}
+                            </span>
+                          </div>
+                          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
+                            <div className={`h-full rounded-full ${barStyle}`} style={{ width: `${acc}%` }} />
+                          </div>
                         </div>
-
-        </div>
-
+                      </div>
                     );
-
                   })}
-
                 </div>
-
               </div>
-
             </div>
-
-          </div>
-
-        )}
-
-
+          );
+        })()}
 
         {/* VIEW: MY BOOKMARKS FULL PAGE */}
-
         {mode === "catalog" && activeToolView === "bookmarks-page" && (
+          <div className="py-1 space-y-4">
+            <div className="grid grid-cols-2 items-center gap-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
+              <div className="flex justify-start">
+                <button
+                  type="button"
+                  onClick={() => setActiveToolView("catalog")}
+                  className="inline-flex items-center rounded-xl border border-border bg-surface px-3.5 py-1.5 font-mono text-xs font-semibold text-text-primary transition hover:border-emerald-500 dark:hover:border-amber-400 whitespace-nowrap"
+                >
+                  Back to Practice
+                </button>
+              </div>
 
-          <div className="py-2 space-y-6">
+              <div className="col-span-2 order-3 text-center md:col-span-1 md:order-none min-w-0">
+                <h2 className="text-xl sm:text-2xl font-black text-text-primary tracking-tight leading-tight">
+                  Bookmarks
+                </h2>
+                <p className="font-mono text-[11px] text-text-secondary mt-0.5 leading-tight">
+                  {bookmarkedIds.length} saved {bookmarkedIds.length === 1 ? "question" : "questions"} across tests
+                </p>
+              </div>
 
-            <div>
-
-              <button
-
-                type="button"
-
-                onClick={() => setActiveToolView("catalog")}
-
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0E1524] px-4 py-2 font-mono text-xs font-semibold text-slate-300 hover:border-emerald-500 dark:hover:border-amber-400 hover:text-white transition"
-
-              >
-
-                Back to Practice
-
-              </button>
-
+              <div className="hidden md:block" />
             </div>
-
-
-
-            <div>
-
-              <h2 className="text-3xl font-black text-white">Bookmarks</h2>
-
-              <p className="font-mono text-xs text-text-secondary mt-1 min-h-[2.5rem] leading-snug">
-
-                {bookmarkedIds.length} saved questions across tests
-
-              </p>
-
-            </div>
-
-
 
             {bookmarkedIds.length === 0 ? (
-
-              <div className="rounded-2xl border border-border bg-surface p-12 text-center">
-
-                <span className="text-4xl">🔖</span>
-
-                <h3 className="text-base font-bold text-white mt-3">No Bookmarks Saved Yet</h3>
-
-                <p className="font-mono text-xs text-text-secondary mt-1 min-h-[2.5rem] leading-snug">
-
+              <div className="rounded-2xl border border-border bg-surface p-10 text-center shadow-sm">
+                <span className="text-4xl">{"\uD83D\uDD16"}</span>
+                <h3 className="text-base font-bold text-text-primary mt-3">No Bookmarks Saved Yet</h3>
+                <p className="font-mono text-xs text-text-secondary mt-1 max-w-md mx-auto leading-relaxed">
                   Click the Bookmark button while attempting any examination to pin questions for quick revision here.
-
                 </p>
-
                 <button
-
                   type="button"
-
                   onClick={() => setActiveToolView("catalog")}
-
-                  className="mt-6 rounded-xl bg-[#00DDB0] px-5 py-2.5 font-mono text-xs font-bold text-slate-950"
-
+                  className="mt-5 rounded-xl bg-[#00DDB0] px-5 py-2 font-mono text-xs font-bold text-slate-950 transition hover:brightness-105"
                 >
-
                   Start Practicing
-
                 </button>
-
               </div>
-
             ) : (
-
-              <div className="space-y-4">
-
+              <div className="space-y-3.5">
                 {questions
-
                   .filter((q) => bookmarkedIds.includes(q.id))
-
-                  .map((item, i) => (
-
-                    <div key={item.id} className="rounded-2xl border border-border bg-surface p-6 shadow-xl">
-
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-3 font-mono text-xs">
-
-                        <div className="flex items-center gap-2">
-
-                          <span className="rounded bg-slate-800 px-2 py-0.5 text-slate-300 font-bold">Q{i + 1}</span>
-
-                          <span className="rounded bg-indigo-500/15 px-2 py-0.5 text-indigo-300">{item.metadata.subject}</span>
-
-                          <span className="text-slate-400">{item.metadata.topic}</span>
-
+                  .map((item, i) => {
+                    const tag = resolveCanonicalTopic(
+                      item.metadata?.subject,
+                      item.metadata?.topic,
+                      item.metadata?.question
+                    );
+                    const subjNorm = String(item.metadata?.subject || "").trim().toLowerCase();
+                    const topicVal = String(tag.topic || "").trim();
+                    const subVal = String(tag.subTopic || "").trim();
+                    const showTopic =
+                      Boolean(topicVal) &&
+                      topicVal !== "Uncategorized" &&
+                      topicVal.toLowerCase() !== subjNorm;
+                    return (
+                      <div
+                        key={item.id}
+                        className="rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-sm transition"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 font-mono text-xs">
+                          <div className="flex flex-wrap items-center gap-2 min-w-0">
+                            <span className="rounded-md bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-200 px-2 py-0.5 font-bold shrink-0">
+                              Q{i + 1}
+                            </span>
+                            {item.metadata.subject && (
+                              <span className="rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 font-semibold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 shrink-0">
+                                {item.metadata.subject}
+                              </span>
+                            )}
+                            {(showTopic || subVal) && (
+                              <span className="inline-flex max-w-full items-center gap-1 text-text-secondary">
+                                {showTopic && <span>{topicVal}</span>}
+                                {showTopic && subVal && <span className="opacity-50">{"\u203A"}</span>}
+                                {subVal && <span className="opacity-90">{subVal}</span>}
+                              </span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => toggleBookmark(item.id)}
+                            className="rounded-lg border border-amber-400/50 bg-amber-50 px-2.5 py-1 font-bold text-amber-800 transition hover:bg-amber-100 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-300 dark:hover:bg-amber-400/20 shrink-0 whitespace-nowrap"
+                          >
+                            {"\u2605"} Bookmarked
+                          </button>
                         </div>
 
-                        <button
-
-                          type="button"
-
-                          onClick={() => toggleBookmark(item.id)}
-
-                          className="rounded-lg border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[#78350F] hover:bg-amber-400/20"
-
-                        >
-
-                          ★ Bookmarked
-
-                        </button>
-
-                      </div>
-
-
-
-                      <p className="mt-4 text-base font-semibold text-white leading-relaxed min-h-[2.5rem] leading-snug">
-
-                        {item.metadata.question}
-
-                      </p>
-
-
-
-                      <div className="mt-4 grid gap-2 sm:grid-cols-2 font-mono text-xs">
-
-                        {item.metadata.options.map((opt, oIdx) => (
-
-                          <div
-
-                            key={`${item.id}-bm-opt-${oIdx}`}
-
-                            className={`rounded-lg border p-3 ${
-
-                              oIdx === item.metadata.answerIndex
-
-                                ? "border-emerald-500 bg-emerald-500/15 text-emerald-200 font-bold"
-
-                                : "border-white/5 bg-slate-950/40 text-slate-400"
-
-                            }`}
-
-                          >
-
-                            <span>{String.fromCharCode(65 + oIdx)}. {opt}</span>
-
-                            {oIdx === item.metadata.answerIndex && <span className="ml-2 text-emerald-400">✓ Correct</span>}
-
-                          </div>
-
-                        ))}
-
-                      </div>
-
-
-
-                      <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-950/20 p-4 font-mono text-xs text-slate-300">
-
-                        <p className="font-bold text-emerald-400 mb-1 min-h-[2.5rem] leading-snug">Explanation and Concept:</p>
-
-                        <p className="font-sans text-sm text-slate-300 leading-relaxed min-h-[2.5rem] leading-snug">
-
-                          {item.metadata.explanation || "Official key verified by examination authorities."}
-
+                        <p className="mt-3 text-sm sm:text-base font-semibold text-text-primary leading-relaxed whitespace-pre-line">
+                          {item.metadata.question}
                         </p>
 
+                        <div className="mt-3.5 grid gap-2 sm:grid-cols-2 font-mono text-xs">
+                          {item.metadata.options.map((opt, oIdx) => {
+                            const isCorrect = oIdx === item.metadata.answerIndex;
+                            return (
+                              <div
+                                key={`${item.id}-bm-opt-${oIdx}`}
+                                className={`rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2 ${
+                                  isCorrect
+                                    ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold ring-1 ring-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200"
+                                    : "border-border bg-background text-text-secondary dark:border-white/10 dark:bg-slate-950/40 dark:text-slate-300"
+                                }`}
+                              >
+                                <span className="leading-snug">
+                                  {String.fromCharCode(65 + oIdx)}. {opt}
+                                </span>
+                                {isCorrect && (
+                                  <span className="text-emerald-700 dark:text-emerald-400 font-bold shrink-0 whitespace-nowrap">
+                                    {"\u2713"} Correct
+                                  </span>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        <div className="mt-3.5 rounded-xl border border-emerald-500/25 bg-emerald-50/70 p-3 sm:p-3.5 font-mono text-xs text-text-secondary dark:border-emerald-500/20 dark:bg-emerald-950/20">
+                          <p className="font-bold text-emerald-700 dark:text-emerald-400 mb-1">
+                            Explanation and Concept:
+                          </p>
+                          <p className="font-sans text-xs sm:text-[13px] text-text-primary leading-relaxed whitespace-pre-line">
+                            {item.metadata.explanation || "Official key verified by examination authorities."}
+                          </p>
+                        </div>
                       </div>
-
-                    </div>
-
-                  ))}
-
+                    );
+                  })}
               </div>
-
             )}
-
           </div>
-
         )}
-
-
 
         {/* VIEW: ADMIN REPORTS DESK */}
 
         {mode === "catalog" && activeToolView === "admin-reports" && (
+          <div className="py-1 space-y-4">
+            <div className="grid grid-cols-2 items-center gap-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
+              <div className="flex justify-start">
+                <button
+                  type="button"
+                  onClick={() => setActiveToolView("catalog")}
+                  className="inline-flex items-center rounded-xl border border-border bg-surface px-3.5 py-1.5 font-mono text-xs font-semibold text-text-primary transition hover:border-emerald-500 dark:hover:border-amber-400 whitespace-nowrap"
+                >
+                  Back to Practice
+                </button>
+              </div>
 
-          <div className="py-2 space-y-6">
+              <div className="col-span-2 order-3 text-center md:col-span-1 md:order-none min-w-0">
+                <h2 className="text-xl sm:text-2xl font-black text-text-primary tracking-tight leading-tight">
+                  Question Reports Desk
+                </h2>
+                <p className="font-mono text-[11px] text-text-secondary mt-0.5 leading-tight">
+                  Issues flagged by candidates during tests, organized by exam, paper, subject, and topic.
+                </p>
+              </div>
 
-            <div>
-
-              <button
-
-                type="button"
-
-                onClick={() => setActiveToolView("catalog")}
-
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0E1524] px-4 py-2 font-mono text-xs font-semibold text-slate-300 hover:border-emerald-500 dark:hover:border-amber-400 hover:text-white transition"
-
-              >
-
-                Back to Practice
-
-              </button>
-
+              <div className="flex justify-end">
+                <span className="inline-flex items-center rounded-full border border-border bg-surface px-2.5 py-1 font-mono text-[11px] font-bold text-text-secondary whitespace-nowrap">
+                  {reportsList.length} {reportsList.length === 1 ? "Report" : "Reports"}
+                </span>
+              </div>
             </div>
-
-
-
-            <div>
-
-              <h2 className="text-3xl font-black text-white">Question Reports Desk</h2>
-
-              <p className="font-mono text-xs text-text-secondary mt-1 min-h-[2.5rem] leading-snug">
-
-                Issues flagged by candidates during tests organized by exam, paper, subject and topic.
-
-              </p>
-
-            </div>
-
-
 
             {reportsList.length === 0 ? (
-
-              <div className="rounded-2xl border border-border bg-surface p-12 text-center">
-
+              <div className="rounded-2xl border border-border bg-surface p-10 text-center shadow-sm">
                 <span className="text-4xl">🚩</span>
-
-                <h3 className="text-base font-bold text-white mt-3">No Issues Reported</h3>
-
-                <p className="font-mono text-xs text-text-secondary mt-1 min-h-[2.5rem] leading-snug">
-
+                <h3 className="text-base font-bold text-text-primary mt-3">No Issues Reported</h3>
+                <p className="font-mono text-xs text-text-secondary mt-1 max-w-md mx-auto leading-relaxed">
                   Candidate reports submitted during live tests will show up here for fast error correction.
-
                 </p>
-
               </div>
-
             ) : (
-
-              <div className="space-y-4">
-
+              <div className="space-y-3">
                 {reportsList.map((rep) => (
-
-                  <div key={rep.id} className="rounded-2xl border border-warning/35 bg-surface p-5 shadow-xl">
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 font-mono text-xs">
-
-                      <div className="flex items-center gap-2">
-
-                        <span className="rounded bg-red-500/20 px-2 py-0.5 font-bold text-red-300">
-
+                  <div key={rep.id} className="rounded-2xl border border-amber-200 dark:border-warning/35 bg-surface p-4 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 font-mono text-xs">
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
+                        <span className="rounded-md border border-rose-300/70 bg-rose-50 px-2 py-0.5 font-bold text-rose-800 dark:border-red-500/30 dark:bg-red-500/20 dark:text-red-300">
                           {rep.issueType}
-
                         </span>
-
-                        <span className="text-slate-300">{rep.examName}</span>
-
-                        <span className="text-slate-500">•</span>
-
-                        <span className="text-slate-400">{rep.subject}</span>
-
+                        <span className="font-semibold text-text-primary">{rep.examName}</span>
+                        <span className="text-text-secondary">•</span>
+                        <span className="text-text-secondary">{rep.subject}</span>
                       </div>
-
-                      <span className="text-slate-400 text-[11px]">{rep.timestamp}</span>
-
+                      <span className="text-text-secondary text-[11px] whitespace-nowrap">{rep.timestamp}</span>
                     </div>
-
-
 
                     <div className="mt-3">
-
-                      <p className="font-mono text-xs text-text-secondary min-h-[2.5rem] leading-snug">Reported Question:</p>
-
-                      <p className="mt-1 text-sm font-semibold text-white min-h-[2.5rem] leading-snug">{rep.questionText}</p>
-
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Reported Question</p>
+                      <p className="mt-1 text-sm font-semibold text-text-primary leading-relaxed whitespace-pre-line">{rep.questionText}</p>
                     </div>
 
-
-
                     {rep.comment && (
-
-                      <div className="mt-3 rounded-xl border border-white/5 bg-slate-950/60 p-3 font-mono text-xs text-amber-300">
-
+                      <div className="mt-3 rounded-xl border border-amber-300/70 bg-amber-50/80 p-3 font-mono text-xs text-amber-900 dark:border-amber-400/25 dark:bg-amber-950/25 dark:text-amber-200">
                         Candidate Note: {rep.comment}
-
                       </div>
-
                     )}
-
                   </div>
-
                 ))}
-
               </div>
-
             )}
-
           </div>
-
         )}
 
 
@@ -4605,7 +4471,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            <header className="w-full h-14 border-b border-border bg-surface px-4 sm:px-6 flex items-center justify-between flex-shrink-0 z-20 transition-colors">
+            <header className="w-full h-11 sm:h-12 border-b border-border bg-surface px-3 sm:px-5 flex items-center justify-between flex-shrink-0 z-20 transition-colors">
 
               <div className="flex items-center gap-3 min-w-0">
 
@@ -4625,9 +4491,15 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 </span>
 
+                {q?.metadata?.subject && (
+                  <span className="flex-shrink-0 rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold text-indigo-700 dark:text-indigo-300 max-w-[140px] sm:max-w-none truncate">
+                    {q.metadata.subject}
+                  </span>
+                )}
+
                 {mode === "tutor" && (
 
-                  <span className="rounded bg-teal-500/20 text-teal-300 border border-teal-500/30 px-2 py-0.5 font-mono text-[10px] font-bold">
+                  <span className="rounded bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-500/30 px-2 py-0.5 font-mono text-[10px] font-bold">
 
                     TUTOR MODE
 
@@ -4720,7 +4592,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
             <div className="flex-1 flex min-h-0 overflow-hidden">
 
-              <div className="flex-1 min-w-0 flex flex-col overflow-y-auto px-5 pt-5 pb-24 sm:px-8 sm:pt-8 sm:pb-24">
+              <div className="flex-1 min-w-0 flex flex-col overflow-y-auto px-3 pt-2.5 pb-16 sm:px-6 sm:pt-3 sm:pb-16">
 
                 {q ? (
 
@@ -4728,39 +4600,53 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     <div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+                      <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 md:gap-3"><div className="contents md:flex md:flex-1 md:items-center md:gap-2.5 md:min-w-0 md:overflow-hidden">
 
-                        <div className="flex items-center gap-3">
-
-                          <span className="font-mono text-xs font-black text-emerald-600 dark:text-amber-400">
+                          <span className="font-mono text-xs font-black text-emerald-600 dark:text-amber-400 shrink-0 whitespace-nowrap order-1 md:order-none">
 
                             Question {current + 1} of {activeQuestions.length}
 
                           </span>
 
-                          <span className="rounded bg-indigo-500/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-300">
-
-                            {q.metadata?.subject}
-
-                          </span>
-
-                          <span className="font-mono text-[11px] text-text-secondary">
-
-                            +{marksPerQ} / -{negPerQ}
-
-                          </span>
-
-                          <span className="font-mono text-[11px] text-text-secondary bg-white/5 px-2 py-0.5 rounded">
+                          <span className="font-mono text-[11px] text-text-secondary bg-white/5 px-2 py-0.5 rounded shrink-0 whitespace-nowrap order-1 md:order-none">
 
                             Time: {questionTimes[q.id] || 0}s
 
                           </span>
+                          {/* TOPIC_BREADCRUMB_PILL */}
+                          {(() => {
+                            const tag = resolveCanonicalTopic(q.metadata?.subject, q.metadata?.topic, q.metadata?.question);
+                            const subjNorm = String(q.metadata?.subject || "").trim().toLowerCase();
+                            const topicVal = String(tag.topic || "").trim();
+                            const subVal = String(tag.subTopic || "").trim();
+                            const showTopic = Boolean(topicVal) && topicVal !== "Uncategorized" && topicVal.toLowerCase() !== subjNorm;
+                            if (!showTopic && !subVal) return null;
+                            const fullLabel = [showTopic ? topicVal : "", subVal].filter(Boolean).join(" \u203A ");
+                            return (
+                              <div className="order-3 w-full md:order-none md:w-auto md:min-w-0 md:overflow-hidden">
+                                <span
+                                  title={fullLabel}
+                                  className="inline-flex max-w-full items-center gap-1 overflow-hidden whitespace-nowrap rounded border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-indigo-700 dark:text-indigo-300"
+                                >
+                                  {showTopic && (
+                                    <span className="shrink-0 max-w-[145px] md:max-w-[160px] truncate">{topicVal}</span>
+                                  )}
+                                  {showTopic && subVal && (
+                                    <span className="shrink-0 opacity-50">{"\u203A"}</span>
+                                  )}
+                                  {subVal && (
+                                    <span className="min-w-0 truncate opacity-90">{subVal}</span>
+                                  )}
+                                </span>
+                              </div>
+                            );
+                          })()}
 
                         </div>
 
 
 
-                        <div className="flex flex-wrap items-center gap-2">
+                        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-nowrap order-2 ml-auto md:order-none md:ml-0">
 
                           {(q.metadata?.question_or || (q.metadata?.options_or && q.metadata.options_or.length > 0)) && (
 
@@ -4848,7 +4734,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       {(activeQLang === "or" ? q.metadata?.passage_or || q.metadata?.passage : q.metadata?.passage) && (
 
-                        <div className="mt-4 rounded-xl border border-indigo-500/30 bg-[#0B1322] p-4 sm:p-5">
+                        <div className="mt-2.5 rounded-xl border border-indigo-500/30 bg-[#0B1322] p-3 sm:p-4">
 
                           <div className="mb-2 flex items-center justify-between gap-2">
 
@@ -4866,7 +4752,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                           </div>
 
-                          <div className="max-h-52 overflow-y-auto pr-1 text-sm leading-relaxed text-text-primary whitespace-pre-line">
+                          <div className="max-h-40 overflow-y-auto pr-1 text-xs sm:text-sm leading-snug text-text-primary whitespace-pre-line">
 
                             {examLanguage === "or"
 
@@ -4882,7 +4768,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                      <div className="mt-5 text-base sm:text-lg font-medium text-text-primary leading-relaxed font-sans whitespace-pre-line">
+                      <div className="mt-2.5 text-[14px] sm:text-[15.5px] font-medium text-text-primary leading-snug font-sans whitespace-pre-line">
 
                         {activeQuestionText}
 
@@ -4890,7 +4776,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                      <div className="mt-6 space-y-3">
+                      <div className="mt-3.5 space-y-2">
 
                         {options.map((opt, i) => {
 
@@ -4938,11 +4824,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                               onClick={() => setAnswers((old) => ({ ...old, [q.id]: i }))}
 
-                              className={`w-full rounded-xl border p-4 text-left transition flex items-start gap-3 ${btnStyle}`}
+                              className={`w-full rounded-lg border px-3 py-2 text-left transition flex items-center gap-2.5 ${btnStyle}`}
 
                             >
 
-                              <span className="h-6 w-6 rounded-full border border-border flex items-center justify-center font-mono text-xs text-text-secondary flex-shrink-0">
+                              <span className="h-5 w-5 rounded-full border border-border flex items-center justify-center font-mono text-[11px] text-text-secondary flex-shrink-0">
 
                                 {String.fromCharCode(65 + i)}
 
@@ -4950,17 +4836,17 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                               <div className="flex-1 flex items-center justify-between">
 
-                                <span className="text-sm sm:text-base leading-relaxed">{opt}</span>
+                                <span className="text-[13.5px] sm:text-sm leading-snug">{opt}</span>
 
                                 {isTutorMode && hasAnswered && isCorrect && (
 
-                                  <span className="text-emerald-400 font-mono text-xs font-bold ml-2">Correct</span>
+                                  <span className="text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold ml-2">Correct</span>
 
                                 )}
 
                                 {isTutorMode && hasAnswered && isChecked && !isCorrect && (
 
-                                  <span className="text-red-400 font-mono text-xs font-bold ml-2">Your Choice</span>
+                                  <span className="text-rose-700 dark:text-red-400 font-mono text-xs font-bold ml-2">Your Choice</span>
 
                                 )}
 
@@ -5018,7 +4904,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                             <div className="pt-3 border-t border-border font-mono text-xs space-y-2 animate-in fade-in duration-150">
 
-                              <div className="flex items-center gap-2 text-emerald-400 font-bold">
+                              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold">
 
                                 <span>Official Answer:</span>
 
@@ -5030,7 +4916,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                               </div>
 
-                              <p className="font-sans text-xs text-text-secondary leading-relaxed pt-1 min-h-[2.5rem] leading-snug">
+                              <p className="font-sans text-xs text-text-secondary leading-relaxed pt-1">
 
                                 <strong>Explanation:</strong> {q.metadata.explanation || "Official question key verified by examination authorities."}
 
@@ -5174,7 +5060,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     </h3>
 
-                    <p className="mt-2 max-w-lg text-sm text-text-secondary min-h-[2.5rem] leading-snug">
+                    <p className="mt-2 max-w-lg text-sm text-text-secondary leading-snug">
 
                       {activeQuestions.length === 0
 
@@ -5214,7 +5100,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-              <aside className="hidden lg:flex w-80 flex-shrink-0 border-l border-border bg-[#090D16] flex-col justify-between p-4 overflow-hidden">
+              <aside className="hidden lg:flex w-80 flex-shrink-0 border-l border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex-col justify-between p-4 overflow-hidden">
 
                 <div className="flex flex-col h-full overflow-hidden">
 
@@ -5374,7 +5260,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       </h4>
 
-                      <p className="font-mono text-[11px] text-text-secondary min-h-[2.5rem] leading-snug">
+                      <p className="font-mono text-[11px] text-text-secondary leading-snug">
 
                         Answered {answered} • Unanswered {unanswered} • Review {review.length}
 
@@ -5508,11 +5394,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
               <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
 
-                <div className="w-full max-w-md rounded-2xl border border-border bg-[#0D1322] p-6 text-white shadow-2xl">
+                <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 text-text-primary shadow-2xl">
 
                   <div className="flex items-center justify-between border-b border-border pb-3">
 
-                    <h3 className="text-base font-extrabold text-white">Submit Examination?</h3>
+                    <h3 className="text-base font-extrabold text-text-primary">Submit Examination?</h3>
 
                     <button
 
@@ -5532,7 +5418,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                  <p className="mt-3 text-xs leading-relaxed text-text-secondary min-h-[2.5rem] leading-snug">
+                  <p className="mt-3 text-xs leading-relaxed text-text-secondary">
 
                     Review your attempt summary before final submission. Wrong answers will automatically be saved to your Mistakes Notebook and Smart Quiz.
 
@@ -5542,19 +5428,19 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                   <div className="mt-4 grid grid-cols-2 gap-2.5 font-mono text-xs">
 
-                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/30 p-3">
+                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-50/80 p-3 dark:bg-emerald-950/30">
 
                       <span className="text-emerald-400 block text-[11px]">Answered</span>
 
-                      <span className="text-xl font-black text-white mt-0.5 block">{answered}</span>
+                      <span className="text-xl font-black text-text-primary mt-0.5 block">{answered}</span>
 
                     </div>
 
-                    <div className="rounded-xl border border-red-500/30 bg-red-950/30 p-3">
+                    <div className="rounded-xl border border-rose-500/30 bg-rose-50/80 p-3 dark:border-red-500/30 dark:bg-red-950/30">
 
                       <span className="text-red-400 block text-[11px]">Not Answered</span>
 
-                      <span className="text-xl font-black text-white mt-0.5 block">{unanswered}</span>
+                      <span className="text-xl font-black text-text-primary mt-0.5 block">{unanswered}</span>
 
                     </div>
 
@@ -5562,7 +5448,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       <span className="text-purple-300 block text-[11px]">Marked for Review</span>
 
-                      <span className="text-xl font-black text-white mt-0.5 block">{review.length}</span>
+                      <span className="text-xl font-black text-text-primary mt-0.5 block">{review.length}</span>
 
                     </div>
 
@@ -5629,142 +5515,103 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
         {mode === "result" && (
 
-          <div className="py-2 space-y-6">
+          <div className="py-1 space-y-2.5">
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="grid grid-cols-2 items-center gap-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
+              <div className="flex justify-start">
+                <button
+                  type="button"
+                  onClick={() => setMode("catalog")}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-text-primary hover:border-emerald-500 dark:hover:border-amber-400 transition whitespace-nowrap"
+                >
+                  Back to Practice
+                </button>
+              </div>
 
-              <button
+              <div className="col-span-2 order-3 text-center md:col-span-1 md:order-none min-w-0">
+                <h1 className="text-lg sm:text-xl font-extrabold text-text-primary tracking-tight leading-tight">
+                  Session Summary
+                </h1>
+                <p className="font-mono text-[11px] text-text-secondary mt-0.5 truncate">
+                  {activePaper?.title} • {activePaper?.shift || "Official Mode"}
+                  <span className="sm:hidden"> • Attempt {attemptsCount}</span>
+                </p>
+              </div>
 
-                type="button"
-
-                onClick={() => setMode("catalog")}
-
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0E1524] px-4 py-2 font-mono text-xs font-semibold text-slate-300 hover:border-emerald-500 dark:hover:border-amber-400 hover:text-white transition"
-
-              >
-
-                Back to Practice
-
-              </button>
-
-
-
-              <button
-
-                type="button"
-
-                onClick={() => window.print()}
-
-                className="inline-flex items-center gap-2 rounded-xl border border-[#00DDB0]/40 bg-[#00DDB0]/15 px-4 py-2 font-mono text-xs font-bold text-emerald-600 dark:text-amber-400 hover:bg-[#00DDB0] hover:text-slate-950 transition shadow-lg"
-
-              >
-
-                <span>📄</span>
-
-                <span>Download Mistakes Sheet PDF</span>
-
-              </button>
-
-            </div>
-
-
-
-            <div className="relative flex flex-col items-center text-center pb-1">
-              <div className="w-full flex items-center justify-end sm:absolute sm:right-0 sm:top-0">
-                <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/20 dark:text-indigo-300">
+              <div className="flex items-center justify-end gap-1.5 sm:gap-2">
+                <span className="hidden sm:inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-mono text-[10px] font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/20 dark:text-indigo-300 whitespace-nowrap">
                   Attempt {attemptsCount}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-bold text-emerald-700 dark:border-[#00DDB0]/40 dark:bg-[#00DDB0]/15 dark:text-[#00DDB0] hover:bg-[#00DDB0] hover:text-slate-950 transition whitespace-nowrap"
+                >
+                  <span>📄</span>
+                  <span className="hidden sm:inline">Download Mistakes Sheet PDF</span>
+                  <span className="sm:hidden">PDF</span>
+                </button>
               </div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                Session Summary
-              </h1>
-              <p className="font-mono text-xs text-text-secondary mt-0.5">
-                {activePaper?.title} • {activePaper?.shift || "Official Mode"}
-              </p>
             </div>
 
-
-
-            <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm space-y-3">
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-
-                <div>
-
-                  <h3 className="text-base font-bold text-white">Cut off and Comparative Standing</h3>
-
-                  <p className="font-mono text-xs text-text-secondary mt-0.5 min-h-[2.5rem] leading-snug">
-
-                    Estimated based on official benchmark scores and peer performance.
-
-                  </p>
-
-                </div>
-
-
-
-                <div className="flex items-center gap-2">
-
-                  <span className={`px-3 py-1 rounded-xl font-mono text-xs font-bold border ${
-
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-end gap-2 px-0.5">
+                <span
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold border ${
                     scorePercent >= cutoffPercent
-
-                      ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
-
+                      ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300"
                       : scorePercent >= cutoffPercent - 8
-
-                      ? "bg-amber-400/20 border-amber-400/40 text-amber-300"
-
-                      : "bg-red-500/20 border-red-500/40 text-red-300"
-
-                  }`}>
-
-                    {scorePercent >= cutoffPercent ? "Expected Qualified Above Cut off" : scorePercent >= cutoffPercent - 8 ? "Borderline Score" : "Below Expected Cut off"}
-
-                  </span>
-
-                </div>
-
+                      ? "bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-300"
+                      : "animate-pulse bg-rose-500/15 border-rose-500/50 text-rose-700 dark:bg-red-500/20 dark:border-red-500/40 dark:text-red-300"
+                  }`}
+                >
+                  {scorePercent < cutoffPercent - 8 && (
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600 dark:bg-red-400" />
+                    </span>
+                  )}
+                  {scorePercent >= cutoffPercent
+                    ? "Expected Qualified Above Cut off"
+                    : scorePercent >= cutoffPercent - 8
+                    ? "Borderline Score"
+                    : "Below Expected Cut off"}
+                </span>
               </div>
 
-
-
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 font-mono text-xs">
-                <div className="rounded-xl border border-border bg-background px-3 py-2.5">
+                <div className="rounded-xl border border-border bg-surface px-3.5 py-2.5 shadow-sm">
                   <span className="text-[11px] text-text-secondary block">Your Net Score</span>
                   <span className="text-lg font-black text-text-primary mt-0.5 block">{netScore.toFixed(2)}</span>
                   <span className="text-[10px] text-text-secondary">out of {totalMaxMarks}</span>
                 </div>
-                <div className="rounded-xl border border-border bg-background px-3 py-2.5">
+                <div className="rounded-xl border border-border bg-surface px-3.5 py-2.5 shadow-sm">
                   <span className="text-[11px] text-text-secondary block">Expected Cut off</span>
                   <span className="text-lg font-black text-amber-600 dark:text-amber-400 mt-0.5 block">{cutoffMarks}</span>
                   <span className="text-[10px] text-text-secondary">{cutoffPercent}% benchmark</span>
                 </div>
-                <div className="rounded-xl border border-border bg-background px-3 py-2.5">
+                <div className="rounded-xl border border-border bg-surface px-3.5 py-2.5 shadow-sm">
                   <span className="text-[11px] text-text-secondary block">Percentile</span>
                   <span className="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-0.5 block">{percentile}%</span>
                   <span className="text-[10px] text-text-secondary">higher than {percentile}%</span>
                 </div>
-                <div className="rounded-xl border border-border bg-background px-3 py-2.5">
+                <div className="rounded-xl border border-border bg-surface px-3.5 py-2.5 shadow-sm">
                   <span className="text-[11px] text-text-secondary block">Estimated Rank</span>
                   <span className="text-lg font-black text-indigo-600 dark:text-indigo-300 mt-0.5 block">#{estimatedRank}</span>
                   <span className="text-[10px] text-text-secondary">among 14,500 peers</span>
                 </div>
               </div>
-
             </div>
 
+<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
 
+              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-50 dark:bg-[#0F1D1F] px-3 py-2">
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                <p className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 leading-tight">Correct</p>
 
-              <div className="rounded-2xl border border-emerald-500/30 bg-[#0F1D1F] p-4">
+                <p className="font-mono text-xl font-black text-emerald-700 dark:text-emerald-400 mt-0.5 leading-tight">
 
-                <p className="font-mono text-[11px] text-emerald-400 min-h-[2.5rem] leading-snug">Correct</p>
-
-                <p className="font-mono text-2xl font-black text-emerald-400 mt-1 min-h-[2.5rem] leading-snug">
-
-                  {correct} <span className="text-xs text-emerald-500/70 font-normal">/ {activeQuestions.length}</span>
+                  {correct} <span className="text-xs text-emerald-600/70 dark:text-emerald-500/70 font-normal">/ {activeQuestions.length}</span>
 
                 </p>
 
@@ -5772,13 +5619,13 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-              <div className="rounded-2xl border border-red-500/30 bg-[#1D1217] p-4">
+              <div className="rounded-2xl border border-rose-500/30 bg-rose-50 dark:border-red-500/30 dark:bg-[#1D1217] px-3 py-2">
 
-                <p className="font-mono text-[11px] text-red-400 min-h-[2.5rem] leading-snug">Incorrect</p>
+                <p className="font-mono text-[11px] text-rose-700 dark:text-red-400 leading-tight">Incorrect</p>
 
-                <p className="font-mono text-2xl font-black text-red-400 mt-1 min-h-[2.5rem] leading-snug">
+                <p className="font-mono text-xl font-black text-rose-700 dark:text-red-400 mt-0.5 leading-tight">
 
-                  {incorrect} <span className="text-xs text-red-500/70 font-normal">/ {activeQuestions.length}</span>
+                  {incorrect} <span className="text-xs text-rose-600/70 dark:text-red-500/70 font-normal">/ {activeQuestions.length}</span>
 
                 </p>
 
@@ -5786,11 +5633,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-              <div className="rounded-2xl border border-border bg-surface p-4">
+              <div className="rounded-2xl border border-border bg-surface px-3 py-2">
 
-                <p className="font-mono text-[11px] text-text-secondary min-h-[2.5rem] leading-snug">Skipped</p>
+                <p className="font-mono text-[11px] text-text-secondary leading-tight">Skipped</p>
 
-                <p className="font-mono text-2xl font-black text-slate-300 mt-1 min-h-[2.5rem] leading-snug">
+                <p className="font-mono text-xl font-black text-text-primary mt-0.5 leading-tight">
 
                   {unanswered} <span className="text-xs text-slate-500 font-normal">/ {activeQuestions.length}</span>
 
@@ -5800,11 +5647,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-              <div className="rounded-2xl border border-border bg-surface p-4">
+              <div className="rounded-2xl border border-border bg-surface px-3 py-2">
 
-                <p className="font-mono text-[11px] text-text-secondary min-h-[2.5rem] leading-snug">Accuracy</p>
+                <p className="font-mono text-[11px] text-text-secondary leading-tight">Accuracy</p>
 
-                <p className="font-mono text-2xl font-black text-white mt-1 min-h-[2.5rem] leading-snug">
+                <p className="font-mono text-xl font-black text-text-primary mt-0.5 leading-tight">
 
                   {answered ? Math.round((correct / answered) * 100) : 0}%
 
@@ -5814,11 +5661,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-              <div className="rounded-2xl border border-border bg-surface p-4">
+              <div className="rounded-2xl border border-border bg-surface px-3 py-2">
 
-                <p className="font-mono text-[11px] text-text-secondary min-h-[2.5rem] leading-snug">Score</p>
+                <p className="font-mono text-[11px] text-text-secondary leading-tight">Score</p>
 
-                <p className="font-mono text-2xl font-black text-white mt-1 min-h-[2.5rem] leading-snug">
+                <p className="font-mono text-xl font-black text-text-primary mt-0.5 leading-tight">
 
                   {netScore.toFixed(2)} <span className="text-xs text-slate-500 font-normal">/ {totalMaxMarks}</span>
 
@@ -5828,11 +5675,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-              <div className="rounded-2xl border border-border bg-surface p-4">
+              <div className="rounded-2xl border border-border bg-surface px-3 py-2">
 
-                <p className="font-mono text-[11px] text-text-secondary min-h-[2.5rem] leading-snug">Time spent</p>
+                <p className="font-mono text-[11px] text-text-secondary leading-tight">Time spent</p>
 
-                <p className="font-mono text-2xl font-black text-emerald-600 dark:text-amber-400 mt-1 min-h-[2.5rem] leading-snug">
+                <p className="font-mono text-xl font-black text-emerald-600 dark:text-amber-400 mt-0.5 leading-tight">
 
                   {fmt((activePaper?.durationMinutes || 90) * 60 - seconds)}
 
@@ -5846,15 +5693,15 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
             {/* FULL SOLUTIONS */}
 
-            <div className="rounded-2xl border border-border bg-surface p-6 space-y-6">
+            <div className="rounded-2xl border border-border bg-surface p-3.5 sm:p-4 space-y-3">
 
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border pb-2.5">
 
                 <div>
 
-                  <h3 className="text-xl font-bold text-white">Solutions and Explanations</h3>
+                  <h3 className="text-base font-bold text-text-primary leading-tight">Solutions and Explanations</h3>
 
-                  <p className="font-mono text-xs text-text-secondary mt-0.5 min-h-[2.5rem] leading-snug">
+                  <p className="font-mono text-[11px] text-text-secondary mt-0.5 leading-tight">
 
                     Review each question with verified official answer key and logic.
 
@@ -5864,7 +5711,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
 
                   <button
 
@@ -5874,7 +5721,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     className={`rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
 
-                      solutionFilter === "all" ? "bg-[#00DDB0] text-slate-950 font-bold" : "bg-slate-900 text-slate-400"
+                      solutionFilter === "all" ? "bg-[#00DDB0] text-slate-950 font-bold" : "border border-border bg-background text-text-secondary hover:text-text-primary dark:border-white/10 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-white"
 
                     }`}
 
@@ -5892,7 +5739,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     className={`rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
 
-                      solutionFilter === "correct" ? "bg-emerald-500 text-white font-bold" : "bg-slate-900 text-slate-400"
+                      solutionFilter === "correct" ? "bg-emerald-500 text-white font-bold" : "border border-border bg-background text-text-secondary hover:text-text-primary dark:border-white/10 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-white"
 
                     }`}
 
@@ -5910,7 +5757,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     className={`rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
 
-                      solutionFilter === "incorrect" ? "bg-red-500 text-white font-bold" : "bg-slate-900 text-slate-400"
+                      solutionFilter === "incorrect" ? "bg-red-500 text-white font-bold" : "border border-border bg-background text-text-secondary hover:text-text-primary dark:border-white/10 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-white"
 
                     }`}
 
@@ -5928,7 +5775,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                     className={`rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
 
-                      solutionFilter === "skipped" ? "bg-amber-400 text-slate-950 font-bold" : "bg-slate-900 text-slate-400"
+                      solutionFilter === "skipped" ? "bg-amber-400 text-slate-950 font-bold" : "border border-border bg-background text-text-secondary hover:text-text-primary dark:border-white/10 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-white"
 
                     }`}
 
@@ -5944,7 +5791,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-<div className="space-y-6">
+<div className="space-y-3.5">
 
   {pageSlice.map(({ item, originalIdx }) => {
 
@@ -5954,39 +5801,39 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
     const isSkipped = userAns === undefined;
 
-    const boxClass = isRight ? "rounded-2xl border border-emerald-500/30 bg-[#0C1717] p-6 transition" : isSkipped ? "rounded-2xl border border-white/10 bg-[#0A0F1A] p-6 transition" : "rounded-2xl border border-red-500/30 bg-[#1A1015] p-6 transition";
+    const boxClass = isRight ? "rounded-2xl border border-emerald-500/35 bg-emerald-50/50 dark:border-emerald-500/30 dark:bg-[#0C1717] p-4 sm:p-5 transition" : isSkipped ? "rounded-2xl border border-border bg-background dark:border-white/10 dark:bg-[#0A0F1A] p-4 sm:p-5 transition" : "rounded-2xl border border-rose-500/35 bg-rose-50/50 dark:border-red-500/30 dark:bg-[#1A1015] p-4 sm:p-5 transition";
 
-    const badgeClass = isRight ? "px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300" : isSkipped ? "px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400" : "px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/20 text-red-300";
+    const badgeClass = isRight ? "px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300" : isSkipped ? "px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:text-slate-300" : "px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-700 dark:bg-red-500/20 dark:text-red-300";
 
     return (
 
       <div key={`sol-${item.id}`} className={boxClass}>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 pb-2.5">
 
-          <div className="flex items-center gap-2 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs min-w-0">
 
             <span className="font-bold text-emerald-600 dark:text-amber-400">Question {originalIdx + 1}</span>
 
             <span className={badgeClass}>{isRight ? "CORRECT" : isSkipped ? "SKIPPED" : "INCORRECT"}</span>
 
-            <span className="text-slate-400">{item.metadata.subject} • {item.metadata.topic}</span>
+            <span className="text-text-secondary">{item.metadata.subject} • {item.metadata.topic}</span>
 
           </div>
 
-          <div className="flex items-center gap-3">
-            <button type="button" onClick={() => toggleBookmark(item.id)} className="font-mono text-xs text-amber-300 hover:underline flex items-center gap-1">
+          <div className="flex items-center gap-2.5 shrink-0 ml-auto">
+            <button type="button" onClick={() => toggleBookmark(item.id)} className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-300 hover:underline flex items-center gap-1">
               <span>{bookmarkedIds.includes(item.id) ? "★ Saved" : "☆ Bookmark"}</span>
             </button>
             <button
               type="button"
               onClick={() => {
                 setReportTargetQuestion(item);
-                setSelectedIssueType("Incorrect answer key");
+                setSelectedIssueType("Wrong Answer Key");
                 setReportComment("");
                 setReportModalOpen(true);
               }}
-              className="rounded-lg border border-white/10 bg-slate-900 px-2.5 py-1 font-mono text-xs text-slate-300 transition hover:border-red-400/50 hover:text-red-300 flex items-center gap-1"
+              className="rounded-lg border border-border bg-surface px-2.5 py-1 font-mono text-xs text-text-secondary transition hover:border-rose-400 hover:text-rose-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-red-400/50 dark:hover:text-red-300 flex items-center gap-1"
             >
               <span>⚑</span>
               <span>Report</span>
@@ -5995,9 +5842,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
         </div>
 
-        <p className="mt-4 text-base font-semibold text-white leading-relaxed whitespace-pre-line min-h-[2.5rem] leading-snug">{item.metadata.question}</p>
+        <p className="mt-3 text-sm sm:text-base font-semibold text-text-primary leading-relaxed whitespace-pre-line">{item.metadata.question}</p>
 
-        <div className="mt-5 space-y-2 font-mono text-xs">
+        <div className="mt-3.5 space-y-2 font-mono text-xs">
 
           {item.metadata.options.map((opt, oIdx) => {
 
@@ -6005,17 +5852,17 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
             const isYourChoice = oIdx === userAns;
 
-            const optClass = isCorrectKey ? "border-emerald-500 bg-emerald-500/15 text-emerald-200 font-bold ring-1 ring-emerald-500/40" : isYourChoice && !isCorrectKey ? "border-red-500 bg-red-500/15 text-red-200 font-bold" : "border-white/5 bg-slate-950/40 text-slate-400";
+            const optClass = isCorrectKey ? "border-emerald-500 bg-emerald-500/10 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200 font-bold ring-1 ring-emerald-500/35" : isYourChoice && !isCorrectKey ? "border-rose-500 bg-rose-500/10 text-rose-900 dark:border-red-500 dark:bg-red-500/15 dark:text-red-200 font-bold" : "border-border bg-surface text-text-secondary dark:border-white/5 dark:bg-slate-950/40 dark:text-slate-400";
 
             return (
 
-              <div key={`sol-opt-${item.id}-${oIdx}`} className={`rounded-xl border p-3 flex items-center justify-between ${optClass}`}>
+              <div key={`sol-opt-${item.id}-${oIdx}`} className={`rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2 ${optClass}`}>
 
                 <span>{String.fromCharCode(65 + oIdx)}. {opt}</span>
 
-                {isCorrectKey && <span className="text-emerald-400 font-bold">Official Key</span>}
+                {isCorrectKey && <span className="text-emerald-700 dark:text-emerald-400 font-bold shrink-0 whitespace-nowrap">Official Key</span>}
 
-                {isYourChoice && !isCorrectKey && <span className="text-red-400 font-bold">Your Choice</span>}
+                {isYourChoice && !isCorrectKey && <span className="text-rose-700 dark:text-red-400 font-bold shrink-0 whitespace-nowrap">Your Choice</span>}
 
               </div>
 
@@ -6025,11 +5872,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
         </div>
 
-        <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-950/20 p-4 font-mono text-xs text-slate-300">
+        <div className="mt-3.5 rounded-xl border border-emerald-500/25 bg-emerald-500/5 dark:border-emerald-500/20 dark:bg-emerald-950/20 p-3 sm:p-3.5 font-mono text-xs text-text-secondary">
 
-          <p className="font-bold text-emerald-400 mb-1 min-h-[2.5rem] leading-snug">Verified Explanation:</p>
+          <p className="font-bold text-emerald-700 dark:text-emerald-400 mb-1">Verified Explanation:</p>
 
-          <p className="font-sans text-xs leading-relaxed text-slate-200 min-h-[2.5rem] leading-snug">{item.metadata.explanation || "Official answer key verified by examination authorities."}</p>
+          <p className="font-sans text-xs sm:text-[13px] leading-relaxed text-text-primary">{item.metadata.explanation || "Official answer key verified by examination authorities."}</p>
 
           {(() => {
             const distractors = item.metadata.options
@@ -6055,7 +5902,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
             const isDistractorOpen = !!openDistractorIds[item.id];
 
             return (
-              <div className="mt-4 border-t border-emerald-500/15 pt-3">
+              <div className="mt-3 border-t border-emerald-500/20 pt-2.5">
                 <button
                   type="button"
                   onClick={() =>
@@ -6066,12 +5913,12 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
                   }
                   className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition ${
                     isDistractorOpen
-                      ? "border-rose-400/50 bg-rose-500/15 text-rose-200"
-                      : "border-white/10 bg-slate-900/90 text-rose-300 hover:border-rose-400/40 hover:bg-rose-500/10"
+                      ? "border-rose-500/50 bg-rose-500/10 text-rose-700 dark:border-rose-400/50 dark:bg-rose-500/15 dark:text-rose-200"
+                      : "border-border bg-surface text-rose-600 hover:border-rose-400/50 hover:bg-rose-500/10 dark:border-white/10 dark:bg-slate-900/90 dark:text-rose-300"
                   }`}
                 >
                   <span>Why Other Options Are Incorrect</span>
-                  <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">
+                  <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] text-rose-700 dark:bg-white/10 dark:text-slate-300">
                     {distractors.length}
                   </span>
                   <span>{isDistractorOpen ? "▴" : "▾"}</span>
@@ -6087,21 +5934,21 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
                           key={`distractor-${item.id}-${optIdx}`}
                           className={`rounded-lg border px-3 py-2 text-xs ${
                             isPickedWrong
-                              ? "border-red-500/40 bg-red-950/25 text-red-200"
-                              : "border-white/5 bg-slate-950/50 text-slate-300"
+                              ? "border-rose-500/35 bg-rose-500/10 text-rose-900 dark:border-red-500/40 dark:bg-red-950/25 dark:text-red-200"
+                              : "border-border bg-surface text-text-secondary dark:border-white/5 dark:bg-slate-950/50 dark:text-slate-300"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-bold">
-                            <span className={isPickedWrong ? "text-red-300" : "text-slate-200"}>
+                            <span className={isPickedWrong ? "text-rose-700 dark:text-red-300" : "text-text-primary"}>
                               Option {letter}: {optText}
                             </span>
                             {isPickedWrong && (
-                              <span className="rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] text-red-300">
+                              <span className="rounded bg-rose-500/15 px-1.5 py-0.5 text-[10px] text-rose-700 dark:bg-red-500/20 dark:text-red-300">
                                 Your Choice
                               </span>
                             )}
                           </div>
-                          <p className="mt-1 font-sans text-xs leading-relaxed text-slate-300">
+                          <p className="mt-1 font-sans text-xs leading-relaxed text-text-secondary">
                             {reason}
                           </p>
                         </div>
@@ -6125,9 +5972,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 {totalPages > 1 && (
 
-  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 font-mono text-xs">
+  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 font-mono text-xs">
 
-    <button type="button" disabled={safePage <= 1} onClick={() => setSolutionPage((p) => Math.max(1, p - 1))} className="rounded-xl border border-white/10 bg-slate-900 px-4 py-2 font-bold text-slate-300 hover:text-white disabled:opacity-40">← Previous 10</button>
+    <button type="button" disabled={safePage <= 1} onClick={() => setSolutionPage((p) => Math.max(1, p - 1))} className="rounded-xl border border-border bg-surface px-4 py-2 font-bold text-text-primary hover:border-emerald-500 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white disabled:opacity-40 transition">← Previous 10</button>
 
     <div className="flex flex-wrap items-center gap-1.5">
 
@@ -6135,7 +5982,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
     </div>
 
-    <button type="button" disabled={safePage >= totalPages} onClick={() => setSolutionPage((p) => Math.min(totalPages, p + 1))} className="rounded-xl border border-white/10 bg-slate-900 px-4 py-2 font-bold text-slate-300 hover:text-white disabled:opacity-40">Next 10 →</button>
+    <button type="button" disabled={safePage >= totalPages} onClick={() => setSolutionPage((p) => Math.min(totalPages, p + 1))} className="rounded-xl border border-border bg-surface px-4 py-2 font-bold text-text-primary hover:border-emerald-500 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white disabled:opacity-40 transition">Next 10 →</button>
 
   </div>
 
@@ -6146,6 +5993,113 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
           </div>
 
         )}
+      {reportModalOpen && (
+        <div
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          onClick={() => {
+            setReportModalOpen(false);
+            setReportTargetQuestion(null);
+          }}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                  Review Desk
+                </p>
+                <h3 className="font-mono text-sm font-black text-slate-900 dark:text-slate-100">
+                  ⚑ Report Question
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setReportModalOpen(false);
+                  setReportTargetQuestion(null);
+                }}
+                className="rounded-lg px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-3.5">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/60">
+                <p className="font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                  {activePaper?.exam} • {(reportTargetQuestion || q)?.metadata?.subject || "General"}
+                </p>
+                <p className="mt-1 text-xs font-medium text-slate-700 line-clamp-2 dark:text-slate-200">
+                  {(reportTargetQuestion || q)?.metadata?.question || "Selected Question"}
+                </p>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Select Issue Type
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    "Wrong Answer Key",
+                    "Typo / Spelling",
+                    "Wrong Explanation",
+                    "Incomplete Question",
+                  ].map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setSelectedIssueType(type)}
+                      className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[11px] font-bold transition ${
+                        selectedIssueType === type
+                          ? "border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
+                      }`}
+                    >
+                      {type}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Comment / Details
+                </label>
+                <textarea
+                  value={reportComment}
+                  onChange={(e) => setReportComment(e.target.value)}
+                  rows={3}
+                  placeholder="Write what looks wrong..."
+                  className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-900 outline-none focus:border-rose-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReportModalOpen(false);
+                    setReportTargetQuestion(null);
+                  }}
+                  className="rounded-xl border border-slate-200 px-4 py-2 font-mono text-xs font-bold text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReportSubmit}
+                  className="rounded-xl bg-rose-600 px-4 py-2 font-mono text-xs font-bold text-white transition hover:bg-rose-700"
+                >
+                  Submit Report
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
 
       </div>
 

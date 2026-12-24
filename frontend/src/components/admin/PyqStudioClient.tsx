@@ -116,6 +116,17 @@ function recordToForm(rec: SavedPyqRecord): FormState {
   };
 }
 
+function parseBulkJsonStatus(raw: string): { valid: boolean; count: number } {
+  if (!raw.trim()) return { valid: false, count: 0 };
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return { valid: true, count: parsed.length };
+    return { valid: false, count: 0 };
+  } catch {
+    return { valid: false, count: 0 };
+  }
+}
+
 export default function PyqStudioClient() {
   const [activeTab, setActiveTab] = useState<"manage" | "topic-bank" | "single" | "bulk">("manage");
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
@@ -970,15 +981,13 @@ export default function PyqStudioClient() {
                       >
                         Clone
                       </button>
-                      {rec.source === "database" && (
-                        <button
+                      <button
                           type="button"
                           onClick={() => void handleDelete(rec.id)}
                           className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100"
                         >
                           Delete
                         </button>
-                      )}
                     </div>
                   </div>
                 );
@@ -1126,15 +1135,8 @@ export default function PyqStudioClient() {
                   <input
                     type="text"
                     list="exam-suggestions"
-                      value={form.examName}
+                    value={form.examName}
                     onChange={(e) => setForm({ ...form, examName: e.target.value })}
-                    />
-                    <datalist id="exam-suggestions">
-                      {filterOptions.exams.map((ex) => (
-                        <option key={ex} value={ex} />
-                      ))}
-                    </datalist>
-                    <input type="hidden"
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
                     placeholder="OPSC ASO"
                     required
@@ -1203,19 +1205,17 @@ export default function PyqStudioClient() {
                   <input
                     type="text"
                     list="topic-suggestions"
-                      value={form.topic}
+                    value={form.topic}
                     onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                    />
-                    <datalist id="topic-suggestions">
-                      {Array.from(new Set(records.filter((r: any) => !form.subject || r.subject === form.subject).map((r: any) => String(r.topic || "")).filter(Boolean))).sort().map((tp) => (
-                        <option key={tp} value={tp} />
-                      ))}
-                    </datalist>
-                    <input type="hidden"
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
                     placeholder="Indian Economy & Current Affairs"
                     required
                   />
+                  <datalist id="topic-suggestions">
+                      {Array.from(new Set(records.filter((r: any) => !form.subject || r.subject === form.subject).map((r: any) => String(r.topic || "")).filter(Boolean))).sort().map((tp) => (
+                        <option key={tp} value={tp} />
+                      ))}
+                    </datalist>
                 </div>
               </div>
             </div>
@@ -1686,7 +1686,21 @@ export default function PyqStudioClient() {
               placeholder={"1. Which article deals with Supreme Court original jurisdiction?\n(A) Article 124 (B) Article 131 (C) Article 136 (D) Article 143\nAns: B\nExp: Article 131 grants original jurisdiction in federal disputes."}
             />
           </div>
-          <p className="text-sm font-bold text-[#193326]">Step 2: Review Structured JSON &amp; Publish</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-bold text-[#193326]">Step 2: Review Structured JSON &amp; Publish</p>
+            {bulkJson.trim() && (() => {
+              const st = parseBulkJsonStatus(bulkJson);
+              return st.valid ? (
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-[#176b3c] border border-emerald-200">
+                  Valid JSON ? ({st.count} {st.count === 1 ? "question" : "questions"} ready)
+                </span>
+              ) : (
+                <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-700 border border-rose-200">
+                  Invalid JSON Array ?
+                </span>
+              );
+            })()}
+          </div>
           <textarea
             rows={12}
             value={bulkJson}
@@ -1697,7 +1711,7 @@ export default function PyqStudioClient() {
           <div className="flex justify-end">
             <button
               type="button"
-              disabled={saving || !bulkJson.trim()}
+              disabled={saving || !parseBulkJsonStatus(bulkJson).valid}
               onClick={handleBulkImport}
               className="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800 disabled:opacity-50"
             >

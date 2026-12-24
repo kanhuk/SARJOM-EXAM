@@ -99,6 +99,16 @@ function isOdishaExam(exam: Exam): boolean {
   return /odisha|opsc|ossc|osssc|otet|osstet|ojee/.test(key);
 }
 
+
+function jsonValid(raw: string): boolean {
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed);
+  } catch {
+    return false;
+  }
+}
+
 const PAGE_SIZE = 20;
 
 export default function ExamsManagementPage() {
@@ -113,6 +123,28 @@ export default function ExamsManagementPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+
+  const handleDelete = async (exam: Exam) => {
+    const ok = window.confirm(`Delete "${exam.title}" (${exam.id})?\nThis cannot be undone.`);
+    if (!ok) return;
+    setError("");
+    setNotice("");
+    try {
+      const res = await fetch(`/api/admin/exams?id=${encodeURIComponent(exam.id)}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setError(data.error || "Could not delete exam record.");
+        return;
+      }
+      setNotice(`Deleted exam "${exam.id}".`);
+      await loadExams();
+    } catch {
+      setError("Network error while deleting exam.");
+    }
+  };
+
 
   const loadExams = useCallback(async () => {
     setLoading(true);
@@ -432,6 +464,17 @@ export default function ExamsManagementPage() {
               />
             </label>
             <label className={label}>
+              URL Slug / Exam ID (optional)
+              <input
+                maxLength={100}
+                disabled={editing}
+                className={`${field} font-mono ${editing ? "bg-slate-100 text-slate-500" : ""}`}
+                value={form.id || ""}
+                onChange={(e) => setForm({ ...form, id: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-") })}
+                placeholder="e.g. opsc-ocs (auto-generated if blank)"
+              />
+            </label>
+            <label className={label}>
               Publication Status
               <select
                 className={field}
@@ -482,14 +525,15 @@ export default function ExamsManagementPage() {
                 />
               </label>
               <label className={label}>
-                State code
-                <input
-                  maxLength={20}
+                State / Region
+                <select
                   className={field}
                   value={form.stateCode}
                   onChange={(e) => setForm({ ...form, stateCode: e.target.value })}
-                  placeholder="OD / IN"
-                />
+                >
+                  <option value="OD">OD ? Odisha State</option>
+                  <option value="IN">IN ? Central / All-India</option>
+                </select>
               </label>
             </div>
             <label className={`${label} md:col-span-2`}>
@@ -570,6 +614,7 @@ export default function ExamsManagementPage() {
             </label>
             <div className="flex gap-3 md:col-span-2">
               <button
+                type="submit"
                 disabled={saving}
                 className="rounded-xl bg-[#176b3c] px-6 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#135731] disabled:opacity-50"
               >
@@ -654,17 +699,26 @@ export default function ExamsManagementPage() {
                             : "bg-emerald-50 text-[#176b3c] border border-emerald-200"
                         }`}
                       >
-                        {exam.status || "published"}
+                        {(exam.status || "published") === "draft" ? "Draft" : "Published"}
                       </span>
                     </td>
                     <td className="px-5 py-3.5 text-right">
-                      <button
-                        type="button"
-                        onClick={() => beginEdit(exam)}
-                        className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#176b3c] transition hover:bg-[#176b3c] hover:text-white"
-                      >
-                        Edit &amp; Publish
-                      </button>
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => beginEdit(exam)}
+                          className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#176b3c] transition hover:bg-[#176b3c] hover:text-white"
+                        >
+                          {exam.status === "draft" ? "Edit & Publish" : "Edit"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleDelete(exam)}
+                          className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-bold text-red-700 transition hover:bg-red-600 hover:text-white"
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

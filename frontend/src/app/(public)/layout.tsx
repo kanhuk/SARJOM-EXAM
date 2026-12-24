@@ -6,7 +6,7 @@ export default function PublicLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="bg-[#0b0f17] text-slate-100 flex min-h-[calc(100vh-112px)]">
+    <div className="bg-background text-text-primary flex min-h-[calc(100vh-112px)]">
       <Sidebar />
       <main className="min-w-0 flex-1">{children}</main>
     </div>

@@ -346,13 +346,13 @@ export default function HomePage() {
       case "pyq":
         return "bg-primary/15 text-primary border border-primary/40";
       case "exam":
-        return "bg-sky-500/15 text-sky-300 border border-sky-500/40";
+        return "bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/40";
       case "admit-card":
-        return "bg-amber-400/15 text-amber-300 border border-amber-400/40";
+        return "bg-amber-400/15 text-amber-800 dark:text-amber-300 border border-amber-400/40";
       case "answer-key":
-        return "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40";
+        return "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40";
       case "result":
-        return "bg-violet-500/15 text-violet-300 border border-violet-500/40";
+        return "bg-violet-500/15 text-violet-800 dark:text-violet-300 border border-violet-500/40";
       default:
         return "bg-slate-700/50 text-slate-200 border border-slate-600";
     }

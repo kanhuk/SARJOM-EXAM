@@ -886,7 +886,7 @@ return (
                     parsedJsonCount >= 0 ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"
                   }`}
                 >
-                  {parsedJsonCount >= 0 ? `Valid JSON: ${parsedJsonCount} Questions` : "Invalid JSON Syntax"}
+                  {parsedJsonCount >= 0 ? `Valid JSON: ${parsedJsonCount} Questions ? ${+(parsedJsonCount * (Number(positiveMarks) || 0)).toFixed(2)} Marks` : "Invalid JSON Syntax"}
                 </span>
               )}
             </div>
@@ -909,8 +909,8 @@ return (
             </button>
             <button
               type="submit"
-              disabled={saving}
-              className="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-bold text-white hover:bg-teal-800"
+              disabled={saving || parsedJsonCount === -1}
+              className="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-bold text-white hover:bg-teal-800 disabled:opacity-50"
             >
               {saving ? "Publishing Mock..." : editingId ? "Save Changes & Publish Override" : "Publish Mock Test Live"}
             </button>

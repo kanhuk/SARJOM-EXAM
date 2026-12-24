@@ -119,7 +119,14 @@ export async function POST(request: NextRequest) {
     const blueprint = buildBlueprint(body);
     const desiredStatus = body.status === "draft" ? "draft" : "published";
     const now = new Date().toISOString();
-    const id = text(body.id, 100) || `${slugify(title)}-${randomUUID().slice(0, 6)}`;
+    const rawSlug = text(body.id, 100);
+    const id = rawSlug ? slugify(rawSlug) : `${slugify(title)}-${randomUUID().slice(0, 6)}`;
+    if (rawSlug) {
+      const existing = await sarjomRepository.getRecord(id);
+      if (existing) {
+        return response({ success: false, error: `Exam slug "${id}" already exists. Choose a different slug.` }, 409);
+      }
+    }
 
     const exam: SarjomGenericRecord = {
       id,
@@ -206,5 +213,40 @@ export async function PATCH(request: NextRequest) {
     }
     console.error("Admin exam update failed:", error);
     return response({ success: false, error: "Exam update failed. Check server configuration and logs." }, 500);
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  if (!isValidAdminSession(request)) return response({ success: false, error: "Admin login required." }, 401);
+  try {
+    const id = text(request.nextUrl.searchParams.get("id"), 100);
+    if (!id) return response({ success: false, error: "Exam ID is required." }, 400);
+
+    const existingList = await listExams();
+    const current = (await sarjomRepository.getRecord(id)) ?? existingList.find((e) => e.id === id);
+    if (!current) return response({ success: false, error: "Exam record not found." }, 404);
+
+    if (typeof (sarjomRepository as any).deleteRecord === "function") {
+      await (sarjomRepository as any).deleteRecord(id);
+    } else {
+      return response(
+        { success: false, error: "Repository deleteRecord() is not configured yet. Check Supabase adapter." },
+        501
+      );
+    }
+
+    await sarjomRepository.saveChange(
+      auditChange(
+        id,
+        "delete-exam",
+        current as unknown as Record<string, unknown>,
+        {},
+        "Deleted from Admin Command"
+      )
+    );
+    return response({ success: true, deletedId: id });
+  } catch (error) {
+    console.error("Admin exam delete failed:", error);
+    return response({ success: false, error: "Exam delete failed. Check server logs." }, 500);
   }
 }

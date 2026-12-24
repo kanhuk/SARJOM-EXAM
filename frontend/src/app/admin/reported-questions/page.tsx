@@ -42,6 +42,7 @@ export default function ReportedQuestionsPage() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [filterTab, setFilterTab] = useState<"all" | "pending" | "resolved">("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Pro Inline Editor Drawer State
   const [editorOpen, setEditorOpen] = useState(false);
@@ -296,6 +297,15 @@ export default function ReportedQuestionsPage() {
                         }`}
                       >
                         {isResolved ? "Resolved" : "Pending Review"}
+                      </span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${
+                          /mock|-m\d+-/i.test(m.questionId || "")
+                            ? "border border-indigo-200 bg-indigo-50 text-indigo-700"
+                            : "border border-teal-200 bg-teal-50 text-teal-800"
+                        }`}
+                      >
+                        {/mock|-m\d+-/i.test(m.questionId || "") ? "MOCK" : "PYQ"}
                       </span>
                       <span className="text-xs font-bold text-slate-600">
                         {m.examName} • {m.subject} • ID: {m.questionId || "N/A"}

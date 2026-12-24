@@ -133,20 +133,20 @@ export default function LiveRankPanel({
   const leaderboard = data?.leaderboard ?? [];
 
   return (
-    <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/35 via-surface to-surface p-6 shadow-lg">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+    <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-50/80 via-surface to-surface p-4 sm:p-5 shadow-sm dark:from-emerald-950/35 dark:via-surface dark:to-surface">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3.5">
         <div>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-bold tracking-wider ${
               scope.level === "state"
-                ? "border border-amber-400/40 bg-amber-500/15 text-amber-300"
-                : "border border-sky-400/40 bg-sky-500/15 text-sky-300"
+                ? "border border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-300"
+                : "border border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-400/40 dark:bg-sky-500/15 dark:text-sky-300"
             }`}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
             {scope.badgeText}{data?.attemptNumber ? ` · ATTEMPT #${data.attemptNumber}` : ""}
           </span>
-          <h3 className="mt-2 text-xl font-extrabold text-white">
+          <h3 className="mt-2 text-lg sm:text-xl font-extrabold text-text-primary">
             Live {scope.rankLabel} &amp; Percentile
           </h3>
           <p className="font-mono text-xs text-text-secondary">
@@ -155,21 +155,21 @@ export default function LiveRankPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2.5 text-center">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+          <div className="rounded-xl border border-emerald-300/80 bg-emerald-50/80 px-4 py-2 text-center dark:border-emerald-400/30 dark:bg-emerald-500/10">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
               {scope.shortRankLabel}
             </p>
-            <p className="font-mono text-2xl font-black text-white">
+            <p className="font-mono text-2xl font-black text-text-primary">
               {loading ? "..." : `#${rank}`}
-              <span className="text-xs font-normal text-slate-400"> / {totalCandidates}</span>
+              <span className="text-xs font-normal text-text-secondary"> / {totalCandidates}</span>
             </p>
           </div>
 
-          <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-2.5 text-center">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-amber-300">
+          <div className="rounded-xl border border-amber-300/80 bg-amber-50/80 px-4 py-2 text-center dark:border-amber-400/30 dark:bg-amber-500/10">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
               Percentile
             </p>
-            <p className="font-mono text-2xl font-black text-amber-300">
+            <p className="font-mono text-2xl font-black text-amber-700 dark:text-amber-300">
               {loading ? "..." : `${percentile}%`}
             </p>
           </div>
@@ -177,13 +177,13 @@ export default function LiveRankPanel({
       </div>
 
       {leaderboard.length > 0 && (
-        <div className="mt-5">
-          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-slate-400">
+        <div className="mt-4">
+          <p className="mb-2.5 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">
             Top Performers ({scope.level === "state" ? `${scope.stateName} Merit List` : "All-India Merit List"})
           </p>
-          <div className="overflow-x-auto rounded-xl border border-white/10">
+          <div className="overflow-x-auto rounded-xl border border-border">
             <table className="w-full text-left font-mono text-xs">
-              <thead className="bg-slate-900/80 text-[11px] uppercase text-slate-400">
+              <thead className="bg-background text-[11px] uppercase text-text-secondary dark:bg-slate-900/80 dark:text-slate-400">
                 <tr>
                   <th className="px-3.5 py-2.5">Rank</th>
                   <th className="px-3.5 py-2.5">Candidate</th>
@@ -192,14 +192,14 @@ export default function LiveRankPanel({
                   <th className="px-3.5 py-2.5">Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-border">
                 {leaderboard.map((row) => (
                   <tr
                     key={`${row.rank}-${row.candidateName}-${row.timeSeconds}`}
                     className={
                       row.isCurrentUser
-                        ? "bg-emerald-500/15 font-bold text-emerald-200"
-                        : "bg-slate-950/30 text-slate-300"
+                        ? "bg-emerald-50/90 font-bold text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200"
+                        : "bg-surface text-text-secondary dark:bg-slate-950/30 dark:text-slate-300"
                     }
                   >
                     <td className="px-3.5 py-2.5 font-black">
@@ -208,16 +208,16 @@ export default function LiveRankPanel({
                     <td className="px-3.5 py-2.5">
                       {row.candidateName}{" "}
                       {row.isCurrentUser && (
-                        <span className="ml-1.5 rounded bg-emerald-500/30 px-1.5 py-0.5 text-[10px] text-emerald-200">
+                        <span className="ml-1.5 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-500/30 dark:text-emerald-200">
                           YOU
                         </span>
                       )}
                     </td>
-                    <td className="px-3.5 py-2.5 font-bold text-white">
+                    <td className="px-3.5 py-2.5 font-bold text-text-primary">
                       {row.netScore.toFixed(2)} / {row.maxMarks}
                     </td>
                     <td className="px-3.5 py-2.5">{row.accuracy}%</td>
-                    <td className="px-3.5 py-2.5 text-slate-400">{formatDuration(row.timeSeconds)}</td>
+                    <td className="px-3.5 py-2.5 text-text-secondary">{formatDuration(row.timeSeconds)}</td>
                   </tr>
                 ))}
               </tbody>
