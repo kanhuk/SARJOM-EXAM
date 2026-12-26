@@ -34,6 +34,7 @@ function readLocalSavedPyqs(): Array<Record<string, unknown>> {
 }
 
 function writeLocalSavedPyqs(rows: Array<Record<string, unknown>>) {
+  if (process.env.ALLOW_LOCAL_PYQ_MIRROR !== "true") return;
   try {
     const existing = readLocalSavedPyqs();
     const map = new Map<string, Record<string, unknown>>();
@@ -51,6 +52,7 @@ function writeLocalSavedPyqs(rows: Array<Record<string, unknown>>) {
 }
 
 function deleteLocalSavedPyq(id: string) {
+  if (process.env.ALLOW_LOCAL_PYQ_MIRROR !== "true") return;
   try {
     const existing = readLocalSavedPyqs().filter((x) => String(x.id) !== id);
     fs.mkdirSync(path.dirname(LOCAL_PYQ_STORE), { recursive: true });
@@ -82,12 +84,12 @@ function normalizeQuestionPayload(raw: Record<string, unknown>) {
   const question = typeof raw.question === "string" ? raw.question.trim() : "";
   const question_or = typeof raw.question_or === "string" && raw.question_or.trim() ? raw.question_or.trim() : undefined;
   const options = Array.isArray(raw.options)
-    ? raw.options.map((o) => String(o ?? "").trim())
+    ? raw.options.map((o: unknown) => String(o ?? "").trim())
     : [];
   const rawOptionsOr = Array.isArray(raw.options_or)
-    ? raw.options_or.map((o) => String(o ?? "").trim())
+    ? raw.options_or.map((o: unknown) => String(o ?? "").trim())
     : [];
-  const options_or = rawOptionsOr.length === 4 && rawOptionsOr.some((o) => o) ? rawOptionsOr : undefined;
+  const options_or = rawOptionsOr.length === 4 && rawOptionsOr.some((o: unknown) => o) ? rawOptionsOr : undefined;
 
   const answerIndex = Number(raw.answerIndex ?? raw.correctAnswer ?? 0);
   const examName = typeof raw.examName === "string" && raw.examName.trim() ? raw.examName.trim() : "OPSC ASO";
@@ -98,7 +100,7 @@ function normalizeQuestionPayload(raw: Record<string, unknown>) {
   const explanation = typeof raw.explanation === "string" ? raw.explanation.trim() : "";
 
   if (!question) throw new Error("Question text is required.");
-  if (options.length < 4 || options.some((o) => !o)) {
+  if (options.length < 4 || options.some((o: unknown) => !o)) {
     throw new Error("All 4 options (A, B, C, D) are required.");
   }
   if (!Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex > 3) {
@@ -191,6 +193,53 @@ export async function GET(request: NextRequest) {
   ).filter((item) => !dbIds.has(String(item.id)));
 
   return NextResponse.json({ success: true, records: [...mergedDbRecords, ...allCatalogRecords] }, { status: 200 });
+}
+
+
+function validateAndNormalizePyqItem(raw: any) {
+  const meta = raw?.metadata && typeof raw.metadata === "object" ? raw.metadata : {};
+  const question = String(meta.question ?? raw?.question ?? raw?.title ?? "").trim();
+  const options = Array.isArray(meta.options)
+    ? meta.options.map((o: unknown) => String(o ?? "").trim())
+    : Array.isArray(raw?.options)
+      ? raw.options.map((o: unknown) => String(o ?? "").trim())
+      : [];
+
+  const ansRaw = meta.answerIndex ?? raw?.answerIndex;
+  const answerIndex = Number(ansRaw);
+
+  if (!question) throw new Error("Question text missing.");
+  if (options.length !== 4 || options.some((o: unknown) => !o)) {
+    throw new Error("Exactly 4 non-empty options are required.");
+  }
+  if (!Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex > 3) {
+    throw new Error(`Invalid answerIndex (${ansRaw}). Must be integer 0..3.`);
+  }
+
+  const id = String(raw?.id ?? meta?.id ?? `pyq-${randomUUID().slice(0, 8)}`).trim();
+  const title = String(raw?.title ?? question).trim();
+  const description = String(raw?.description ?? meta?.explanation ?? "").trim();
+  const explanation = String(meta?.explanation ?? description).trim();
+  const optionExplanations =
+    Array.isArray(meta?.optionExplanations) && meta.optionExplanations.length === 4
+      ? meta.optionExplanations.map((x: unknown) => String(x ?? "").trim())
+      : buildFallbackOptionExplanations(options, answerIndex, explanation);
+
+  return {
+    id,
+    content_type: "pyq",
+    title,
+    description,
+    metadata: {
+      ...meta,
+      question,
+      options,
+      answerIndex,
+      explanation,
+      optionExplanations,
+      verified: true,
+    },
+  };
 }
 
 export async function POST(req: Request) {

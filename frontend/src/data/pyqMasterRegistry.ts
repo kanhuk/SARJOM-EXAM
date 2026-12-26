@@ -1,3 +1,5 @@
+import { upscCse2020GsPaper1Questions } from "./upscCse2020GsPaper1";
+import { PYQ_UPSC_GS1_2020_DATASET } from "./pyq_upsc_gs1_2020";
 import { AUTO_DROPIN_PYQ_DATASETS } from "./autoPyqRegistry";
 import { UPSC_CSE_2023_CSAT_PAPER_2 } from "./upscCsat2023Paper2";
 import { UPSC_CSE_2022_GS1_PAPER_1 } from "./upscGs12022Paper1";
@@ -99,6 +101,7 @@ export interface PyqDatasetEntry {
 }
 
 export const ALL_PYQ_DATASETS: PyqDatasetEntry[] = [
+  { examName: "UPSC CSE", year: "2020", paper: "GS Paper I", questions: upscCse2020GsPaper1Questions },
   ...AUTO_DROPIN_PYQ_DATASETS,
   { examName: "UPSC CSE", year: "2022", paper: "GS Paper 1", questions: UPSC_CSE_2022_GS1_PAPER_1 as unknown as QuestionData[] },
   { examName: "UPSC CSE", year: "2023", paper: "Paper-1", questions: UPSC_CSE_2023_PAPER_1 as unknown as QuestionData[] },

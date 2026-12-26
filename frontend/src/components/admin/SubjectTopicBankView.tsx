@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { generateSarjomProPdf } from "@/lib/sarjomPdfGenerator";
 import { resolveCanonicalTopic } from "@/lib/pyqTopicNormalizer";
 import {
+
   BookOpen,
   ArrowLeft,
   Printer,
@@ -16,6 +17,29 @@ import {
   Layers,
   Filter,
 } from "lucide-react";
+
+
+function resolveAnswerIndex(meta: any): number {
+  const raw =
+    meta?.answerIndex ??
+    meta?.answer_index ??
+    meta?.correctAnswer ??
+    meta?.correct_answer ??
+    meta?.answerKey ??
+    meta?.answer;
+  if (typeof raw === "number" && Number.isFinite(raw)) {
+    if (raw >= 0 && raw <= 3) return raw;
+    if (raw >= 1 && raw <= 4) return raw - 1;
+  }
+  if (typeof raw === "string") {
+    const s = raw.trim().toUpperCase();
+    if (["A", "B", "C", "D"].includes(s)) return s.charCodeAt(0) - 65;
+    if (["1", "2", "3", "4"].includes(s)) return Number(s) - 1;
+    const m = s.match(/\b([A-D])\b/);
+    if (m) return m[1].charCodeAt(0) - 65;
+  }
+  return 0;
+}
 
 export type BankPyqRecord = {
   id: string;
@@ -460,6 +484,11 @@ function canonicalTopic(raw: string | undefined, subject?: string): string {
   return (englishOnly || core).replace(/\s*\(Grammar\)\s*$/i, "").trim();
 }
 
+function resolveTopicName(rawSubject: string | undefined, rawTopic: string | undefined, text: string | undefined): string {
+  const subj = canonicalSubject(rawSubject);
+  return resolveCanonicalTopic(rawSubject, rawTopic, text).topic || canonicalTopic(rawTopic, subj);
+}
+
 function canonicalSubTopic(
   subject: string,
   rawTopic: string | undefined,
@@ -673,7 +702,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
     for (const rec of records) {
       const m = rec.metadata || {};
       const subj = canonicalSubject(m.subject);
-      const topic = resolveCanonicalTopic(m.subject, m.topic, m.question || rec.title).topic || canonicalTopic(m.topic, canonicalSubject(m.subject));
+      const topic = resolveTopicName(m.subject, m.topic, m.question || rec.title);
       const exam = normalizeLabel(m.examName, "Canonical Exam");
 
       if (!map.has(subj)) {
@@ -733,7 +762,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
     const counts = new Map<string, number>();
     for (const rec of examScopedItems) {
       const m = rec.metadata || {};
-      const top = resolveCanonicalTopic(m.subject, m.topic, m.question || rec.title).topic || canonicalTopic(m.topic, canonicalSubject(m.subject));
+      const top = resolveTopicName(m.subject, m.topic, m.question || rec.title);
       counts.set(top, (counts.get(top) || 0) + 1);
     }
     return Array.from(counts.entries())
@@ -747,7 +776,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
     for (const r of examScopedItems) {
       const m = r.metadata || {};
       const subj = canonicalSubject(m.subject);
-      const top = canonicalTopic(m.topic, subj);
+      const top = resolveTopicName(r.metadata?.subject || subj, m.topic, r.metadata?.question || r.title);
       if (selectedTopics.length > 0 && !selectedTopics.includes(top)) continue;
       const canon = resolveCanonicalTopic(m.subject, m.topic, m.question || r.title);
       const sub = canon.subTopic || canonicalSubTopic(subj, m.topic, m.question || r.title, top);
@@ -770,7 +799,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
     const q = questionSearch.trim().toLowerCase();
     for (const rec of activeSubjectGroup.items) {
       const m = rec.metadata || {};
-      const top = canonicalTopic(m.topic, canonicalSubject(m.subject));
+      const top = resolveTopicName(m.subject, m.topic, m.question || rec.title);
       if (selectedTopics.length > 0 && !selectedTopics.includes(top)) continue;
       if (selectedSubTopics.length > 0) {
         const canonSub = resolveCanonicalTopic(m.subject, m.topic, m.question || rec.title);
@@ -894,7 +923,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
         ...(m.question_or ? { question_or: m.question_or } : {}),
         options: m.options || [],
         ...(m.options_or ? { options_or: m.options_or } : {}),
-        answerIndex: m.answerIndex ?? 0,
+        answerIndex: resolveAnswerIndex(m),
         explanation: m.explanation || "",
         optionExplanations: m.optionExplanations || [],
       };
@@ -921,22 +950,36 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
       const detail = (e as CustomEvent<{ mode?: "with_answers" | "questions_only" }>).detail;
       if (detail?.mode) setPrintMode(detail.mode);
       if (activeSubjectGroup) {
-        setTimeout(() => void triggerPrintPdf(), 0);
+        setTimeout(() => void triggerPrintPdf(detail?.mode), 0);
       }
     };
     window.addEventListener("sarjom:topic-bank-print", onExternalPrint);
     return () => window.removeEventListener("sarjom:topic-bank-print", onExternalPrint);
   });
 
-  async function triggerPrintPdf() {
-    const stripRawPdfJunk = (v: unknown) =>
+  async function triggerPrintPdf(modeOverride?: "with_answers" | "questions_only") {
+    const effectiveMode = modeOverride || printMode;
+const stripRawPdfJunk = (v: unknown) =>
       String(v ?? "")
         .split(String.fromCharCode(36))
         .join("")
-        .replace(/[^\x20-\x7E]/g, " ")
+        .replace(/[^\x20-\x7E\u0B00-\u0B7F]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
     if (typeof window === "undefined" || !activeSubjectGroup) return;
+    if (!Array.isArray(visibleQuestions) || visibleQuestions.length === 0) {
+      alert("No PYQs to print for current filter.");
+      return;
+    }
+    const hasOdiaScript = visibleQuestions.some((rec) => {
+      const m = rec.metadata || {};
+      const blob = [m.question, rec.title, ...(Array.isArray(m.options) ? m.options : [])].join(" ");
+      return /[\u0B00-\u0B7F]/.test(blob);
+    });
+    if (hasOdiaScript) {
+      window.print();
+      return;
+    }
     await generateSarjomProPdf({
       preview: true,
       filename: `${activeSubjectGroup.subject}-SARJOM-EXAM`,
@@ -951,11 +994,11 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
       topicLabel: stripRawPdfJunk(selectedTopics.length === 0 ? "All Topics" : selectedTopics.join(", ")),
       subTopicLabel: selectedSubTopics.length > 0 ? stripRawPdfJunk(selectedSubTopics.join(", ")) : "",
       examSourceLabel: stripRawPdfJunk(selectedExams.length === 0 ? "All Exams" : selectedExams.join(", ")),
-      modeLabel: printMode === "with_answers" ? "Solved + Explanations" : "Practice Test Sheet",
-      withAnswers: printMode === "with_answers",
+      modeLabel: effectiveMode === "with_answers" ? "Solved + Explanations" : "Practice Test Sheet",
+      withAnswers: effectiveMode === "with_answers",
       questions: visibleQuestions.map((rec, index) => {
         const m = rec.metadata || {};
-        const resolvedTopic = canonicalTopic(m.topic, canonicalSubject(m.subject));
+        const resolvedTopic = resolveTopicName(m.subject, m.topic, m.question || rec.title);
         const resolvedSubTopic =
           subTopicList.length > 1
             ? canonicalSubTopic(canonicalSubject(m.subject), m.topic, m.question || rec.title, resolvedTopic)
@@ -972,7 +1015,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
           topicBadge: stripRawPdfJunk(topicBadge),
           question: stripRawPdfJunk(m.question || rec.title || ""),
           options: Array.isArray(m.options) ? m.options.map((o) => stripRawPdfJunk(o)) : [],
-          answerIndex: Number(m.answerIndex ?? 0),
+          answerIndex: resolveAnswerIndex(m),
           explanation: stripRawPdfJunk(m.explanation || "Verified official answer key."),
         };
       }),
@@ -1740,7 +1783,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                 const isVisibleOnScreenPage = index >= pageStart && index < pageEnd;
                 const m = rec.metadata || {};
                 const opts = Array.isArray(m.options) ? m.options : [];
-                const ansIdx = Number(m.answerIndex ?? 0);
+                const ansIdx = resolveAnswerIndex(m);
                 const correctLetter = String.fromCharCode(65 + ansIdx);
                 const isChecked = selectedIds.has(rec.id);
                 const resolvedTopic = canonicalTopic(m.topic, canonicalSubject(m.subject));
@@ -1750,7 +1793,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
 
                 return (
                   <div
-                    key={rec.id}
+                    key={`${rec.id}-${index}`}
                     className={`print-question-card px-5 py-4 ${isVisibleOnScreenPage ? "" : "hidden print:block"} ${isChecked ? "bg-[#f4fbf6]" : "bg-white"}`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1846,7 +1889,7 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
 
             {/* End-of-Sheet Answer Key Summary Grid (Shown when printing Practice Sheet Only) */}
             {visibleQuestions.length > 0 && printMode === "questions_only" && (
-              <div className="print-answer-key-box hidden rounded-xl break-before-page border-2 border-[#176b3c] bg-[#f8fbf8] p-3.5">
+              <div className="print-answer-key-box hidden print:block rounded-xl break-before-page border-2 border-[#176b3c] bg-[#f8fbf8] p-3.5">
                 <div className="mb-2 flex items-center justify-between border-b border-slate-300 pb-1.5">
                   <h3 className="text-xs font-black uppercase tracking-wider text-[#176b3c]">
                     SARJOM EXAM — OFFICIAL ANSWER KEY ({visibleQuestions.length} QUESTIONS)
@@ -1857,11 +1900,11 @@ export default function SubjectTopicBankView({ records, onEditRecord }: Props) {
                 </div>
                 <div className="grid grid-cols-5 gap-1.5 text-[10pt] print:grid-cols-5">
                   {visibleQuestions.map((rec, i) => {
-                    const ansIdx = Number(rec.metadata?.answerIndex ?? 0);
+                    const ansIdx = resolveAnswerIndex(rec.metadata);
                     const letter = String.fromCharCode(65 + ansIdx);
                     return (
                       <div
-                        key={rec.id}
+                        key={`${rec.id}-${i}`}
                         className="break-inside-avoid whitespace-nowrap rounded border border-slate-300 bg-white px-1.5 py-0.5 text-center text-[9.5pt] font-bold text-slate-800"
                       >
                         Q{i + 1}: <span className="font-black text-[#176b3c]">{letter}</span>

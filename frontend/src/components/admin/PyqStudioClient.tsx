@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import dynamic from "next/dynamic";
 import { adminTabClass, ADMIN_TAB_ACTIVE } from "@/lib/adminTabStyles";
@@ -6,9 +6,10 @@ import { generateSarjomProPdf, type SarjomPdfQuestion } from "@/lib/sarjomPdfGen
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { parseRawExamText } from "@/lib/rawQuestionParser";
-import PyqPdfExtractorCard from "@/components/admin/PyqPdfExtractorCard";
 const SubjectTopicBankView = dynamic(() => import("@/components/admin/SubjectTopicBankView"), { ssr: false, loading: () => <div className="rounded-2xl border border-[#dce8dd] bg-white p-6 text-xs font-bold text-slate-500">Loading Topic Bank…</div> });
 import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
+import PyqPdfExtractorCard from "@/components/admin/PyqPdfExtractorCard";
+
 
 type SavedPyqRecord = {
   id: string;
@@ -117,6 +118,56 @@ function recordToForm(rec: SavedPyqRecord): FormState {
   };
 }
 
+
+function inferMetaFromText(text: string) {
+  const clean = String(text || "");
+  const yearMatch = clean.match(/\b(19\d{2}|20\d{2})\b/);
+  const paperMatch = clean.match(/\b(paper\s*[-:]?\s*(?:i|ii|iii|iv|v|1|2|3|4)|gs[-\s]?[1-4]|prelims|mains)\b/i);
+  const examMatch = clean.match(/\b(OPSC\s*ASO|OPSC\s*OCS|UPSC\s*CSE|SSC\s*CGL|SSC\s*CHSL|RBI\s*Grade\s*B|SBI\s*PO|IBPS\s*PO|OAS|OSSC|OSSSC)\b/i);
+  const subjects = [
+    "General Awareness",
+    "Indian Polity",
+    "Indian History",
+    "Geography",
+    "Indian Economy",
+    "General Science",
+    "Environment",
+    "Current Affairs",
+    "Reasoning",
+    "Quantitative Aptitude",
+    "English",
+    "Odia",
+  ];
+  const foundSubject = subjects.find((s) => new RegExp(s.replace(/\s+/g, "\\s+"), "i").test(clean)) || "";
+  return {
+    examName: examMatch ? examMatch[0].toUpperCase().replace(/\s+/g, " ") : "",
+    year: yearMatch ? yearMatch[1] : "",
+    paper: paperMatch ? paperMatch[0].replace(/\s+/g, " ").replace(/^paper/i, "Paper") : "",
+    subject: foundSubject,
+  };
+}
+
+function mergeSmartForm<T extends { examName: string; year: string; paper: string; subject: string; topic: string }>(
+  prev: T,
+  incoming: Partial<{ examName: string; year: string; paper: string; subject: string; topic: string }>,
+  locked: Record<string, boolean>
+): T {
+  const next = { ...prev };
+  (["examName", "year", "paper", "subject", "topic"] as const).forEach((k) => {
+    const val = String(incoming[k] || "").trim();
+    const isDefault =
+      (k === "examName" && (!prev[k] || prev[k] === "OPSC ASO")) ||
+      (k === "year" && (!prev[k] || prev[k] === "2022")) ||
+      (k === "paper" && (!prev[k] || prev[k] === "Paper 1")) ||
+      (k === "subject" && (!prev[k] || prev[k] === "General Awareness")) ||
+      (k === "topic" && !prev[k]);
+    if (val && (!locked[k] || isDefault)) {
+      (next as Record<string, string>)[k] = val;
+    }
+  });
+  return next;
+}
+
 function parseBulkJsonStatus(raw: string): { valid: boolean; count: number } {
   if (!raw.trim()) return { valid: false, count: 0 };
   try {
@@ -138,6 +189,7 @@ export default function PyqStudioClient() {
   const [previewLang, setPreviewLang] = useState<"en" | "or">("en");
 
   const [bulkJson, setBulkJson] = useState("");
+  const [lockedMetaFields, setLockedMetaFields] = useState<Record<string, boolean>>({});
   const [rawExamText, setRawExamText] = useState("");
   const [records, setRecords] = useState<SavedPyqRecord[]>(() => getLocalCatalogFallback());
 
@@ -500,22 +552,7 @@ export default function PyqStudioClient() {
 
     try {
       const parsed = JSON.parse(bulkJson);
-      const rawItems = Array.isArray(parsed) ? parsed : [parsed];
-      const items = rawItems.map((q) => {
-        if (!q || typeof q !== "object") return q;
-        const obj = { ...(q as Record<string, unknown>) };
-        if (form.examName.trim()) obj.examName = form.examName.trim();
-        if (form.year.trim()) obj.year = form.year.trim();
-        if (form.paper.trim()) obj.paper = form.paper.trim();
-        if (form.subject.trim()) obj.subject = form.subject.trim();
-        if (typeof obj.question === "string") {
-          obj.question = obj.question.replace(/\\n/g, "\n").replace(/([^\n])Select the correct answer/g, "$1\nSelect the correct answer");
-        }
-        if (Array.isArray(obj.options)) {
-          obj.options = obj.options.map((o) => (typeof o === "string" ? o.replace(/\bonlv\b/gi, "only") : o));
-        }
-        return obj;
-      });
+      const items = Array.isArray(parsed) ? parsed : [parsed];
       const res = await fetch("/api/admin/pyqs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -663,20 +700,6 @@ export default function PyqStudioClient() {
           >
             Existing PYQ Bank ({records.length})
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setForm(EMPTY_FORM);
-              setOriginalSnapshot(JSON.stringify(EMPTY_FORM));
-              setShowBilingualFields(false);
-              setActiveTab("single");
-            }}
-            className={`h-9 whitespace-nowrap rounded-xl px-3.5 text-xs font-bold transition ${
-              adminTabClass(activeTab === "single" && !form.id, "create")
-            }`}
-          >
-            + Add New PYQ
-          </button>
 
           {form.id && (
             <button
@@ -696,7 +719,7 @@ export default function PyqStudioClient() {
               adminTabClass(activeTab === "bulk", "create")
             }`}
           >
-            Bulk Paste JSON
+            Add New PYQ
           </button>
           <button
             type="button"
@@ -1152,7 +1175,7 @@ export default function PyqStudioClient() {
                     type="text"
                     list="exam-suggestions"
                     value={form.examName}
-                    onChange={(e) => setForm({ ...form, examName: e.target.value })}
+                    onChange={(e) => { setForm({ ...form, examName: e.target.value }); setLockedMetaFields((p) => ({ ...p, examName: true })); }}
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
                     placeholder="OPSC ASO"
                     required
@@ -1171,7 +1194,7 @@ export default function PyqStudioClient() {
                   <input
                     type="text"
                     value={form.year}
-                    onChange={(e) => setForm({ ...form, year: e.target.value })}
+                    onChange={(e) => { setForm({ ...form, year: e.target.value }); setLockedMetaFields((p) => ({ ...p, year: true })); }}
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
                     placeholder="2022"
                     required
@@ -1185,7 +1208,7 @@ export default function PyqStudioClient() {
                   <input
                     type="text"
                     value={form.paper}
-                    onChange={(e) => setForm({ ...form, paper: e.target.value })}
+                    onChange={(e) => { setForm({ ...form, paper: e.target.value }); setLockedMetaFields((p) => ({ ...p, paper: true })); }}
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
                     placeholder="Paper 1"
                     required
@@ -1202,8 +1225,8 @@ export default function PyqStudioClient() {
                     type="text"
                     list="subject-suggestions"
                     value={form.subject}
-                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                    onChange={(e) => { setForm({ ...form, subject: e.target.value }); setLockedMetaFields((p) => ({ ...p, subject: true })); }}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 min-w-0 truncate"
                     placeholder="General Awareness"
                     required
                   />
@@ -1222,7 +1245,7 @@ export default function PyqStudioClient() {
                     type="text"
                     list="topic-suggestions"
                     value={form.topic}
-                    onChange={(e) => setForm({ ...form, topic: e.target.value })}
+                    onChange={(e) => { setForm({ ...form, topic: e.target.value }); setLockedMetaFields((p) => ({ ...p, topic: true })); }}
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
                     placeholder="Indian Economy & Current Affairs"
                     required
@@ -1492,188 +1515,136 @@ export default function PyqStudioClient() {
                 </div>
 
                 {/* Exam / Subject Tag */}
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className={previewTheme === "dark" ? "text-slate-400" : "text-slate-600"}>
-                    {form.subject} · <strong className="font-semibold">{form.topic}</strong>
-                  </span>
-                  <span
-                    className={`rounded px-2 py-0.5 text-[11px] font-bold ${
-                      previewTheme === "dark"
-                        ? "bg-slate-800 text-slate-300"
-                        : "bg-slate-100 text-slate-700"
-                    }`}
+                <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
+    <button type="button" onClick={() => {  const parsed = parseRawExamText(rawExamText, form);  if (parsed.length > 0) setBulkJson(JSON.stringify(parsed, null, 2));}} className="rounded-lg bg-[#176b3c] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#125630] whitespace-nowrap">Convert to JSON</button>
+  <button
+                    type="button"
+                    onClick={() => {
+                      const parsed = parseRawExamText(rawExamText, {
+                        examName: form.examName,
+                        year: form.year,
+                        paper: form.paper,
+                        subject: form.subject,
+                        topic: form.topic,
+                      });
+                      if (parsed.length === 0) {
+                        setBanner({
+                          type: "err",
+                          text: "Could not detect questions. Format: 1. Question (A) Opt1 (B) Opt2 (C) Opt3 (D) Opt4 Ans: C",
+                        });
+                      } else {
+                        setBulkJson(JSON.stringify(parsed, null, 2));
+                        setBanner({
+                          type: "ok",
+                          text: `Converted ${parsed.length} raw questions into structured JSON with 4 option explanations!`,
+                        });
+                      }
+                    }}
+                    className="rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-teal-900 transition hover:bg-teal-100"
                   >
-                    {form.examName} · {form.year} · {form.paper}
-                  </span>
-                </div>
-
-                {/* Question Text */}
-                <div
-                  className={`whitespace-pre-line text-sm font-bold leading-relaxed ${
-                    previewTheme === "dark" ? "text-white" : "text-slate-900"
-                  }`}
-                >
-                  {activePreviewQuestion.trim() || "Your question preview will appear here as you type..."}
-                </div>
-
-                {/* 4 Options Preview */}
-                <div className="space-y-2">
-                  {[0, 1, 2, 3].map((idx) => {
-                    const letter = String.fromCharCode(65 + idx);
-                    const isCorrect = form.answerIndex === idx;
-                    const optLabel = activePreviewOptions[idx]?.trim() || `Option ${letter}`;
-                    return (
-                      <div
-                        key={letter}
-                        className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
-                          isCorrect
-                            ? previewTheme === "dark"
-                              ? "border-emerald-500/70 bg-emerald-950/60 font-bold text-emerald-200"
-                              : "border-emerald-600 bg-emerald-50 font-bold text-emerald-950"
-                            : previewTheme === "dark"
-                            ? "border-slate-800 bg-slate-900/70 text-slate-300"
-                            : "border-slate-200 bg-slate-50/70 text-slate-800"
-                        }`}
-                      >
-                        <span>
-                          {letter}. {optLabel}
-                        </span>
-                        {isCorrect && (
-                          <span
-                            className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-extrabold ${
-                              previewTheme === "dark"
-                                ? "bg-emerald-500/20 text-emerald-300"
-                                : "bg-emerald-600 text-white"
-                            }`}
-                          >
-                            Official Key
-                          </span>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* High-Contrast Verified Explanation Box */}
-                <div
-                  className={`rounded-xl border p-3.5 text-xs ${
-                    previewTheme === "dark"
-                      ? "border-emerald-700/60 bg-emerald-950/40"
-                      : "border-emerald-300 bg-[#edf8f1]"
-                  }`}
-                >
-                  <p
-                    className={`font-extrabold ${
-                      previewTheme === "dark" ? "text-emerald-400" : "text-[#145c34]"
-                    }`}
+                    Convert to JSON
+                  </button>
+    <button
+                    type="button"
+                    onClick={() => {
+                      try {
+                        setBulkJson(JSON.stringify(JSON.parse(bulkJson), null, 2));
+                        setBanner({ type: "ok", text: "Formatted JSON." });
+                      } catch {
+                        setBanner({ type: "err", text: "Invalid JSON to format." });
+                      }
+                    }}
+                    className="rounded-lg border border-[#cfe0d5] bg-white px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[#193326] hover:bg-[#f2f8f4]"
                   >
-                    Verified Explanation:
-                  </p>
-                  <p
-                    className={`mt-1 whitespace-pre-line leading-relaxed ${
-                      previewTheme === "dark" ? "text-slate-100" : "text-slate-900"
-                    }`}
-                  >
-                    {form.explanation.trim() || "Add a verified explanation to preview it here."}
-                  </p>
-                </div>
-
-                {/* High-Contrast Distractor Breakdown Box */}
-                <div
-                  className={`space-y-2.5 rounded-xl border p-3.5 text-xs ${
-                    previewTheme === "dark"
-                      ? "border-slate-800 bg-slate-900/80"
-                      : "border-slate-200 bg-slate-50"
-                  }`}
-                >
-                  <p
-                    className={`font-extrabold uppercase tracking-wider ${
-                      previewTheme === "dark" ? "text-slate-300" : "text-slate-700"
-                    }`}
-                  >
-                    WHY OTHER OPTIONS ARE INCORRECT (3)
-                  </p>
-                  {[0, 1, 2, 3]
-                    .filter((idx) => idx !== form.answerIndex)
-                    .map((idx) => {
-                      const letter = String.fromCharCode(65 + idx);
-                      return (
-                        <div
-                          key={letter}
-                          className={`border-t pt-2 ${
-                            previewTheme === "dark" ? "border-slate-800" : "border-slate-200"
-                          }`}
-                        >
-                          <p
-                            className={`font-bold ${
-                              previewTheme === "dark" ? "text-slate-100" : "text-slate-900"
-                            }`}
-                          >
-                            Option {letter}: {form.options[idx]?.trim() || `Option ${letter}`}
-                          </p>
-                          <p
-                            className={`mt-0.5 leading-relaxed ${
-                              previewTheme === "dark" ? "text-slate-300" : "text-slate-700"
-                            }`}
-                          >
-                            {form.optionExplanations[idx]?.trim() ||
-                              "Enter specific distractor reasoning for this option."}
-                          </p>
-                        </div>
-                      );
-                    })}
-                </div>
-              </div>
-            </div>
+                    Format JSON
+                  </button>
+    <button type="button" onClick={() => { setRawExamText(""); setBulkJson(""); }} className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#5d7368] hover:text-[#193326] whitespace-nowrap">Clear</button>
+  </div>
+</div>
+</div>
           )}
         </div>
       )}
 
       {/* TAB 3: BULK JSON IMPORT */}
       {activeTab === "bulk" && (
-        <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
-          {/* Shared Target Metadata for Both Raw Text & PDF AI Extractor */}
-          <div className="rounded-xl border border-[#dce8dd] bg-[#f8fbf8] p-3.5">
-            <p className="text-xs font-bold uppercase tracking-wide text-[#193326]">
-              Target Paper Metadata (Applied to Raw Text &amp; PDF Extract)
-            </p>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <input
-                list="exam-suggestions"
-                value={form.examName}
-                onChange={(e) => setForm({ ...form, examName: e.target.value })}
-                placeholder="Target Exam (e.g. UPSC CSE)"
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
-              />
-              <input
-                value={form.year}
-                onChange={(e) => setForm({ ...form, year: e.target.value })}
-                placeholder="Year (e.g. 2025)"
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
-              />
-              <input
-                value={form.paper}
-                onChange={(e) => setForm({ ...form, paper: e.target.value })}
-                placeholder="Paper (e.g. Paper-1)"
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
-              />
-              <input
-                list="subject-suggestions"
-                value={form.subject}
-                onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                placeholder="Subject (e.g. General Studies)"
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
-              />
-            </div>
-          </div>
-
-          {/* 2-Card Side-by-Side Extraction Grid */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {/* Left Card: Raw Text Auto-Convert */}
-            <div className="flex flex-col justify-between space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
-              <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-bold text-[#193326]">Raw Text → JSON</p>
+        <div data-admin-static-card="true" className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-5 items-start w-full">
+            {/* Card 1: Smart Paste Text / JSON */}
+            <div className="min-w-0 h-fit flex flex-col space-y-2.5 rounded-2xl border border-[#dce8dd] bg-white p-4 sm:p-5">
+              <div className="space-y-3">
+                <div className="relative flex flex-col items-center text-center gap-1.5">
+  <div>
+    <p className="text-sm font-bold text-[#193326]">Paste Text / JSON</p>
+    </div>
+  <div className="mt-1"></div>
+</div>
+                <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+                  <input
+                    list="exam-suggestions"
+                    value={form.examName}
+                    onChange={(e) => { setForm({ ...form, examName: e.target.value }); setLockedMetaFields((p) => ({ ...p, examName: true })); }}
+                    placeholder="Target Exam (e.g. OPSC ASO)"
+                    className="min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+                  />
+                  <input
+                    value={form.year}
+                    onChange={(e) => { setForm({ ...form, year: e.target.value }); setLockedMetaFields((p) => ({ ...p, year: true })); }}
+                    placeholder="Year (e.g. 2022)"
+                    className="min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+                  />
+                  <input
+                    value={form.paper}
+                    onChange={(e) => { setForm({ ...form, paper: e.target.value }); setLockedMetaFields((p) => ({ ...p, paper: true })); }}
+                    placeholder="Paper (e.g. Paper 1)"
+                    className="min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+                  />
+                  <input
+                    list="subject-suggestions"
+                    value={form.subject}
+                    onChange={(e) => { setForm({ ...form, subject: e.target.value }); setLockedMetaFields((p) => ({ ...p, subject: true })); }}
+                    placeholder="Subject (e.g. General Studies)"
+                    className="min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#176b3c]"
+                  />
+                </div>
+                <textarea
+                  rows={5}
+                  value={rawExamText}
+                  onChange={(e) => setRawExamText(e.target.value)}
+                  onPaste={(e) => {
+                    const raw = e.clipboardData.getData("text");
+                    const trimmed = raw.trim();
+                    if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+                      try {
+                        const parsedJson = JSON.parse(trimmed);
+                        e.preventDefault();
+                        const arr = Array.isArray(parsedJson) ? parsedJson : [parsedJson];
+                        setBulkJson(JSON.stringify(arr, null, 2));
+                        setBanner({ type: "ok", text: `Loaded ${arr.length} JSON questions into review.` });
+                        return;
+                      } catch {}
+                    }
+                    const converted = parseRawExamText(raw, {
+                      examName: form.examName,
+                      year: form.year,
+                      paper: form.paper,
+                      subject: form.subject,
+                      topic: form.topic,
+                    });
+                    if (converted.length > 0) {
+                      setBulkJson(JSON.stringify(converted, null, 2));
+                      const inferred = inferMetaFromText(raw);
+                      const firstItem = converted[0] || {};
+                      setForm((prev) => mergeSmartForm(prev, { ...inferred, ...firstItem }, lockedMetaFields));
+                      setBanner({ type: "ok", text: `Auto-converted ${converted.length} pasted questions & synced metadata.` });
+                    }
+                  }}
+                  className="w-full rounded-xl border border-slate-300 bg-white p-3 text-xs text-slate-800 outline-none focus:border-[#176b3c]"
+                  placeholder={"1. Which article deals with Supreme Court original jurisdiction?\n(A) Article 124 (B) Article 131 (C) Article 136 (D) Article 143\nAns: B\nExp: Article 131 grants original jurisdiction in federal disputes."}
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => {
@@ -1697,63 +1668,130 @@ export default function PyqStudioClient() {
                         });
                       }
                     }}
-                    className="rounded-lg border border-teal-300 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-900 transition hover:bg-teal-100"
+                    className="rounded-lg bg-[#176b3c] px-3 py-1 font-semibold text-white hover:bg-[#125630]"
                   >
-                    Auto-Parse Raw Text → JSON
+                    Convert to JSON
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      try {
+                        setBulkJson(JSON.stringify(JSON.parse(bulkJson), null, 2));
+                        setBanner({ type: "ok", text: "Formatted JSON." });
+                      } catch {
+                        setBanner({ type: "err", text: "Invalid JSON to format." });
+                      }
+                    }}
+                    className="rounded-lg border border-[#cfe0d5] bg-white px-2.5 py-1 font-semibold text-[#193326] hover:bg-[#f2f8f4]"
+                  >
+                    Format JSON
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setRawExamText(""); setBulkJson(""); }}
+                    className="rounded-lg px-2 py-1 font-medium text-[#5d7368] hover:text-[#193326]"
+                  >
+                    Clear
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const sample = [
+                        {
+                          examName: form.examName || "OPSC ASO",
+                          year: form.year || "2022",
+                          paper: form.paper || "Paper 1",
+                          subject: form.subject || "General Awareness",
+                          topic: form.topic || "Indian Polity",
+                          question: "Exact question text",
+                          options: ["Option A", "Option B", "Option C", "Option D"],
+                          answerIndex: 0,
+                          explanation: "Concise verified explanation referencing the official answer key.",
+                        },
+                      ];
+                      const prompt = [
+                        "Convert every MCQ from the attached PDF/image into a valid JSON array ONLY (no markdown fences, no extra text).",
+                        "Use this exact object schema for each question:",
+                        JSON.stringify(sample, null, 2),
+                        "Rules: options must have 4 strings; answerIndex must be 0, 1, 2, or 3; preserve exact numbers/dates.",
+                      ].join("\n\n");
+                      try {
+                        await navigator.clipboard.writeText(prompt);
+                        setBanner({ type: "ok", text: "Copied JSON format prompt to clipboard." });
+                      } catch {
+                        setBanner({ type: "err", text: "Could not copy prompt automatically." });
+                      }
+                    }}
+                    className="rounded-lg border border-[#cfe0d5] bg-[#f4faf6] px-2.5 py-1 font-semibold text-[#176b3c] hover:bg-[#e6f3ea]"
+                  >
+                    Copy JSON Prompt
                   </button>
                 </div>
-                <textarea
-                  rows={7}
-                  value={rawExamText}
-                  onChange={(e) => setRawExamText(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white p-3 text-xs"
-                  placeholder={"1. Which article deals with Supreme Court original jurisdiction?\n(A) Article 124 (B) Article 131 (C) Article 136 (D) Article 143\nAns: B\nExp: Article 131 grants original jurisdiction in federal disputes."}
-                />
               </div>
             </div>
 
-            {/* Right Card: PDF / Image Gemini AI Extractor */}
-            <PyqPdfExtractorCard
-              examName={form.examName}
-              year={form.year}
-              paper={form.paper}
-              subject={form.subject}
-              onQuestionsExtracted={(items) => setBulkJson(JSON.stringify(items, null, 2))}
-              onStatusBanner={(b) => setBanner(b)}
-            />
+            {/* Card 2: PDF & Answer Key Extractor */}
+            <div className="min-w-0 h-fit rounded-2xl border border-[#dce8dd] bg-[#fbfdfb] p-4 sm:p-5">
+              <PyqPdfExtractorCard
+                examName={form.examName}
+                year={form.year}
+                paper={form.paper}
+                subject={form.subject}
+                onQuestionsExtracted={(items) => {
+                  setBulkJson(JSON.stringify(items, null, 2));
+                  const first = Array.isArray(items) ? items[0] : null;
+                  const fromText = inferMetaFromText(JSON.stringify(items?.slice?.(0, 2) || []));
+                  setForm((prev) => mergeSmartForm(prev, { ...fromText, ...(first || {}) }, lockedMetaFields));
+                }}
+                onStatusBanner={(banner) => setBanner(banner)}
+              />
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-bold text-[#193326]">Step 2: Review Structured JSON &amp; Publish</p>
-            {bulkJson.trim() && (() => {
-              const st = parseBulkJsonStatus(bulkJson);
-              return st.valid ? (
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-[#176b3c] border border-emerald-200">
-                  Valid JSON ? ({st.count} {st.count === 1 ? "question" : "questions"} ready)
-                </span>
-              ) : (
-                <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-700 border border-rose-200">
-                  Invalid JSON Array ?
-                </span>
-              );
-            })()}
-          </div>
-          <textarea
-            rows={12}
-            value={bulkJson}
-            onChange={(e) => setBulkJson(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs"
-            placeholder={`[\n  {\n    "examName": "OPSC ASO",\n    "year": "2022",\n    "paper": "Paper 1",\n    "subject": "General Awareness",\n    "topic": "Indian Polity",\n    "question": "Sample question text...",\n    "options": ["Opt A", "Opt B", "Opt C", "Opt D"],\n    "answerIndex": 1,\n    "explanation": "Verified explanation..."\n  }\n]`}
-          />
-          <div className="flex justify-end">
-            <button
-              type="button"
-              disabled={saving || !parseBulkJsonStatus(bulkJson).valid}
-              onClick={handleBulkImport}
-              className="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800 disabled:opacity-50"
-            >
-              {saving ? "Importing..." : "Import & Publish All"}
-            </button>
+          {/* Bottom Dock: Review & Publish */}
+          <div className="space-y-2.5 rounded-2xl border border-[#dce8dd] bg-white p-4 sm:p-5">
+            <div className="flex flex-col items-center justify-center gap-2 text-center">
+  <p className="text-sm font-bold text-[#193326]">Review Questions (JSON)</p>
+              {bulkJson.trim() && (() => {
+                const st = parseBulkJsonStatus(bulkJson);
+                return st.valid ? (
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-[#176b3c]">
+                    Valid JSON ({st.count} {st.count === 1 ? "question" : "questions"} ready)
+                  </span>
+                ) : (
+                  <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-700">
+                    Invalid JSON Array
+                  </span>
+                );
+              })()}
+            </div>
+            <textarea
+              rows={10}
+              value={bulkJson}
+              onChange={(e) => {
+                const nextJson = e.target.value;
+                setBulkJson(nextJson);
+                try {
+                  const parsed = JSON.parse(nextJson);
+                  const first = Array.isArray(parsed) ? parsed[0] : parsed;
+                  if (first && typeof first === "object") {
+                    setForm((prev) => mergeSmartForm(prev, first, lockedMetaFields));
+                  }
+                } catch {}
+              }}
+              className="min-h-[240px] w-full rounded-xl border border-slate-200 bg-[#fbfdfb] p-3.5 font-mono text-xs leading-relaxed text-slate-800 outline-none focus:border-[#176b3c]"
+              placeholder={`[\n  {\n    "examName": "OPSC ASO",\n    "year": "2022",\n    "paper": "Paper 1",\n    "subject": "General Awareness",\n    "topic": "Indian Polity",\n    "question": "Sample question text...",\n    "options": ["Opt A", "Opt B", "Opt C", "Opt D"],\n    "answerIndex": 1,\n    "explanation": "Verified explanation..."\n  }\n]`}
+            />
+            <div className="flex justify-center">
+              <button
+                type="button"
+                disabled={saving || !parseBulkJsonStatus(bulkJson).valid}
+                onClick={handleBulkImport}
+                className="rounded-lg bg-[#176b3c] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#125630] disabled:opacity-50"
+              >
+                {saving ? "Importing..." : "Import & Publish All"}
+              </button>
+            </div>
           </div>
         </div>
       )}

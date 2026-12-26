@@ -1,5 +1,6 @@
 "use client";
 import { ALL_PYQ_DATASETS } from "../data/pyqMasterRegistry";
+import PyqExplorer from "./PyqExplorer";
 
 const REGISTRY_QUESTIONS: Question[] = ALL_PYQ_DATASETS.flatMap((ds) =>
   (ds.questions || []).map((q: any, idx: number) => {
@@ -197,6 +198,7 @@ const curatedCatalog: PaperCard[] = [
   { id: "upsc-cse-2025-csat-full", exam: "UPSC CSE", title: "UPSC CSE CSAT Paper-2 2025", subject: "CSAT", category: "pyq", year: "2025", paper: "CSAT (Paper 2)", shift: "", questionsCount: 80, durationMinutes: 120, marksPerQuestion: 2.5, negativeMark: 0.833, expectedCutoffPercent: 33, isBilingual: false },
   { id: "upsc-cse-2024-p1-full", exam: "UPSC CSE", title: "UPSC CSE Paper-1 2024", subject: "General Studies", category: "pyq", year: "2024", paper: "GS Paper 1", shift: "Series B Official", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0.666, expectedCutoffPercent: 45, isBilingual: false },
   { id: "upsc-cse-2024-csat-full", exam: "UPSC CSE", title: "UPSC CSE CSAT Paper-2 2024", subject: "CSAT", category: "pyq", year: "2024", paper: "CSAT (Paper 2)", shift: "Series A Official", questionsCount: 80, durationMinutes: 120, marksPerQuestion: 2.5, negativeMark: 0.833, expectedCutoffPercent: 33, isBilingual: false },
+  { id: "upsc-cse-2020-p1-full", exam: "UPSC CSE", title: "UPSC CSE Paper-1 2020", subject: "General Studies", category: "pyq", year: "2020", paper: "GS Paper 1", shift: "Series B Official", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0.666, expectedCutoffPercent: 45, isBilingual: false },
   { id: "upsc-cse-2023-csat-full", exam: "UPSC CSE", title: "UPSC CSE CSAT Paper-2 2023", subject: "CSAT", category: "pyq", year: "2023", paper: "CSAT (Paper 2)", shift: "", questionsCount: 80, durationMinutes: 120, marksPerQuestion: 2.5, negativeMark: 0.833, expectedCutoffPercent: 33, isBilingual: false },
   { id: "upsc-cse-2023-p1-full", exam: "UPSC CSE", title: "UPSC CSE Paper-1 2023", subject: "General Studies", category: "pyq", year: "2023", paper: "Paper-1", shift: "", questionsCount: 100, durationMinutes: 120, marksPerQuestion: 2, negativeMark: 0.66, expectedCutoffPercent: 45, isBilingual: false },
   { id: "ugc-net-gp-2026-p1-full", exam: "UGC NET", title: "UGC NET June 2026 Paper I (General Paper)", subject: "Paper I", category: "pyq", year: "2026", paper: "Paper I (General Paper)", shift: "June 2026 Official", questionsCount: 50, durationMinutes: 60, marksPerQuestion: 2, negativeMark: 0, expectedCutoffPercent: 60, isBilingual: false },
@@ -1311,6 +1313,15 @@ const curatedCatalog: PaperCard[] = [
   }
 
 ];
+
+const ALL_REGISTRY_EXAMS: string[] = Array.from(
+  new Set([
+    ...ALL_PYQ_DATASETS.map((ds) => String(ds.examName || "").trim()).filter(Boolean),
+    ...curatedCatalog.map((c) => String(c.exam || "").trim()).filter(Boolean),
+  ])
+).sort((a, b) => a.localeCompare(b));
+
+
 /* AUTO_REGISTRY_CARDS_ENABLED */
 (() => {
   const normKey = (s: string) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -1705,6 +1716,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   }, [initialResolvedExam]);
 
   const [examSearch, setExamSearch] = useState("");
+  const [workspaceMode, setWorkspaceMode] = useState<"explorer" | "papers">("explorer");
 
   const [examDropdownOpen, setExamDropdownOpen] = useState(false);
 
@@ -3493,6 +3505,47 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
+            {/* WORKSPACE_MODE_SWITCH */}
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-2.5 shadow-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setWorkspaceMode("explorer")}
+                  className={`rounded-xl px-4 py-2 text-xs font-extrabold transition ${
+                    workspaceMode === "explorer"
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "bg-background text-text-secondary border border-border hover:border-emerald-500/50 hover:text-text-primary"
+                  }`}
+                >
+                  Smart Explorer &amp; Mini-Sets
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWorkspaceMode("papers")}
+                  className={`rounded-xl px-4 py-2 text-xs font-extrabold transition ${
+                    workspaceMode === "papers"
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "bg-background text-text-secondary border border-border hover:border-emerald-500/50 hover:text-text-primary"
+                  }`}
+                >
+                  Full Official Papers ({counts.pyq})
+                </button>
+              </div>
+              <span className="hidden sm:inline text-[11px] font-medium text-text-secondary pr-2">
+                {workspaceMode === "explorer"
+                  ? "Filter by Exam, Year, Subject, Topic & Sub-topic ? 25-Q Mini-Sets ? Trend Matrix"
+                  : "Complete year-wise official papers in CBT & Tutor mode"}
+              </span>
+            </div>
+
+            {workspaceMode === "explorer" && (
+              <div className="mt-4">
+                <PyqExplorer inline initialExam={selectedExam || "All"} bookmarkedIds={bookmarkedIds} onToggleBookmark={toggleBookmark} />
+              </div>
+            )}
+
+            {workspaceMode === "papers" && (
+              <div>
             {/* EXAM SELECTOR BAR */}
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4 text-text-primary shadow-md relative">
@@ -3549,7 +3602,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       <div className="mt-2 max-h-60 space-y-1 overflow-y-auto pr-0.5">
 
-                        {availableExams.filter((ex) => !examSearch.trim() || ex.toLowerCase().includes(examSearch.trim().toLowerCase())).map((exam) => (
+                        {ALL_REGISTRY_EXAMS.filter((ex) => !examSearch.trim() || ex.toLowerCase().includes(examSearch.trim().toLowerCase())).map((exam) => (
 
                           <button
 
@@ -3922,6 +3975,8 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
               </div>
 
             </section>
+              </div>
+            )}
 
           </>
 
@@ -4110,7 +4165,6 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
               </div>
 
             )}
-
           </div>
 
         )}

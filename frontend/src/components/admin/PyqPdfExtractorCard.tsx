@@ -379,8 +379,8 @@ export default function PyqPdfExtractorCard({
   return (
     <div className="flex flex-col justify-between space-y-3 rounded-xl border border-indigo-200 bg-indigo-50/40 p-4">
       <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-bold text-[#193326]">PDF / Image AI Extractor (Gemini)</p>
+        <div className="flex flex-wrap items-center text-center justify-center items-center gap-2">
+          <p className="text-sm font-bold text-[#193326]">PDF & Answer Key</p>
           {selectedFile && !extracting && (
             <button
               type="button"
@@ -410,10 +410,8 @@ export default function PyqPdfExtractorCard({
           <span className="text-xs font-bold text-indigo-900">
             {selectedFile
               ? `1. Question Paper: ${selectedFile.name} (${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB)`
-              : "1. Upload Question Paper PDF / Image (Required)"}
-          </span>
-          <span className="mt-0.5 text-[11px] text-slate-500">
-            Auto-chunks large PDFs • Reads pair tables &amp; generates 4-option explanations
+              : "1. Upload Question Paper PDF / Image"
+          }
           </span>
         </label>
 
@@ -431,10 +429,10 @@ export default function PyqPdfExtractorCard({
             <span className="truncate text-xs font-semibold text-emerald-900">
               {answerKeyFile
                 ? `2. Answer Key: ${answerKeyFile.name}`
-                : "2. Optional: Upload Separate Answer Key PDF / Image"}
+                : "2. Optional: Upload Answer Key PDF / Image"}
             </span>
             <span className="ml-2 shrink-0 rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-              {answerKeyFile ? "Loaded" : "Optional"}
+              {answerKeyFile ? "Loaded" : null}
             </span>
           </label>
           {answerKeyFile && !extracting && (
@@ -460,7 +458,7 @@ export default function PyqPdfExtractorCard({
             value={setHint}
             onChange={(e) => setSetHint(e.target.value)}
             disabled={extracting}
-            placeholder="Key Set (e.g. Set A)"
+            placeholder="Set (A/B)"
             title="If Answer Key PDF has multiple sets (A/B/C/D), enter your paper's Set"
             className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-indigo-500"
           />
@@ -489,7 +487,7 @@ export default function PyqPdfExtractorCard({
         )}
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-center gap-2">
         {extracting && (
           <button
             type="button"
@@ -507,7 +505,7 @@ export default function PyqPdfExtractorCard({
           onClick={handleExtract}
           className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-800 disabled:opacity-50"
         >
-          {extracting ? "Extracting with Gemini..." : "Extract PYQs from PDF → JSON"}
+          {extracting ? "Extracting with Gemini..." : "Extract Questions"}
         </button>
       </div>
     </div>
