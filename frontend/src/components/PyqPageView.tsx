@@ -3422,35 +3422,18 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 onClick={() => setActiveToolView("bookmarks-page")}
 
-                className="group relative overflow-hidden rounded-[18px] border border-rose-200/80 border-l-4 border-l-rose-400 bg-gradient-to-br from-[#FFE4E6]/85 via-[#FFF1F2]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(225,29,72,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#FFE4E6] hover:via-[#FFF1F2] hover:to-[#FFF8F9] hover:border-rose-300 hover:border-l-rose-500 hover:shadow-[0_14px_30px_-6px_rgba(225,29,72,0.24)] dark:border-rose-500/30 dark:border-l-rose-400 dark:from-rose-950/60 dark:via-rose-950/30 dark:to-slate-900 dark:text-slate-100 flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-[18px] border border-rose-200/80 border-l-4 border-l-rose-400 bg-gradient-to-br from-[#FFE4E6]/85 via-[#FFF1F2]/75 to-[#FFFFFF]   text-slate-900 shadow-[0_6px_20px_-6px_rgba(225,29,72,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#FFE4E6] hover:via-[#FFF1F2] hover:to-[#FFF8F9] hover:border-rose-300 hover:border-l-rose-500 hover:shadow-[0_14px_30px_-6px_rgba(225,29,72,0.24)] dark:border-rose-500/30 dark:border-l-rose-400 dark:from-rose-950/60 dark:via-rose-950/30 dark:to-slate-900 dark:text-slate-100 flex   min-h-[136px] flex flex-col items-center justify-center pt-5 pb-4 px-4 text-center"
 
               >
-
-                <div className="flex items-center justify-between gap-2">
-
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100 text-xl text-rose-700 shadow-xs ring-1 ring-rose-300/70 transition-transform duration-200 group-hover:scale-105 dark:bg-rose-500/20 dark:text-rose-300 dark:ring-rose-400/30">
-
-                    🔖
-
-                  </span>
-
-                  <span className="rounded-full bg-white/85 border border-rose-200/90 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-800 shadow-2xs dark:bg-rose-500/15 dark:border-rose-400/30 dark:text-rose-200">
-
-                    {bookmarkedIds.length} Saved
-
-                  </span>
-
-                </div>
-
-                <div className="mt-3.5">
-
-                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-rose-900 transition-colors dark:text-slate-100 dark:group-hover:text-rose-300">My Bookmark</h4>
-
-                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-snug dark:text-slate-400">Your pinned tricky questions</p>
-
-                </div>
-
-              </button>
+  <div className="flex flex-col items-center gap-1.5 mt-1">
+    <div className="flex items-center justify-center gap-2">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-100 text-rose-700 ring-rose-300/70 dark:bg-rose-500/20 dark:text-rose-300 dark:ring-rose-400/30 text-base shadow-xs ring-1 transition-transform duration-200 group-hover:scale-105">{"\u{1F516}"}</span>
+      <h4 className="text-sm font-bold text-slate-900 group-hover:text-rose-900 dark:text-slate-100 dark:group-hover:text-rose-300 transition-colors">My Bookmarks</h4>
+    </div>
+    <span className="mt-1 inline-flex rounded-full bg-white/85 border border-rose-200/90 text-rose-800 dark:bg-rose-500/15 dark:border-rose-400/30 dark:text-rose-200 px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-2xs">{bookmarkedIds.length} Saved</span>
+    <p className="font-mono text-[11px] text-slate-600 leading-snug dark:text-slate-400 text-center">Saved questions</p>
+  </div>
+</button>
 
 
 
@@ -3462,35 +3445,18 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 onClick={() => setActiveToolView("smart-quiz-hub")}
 
-                className="group relative overflow-hidden rounded-[18px] border border-amber-200/85 border-l-4 border-l-amber-400 bg-gradient-to-br from-[#FEF3C7]/90 via-[#FFFBEB]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(217,119,6,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#FEF3C7] hover:via-[#FFFBEB] hover:to-[#FFFDF5] hover:border-amber-300 hover:border-l-amber-500 hover:shadow-[0_14px_30px_-6px_rgba(217,119,6,0.24)] dark:border-amber-500/30 dark:border-l-amber-400 dark:from-amber-950/60 dark:via-amber-950/30 dark:to-slate-900 dark:text-slate-100 flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-[18px] border border-amber-200/85 border-l-4 border-l-amber-400 bg-gradient-to-br from-[#FEF3C7]/90 via-[#FFFBEB]/75 to-[#FFFFFF]   text-slate-900 shadow-[0_6px_20px_-6px_rgba(217,119,6,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#FEF3C7] hover:via-[#FFFBEB] hover:to-[#FFFDF5] hover:border-amber-300 hover:border-l-amber-500 hover:shadow-[0_14px_30px_-6px_rgba(217,119,6,0.24)] dark:border-amber-500/30 dark:border-l-amber-400 dark:from-amber-950/60 dark:via-amber-950/30 dark:to-slate-900 dark:text-slate-100 flex   min-h-[136px] flex flex-col items-center justify-center pt-5 pb-4 px-4 text-center"
 
               >
-
-                <div className="flex items-center justify-between gap-2">
-
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-xl text-[#78350F] shadow-xs ring-1 ring-amber-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-amber-500/20 dark:text-amber-200 dark:ring-amber-400/30">
-
-                    ⚡
-
-                  </span>
-
-                  <span className="rounded-full bg-white/85 border border-amber-200/90 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-900 shadow-2xs dark:bg-amber-500/15 dark:border-amber-400/30 dark:text-amber-200">
-
-                    {mistakesHistory.length} Mistakes
-
-                  </span>
-
-                </div>
-
-                <div className="mt-3.5">
-
-                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-amber-950 transition-colors dark:text-slate-100 dark:group-hover:text-amber-300">Smart Quiz</h4>
-
-                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-snug dark:text-slate-400">Re-attempt wrong questions by paper</p>
-
-                </div>
-
-              </button>
+  <div className="flex flex-col items-center gap-1.5 mt-1">
+    <div className="flex items-center justify-center gap-2">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-[#78350F] ring-amber-300/75 dark:bg-amber-500/20 dark:text-amber-200 dark:ring-amber-400/30 text-base shadow-xs ring-1 transition-transform duration-200 group-hover:scale-105">{"\u26A1"}</span>
+      <h4 className="text-sm font-bold text-slate-900 group-hover:text-amber-950 dark:text-slate-100 dark:group-hover:text-amber-300 transition-colors">Smart Quiz</h4>
+    </div>
+    <span className="mt-1 inline-flex rounded-full bg-white/85 border border-amber-200/90 text-amber-900 dark:bg-amber-500/15 dark:border-amber-400/30 dark:text-amber-200 px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-2xs">{mistakesHistory.length} Mistakes</span>
+    <p className="font-mono text-[11px] text-slate-600 leading-snug dark:text-slate-400 text-center">Retry wrong PYQs</p>
+  </div>
+</button>
 
 
 
@@ -3506,35 +3472,17 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 }}
 
-                className="group relative overflow-hidden rounded-[18px] border border-violet-200/85 border-l-4 border-l-violet-400 bg-gradient-to-br from-[#EDE9FE]/85 via-[#F5F3FF]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(124,58,237,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#EDE9FE] hover:via-[#F5F3FF] hover:to-[#FAF8FF] hover:border-violet-300 hover:border-l-violet-500 hover:shadow-[0_14px_30px_-6px_rgba(124,58,237,0.24)] dark:border-violet-500/30 dark:border-l-violet-400 dark:from-violet-950/60 dark:via-violet-950/30 dark:to-slate-900 dark:text-slate-100 flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-[18px] border border-violet-200/85 border-l-4 border-l-violet-400 bg-gradient-to-br from-[#EDE9FE]/85 via-[#F5F3FF]/75 to-[#FFFFFF]   text-slate-900 shadow-[0_6px_20px_-6px_rgba(124,58,237,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#EDE9FE] hover:via-[#F5F3FF] hover:to-[#FAF8FF] hover:border-violet-300 hover:border-l-violet-500 hover:shadow-[0_14px_30px_-6px_rgba(124,58,237,0.24)] dark:border-violet-500/30 dark:border-l-violet-400 dark:from-violet-950/60 dark:via-violet-950/30 dark:to-slate-900 dark:text-slate-100 flex   min-h-[136px] flex flex-col items-center justify-center pt-5 pb-4 px-4 text-center"
 
               >
-
-                <div className="flex items-center justify-between gap-2">
-
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-xl text-violet-800 shadow-xs ring-1 ring-violet-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-violet-500/20 dark:text-violet-300 dark:ring-violet-400/30">
-
-                    📓
-
-                  </span>
-
-                  <span className="rounded-full bg-white/85 border border-violet-200/90 px-2.5 py-0.5 font-mono text-[10px] font-bold text-violet-900 shadow-2xs dark:bg-violet-500/15 dark:border-violet-400/30 dark:text-violet-200">
-
-                    Notebook
-
-                  </span>
-
-                </div>
-
-                <div className="mt-3.5">
-
-                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-violet-950 transition-colors dark:text-slate-100 dark:group-hover:text-violet-300">Mistakes Notebook</h4>
-
-                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-snug dark:text-slate-400">Review wrong & skipped queries</p>
-
-                </div>
-
-              </button>
+  <div className="flex flex-col items-center gap-1.5 mt-1">
+    <div className="flex items-center justify-center gap-2">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-800 ring-violet-300/75 dark:bg-violet-500/20 dark:text-violet-300 dark:ring-violet-400/30 text-base shadow-xs ring-1 transition-transform duration-200 group-hover:scale-105">{"\u{1F4D3}"}</span>
+      <h4 className="text-sm font-bold text-slate-900 group-hover:text-violet-950 dark:text-slate-100 dark:group-hover:text-violet-300 transition-colors">Mistakes Notebook</h4>
+    </div>
+    <p className="font-mono text-[11px] text-slate-600 leading-snug dark:text-slate-400 text-center">Review missed sets</p>
+  </div>
+</button>
 
 
 
@@ -3546,35 +3494,17 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                 onClick={() => setActiveToolView("heatmap-page")}
 
-                className="group relative overflow-hidden rounded-[18px] border border-sky-200/85 border-l-4 border-l-sky-400 bg-gradient-to-br from-[#E0F2FE]/85 via-[#F0F9FF]/75 to-[#FFFFFF] p-4.5 text-left text-slate-900 shadow-[0_6px_20px_-6px_rgba(2,132,199,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#E0F2FE] hover:via-[#F0F9FF] hover:to-[#F6FBFF] hover:border-sky-300 hover:border-l-sky-500 hover:shadow-[0_14px_30px_-6px_rgba(2,132,199,0.24)] dark:border-sky-500/30 dark:border-l-sky-400 dark:from-sky-950/60 dark:via-sky-950/30 dark:to-slate-900 dark:text-slate-100 flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-[18px] border border-sky-200/85 border-l-4 border-l-sky-400 bg-gradient-to-br from-[#E0F2FE]/85 via-[#F0F9FF]/75 to-[#FFFFFF]   text-slate-900 shadow-[0_6px_20px_-6px_rgba(2,132,199,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#E0F2FE] hover:via-[#F0F9FF] hover:to-[#F6FBFF] hover:border-sky-300 hover:border-l-sky-500 hover:shadow-[0_14px_30px_-6px_rgba(2,132,199,0.24)] dark:border-sky-500/30 dark:border-l-sky-400 dark:from-sky-950/60 dark:via-sky-950/30 dark:to-slate-900 dark:text-slate-100 flex   min-h-[136px] flex flex-col items-center justify-center pt-5 pb-4 px-4 text-center"
 
               >
-
-                <div className="flex items-center justify-between gap-2">
-
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-xl text-sky-800 shadow-xs ring-1 ring-sky-300/75 transition-transform duration-200 group-hover:scale-105 dark:bg-sky-500/20 dark:text-sky-300 dark:ring-sky-400/30">
-
-                    📊
-
-                  </span>
-
-                  <span className="rounded-full bg-white/85 border border-sky-200/90 px-2.5 py-0.5 font-mono text-[10px] font-bold text-sky-900 shadow-2xs dark:bg-sky-500/15 dark:border-sky-400/30 dark:text-sky-200">
-
-                    Accuracy Map
-
-                  </span>
-
-                </div>
-
-                <div className="mt-3.5">
-
-                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-950 transition-colors dark:text-slate-100 dark:group-hover:text-sky-300">Memory Heatmap</h4>
-
-                  <p className="font-mono text-[11px] text-slate-600 mt-1 leading-snug dark:text-slate-400">Strong, average & weak areas</p>
-
-                </div>
-
-              </button>
+  <div className="flex flex-col items-center gap-1.5 mt-1">
+    <div className="flex items-center justify-center gap-2">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-800 ring-sky-300/75 dark:bg-sky-500/20 dark:text-sky-300 dark:ring-sky-400/30 text-base shadow-xs ring-1 transition-transform duration-200 group-hover:scale-105">{"\u{1F4CA}"}</span>
+      <h4 className="text-[13px] whitespace-nowrap font-bold text-slate-900 group-hover:text-sky-950 dark:text-slate-100 dark:group-hover:text-sky-300 transition-colors">Memory Heatmap</h4>
+    </div>
+    <p className="font-mono text-[11px] text-slate-600 leading-snug dark:text-slate-400 text-center mt-0.5">Topic accuracy view</p>
+  </div>
+</button>
 
             </div>
 
