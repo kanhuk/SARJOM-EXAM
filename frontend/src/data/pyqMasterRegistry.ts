@@ -69,7 +69,6 @@ import { osscCgl2024Oct20Questions } from "./osscCgl2024Oct20";
 import { osscCgl2025MainsGsQuestions } from "./osscCgl2025MainsGs";
 import { osscCgl2025MainsLangQuestions } from "./osscCgl2025MainsLang";
 import { osscCgl2025MainsMathQuestions } from "./osscCgl2025MainsMath";
-import { osscCgl2026Apr19Questions } from "./osscCgl2026Apr19";
 import { osscCgl2026MainsCompQuestions } from "./osscCgl2026MainsComp";
 import { osscCgl2026MainsGsQuestions } from "./osscCgl2026MainsGs";
 import { osscCgl2026MainsLangQuestions } from "./osscCgl2026MainsLang";
@@ -170,7 +169,6 @@ export const ALL_PYQ_DATASETS: PyqDatasetEntry[] = [
   { examName: "OSSC CGL", year: "2025", paper: "MainsGs", questions: osscCgl2025MainsGsQuestions },
   { examName: "OSSC CGL", year: "2025", paper: "MainsLang", questions: osscCgl2025MainsLangQuestions },
   { examName: "OSSC CGL", year: "2025", paper: "MainsMath", questions: osscCgl2025MainsMathQuestions },
-  { examName: "OSSC CGL", year: "2026", paper: "Apr19", questions: osscCgl2026Apr19Questions },
   { examName: "OSSC CGL", year: "2026", paper: "MainsComp", questions: osscCgl2026MainsCompQuestions },
   { examName: "OSSC CGL", year: "2026", paper: "MainsGs", questions: osscCgl2026MainsGsQuestions },
   { examName: "OSSC CGL", year: "2026", paper: "MainsLang", questions: osscCgl2026MainsLangQuestions },
