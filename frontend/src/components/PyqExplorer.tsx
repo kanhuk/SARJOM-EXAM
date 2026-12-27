@@ -127,6 +127,19 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
         });
       });
     }
+    const normalizeExam = (rawExam: unknown, rawYear: unknown, idOrTitle: string) => {
+      const ex = String(rawExam || "").trim();
+      const hay = `${ex} ${idOrTitle}`.toLowerCase();
+      if (/ag.?aso|advocate.?general.*aso/i.test(hay)) {
+        return { exam: "OPSC ASO", year: String(rawYear || "2025").trim() || "2025" };
+      }
+      return { exam: ex || "General", year: String(rawYear || "").trim() };
+    };
+    for (const q of out) {
+      const next = normalizeExam(q.exam, q.year, `${q.id} ${q.paper}`);
+      q.exam = next.exam;
+      if (!q.year || /ag.?aso/i.test(q.id)) q.year = next.year;
+    }
     return out;
   }, []);
 
@@ -749,15 +762,6 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
             </div>
 
             <div className="flex items-center gap-2">
-              {mistakeIds.length > 0 && viewMode === "hub" && (
-                <button
-                  type="button"
-                  onClick={launchMistakesPractice}
-                  className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs font-bold text-rose-600 dark:text-rose-300 hover:bg-rose-500/20"
-                >
-                  Mistakes ({mistakeIds.length})
-                </button>
-              )}
               {viewMode === "test" && !testSubmitted && (
                 <div className="flex items-center gap-2">
                   <span className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-extrabold text-amber-700 dark:text-amber-300">
@@ -776,21 +780,12 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
           </div>
         </div>
       ) : (
-        (mistakeIds.length > 0 || bookmarkIds.length > 0) && (
+        bookmarkIds.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs">
             <span className="font-semibold text-text-secondary">
               Quick Revision Vault:
             </span>
             <div className="flex flex-wrap items-center gap-2">
-              {mistakeIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={launchMistakesPractice}
-                  className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-600 dark:text-rose-300 hover:bg-rose-500/20"
-                >
-                  Mistakes Notebook ({mistakeIds.length})
-                </button>
-              )}
               {bookmarkIds.length > 0 && (
                 <button
                   type="button"
@@ -826,47 +821,32 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                 </div>
 
                 {/* EXAM */}
-                <div className="flex flex-col sm:flex-row sm:items-start gap-2">
-                  <span className="w-16 shrink-0 pt-1 text-[11px] font-bold uppercase text-text-secondary">Exam</span>
-                  <div className="flex flex-wrap gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedExam("All");
-                        setSelectedYear("All");
-                        setSelectedSubject("All");
-                        setSelectedTopic("All");
-                        setSelectedSubtopic("All");
-                      }}
-                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold border transition ${
-                        selectedExam === "All"
-                          ? "border-emerald-500 bg-emerald-600 text-white"
-                          : "border-border bg-background text-text-secondary hover:border-emerald-500/50"
-                      }`}
-                    >
-                      All Exams
-                    </button>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <label
+                    htmlFor="pyq-explorer-exam-select"
+                    className="w-16 shrink-0 text-[11px] font-bold uppercase text-text-secondary"
+                  >
+                    Exam
+                  </label>
+                  <select
+                    id="pyq-explorer-exam-select"
+                    value={selectedExam}
+                    onChange={(e) => {
+                      setSelectedExam(e.target.value);
+                      setSelectedYear("All");
+                      setSelectedSubject("All");
+                      setSelectedTopic("All");
+                      setSelectedSubtopic("All");
+                    }}
+                    className="w-full sm:w-auto min-w-[240px] rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-bold text-text-primary outline-none transition focus:border-emerald-500"
+                  >
+                    <option value="All">All Exams ({allQuestions.length})</option>
                     {examCounts.map(([exam, count]) => (
-                      <button
-                        key={exam}
-                        type="button"
-                        onClick={() => {
-                          setSelectedExam(exam);
-                          setSelectedYear("All");
-                          setSelectedSubject("All");
-                          setSelectedTopic("All");
-                          setSelectedSubtopic("All");
-                        }}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-semibold border transition ${
-                          selectedExam === exam
-                            ? "border-emerald-500 bg-emerald-600 text-white"
-                            : "border-border bg-background text-text-secondary hover:border-emerald-500/50"
-                        }`}
-                      >
-                        {exam} <span className="opacity-75 text-[10px]">{count}</span>
-                      </button>
+                      <option key={exam} value={exam}>
+                        {exam} ({count})
+                      </option>
                     ))}
-                  </div>
+                  </select>
                 </div>
 
                 {/* YEAR */}
@@ -1051,9 +1031,9 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
 
             {/* BLOCK 2: SUB-TOPIC MINI-SETS */}
             <div className="rounded-2xl border border-border bg-surface p-4 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex justify-center">
                 <div>
-                  <h3 className="text-sm font-extrabold">Sub-topic Sets</h3>
+                  <h3 className="text-sm font-extrabold text-center">Sub-topic Sets</h3>
                   <p className="text-xs text-text-secondary">
                     Short timed sets of up to {MINI_SET_SIZE} questions, grouped by Subject &amp; Topic. Tap any set pill to start.
                   </p>

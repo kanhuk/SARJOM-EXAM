@@ -436,14 +436,14 @@ const curatedCatalog: PaperCard[] = [
   { id: "opsc-aso-2022-p3-odia", exam: "OPSC ASO", title: "OPSC ASO 2022 Odia Language Official PYQ Set (Paper 3B)", subject: "Odia Language", category: "subject", year: "2022", paper: "Paper 3", shift: "27 Aug 2022 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
   { id: "opsc-aso-2022-p2-mathematics", exam: "OPSC ASO", title: "OPSC ASO 2022 Mathematics Official PYQ Set (Paper 2B)", subject: "Mathematics", category: "subject", year: "2022", paper: "Paper 2", shift: "27 Aug 2022 Official", questionsCount: 50, durationMinutes: 120, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
   { id: "opsc-aso-2022-p1-gs-subject", exam: "OPSC ASO", title: "OPSC ASO 2022 General Awareness Official PYQ Set (Paper 1)", subject: "General Awareness", category: "subject", year: "2022", paper: "Paper 1", shift: "27 Aug 2022 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 68, isBilingual: false },
-  { id: "opsc-ag-aso-2025-p1-gs", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 1: General Awareness (Series A)", subject: "General Awareness", category: "pyq", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
-  { id: "opsc-ag-aso-2025-p1-gs-subject", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 General Awareness Official PYQ Set (Paper 1)", subject: "General Awareness", category: "subject", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
-    { id: "opsc-ag-aso-2025-p2-combined", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 2: Reasoning & Mathematics (Series D)", subject: "Reasoning & Mathematics", category: "pyq", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 85, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
-  { id: "opsc-ag-aso-2025-p2-reasoning", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Reasoning & Mental Ability Official PYQ Set (Paper 2A)", subject: "Reasoning & Aptitude", category: "subject", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 35, durationMinutes: 40, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
-  { id: "opsc-ag-aso-2025-p2-mathematics", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Mathematics Official PYQ Set (Paper 2B)", subject: "Mathematics", category: "subject", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 50, durationMinutes: 50, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
-  { id: "opsc-ag-aso-2025-p3-combined", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Official Paper 3: English & Odia Language (Combined)", subject: "English and Odia Language", category: "pyq", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 178, durationMinutes: 120, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: true },
-  { id: "opsc-ag-aso-2025-p3-english", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 English Language Official PYQ Set (Paper 3A)", subject: "English Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
-  { id: "opsc-ag-aso-2025-p3-odia", exam: "OPSC AG ASO", title: "OPSC AG ASO 2025 Odia Language Official PYQ Set (Paper 3B)", subject: "Odia Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 78, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: true },
+  { id: "opsc-ag-aso-2025-p1-gs", exam: "OPSC ASO", title: "OPSC AG ASO 2025 Official Paper 1: General Awareness (Series A)", subject: "General Awareness", category: "pyq", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
+  { id: "opsc-ag-aso-2025-p1-gs-subject", exam: "OPSC ASO", title: "OPSC AG ASO 2025 General Awareness Official PYQ Set (Paper 1)", subject: "General Awareness", category: "subject", year: "2025", paper: "Paper 1", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
+    { id: "opsc-ag-aso-2025-p2-combined", exam: "OPSC ASO", title: "OPSC AG ASO 2025 Official Paper 2: Reasoning & Mathematics (Series D)", subject: "Reasoning & Mathematics", category: "pyq", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 85, durationMinutes: 90, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
+  { id: "opsc-ag-aso-2025-p2-reasoning", exam: "OPSC ASO", title: "OPSC AG ASO 2025 Reasoning & Mental Ability Official PYQ Set (Paper 2A)", subject: "Reasoning & Aptitude", category: "subject", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 35, durationMinutes: 40, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
+  { id: "opsc-ag-aso-2025-p2-mathematics", exam: "OPSC ASO", title: "OPSC AG ASO 2025 Mathematics Official PYQ Set (Paper 2B)", subject: "Mathematics", category: "subject", year: "2025", paper: "Paper 2", shift: "09 Nov 2025 Official", questionsCount: 50, durationMinutes: 50, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: false },
+  { id: "opsc-ag-aso-2025-p3-combined", exam: "OPSC ASO", title: "OPSC AG ASO 2025 Official Paper 3: English & Odia Language (Combined)", subject: "English and Odia Language", category: "pyq", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 178, durationMinutes: 120, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 70, isBilingual: true },
+  { id: "opsc-ag-aso-2025-p3-english", exam: "OPSC ASO", title: "OPSC AG ASO 2025 English Language Official PYQ Set (Paper 3A)", subject: "English Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 100, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: false },
+  { id: "opsc-ag-aso-2025-p3-odia", exam: "OPSC ASO", title: "OPSC AG ASO 2025 Odia Language Official PYQ Set (Paper 3B)", subject: "Odia Language", category: "subject", year: "2025", paper: "Paper 3", shift: "09 Nov 2025 Official", questionsCount: 78, durationMinutes: 60, marksPerQuestion: 1, negativeMark: 0.25, expectedCutoffPercent: 72, isBilingual: true },
 
 
 
@@ -1313,7 +1313,7 @@ const ALL_REGISTRY_EXAMS: string[] = Array.from(
     ...ALL_PYQ_DATASETS.map((ds) => String(ds.examName || "").trim()).filter(Boolean),
     ...curatedCatalog.map((c) => String(c.exam || "").trim()).filter(Boolean),
   ])
-).sort((a, b) => a.localeCompare(b));
+).sort((a, b) => a.localeCompare(b)).filter((name) => name.toLowerCase() !== "opsc ag aso");
 
 
 /* AUTO_REGISTRY_CARDS_ENABLED */
@@ -1516,9 +1516,8 @@ function resolveCanonicalExamName(rawName: string, catalogExams: string[]): stri
   }
 
   if (lower.includes("ag aso") || (lower.includes("auditor") && lower.includes("aso"))) {
-
-    return catalogExams.find((e) => e.toLowerCase() === "opsc ag aso") || "OPSC AG ASO";
-    if (lower.includes("ossc cgl")) return catalogExams.find((e) => e.toLowerCase() === "ossc cgl") || "OSSC CGL", "CUET PG";
+    return catalogExams.find((e) => e.toLowerCase() === "opsc aso") || "OPSC ASO";
+    if (lower.includes("ossc cgl")) return catalogExams.find((e) => e.toLowerCase() === "ossc cgl") || "OSSC CGL";
 
   }
 
