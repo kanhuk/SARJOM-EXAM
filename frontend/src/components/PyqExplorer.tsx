@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import ReportQuestionModal from "./ReportQuestionModal";
 import { ALL_PYQ_DATASETS } from "../data/pyqMasterRegistry";
 
 interface ExplorerQuestion {
@@ -25,6 +26,18 @@ interface PyqExplorerProps {
   inline?: boolean;
   bookmarkedIds?: string[];
   onToggleBookmark?: (questionId: string) => void;
+
+  onViewModeChange?: (mode: "hub" | "practice" | "test") => void;
+  onSessionComplete?: (payload: {
+    mode?: "cbt" | "tutor";
+    title: string;
+    questions: ExplorerQuestion[];
+    answers: Record<string, number>;
+    score: { correct: number; wrong: number; unattempted: number; netMarks: string | number };
+    secondsLeft: number;
+    durationMinutes?: number;
+    questionTimes?: Record<string, number>;
+  }) => void;
 }
 
 const PAGE_SIZE = 20;
@@ -74,7 +87,10 @@ function shuffleArray<T>(arr: T[]): T[] {
   return copy;
 }
 
-export default function PyqExplorer({ initialExam = "All", onClose, inline = false, bookmarkedIds: externalBookmarks, onToggleBookmark }: PyqExplorerProps) {
+export default function PyqExplorer({ initialExam = "All", onClose, inline = false, bookmarkedIds: externalBookmarks, onToggleBookmark,
+  onViewModeChange ,
+  onSessionComplete,
+}: PyqExplorerProps) {
   const allQuestions = useMemo<ExplorerQuestion[]>(() => {
     const out: ExplorerQuestion[] = [];
     const seen = new Set<string>();
@@ -165,6 +181,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
 
   // Workspace Mode: hub | practice | test
   const [viewMode, setViewMode] = useState<"hub" | "practice" | "test">("hub");
+  useEffect(() => { onViewModeChange?.(viewMode); }, [viewMode, onViewModeChange]);
   const [activeSetTitle, setActiveSetTitle] = useState<string>("");
   const [activeQuestions, setActiveQuestions] = useState<ExplorerQuestion[]>([]);
 
@@ -197,7 +214,14 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
   const [testIdx, setTestIdx] = useState<number>(0);
   const [testAnswers, setTestAnswers] = useState<Record<string, number>>({});
   const [testSubmitted, setTestSubmitted] = useState<boolean>(false);
+  const [testMode, setTestMode] = useState<"cbt" | "tutor">("cbt");
   const [secondsLeft, setSecondsLeft] = useState<number>(0);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [questionTimes, setQuestionTimes] = useState<Record<string, number>>({});
+  const [testReview, setTestReview] = useState<string[]>([]);
+  const [tutorRevealed, setTutorRevealed] = useState<Record<string, boolean>>({});
+  const activeTestQRef = React.useRef<string>("");
+  const finalizeTestRef = React.useRef<(remainingSecs: number) => void>(() => {});
 
   useEffect(() => {
     setMistakeIds(loadIdList(MISTAKES_KEY));
@@ -205,18 +229,26 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
   }, []);
 
   useEffect(() => {
-    if (viewMode !== "test" || testSubmitted || secondsLeft <= 0) return;
+    if (viewMode !== "test" || testSubmitted || isPaused) return;
     const t = window.setInterval(() => {
       setSecondsLeft((s) => {
+        if (s <= 0) return 0;
         if (s <= 1) {
-          setTestSubmitted(true);
+          window.setTimeout(() => finalizeTestRef.current(0), 0);
           return 0;
         }
         return s - 1;
       });
+      const qId = activeTestQRef.current;
+      if (qId) {
+        setQuestionTimes((prev) => ({
+          ...prev,
+          [qId]: (prev[qId] || 0) + 1,
+        }));
+      }
     }, 1000);
     return () => window.clearInterval(t);
-  }, [viewMode, testSubmitted, secondsLeft]);
+  }, [viewMode, testSubmitted, isPaused]);
 
   // Cascading Pools
   const examPool = useMemo(() => {
@@ -391,13 +423,19 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
     if (inline) window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const launchTimedTest = (qs: ExplorerQuestion[], title: string) => {
+  const launchTimedTest = (qs: ExplorerQuestion[], title: string, mode: "cbt" | "tutor" = "cbt") => {
+    setTestMode(mode);
+    submittedOnceRef.current = false;
     if (qs.length === 0) return;
     setActiveQuestions(qs);
     setActiveSetTitle(title);
     setTestIdx(0);
     setTestAnswers({});
     setTestSubmitted(false);
+    setIsPaused(false);
+    setQuestionTimes({});
+    setTestReview([]);
+    setTutorRevealed({});
     setSecondsLeft(Math.max(5, Math.round(qs.length * 1.2)) * 60);
     setViewMode("test");
     if (inline) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -406,7 +444,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
   const launchRandom15 = () => {
     const pool = filteredQuestions.length > 0 ? filteredQuestions : examPool;
     const picked = shuffleArray(pool).slice(0, Math.min(15, pool.length));
-    launchTimedTest(picked, `Random ${picked.length} Drill (${selectedExam === "All" ? "All Exams" : selectedExam})`);
+    launchTimedTest(picked, `Random ${picked.length} Drill (${selectedExam === "All" ? "All Exams" : selectedExam})`, "cbt");
   };
 
   const launchMistakesPractice = () => {
@@ -575,16 +613,94 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
     return { correct, wrong, unattempted, netMarks };
   }, [activeQuestions, testAnswers]);
 
-  const handleSubmitTest = () => {
-    for (const q of activeQuestions) {
-      const a = testAnswers[q.id];
-      if (a !== undefined && a !== q.answerIndex) {
-        saveMistakeToStorage(q.id);
+  const submittedOnceRef = React.useRef(false);
+  const finalizeTestSession = React.useCallback(
+    (remainingSecs: number) => {
+      if (submittedOnceRef.current) return;
+      submittedOnceRef.current = true;
+      for (const q of activeQuestions) {
+        const a = testAnswers[q.id];
+        if (a !== undefined && a !== q.answerIndex) {
+          saveMistakeToStorage(q.id);
+        }
       }
+      setMistakeIds(loadIdList(MISTAKES_KEY));
+      setTestSubmitted(true);
+      onSessionComplete?.({
+        mode: testMode,
+        title: activeSetTitle || "Explorer Timed Test",
+        questions: activeQuestions,
+        answers: testAnswers,
+        score: testScore,
+        secondsLeft: Math.max(0, remainingSecs),
+        durationMinutes: Math.max(5, Math.round(activeQuestions.length * 1.2)),
+        questionTimes,
+      });
+    },
+    [activeQuestions, testAnswers, testScore, activeSetTitle, testMode, questionTimes, onSessionComplete]
+  );
+  const handleSubmitTest = () => finalizeTestSession(secondsLeft);
+  finalizeTestRef.current = finalizeTestSession;
+
+  useEffect(() => {
+    if (viewMode === "test" && !testSubmitted && activeQuestions[testIdx]) {
+      activeTestQRef.current = activeQuestions[testIdx].id;
+    } else {
+      activeTestQRef.current = "";
     }
-    setMistakeIds(loadIdList(MISTAKES_KEY));
-    setTestSubmitted(true);
-  };
+  }, [viewMode, testSubmitted, activeQuestions, testIdx]);
+
+  const testHeaderMeta = useMemo(() => {
+    if (activeQuestions.length === 0) {
+      return { title: activeSetTitle || "Timed Test", badge: "" };
+    }
+    const curQ = activeQuestions[testIdx] || activeQuestions[0];
+    const exams = Array.from(new Set(activeQuestions.map((x) => String(x.exam || "").trim()).filter(Boolean)));
+    const years = Array.from(new Set(activeQuestions.map((x) => String(x.year || "").trim()).filter(Boolean)));
+    const papers = Array.from(new Set(activeQuestions.map((x) => String(x.paper || "").trim()).filter(Boolean)));
+    const subjects = Array.from(new Set(activeQuestions.map((x) => String(x.subject || "").trim()).filter(Boolean)));
+    const topics = Array.from(new Set(activeQuestions.map((x) => String(x.topic || "").trim()).filter(Boolean)));
+
+    const examPrefix =
+      exams.length === 1
+        ? exams[0] + (years.length === 1 ? " " + years[0] : "")
+        : "All Exams";
+
+    const singleTopic = topics.length === 1 ? topics[0] : "";
+    const singleSubj = subjects.length === 1 ? subjects[0] : "";
+    const hasDistinctTopic =
+      Boolean(singleTopic) &&
+      singleTopic.toLowerCase() !== "uncategorized" &&
+      singleTopic.toLowerCase() !== singleSubj.toLowerCase();
+
+    if (papers.length === 1 && subjects.length > 1) {
+      return {
+        title: examPrefix + " " + papers[0],
+        badge: curQ?.subject || papers[0],
+      };
+    }
+    if (hasDistinctTopic) {
+      return {
+        title: examPrefix + " · " + singleTopic,
+        badge: singleSubj || curQ?.subject || "",
+      };
+    }
+    if (singleSubj) {
+      const curTopic = String(curQ?.topic || "").trim();
+      const showCurTopic =
+        Boolean(curTopic) &&
+        curTopic.toLowerCase() !== "uncategorized" &&
+        curTopic.toLowerCase() !== singleSubj.toLowerCase();
+      return {
+        title: examPrefix + " · " + singleSubj,
+        badge: showCurTopic ? curTopic : papers.length === 1 ? papers[0] : "",
+      };
+    }
+    return {
+      title: activeSetTitle || examPrefix + " Drill",
+      badge: curQ?.subject || "",
+    };
+  }, [activeQuestions, testIdx, activeSetTitle]);
 
   const renderQuestionCard = (q: ExplorerQuestion, displayIndex: number) => {
     const picked = answers[q.id];
@@ -729,7 +845,53 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
     <div className={outerClass}>
       {/* Top Bar */}
       {(!inline || viewMode !== "hub") ? (
-        <div className={`${inline ? "rounded-2xl border border-border bg-surface" : "sticky top-0 z-20 border-b border-border bg-surface/95 backdrop-blur"}`}>
+                viewMode === "test" && !testSubmitted ? (
+          <header className="w-full rounded-2xl border border-border bg-surface px-3 sm:px-5 h-12 flex items-center justify-between gap-3 shadow-sm transition-colors">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="flex items-center gap-2 flex-shrink-0">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#00DDB0] animate-pulse" />
+                <span className="font-mono text-sm font-black tracking-wider text-text-primary">
+                  SARJOM <span className="font-semibold text-primary">EXAM</span>
+                </span>
+              </div>
+              <span className="text-slate-400 dark:text-slate-600 hidden sm:inline">|</span>
+              <span className="font-mono text-xs text-text-secondary font-semibold truncate" title={testHeaderMeta.title}>
+                {testHeaderMeta.title}
+              </span>
+              {testHeaderMeta.badge && (
+                <span className="hidden sm:inline-flex flex-shrink-0 rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold text-indigo-700 dark:text-indigo-300 max-w-[180px] truncate">
+                  {testHeaderMeta.badge}
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+              <div className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 sm:px-3 py-1 font-mono text-xs font-bold text-emerald-600 dark:text-amber-400 whitespace-nowrap">
+                <span>⏱</span>
+                <span>{formatTime(secondsLeft)}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPaused((p) => !p)}
+                className={`flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 font-mono text-xs font-bold transition whitespace-nowrap ${
+                  isPaused
+                    ? "border-amber-400 bg-amber-400/20 text-amber-700 dark:text-amber-300 hover:bg-amber-400/30"
+                    : "border-border bg-background text-text-primary hover:border-amber-400/60"
+                }`}
+              >
+                <span>{isPaused ? "▶" : "⏸"}</span>
+                <span>{isPaused ? "Resume" : "Pause"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleSubmitTest}
+                className="rounded-lg bg-[#00DDB0] px-3 sm:px-4 py-1.5 font-mono text-xs font-bold text-slate-950 transition hover:bg-[#00f2c3] whitespace-nowrap"
+              >
+                Submit Test
+              </button>
+            </div>
+          </header>
+        ) : (
+<div className={`${inline ? "rounded-2xl border border-border bg-surface" : "sticky top-0 z-20 border-b border-border bg-surface/95 backdrop-blur"}`}>
           <div className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 ${inline ? "" : "mx-auto max-w-7xl"}`}>
             <div className="flex items-center gap-3">
               {viewMode !== "hub" ? (
@@ -779,6 +941,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
             </div>
           </div>
         </div>
+        )
       ) : (
         bookmarkIds.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs">
@@ -980,41 +1143,42 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                     <div className="text-xs text-text-secondary mt-0.5">questions match</div>
                   </div>
 
-                  <button
-                    type="button"
-                    disabled={filteredQuestions.length === 0}
-                    onClick={() =>
-                      launchTimedTest(
-                        filteredQuestions,
-                        `Timed Test: ${selectedExam} · ${selectedSubject} (${filteredQuestions.length} Qs)`
-                      )
-                    }
-                    className="w-full rounded-xl bg-emerald-600 py-2.5 text-xs font-extrabold text-white transition hover:bg-emerald-700 disabled:opacity-40"
-                  >
-                    Take Timed Test
-                  </button>
-
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-border bg-background p-1">
                     <button
                       type="button"
                       disabled={filteredQuestions.length === 0}
-                      onClick={launchRandom15}
-                      className="rounded-xl border border-border bg-background py-2 text-xs font-bold transition hover:border-emerald-500 disabled:opacity-40"
+                      onClick={() =>
+                        launchTimedTest(
+                          filteredQuestions,
+                          `CBT Test: ${selectedExam} · ${selectedSubject} (${filteredQuestions.length} Qs)`,
+                          "cbt"
+                        )
+                      }
+                      className="rounded-lg bg-emerald-600 px-2 py-2 text-[11px] font-extrabold text-white transition hover:bg-emerald-700 disabled:opacity-40 whitespace-nowrap"
                     >
-                      Random 15
+                      CBT Test
                     </button>
                     <button
                       type="button"
                       disabled={filteredQuestions.length === 0}
                       onClick={() =>
-                        launchPractice(
+                        launchTimedTest(
                           filteredQuestions,
-                          `Practice: ${selectedExam} · ${selectedSubject} (${filteredQuestions.length} Qs)`
+                          `Tutor Mode: ${selectedExam} · ${selectedSubject} (${filteredQuestions.length} Qs)`,
+                          "tutor"
                         )
                       }
-                      className="rounded-xl border border-border bg-background py-2 text-xs font-bold transition hover:border-emerald-500 disabled:opacity-40"
+                      className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2 py-2 text-[11px] font-extrabold text-emerald-700 transition hover:bg-emerald-500/20 disabled:opacity-40 dark:text-emerald-300 whitespace-nowrap"
                     >
-                      View &amp; Practise
+                      Tutor Mode
+                    </button>
+                    <button
+                      type="button"
+                      disabled={filteredQuestions.length === 0}
+                      onClick={launchRandom15}
+                      className="rounded-lg border border-border bg-surface px-2 py-2 text-[11px] font-extrabold text-text-primary transition hover:border-emerald-500/50 disabled:opacity-40 whitespace-nowrap"
+                    >
+                      Random 15
                     </button>
                   </div>
 
@@ -1477,6 +1641,18 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                     <div className="text-[11px] text-text-secondary">Net Score</div>
                   </div>
                 </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background px-3 py-2 text-xs">
+                  <span className="font-bold text-text-primary">
+                    Accuracy:{" "}
+                    {testScore.correct + testScore.wrong > 0
+                      ? ((testScore.correct / (testScore.correct + testScore.wrong)) * 100).toFixed(1)
+                      : "0.0"}
+                    %
+                  </span>
+                  <span className="text-text-secondary">
+                    Attempted {testScore.correct + testScore.wrong} / {activeQuestions.length}
+                  </span>
+                </div>
                 <div className="mt-4 flex gap-2">
                   <button
                     type="button"
@@ -1485,6 +1661,24 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                   >
                     Review Solutions
                   </button>
+                  {testScore.wrong > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const wrongQs = activeQuestions.filter((q) => {
+                          const a = testAnswers[q.id];
+                          return a !== undefined && a !== q.answerIndex;
+                        });
+                        if (wrongQs.length > 0) {
+                          submittedOnceRef.current = false;
+                          launchTimedTest(wrongQs, `Retry Wrong: ${activeSetTitle}`);
+                        }
+                      }}
+                      className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20"
+                    >
+                      Retry Wrong ({testScore.wrong})
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => setViewMode("hub")}
@@ -1497,102 +1691,316 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
             ) : (
               (() => {
                 const q = activeQuestions[testIdx];
+                if (!q) return null;
                 const picked = testAnswers[q.id];
+                const isBookmarked = bookmarkSet.has(q.id);
+                const isMarked = testReview.includes(q.id);
+                const isTutorRevealed = testMode === "tutor" && (picked !== undefined || Boolean(tutorRevealed[q.id]));
+                const subjNorm = String(q.subject || "").trim().toLowerCase();
+                const topicVal = String(q.topic || "").trim();
+                const subVal = String(q.subtopic || "").trim();
+                const showTopic = Boolean(topicVal) && topicVal.toLowerCase() !== "uncategorized" && topicVal.toLowerCase() !== subjNorm;
+                const showSub = Boolean(subVal) && subVal.toLowerCase() !== "uncategorized" && subVal.toLowerCase() !== topicVal.toLowerCase() && subVal.toLowerCase() !== subjNorm;
+                const pillText = [showTopic ? topicVal : "", showSub ? subVal : ""].filter(Boolean).join(" › ");
+                const answeredCount = activeQuestions.filter((item) => testAnswers[item.id] !== undefined).length;
+                const unansweredCount = activeQuestions.length - answeredCount;
+
                 return (
                   <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                    <div className="lg:col-span-9 rounded-2xl border border-border bg-surface p-5 space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="font-extrabold text-emerald-600">
-                          Question {testIdx + 1} of {activeQuestions.length}
-                        </span>
-                        <span className="text-text-secondary">
-                          {q.exam} · {q.year} · {q.subject}
-                        </span>
+                    <div className="lg:col-span-9 rounded-2xl border border-border bg-surface p-5 flex flex-col justify-between gap-5 shadow-sm">
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 md:gap-3">
+                          <div className="flex flex-wrap md:flex-nowrap items-center gap-2 min-w-0 flex-1">
+                            <span className="font-mono text-xs font-black text-emerald-600 dark:text-amber-400 shrink-0 whitespace-nowrap">
+                              Question {testIdx + 1} of {activeQuestions.length}
+                            </span>
+                            <span className="font-mono text-[11px] text-text-secondary bg-background border border-border/60 px-2 py-0.5 rounded shrink-0 whitespace-nowrap">
+                              Time: {questionTimes[q.id] || 0}s
+                            </span>
+                            {pillText && (
+                              <span
+                                title={pillText}
+                                className="inline-flex max-w-[260px] items-center gap-1 overflow-hidden whitespace-nowrap rounded border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 truncate"
+                              >
+                                {pillText}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleBookmark(q.id)}
+                              className={`flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1 font-mono text-xs font-bold transition whitespace-nowrap ${
+                                isBookmarked
+                                  ? "border-amber-400 bg-amber-400/20 text-amber-700 dark:text-amber-300"
+                                  : "border-border bg-background text-text-secondary hover:border-amber-400/60 hover:text-text-primary"
+                              }`}
+                            >
+                              <span>{isBookmarked ? "★" : "☆"}</span>
+                              <span>{isBookmarked ? "Bookmarked" : "Bookmark"}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setReportTarget(q);
+                                setReportIssue("Wrong Answer Key");
+                                setReportComment("");
+                              }}
+                              className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 sm:px-3 py-1 font-mono text-xs font-bold text-text-secondary hover:border-red-400 hover:text-red-600 dark:hover:text-red-300 transition whitespace-nowrap"
+                            >
+                              <span>⚑</span>
+                              <span>Report</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        {isPaused ? (
+                          <div className="flex flex-col items-center justify-center rounded-xl border border-amber-400/40 bg-amber-50/70 dark:bg-amber-950/20 py-14 px-6 text-center space-y-3">
+                            <div className="text-2xl">⏸</div>
+                            <h3 className="font-mono text-base font-extrabold text-text-primary">Test Paused</h3>
+                            <p className="text-xs text-text-secondary max-w-sm">
+                              Overall timer and per-question timer are paused. Resume whenever you are ready to continue.
+                            </p>
+                            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                              <button
+                                type="button"
+                                onClick={() => setIsPaused(false)}
+                                className="rounded-xl bg-[#00DDB0] px-5 py-2 font-mono text-xs font-bold text-slate-950 hover:bg-[#00f2c3] transition"
+                              >
+                                ▶ Resume Test
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setIsPaused(false);
+                                  setViewMode("hub");
+                                }}
+                                className="rounded-xl border border-border bg-surface px-4 py-2 font-mono text-xs font-bold text-text-secondary hover:text-text-primary transition"
+                              >
+                                ← Back to Explorer
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            <div className="whitespace-pre-line text-sm font-medium leading-relaxed text-text-primary">
+                              {q.question}
+                            </div>
+                            {q.imageUrl && (
+                              <img
+                                src={q.imageUrl}
+                                alt={q.id || "question-figure"}
+                                className="mt-2 max-h-80 rounded border border-slate-200 bg-white p-2 object-contain"
+                              />
+                            )}
+
+                            <div className="space-y-2.5">
+                              {q.options.map((opt, idx) => {
+                                const isPicked = picked === idx;
+                                const isCorrectOpt = idx === q.answerIndex;
+                                let rowCls = "border-border bg-background hover:border-emerald-500/50 text-text-primary";
+                                let badgeCls = "border-border bg-surface text-text-secondary";
+                                if (isTutorRevealed) {
+                                  if (isCorrectOpt) {
+                                    rowCls = "border-emerald-500 bg-emerald-500/15 font-semibold text-text-primary";
+                                    badgeCls = "border-emerald-600 bg-emerald-600 text-white";
+                                  } else if (isPicked) {
+                                    rowCls = "border-rose-500 bg-rose-500/15 font-semibold text-text-primary";
+                                    badgeCls = "border-rose-600 bg-rose-600 text-white";
+                                  }
+                                } else if (isPicked) {
+                                  rowCls = "border-emerald-500 bg-emerald-500/15 font-semibold text-text-primary";
+                                  badgeCls = "border-emerald-600 bg-emerald-600 text-white";
+                                }
+                                return (
+                                  <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={() => setTestAnswers((prev) => ({ ...prev, [q.id]: idx }))}
+                                    className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-xs transition ${rowCls}`}
+                                  >
+                                    <span
+                                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-bold ${badgeCls}`}
+                                    >
+                                      {String.fromCharCode(65 + idx)}
+                                    </span>
+                                    <span className="leading-relaxed">{opt}</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+
+                            {testMode === "tutor" && (
+                              !isTutorRevealed ? (
+                                <div>
+                                  <button
+                                    type="button"
+                                    onClick={() => setTutorRevealed((prev) => ({ ...prev, [q.id]: true }))}
+                                    className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-bold text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300 transition"
+                                  >
+                                    Show Answer
+                                  </button>
+                                </div>
+                              ) : (
+                                <div className={`rounded-xl border p-3.5 text-xs space-y-1.5 ${
+                                  picked === undefined || picked === q.answerIndex
+                                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-900 dark:text-emerald-100"
+                                    : "border-rose-500/40 bg-rose-500/10 text-rose-900 dark:text-rose-100"
+                                }`}>
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="font-extrabold">
+                                      {picked === undefined
+                                        ? "Correct Answer: " + String.fromCharCode(65 + q.answerIndex)
+                                        : picked === q.answerIndex
+                                          ? "✓ Correct Answer"
+                                          : "✗ Incorrect — Correct Answer: " + String.fromCharCode(65 + q.answerIndex)}
+                                    </div>
+                                    {picked === undefined && (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setTutorRevealed((prev) => {
+                                            const copy = { ...prev };
+                                            delete copy[q.id];
+                                            return copy;
+                                          })
+                                        }
+                                        className="font-mono text-[11px] font-bold opacity-80 hover:underline"
+                                      >
+                                        Hide Answer
+                                      </button>
+                                    )}
+                                  </div>
+                                  {q.explanation && (
+                                    <p className="leading-relaxed opacity-90 whitespace-pre-line">{q.explanation}</p>
+                                  )}
+                                </div>
+                              )
+                            )}
+                          </>
+                        )}
                       </div>
 
-                      <div className="whitespace-pre-line text-sm font-medium leading-relaxed">{q.question}</div>
-{q.imageUrl && (
-  <img
-    src={q.imageUrl}
-    alt={q.id || "question-figure"}
-    className="mt-3 max-h-80 rounded border border-slate-200 bg-white p-2 object-contain"
-  />
-)}
-
-                      <div className="space-y-2">
-                        {q.options.map((opt, idx) => (
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3.5">
+                        <div className="flex flex-wrap items-center gap-2">
                           <button
-                            key={idx}
                             type="button"
-                            onClick={() => setTestAnswers((prev) => ({ ...prev, [q.id]: idx }))}
-                            className={`flex w-full items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-xs transition ${
-                              picked === idx
-                                ? "border-emerald-500 bg-emerald-500/15 font-bold"
-                                : "border-border bg-background hover:border-emerald-500/50"
+                            disabled={testIdx <= 0}
+                            onClick={() => setTestIdx((i) => Math.max(0, i - 1))}
+                            className="rounded-xl border border-border bg-background px-3.5 py-2 font-mono text-xs font-bold text-text-secondary hover:text-text-primary disabled:opacity-40 transition"
+                          >
+                            Previous
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setTestAnswers((prev) => {
+                                const copy = { ...prev };
+                                delete copy[q.id];
+                                return copy;
+                              });
+                              setTutorRevealed((prev) => {
+                                const copy = { ...prev };
+                                delete copy[q.id];
+                                return copy;
+                              });
+                            }}
+                            className="rounded-xl border border-border bg-background px-3.5 py-2 font-mono text-xs font-bold text-text-secondary hover:text-text-primary transition"
+                          >
+                            Clear
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setTestReview((old) =>
+                                old.includes(q.id) ? old.filter((id) => id !== q.id) : [...old, q.id]
+                              )
+                            }
+                            className={`rounded-xl border px-3.5 py-2 font-mono text-xs font-bold transition ${
+                              isMarked
+                                ? "border-purple-400 bg-purple-500/20 text-purple-700 dark:text-purple-300"
+                                : "border-border bg-background text-text-secondary hover:border-purple-400/60 hover:text-text-primary"
                             }`}
                           >
-                            <span className="font-extrabold uppercase">{String.fromCharCode(97 + idx)})</span>
-                            <span>{opt}</span>
+                            {isMarked ? "Marked" : "Review Later"}
                           </button>
-                        ))}
-                      </div>
+                        </div>
 
-                      <div className="flex items-center justify-between pt-2">
                         <button
                           type="button"
-                          disabled={testIdx <= 0}
-                          onClick={() => setTestIdx((i) => Math.max(0, i - 1))}
-                          className="rounded-lg border border-border bg-background px-4 py-2 text-xs font-bold disabled:opacity-40"
+                          onClick={() => {
+                            if (testIdx < activeQuestions.length - 1) {
+                              setTestIdx((i) => i + 1);
+                            } else {
+                              handleSubmitTest();
+                            }
+                          }}
+                          className="rounded-xl bg-[#00DDB0] px-5 py-2 font-mono text-xs font-bold text-slate-950 transition hover:bg-[#00f2c3]"
                         >
-                          ← Previous
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setTestAnswers((prev) => {
-                              const copy = { ...prev };
-                              delete copy[q.id];
-                              return copy;
-                            })
-                          }
-                          className="text-xs font-semibold text-text-secondary hover:underline"
-                        >
-                          Clear Response
-                        </button>
-                        <button
-                          type="button"
-                          disabled={testIdx >= activeQuestions.length - 1}
-                          onClick={() => setTestIdx((i) => Math.min(activeQuestions.length - 1, i + 1))}
-                          className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white disabled:opacity-40"
-                        >
-                          Next →
+                          {testIdx < activeQuestions.length - 1 ? "Save and Next" : "Save and Submit"}
                         </button>
                       </div>
                     </div>
 
-                    <div className="lg:col-span-3 rounded-2xl border border-border bg-surface p-4 space-y-3">
-                      <div className="text-xs font-extrabold">Question Palette</div>
-                      <div className="grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto pr-1">
-                        {activeQuestions.map((item, idx) => {
-                          const answered = testAnswers[item.id] !== undefined;
-                          return (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => setTestIdx(idx)}
-                              className={`rounded-lg py-1.5 text-xs font-bold border ${
-                                idx === testIdx
-                                  ? "border-emerald-600 ring-2 ring-emerald-500/40"
-                                  : answered
-                                    ? "border-emerald-500 bg-emerald-500/20 text-emerald-800 dark:text-emerald-200"
-                                    : "border-border bg-background text-text-secondary"
-                              }`}
-                            >
-                              {idx + 1}
-                            </button>
-                          );
-                        })}
+                    <div className="lg:col-span-3 rounded-2xl border border-border bg-surface p-4 flex flex-col justify-between gap-4 shadow-sm">
+                      <div className="space-y-3 min-h-0 flex flex-col flex-1">
+                        <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-text-secondary shrink-0">
+                          Question Palette
+                        </h4>
+
+                        <div className="grid grid-cols-2 gap-2 text-[11px] font-mono text-text-secondary shrink-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="h-2.5 w-2.5 rounded bg-emerald-500" />
+                            <span>Answered ({answeredCount})</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="h-2.5 w-2.5 rounded bg-red-500" />
+                            <span>Not Answered ({unansweredCount})</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="h-2.5 w-2.5 rounded bg-purple-500" />
+                            <span>Review ({testReview.length})</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="h-2.5 w-2.5 rounded bg-text-secondary/50" />
+                            <span>Total ({activeQuestions.length})</span>
+                          </div>
+                        </div>
+
+                        <div className="flex-1 overflow-y-auto max-h-[340px] pr-1">
+                          <div className="grid grid-cols-5 gap-2">
+                            {activeQuestions.map((item, idx) => {
+                              const isCurrent = idx === testIdx;
+                              const isAns = testAnswers[item.id] !== undefined;
+                              const isRev = testReview.includes(item.id);
+                              let bg = "bg-background text-text-secondary border border-border hover:border-emerald-500/50";
+                              if (isAns && isRev) bg = "bg-purple-600 text-white font-bold ring-2 ring-emerald-400";
+                              else if (isRev) bg = "bg-purple-600 text-white font-bold";
+                              else if (isAns) bg = "bg-emerald-600 text-white font-bold";
+                              else if (isCurrent) bg = "bg-red-500 text-white font-bold";
+                              return (
+                                <button
+                                  key={item.id}
+                                  type="button"
+                                  onClick={() => setTestIdx(idx)}
+                                  className={`h-8 rounded-lg font-mono text-xs transition ${bg}`}
+                                >
+                                  {idx + 1}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={handleSubmitTest}
+                        className="w-full rounded-xl bg-rose-600 py-2.5 font-mono text-xs font-bold text-white transition hover:bg-rose-700 shrink-0"
+                      >
+                        Submit Test
+                      </button>
                     </div>
                   </div>
                 );
@@ -1610,73 +2018,22 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
       )}
 
       {/* Report Question Modal */}
-      {reportTarget && (
-        <div className="fixed inset-0 z-[9995] flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-5 shadow-2xl space-y-4">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <h3 className="text-sm font-extrabold">Report Question Issue</h3>
-                <p className="text-[11px] text-text-secondary mt-0.5">
-                  {reportTarget.exam} {reportTarget.year} ? {reportTarget.subject}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setReportTarget(null)}
-                className="rounded-lg px-2 py-1 text-xs font-bold text-text-secondary hover:bg-background"
-              >
-                ?
-              </button>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="block text-[11px] font-bold uppercase text-text-secondary">Issue Type</label>
-              <select
-                value={reportIssue}
-                onChange={(e) => setReportIssue(e.target.value)}
-                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold outline-none focus:border-emerald-500"
-              >
-                <option value="Wrong Answer Key">Wrong Answer Key</option>
-                <option value="Typo / Formatting Issue">Typo / Formatting Issue</option>
-                <option value="Wrong Option / Missing Option">Wrong Option / Missing Option</option>
-                <option value="Wrong Explanation">Wrong Explanation</option>
-                <option value="Wrong Topic / Subject Tag">Wrong Topic / Subject Tag</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="block text-[11px] font-bold uppercase text-text-secondary">
-                Details (optional)
-              </label>
-              <textarea
-                rows={3}
-                value={reportComment}
-                onChange={(e) => setReportComment(e.target.value)}
-                placeholder="Mention correct option, source, or exact typo..."
-                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs outline-none focus:border-emerald-500"
-              />
-            </div>
-
-            <div className="flex items-center justify-end gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setReportTarget(null)}
-                className="rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-bold"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleReportSubmit}
-                className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
-              >
-                Submit Report
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ReportQuestionModal
+        open={Boolean(reportTarget)}
+        exam={reportTarget?.exam || "PYQ"}
+        subject={reportTarget?.subject || "General"}
+        questionText={reportTarget?.question || ""}
+        issueType={reportIssue}
+        onIssueTypeChange={setReportIssue}
+        comment={reportComment}
+        onCommentChange={setReportComment}
+        onClose={() => {
+          setReportTarget(null);
+          setReportComment("");
+          setReportIssue("Wrong Answer Key");
+        }}
+        onSubmit={handleReportSubmit}
+      />
     </div>
   );
 }

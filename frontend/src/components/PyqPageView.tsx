@@ -1,5 +1,6 @@
 "use client";
 import { ALL_PYQ_DATASETS } from "../data/pyqMasterRegistry";
+import ReportQuestionModal from "./ReportQuestionModal";
 import PyqExplorer from "./PyqExplorer";
 
 const REGISTRY_QUESTIONS: Question[] = ALL_PYQ_DATASETS.flatMap((ds) =>
@@ -58,7 +59,7 @@ import { getDistractorReason } from "../utils/distractorExplanation";
 
 import "@/app/homepage-premium.css";
 
-import { Suspense, useEffect, useMemo, useState, useRef } from "react";
+import {Suspense, useEffect, useMemo, useState, useRef, useCallback } from "react";
 
 import { useSearchParams } from "next/navigation";
 
@@ -1313,7 +1314,7 @@ const ALL_REGISTRY_EXAMS: string[] = Array.from(
     ...ALL_PYQ_DATASETS.map((ds) => String(ds.examName || "").trim()).filter(Boolean),
     ...curatedCatalog.map((c) => String(c.exam || "").trim()).filter(Boolean),
   ])
-).sort((a, b) => a.localeCompare(b)).filter((name) => name.toLowerCase() !== "opsc ag aso");
+).sort((a, b) => a.localeCompare(b)).filter((name) => name.toLowerCase() !== "opsc ag aso").filter((name) => name.toLowerCase() !== "opsc ag aso");
 
 
 /* AUTO_REGISTRY_CARDS_ENABLED */
@@ -1807,7 +1808,127 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
 
-  const [activeToolView, setActiveToolView] = useState<"catalog" | "bookmarks-page" | "heatmap-page" | "smart-quiz-hub" | "admin-reports">("catalog");
+  const [activeToolView, setActiveToolView] = useState<"catalog" | "mistakes" | "bookmarks" | "bookmarks-page" | "smart-quiz-hub" | "heatmap" | "heatmap-page" | "admin-reports">("catalog");
+  const [explorerViewMode, setExplorerViewMode] = useState<"hub" | "practice" | "test">("hub");
+  const [explorerSessionQuestions, setExplorerSessionQuestions] = useState<Question[] | null>(null);
+  const handleExplorerSessionComplete = useCallback(
+    (payload: {
+      mode?: "cbt" | "tutor";
+      title: string;
+      questions: Array<{
+        id: string;
+        exam?: string;
+        year?: string;
+        paper?: string;
+        subject?: string;
+        topic?: string;
+        subtopic?: string;
+        question?: string;
+        options?: string[];
+        answerIndex: number;
+        explanation?: string;
+        imageUrl?: string;
+      }>;
+      answers: Record<string, number>;
+      score?: { correct?: number; wrong?: number; unattempted?: number; netMarks?: string | number };
+      secondsLeft?: number;
+      durationMinutes?: number;
+      questionTimes?: Record<string, number>;
+    }) => {
+      const now = new Date().toISOString();
+      const srcQs = payload.questions || [];
+      const newRecords: MistakeRecord[] = [];
+      for (const q of srcQs) {
+        const picked = payload.answers?.[q.id];
+        if (picked === undefined || picked === q.answerIndex) continue;
+        newRecords.push({
+          questionId: String(q.id),
+          paperId: "explorer-session",
+          paperTitle: payload.title || "Explorer Session",
+          exam: q.exam || selectedExam || "PYQ",
+          subject: q.subject || "General",
+          topic: q.topic || "General",
+          userAnswer: picked,
+          correctAnswer: q.answerIndex,
+          timestamp: now,
+        });
+      }
+
+      if (newRecords.length > 0) {
+        let snapshot: MistakeRecord[] = [];
+        setMistakesHistory((prev) => {
+          const byQid = new Map<string, MistakeRecord>();
+          for (const m of prev) byQid.set(String(m.questionId), m);
+          for (const m of newRecords) byQid.set(String(m.questionId), m);
+          snapshot = Array.from(byQid.values()).slice(-200);
+          try {
+            localStorage.setItem("sarjom_mistakes_history", JSON.stringify(snapshot));
+          } catch {}
+          return snapshot;
+        });
+
+        void supabase.auth.getSession().then(({ data }) => {
+          if (!data.session) return;
+          void supabase.auth.updateUser({
+            data: { sarjom_mistakes_history: snapshot.slice(-200) },
+          });
+        });
+      }
+
+      const mappedQuestions = srcQs.map((q) => ({
+        id: String(q.id),
+        title: q.question || "",
+        metadata: {
+          exam: q.exam || selectedExam || "PYQ",
+          year: q.year || "",
+          paper: q.paper || "",
+          subject: q.subject || "General",
+          topic: q.topic || "General",
+          subTopic: q.subtopic || "",
+          question: q.question || "",
+          options: Array.isArray(q.options) ? q.options : [],
+          answerIndex: q.answerIndex,
+          explanation: q.explanation || "",
+          imageUrl: q.imageUrl,
+        },
+      })) as unknown as Question[];
+
+      const uniqueExams = Array.from(new Set(srcQs.map((q) => String(q.exam || "").trim()).filter(Boolean)));
+      const uniqueYears = Array.from(new Set(srcQs.map((q) => String(q.year || "").trim()).filter(Boolean)));
+      const uniqueSubjects = Array.from(new Set(srcQs.map((q) => String(q.subject || "").trim()).filter(Boolean)));
+      const computedDuration =
+        typeof payload.durationMinutes === "number" && payload.durationMinutes > 0
+          ? payload.durationMinutes
+          : Math.max(5, Math.round(mappedQuestions.length * 1.2));
+
+      setExplorerSessionQuestions(mappedQuestions);
+      setAnswers(payload.answers || {});
+      setQuestionTimes(payload.questionTimes || {});
+      setSeconds(typeof payload.secondsLeft === "number" ? payload.secondsLeft : 0);
+      setSolutionFilter("all");
+      setActivePaper({
+        id: "explorer-session",
+        exam: uniqueExams.length === 1 ? uniqueExams[0] : selectedExam || "PYQ",
+        title: payload.title || "Explorer Session",
+        subject: uniqueSubjects.length === 1 ? uniqueSubjects[0] : "All Subjects",
+        category: "pyq",
+        year: uniqueYears.length === 1 ? uniqueYears[0] : String(new Date().getFullYear()),
+        paper: payload.mode === "tutor" ? "Tutor Mode" : "CBT Mode",
+        shift: "Explorer",
+        questionsCount: mappedQuestions.length,
+        durationMinutes: computedDuration,
+        marksPerQuestion: 1,
+        negativeMark: 0.25,
+        expectedCutoffPercent: 60,
+        isBilingual: false,
+      } as any);
+      setSubmitted(true);
+      setExplorerViewMode("hub");
+      setActiveToolView("catalog");
+      setMode("result");
+    },
+    [selectedExam]
+  );
 
   const [solutionFilter, setSolutionFilter] = useState<"all" | "correct" | "incorrect" | "skipped">("all");
 
@@ -2424,6 +2545,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   }, [currentExamCatalog, selectedExam]);
 
   const activeQuestions = useMemo<typeof questions>(() => {
+    if (activePaper?.id === "explorer-session" && explorerSessionQuestions && explorerSessionQuestions.length > 0) {
+      return explorerSessionQuestions;
+    }
     if (!activePaper) return questions;
 
     const norm = (s?: string) => (s || "").toLowerCase().trim();
@@ -2580,7 +2704,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
       return finalPool.slice(0, activePaper.questionsCount);
     }
     return finalPool;
-  }, [questions, activePaper]);
+  }, [questions, activePaper, explorerSessionQuestions]);
 
 
 
@@ -3322,7 +3446,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                                     {/* TOP 4 REVISION PILLARS */}
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className={`grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3${explorerViewMode !== "hub" ? " hidden" : ""}`}>
 
               <button
 
@@ -3491,7 +3615,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
             {/* WORKSPACE_MODE_SWITCH */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-2.5 shadow-sm">
+            <div className={`mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-2.5 shadow-sm${explorerViewMode !== "hub" ? " hidden" : ""}`}>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -3525,7 +3649,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
             {workspaceMode === "explorer" && (
               <div className="mt-4">
-                <PyqExplorer inline initialExam={selectedExam || "All"} bookmarkedIds={bookmarkedIds} onToggleBookmark={toggleBookmark} />
+                <PyqExplorer inline initialExam={selectedExam || "All"} bookmarkedIds={bookmarkedIds} onToggleBookmark={toggleBookmark}  onViewModeChange={setExplorerViewMode} onSessionComplete={handleExplorerSessionComplete} />
               </div>
             )}
 
@@ -5003,7 +5127,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                               bookmarkedIds.includes(q.id)
 
-                                ? "border-amber-400 bg-amber-400/20 text-amber-300"
+                                ? "border-amber-400 bg-amber-400/15 text-amber-700 dark:bg-amber-400/20 dark:text-amber-300"
 
                                 : "border-border bg-background text-text-secondary hover:border-amber-400/60"
 
@@ -6131,7 +6255,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0 ml-auto">
-            <button type="button" onClick={() => toggleBookmark(item.id)} className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-300 hover:underline flex items-center gap-1">
+            <button type="button" onClick={() => toggleBookmark(item.id)} className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition ${bookmarkedIds.includes(item.id) ? "border-amber-400 bg-amber-400/15 text-amber-700 hover:bg-amber-400/25 dark:border-amber-400/60 dark:bg-amber-400/20 dark:text-amber-300" : "border-border bg-surface text-text-secondary hover:border-amber-400 hover:text-amber-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-amber-400/50 dark:hover:text-amber-300"}`}>
               <span>{bookmarkedIds.includes(item.id) ? "★ Saved" : "☆ Bookmark"}</span>
             </button>
             <button
@@ -6302,112 +6426,21 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
           </div>
 
         )}
-      {reportModalOpen && (
-        <div
-          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-          onClick={() => {
-            setReportModalOpen(false);
-            setReportTargetQuestion(null);
-          }}
-        >
-          <div
-            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
-                  Review Desk
-                </p>
-                <h3 className="font-mono text-sm font-black text-slate-900 dark:text-slate-100">
-                  ⚑ Report Question
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setReportModalOpen(false);
-                  setReportTargetQuestion(null);
-                }}
-                className="rounded-lg px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="mt-4 space-y-3.5">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/60">
-                <p className="font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                  {activePaper?.exam} • {(reportTargetQuestion || q)?.metadata?.subject || "General"}
-                </p>
-                <p className="mt-1 text-xs font-medium text-slate-700 line-clamp-2 dark:text-slate-200">
-                  {(reportTargetQuestion || q)?.metadata?.question || "Selected Question"}
-                </p>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Select Issue Type
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    "Wrong Answer Key",
-                    "Typo / Spelling",
-                    "Wrong Explanation",
-                    "Incomplete Question",
-                  ].map((type) => (
-                    <button
-                      key={type}
-                      type="button"
-                      onClick={() => setSelectedIssueType(type)}
-                      className={`rounded-lg border px-2.5 py-2 text-left font-mono text-[11px] font-bold transition ${
-                        selectedIssueType === type
-                          ? "border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300"
-                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
-                      }`}
-                    >
-                      {type}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Comment / Details
-                </label>
-                <textarea
-                  value={reportComment}
-                  onChange={(e) => setReportComment(e.target.value)}
-                  rows={3}
-                  placeholder="Write what looks wrong..."
-                  className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-900 outline-none focus:border-rose-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setReportModalOpen(false);
-                    setReportTargetQuestion(null);
-                  }}
-                  className="rounded-xl border border-slate-200 px-4 py-2 font-mono text-xs font-bold text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={handleReportSubmit}
-                  className="rounded-xl bg-rose-600 px-4 py-2 font-mono text-xs font-bold text-white transition hover:bg-rose-700"
-                >
-                  Submit Report
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <ReportQuestionModal
+        open={reportModalOpen}
+        exam={activePaper?.exam}
+        subject={(reportTargetQuestion || q)?.metadata?.subject || "General"}
+        questionText={(reportTargetQuestion || q)?.metadata?.question || "Selected Question"}
+        issueType={selectedIssueType}
+        onIssueTypeChange={setSelectedIssueType}
+        comment={reportComment}
+        onCommentChange={setReportComment}
+        onClose={() => {
+          setReportModalOpen(false);
+          setReportTargetQuestion(null);
+        }}
+        onSubmit={handleReportSubmit}
+      />
 
 
       </div>

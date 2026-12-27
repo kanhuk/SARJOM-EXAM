@@ -1,5 +1,6 @@
 ﻿"use client";
 import LiveRankPanel from "@/components/LiveRankPanel";
+import ReportQuestionModal from "./ReportQuestionModal";
 import { getDistractorReason } from "../utils/distractorExplanation";
 
 
@@ -651,94 +652,21 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
   function renderReportModal() {
     const targetQ = activeQuestions[current] || q;
-    if (!reportModalOpen || !targetQ) return null;
+    if (!targetQ) return null;
 
     return (
-      <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm">
-        <form
-          onSubmit={submitReport}
-          className="w-full max-w-[420px] rounded-2xl border border-border bg-surface p-5 text-text-primary shadow-2xl"
-        >
-          <div className="flex items-center justify-between border-b border-border pb-2.5">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-amber-600 dark:text-amber-400">⚠️</span>
-              <h3 className="text-sm font-bold text-text-primary">Report Question {current + 1}</h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => setReportModalOpen(false)}
-              className="flex h-6 w-6 items-center justify-center rounded-lg font-mono text-xs text-text-secondary transition hover:bg-slate-200/70 hover:text-text-primary dark:hover:bg-white/10 dark:hover:text-white"
-            >
-              ✕
-            </button>
-          </div>
-
-          <p className="mt-2 font-mono text-[11px] leading-snug text-text-secondary">
-            Issues go directly to our admin review desk. Your test progress is safe.
-          </p>
-
-          <div className="mt-3">
-            <span className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-400">
-              Select Issue:
-            </span>
-
-            <div className="max-h-[30vh] space-y-1.5 overflow-y-auto pr-1">
-              {REPORT_ISSUE_OPTIONS.map((issue) => (
-                <label
-                  key={issue.title}
-                  onClick={() => setSelectedIssueType(issue.title)}
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-2.5 transition ${
-                    selectedIssueType === issue.title
-                      ? "border-emerald-500 bg-emerald-50/70 dark:border-[#00DDB0] dark:bg-[#00DDB0]/10"
-                      : "border-border bg-background hover:border-slate-300 dark:border-white/10 dark:bg-slate-950/40 dark:hover:border-white/20"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="mockIssueType"
-                    checked={selectedIssueType === issue.title}
-                    onChange={() => setSelectedIssueType(issue.title)}
-                    className="mt-0.5 h-3 w-3 focus:ring-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold leading-tight text-text-primary">{issue.title}</p>
-                    <p className="mt-0.5 font-mono text-[10px] leading-snug text-text-secondary">{issue.desc}</p>
-                  </div>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-3">
-            <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-text-secondary">
-              Additional Remarks (Optional):
-            </span>
-            <textarea
-              rows={2}
-              value={reportComment}
-              onChange={(e) => setReportComment(e.target.value)}
-              placeholder="Write details for review desk..."
-              className="w-full rounded-xl border border-border bg-background px-3 py-2 font-mono text-xs text-text-primary outline-none focus:border-emerald-500 dark:border-white/15 dark:bg-slate-950/70 dark:text-white dark:focus:border-[#00DDB0]"
-            />
-          </div>
-
-          <div className="mt-4 flex items-center justify-end gap-2 font-mono text-xs">
-            <button
-              type="button"
-              onClick={() => setReportModalOpen(false)}
-              className="rounded-xl border border-border bg-background px-3.5 py-2 text-text-secondary hover:text-text-primary dark:border-white/15 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="rounded-xl bg-[#00DDB0] px-4 py-2 font-bold text-slate-950"
-            >
-              Submit Report
-            </button>
-          </div>
-        </form>
-      </div>
+      <ReportQuestionModal
+        open={reportModalOpen}
+        exam={activePaper?.exam || "Mock Test"}
+        subject={targetQ.subject || "General"}
+        questionText={targetQ.question || "Selected Question"}
+        issueType={selectedIssueType}
+        onIssueTypeChange={setSelectedIssueType}
+        comment={reportComment}
+        onCommentChange={setReportComment}
+        onClose={() => setReportModalOpen(false)}
+        onSubmit={() => submitReport()}
+      />
     );
   }
 
@@ -1830,7 +1758,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                       onClick={() => toggleBookmark(q.id)}
                       className={`flex items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-xs font-bold transition ${
                         bookmarkedIds.includes(q.id)
-                          ? "border-amber-400 bg-amber-400/20 text-amber-300"
+                          ? "border-amber-400 bg-amber-400/15 text-amber-700 dark:bg-amber-400/20 dark:text-amber-300"
                           : "border-border bg-surface text-text-secondary hover:border-amber-500/60 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-amber-400/60"
                       }`}
                     >
@@ -2350,14 +2278,14 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                           <button
                             type="button"
                             onClick={() => toggleBookmark(item.id)}
-                            className="flex items-center gap-1 text-amber-300 hover:underline"
+                            className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition ${bookmarkedIds.includes(item.id) ? "border-amber-400 bg-amber-400/15 text-amber-700 hover:bg-amber-400/25 dark:border-amber-400/60 dark:bg-amber-400/20 dark:text-amber-300" : "border-border bg-surface text-text-secondary hover:border-amber-400 hover:text-amber-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-amber-400/50 dark:hover:text-amber-300"}`}
                           >
                             <span>{bookmarkedIds.includes(item.id) ? "★ Saved" : "☆ Bookmark"}</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => openReportForQuestion(item.id)}
-                            className="flex items-center gap-1 text-red-300 hover:underline"
+                            className="flex items-center gap-1 rounded-lg border border-border bg-surface px-2.5 py-1 font-mono text-xs font-semibold text-text-secondary transition hover:border-rose-400 hover:text-rose-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-red-400/50 dark:hover:text-red-300"
                           >
                             <span>⚑ Report</span>
                           </button>
