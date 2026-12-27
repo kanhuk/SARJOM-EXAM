@@ -16,6 +16,7 @@ interface ExplorerQuestion {
   options: string[];
   answerIndex: number;
   explanation: string;
+  imageUrl?: string;
 }
 
 interface PyqExplorerProps {
@@ -120,6 +121,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
           subtopic: subtopic || "",
           question: String(m.question || q.question || q.title || ""),
           options: Array.isArray(m.options) ? m.options : Array.isArray(q.options) ? q.options : [],
+      imageUrl: q.imageUrl,
           answerIndex: ans,
           explanation: String(m.explanation || q.explanation || ""),
         });
@@ -623,6 +625,13 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
         </div>
 
         <div className="whitespace-pre-line text-sm font-medium leading-relaxed">{q.question}</div>
+{q.imageUrl && (
+  <img
+    src={q.imageUrl}
+    alt={q.id || "question-figure"}
+    className="mt-3 max-h-80 rounded border border-slate-200 bg-white p-2 object-contain"
+  />
+)}
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {q.options.map((opt, idx) => {
@@ -1522,6 +1531,13 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                       </div>
 
                       <div className="whitespace-pre-line text-sm font-medium leading-relaxed">{q.question}</div>
+{q.imageUrl && (
+  <img
+    src={q.imageUrl}
+    alt={q.id || "question-figure"}
+    className="mt-3 max-h-80 rounded border border-slate-200 bg-white p-2 object-contain"
+  />
+)}
 
                       <div className="space-y-2">
                         {q.options.map((opt, idx) => (

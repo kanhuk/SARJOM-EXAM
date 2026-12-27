@@ -700,6 +700,142 @@ export const opscAgAso2025Paper2Questions: QuestionData[] = [
       "(C) (III), (V), (IV), (I), (II) — Incorrect Option: \"(III), (V), (IV), (I), (II)\" does not satisfy the step-by-step calculation/logic above; the verified answer is \"(III), (V), (II), (I), (IV)\".",
       "(D) (III), (IV), (II), (I), (V) — Incorrect Option: \"(III), (IV), (II), (I), (V)\" does not satisfy the step-by-step calculation/logic above; the verified answer is \"(III), (V), (II), (I), (IV)\"."
     ]
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-036",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Cubes & Dice",
+    "question": "A cube of side 125 cm is painted red on all the faces and then cut into smaller cubes of sides 25 cm each. Find the number of smaller cubes having at least two faces painted.",
+    "options": ["48","36","44","52"],
+    "correctAnswer": 2,
+    "explanation": "n=5; 12(n-2)+8 = 36+8 = 44 (PDF Q.41)"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-037",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Number Analogy",
+    "question": "Select the option in which the numbers are related in the same way as (18, 6, 216).",
+    "options": ["(20, 4, 160)","(21, 7, 343)","(27, 3, 243)","(30, 5, 180)"],
+    "correctAnswer": 2,
+    "explanation": "PDF Q.42"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-038",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Dictionary Order",
+    "question": "Arrange in dictionary order: (I) Unimportant, (II) Understand, (III) Unnecessary, (IV) Uncertain, (V) Unethical.",
+    "options": ["(IV), (V), (II), (I), (III)","(IV), (II), (V), (I), (III)","(IV), (II), (V), (III), (I)","(IV), (III), (II), (I), (V)"],
+    "correctAnswer": 0,
+    "explanation": "PDF Q.43"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-039",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Alphabet & Word Tests",
+    "question": "Using LAP, BUT, CAR, SON, HID: if the second alphabet in each word is changed to the next alphabet in English, how many words have no vowels?",
+    "options": ["Three","Five","Four","Two"],
+    "correctAnswer": 0,
+    "explanation": "PDF Q.44"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-040",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Dictionary Order",
+    "question": "Using LAP, BUT, CAR, SON, HID arranged in dictionary order from left to right, which is fourth from the right?",
+    "options": ["LAP","SON","BUT","CAR"],
+    "correctAnswer": 2,
+    "explanation": "PDF Q.45"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-041",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Embedded Figures",
+    "question": "[Figure required] Find the alternative figure containing problem figure (X) as part of it (PDF Q.46).",
+    "options": ["1","2","3","4"],
+    "correctAnswer": 0,
+    "explanation": "Visual pending SVG/image; PDF Q.46"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-042",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Embedded Figures",
+    "question": "[Figure required] Find the alternative figure containing problem figure (X) as part of it (PDF Q.47).",
+    "options": ["1","2","3","4"],
+    "correctAnswer": 0,
+    "explanation": "Visual pending SVG/image; PDF Q.47"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-043",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Calendar",
+    "question": "The calendar for the year 2007 will be the same for the year:",
+    "options": ["2014","2016","2017","2018"],
+    "correctAnswer": 3,
+    "explanation": "PDF Q.48"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-044",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Number Series",
+    "question": "Choose the appropriate number to complete the series: 1, 4, 27, 16, ?, 36, 343.",
+    "options": ["125","25","87","120"],
+    "correctAnswer": 0,
+    "explanation": "PDF Q.49"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-045",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Dictionary Order",
+    "question": "Arrange in dictionary order: (I) Radical, (II) Radiate, (III) Racket, (IV) Radius, (V) Radar.",
+    "options": ["(III), (V), (II), (I), (IV)","(III), (V), (II), (IV), (I)","(III), (V), (IV), (I), (II)","(III), (IV), (II), (I), (V)"],
+    "correctAnswer": 0,
+    "explanation": "PDF Q.50"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-046",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Non-Verbal Series",
+    "question": "Find the missing figure in the series from the Answer figures given below.",
+    "options": ["1", "2", "3", "4"],
+    "correctAnswer": 2,
+    "imageUrl": "/images/pyq/opsc-ag-aso-2025/p2-reas-046.png",
+    "explanation": "Matches answer figure (3) ? option (C) 3."
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-047",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Mirror Image",
+    "question": "[Figure required] AG ASO 2025 Paper-II mirror image slot (PDF Q.2).",
+    "options": ["1","2","3","4"],
+    "correctAnswer": 0,
+    "explanation": "Visual pending SVG/image; PDF Q.2"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-048",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Mirror Image",
+    "question": "[Figure required] AG ASO 2025 Paper-II mirror image slot (PDF Q.5).",
+    "options": ["1","2","3","4"],
+    "correctAnswer": 0,
+    "explanation": "Visual pending SVG/image; PDF Q.5"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-049",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Grouping of Figures",
+    "question": "[Figure required] AG ASO 2025 Paper-II figure grouping slot (PDF Q.7 - NOT VALUED in official key).",
+    "options": ["1","2","3","4"],
+    "correctAnswer": 0,
+    "explanation": "Visual pending + NOT VALUED in key"
+  }  ,
+  {
+    "id": "opsc-ag-aso-2025-p2-reas-050",
+    "subject": "Reasoning & Aptitude",
+    "topic": "Grouping of Figures",
+    "question": "[Figure required] AG ASO 2025 Paper-II figure grouping slot (PDF Q.8).",
+    "options": ["1","2","3","4"],
+    "correctAnswer": 0,
+    "explanation": "Visual pending SVG/image; PDF Q.8"
   },
   {
     "id": "opsc-ag-aso-2025-p2-math-051",

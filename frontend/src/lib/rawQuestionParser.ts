@@ -9,6 +9,8 @@
   answerIndex: number;
   explanation: string;
   optionExplanations: string[];
+  imageUrl?: string;
+  needsFigure?: boolean;
 }
 
 export function buildAutoOptionExplanations(
@@ -98,6 +100,12 @@ export function parseRawExamText(
         answerIndex,
         explanation,
         optionExplanations: buildAutoOptionExplanations(options, answerIndex, explanation),
+      ...(() => {
+        const imgMatch = block.match(/\[(?:IMAGE|IMG|FIGURE):\s*([^\]]+)\]/i);
+        return imgMatch && imgMatch[1] ? { imageUrl: imgMatch[1].trim() } : {};
+      })(),
+      ...(() => { const m = block.match(/\[(?:IMAGE|IMG|FIGURE):\s*([^\]]+)\]/i); return m?.[1] ? { imageUrl: m[1].trim() } : {}; })(),
+      ...(/\[(?:FIGURE|DIAGRAM|CHART)\]/i.test(block) ? { needsFigure: true } : {}),
       });
     }
   }

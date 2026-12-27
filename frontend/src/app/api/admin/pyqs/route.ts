@@ -83,6 +83,7 @@ function buildFallbackOptionExplanations(
 function normalizeQuestionPayload(raw: Record<string, unknown>) {
   const question = typeof raw.question === "string" ? raw.question.trim() : "";
   const question_or = typeof raw.question_or === "string" && raw.question_or.trim() ? raw.question_or.trim() : undefined;
+  const imageUrl = typeof raw.imageUrl === "string" && raw.imageUrl.trim() ? raw.imageUrl.trim() : undefined;
   const options = Array.isArray(raw.options)
     ? raw.options.map((o: unknown) => String(o ?? "").trim())
     : [];
@@ -117,6 +118,7 @@ function normalizeQuestionPayload(raw: Record<string, unknown>) {
   return {
     question,
     ...(question_or ? { question_or } : {}),
+    ...(imageUrl ? { imageUrl } : {}),
     options,
     ...(options_or ? { options_or } : {}),
     answerIndex,
@@ -145,6 +147,7 @@ function mapCatalogSet(
           isCancelled: Boolean(q.isCancelled ?? (q.metadata && typeof q.metadata === "object" ? (q.metadata as Record<string, unknown>).isCancelled : false) ?? false),
       question: String(q.question || ""),
       ...(q.question_or ? { question_or: String(q.question_or) } : {}),
+        ...(q.imageUrl ? { imageUrl: String(q.imageUrl) } : {}),
       options: Array.isArray(q.options) ? q.options : [],
       ...(Array.isArray(q.options_or) ? { options_or: q.options_or } : {}),
       answerIndex: Number(q.answerIndex ?? q.correctAnswer ?? 0),

@@ -19,6 +19,7 @@ type SavedPyqRecord = {
   metadata?: {
     question?: string;
     question_or?: string;
+    imageUrl?: string;
     options?: string[];
     options_or?: string[];
     answerIndex?: number;
@@ -41,6 +42,7 @@ type FormState = {
   topic: string;
   question: string;
   question_or: string;
+  imageUrl: string;
   options: string[];
   options_or: string[];
   answerIndex: number;
@@ -57,6 +59,7 @@ const EMPTY_FORM: FormState = {
   topic: "Indian Polity",
   question: "",
   question_or: "",
+  imageUrl: "",
   options: ["", "", "", ""],
   options_or: ["", "", "", ""],
   answerIndex: 0,
@@ -76,6 +79,7 @@ function getLocalCatalogFallback(): SavedPyqRecord[] {
         question: String(q.question || ""),
         ...(q.question_or ? { question_or: String(q.question_or) } : {}),
         options: Array.isArray(q.options) ? q.options : [],
+      imageUrl: q.imageUrl,
         ...(Array.isArray(q.options_or) ? { options_or: q.options_or } : {}),
         answerIndex: Number(q.answerIndex ?? q.correctAnswer ?? 0),
         examName,
@@ -110,6 +114,7 @@ function recordToForm(rec: SavedPyqRecord): FormState {
     topic: m.topic || "General",
     question: m.question || rec.title || "",
     question_or: m.question_or || "",
+    imageUrl: m.imageUrl || "",
     options: opts,
     options_or: optsOr,
     answerIndex: typeof m.answerIndex === "number" ? m.answerIndex : 0,

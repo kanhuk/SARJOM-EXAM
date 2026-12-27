@@ -10,6 +10,7 @@
   topic: string;
   explanation?: string;
   optionExplanations?: string[];
+  imageUrl?: string;
 }
 
 export const odishaPoliceSi2023Paper1Questions: QuestionData[] = [

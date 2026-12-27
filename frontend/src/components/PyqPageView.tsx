@@ -25,6 +25,7 @@ const REGISTRY_QUESTIONS: Question[] = ALL_PYQ_DATASETS.flatMap((ds) =>
         topic: m.topic || q.topic || "",
         question: m.question || q.question || "",
         options: m.options || q.options || [],
+      imageUrl: q.imageUrl,
         answerIndex: ans,
         explanation: m.explanation || q.explanation || "",
         optionExplanations: m.optionExplanations || q.optionExplanations || [],
