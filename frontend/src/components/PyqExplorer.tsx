@@ -17,6 +17,9 @@ interface ExplorerQuestion {
   options: string[];
   answerIndex: number;
   explanation: string;
+  question_or?: string;
+  options_or?: string[];
+  optionExplanations?: string[];
   imageUrl?: string;
 }
 
@@ -27,6 +30,7 @@ interface PyqExplorerProps {
   bookmarkedIds?: string[];
   onToggleBookmark?: (questionId: string) => void;
 
+  liveQuestions?: any[];
   onViewModeChange?: (mode: "hub" | "practice" | "test") => void;
   onSessionComplete?: (payload: {
     mode?: "cbt" | "tutor";
@@ -87,13 +91,35 @@ function shuffleArray<T>(arr: T[]): T[] {
   return copy;
 }
 
-export default function PyqExplorer({ initialExam = "All", onClose, inline = false, bookmarkedIds: externalBookmarks, onToggleBookmark,
+export default function PyqExplorer({ initialExam = "All", onClose, inline = false,
+  liveQuestions, bookmarkedIds: externalBookmarks, onToggleBookmark,
   onViewModeChange ,
   onSessionComplete,
 }: PyqExplorerProps) {
   const allQuestions = useMemo<ExplorerQuestion[]>(() => {
     const out: ExplorerQuestion[] = [];
-    const seen = new Set<string>();
+    const byId = new Map<string, ExplorerQuestion>();
+
+    const parseTopicPair = (rawTopic: string, rawSub: string) => {
+      let topic = rawTopic || "General";
+      let subtopic = rawSub || "";
+      if (!subtopic && rawTopic.includes(">")) {
+        const parts = rawTopic.split(">").map((s: string) => s.trim()).filter(Boolean);
+        topic = parts[0] || rawTopic;
+        subtopic = parts.slice(1).join(" > ");
+      }
+      return { topic, subtopic };
+    };
+
+    const normalizeExam = (rawExam: unknown, rawYear: unknown, idOrTitle: string) => {
+      const exName = String(rawExam || "").trim();
+      const hay = `${exName} ${idOrTitle}`.toLowerCase();
+      if (/ag.?aso|advocate.?general.*aso/i.test(hay)) {
+        return { exam: "OPSC ASO", year: String(rawYear || "2025").trim() || "2025" };
+      }
+      return { exam: exName || "General", year: String(rawYear || "").trim() };
+    };
+
     for (const ds of ALL_PYQ_DATASETS as any[]) {
       const exam = String(ds.examName || "Other").trim();
       const year = String(ds.year || "").trim();
@@ -102,20 +128,12 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
       qs.forEach((q: any, idx: number) => {
         const m = q.metadata || {};
         const id = String(q.id || `${exam}-${year}-${paper}-${idx + 1}`);
-        if (seen.has(id)) return;
-        seen.add(id);
+        if (byId.has(id)) return;
 
         const rawSubject = String(m.subject || q.subject || paper || "General").trim();
         const rawTopic = String(m.topic || q.topic || "General").trim();
-        const rawSub = String(m.subtopic || q.subtopic || "").trim();
-
-        let topic = rawTopic;
-        let subtopic = rawSub;
-        if (!subtopic && rawTopic.includes(">")) {
-          const parts = rawTopic.split(">").map((s: string) => s.trim()).filter(Boolean);
-          topic = parts[0] || rawTopic;
-          subtopic = parts.slice(1).join(" > ");
-        }
+        const rawSub = String(m.subtopic || m.subTopic || q.subtopic || "").trim();
+        const { topic, subtopic } = parseTopicPair(rawTopic, rawSub);
 
         const ans =
           typeof m.answerIndex === "number"
@@ -126,7 +144,11 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                 ? q.correctAnswer
                 : 0;
 
-        out.push({
+        const qOr = String(m.question_or || q.question_or || "").trim();
+        const optsOr = Array.isArray(m.options_or) ? m.options_or : Array.isArray(q.options_or) ? q.options_or : [];
+        const optExps = Array.isArray(m.optionExplanations) ? m.optionExplanations : Array.isArray(q.optionExplanations) ? q.optionExplanations : [];
+
+        const entry: ExplorerQuestion = {
           id,
           qNum: idx + 1,
           exam,
@@ -137,27 +159,93 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
           subtopic: subtopic || "",
           question: String(m.question || q.question || q.title || ""),
           options: Array.isArray(m.options) ? m.options : Array.isArray(q.options) ? q.options : [],
-      imageUrl: q.imageUrl,
           answerIndex: ans,
           explanation: String(m.explanation || q.explanation || ""),
-        });
+          ...(qOr ? { question_or: qOr } : {}),
+          ...(optsOr.length > 0 ? { options_or: optsOr } : {}),
+          ...(optExps.length > 0 ? { optionExplanations: optExps } : {}),
+          imageUrl: m.imageUrl || q.imageUrl,
+        };
+        byId.set(id, entry);
+        out.push(entry);
       });
     }
-    const normalizeExam = (rawExam: unknown, rawYear: unknown, idOrTitle: string) => {
-      const ex = String(rawExam || "").trim();
-      const hay = `${ex} ${idOrTitle}`.toLowerCase();
-      if (/ag.?aso|advocate.?general.*aso/i.test(hay)) {
-        return { exam: "OPSC ASO", year: String(rawYear || "2025").trim() || "2025" };
+
+    // Overlay live Supabase/Admin edits & newly published PYQs from host PyqPageView
+    if (Array.isArray(liveQuestions) && liveQuestions.length > 0) {
+      for (const lq of liveQuestions as any[]) {
+        const id = String(lq?.id || "").trim();
+        if (!id) continue;
+        const m = lq.metadata || {};
+        const existing = byId.get(id);
+
+        const lExam = String(m.examName || m.exam || lq.examName || lq.exam || "").trim();
+        const lYear = String(m.year || lq.year || "").trim();
+        const lPaper = String(m.paper || lq.paper || "").trim();
+        const lSubj = String(m.subject || lq.subject || "").trim();
+        const lTopicRaw = String(m.topic || lq.topic || "").trim();
+        const lSubRaw = String(m.subtopic || m.subTopic || lq.subtopic || "").trim();
+        const lQText = String(m.question || lq.question || lq.title || "").trim();
+        const lOpts = Array.isArray(m.options) && m.options.length > 0 ? m.options : Array.isArray(lq.options) && lq.options.length > 0 ? lq.options : null;
+        const lAnsRaw = m.answerIndex ?? m.correctAnswer ?? lq.answerIndex ?? lq.correctAnswer;
+        const lAns = typeof lAnsRaw === "number" && !Number.isNaN(lAnsRaw) ? lAnsRaw : null;
+        const lExp = typeof m.explanation === "string" ? m.explanation : typeof lq.explanation === "string" ? lq.explanation : "";
+        const lQOr = String(m.question_or || lq.question_or || "").trim();
+        const lOptsOr = Array.isArray(m.options_or) && m.options_or.length > 0 ? m.options_or : Array.isArray(lq.options_or) && lq.options_or.length > 0 ? lq.options_or : null;
+        const lOptExps = Array.isArray(m.optionExplanations) && m.optionExplanations.length > 0 ? m.optionExplanations : Array.isArray(lq.optionExplanations) && lq.optionExplanations.length > 0 ? lq.optionExplanations : null;
+        const lImg = m.imageUrl || lq.imageUrl;
+
+        if (existing) {
+          if (lExam) existing.exam = lExam;
+          if (lYear) existing.year = lYear;
+          if (lPaper) existing.paper = lPaper;
+          if (lSubj) existing.subject = lSubj;
+          if (lTopicRaw || lSubRaw) {
+            const parsed = parseTopicPair(lTopicRaw || existing.topic, lSubRaw || existing.subtopic);
+            if (parsed.topic) existing.topic = parsed.topic;
+            if (parsed.subtopic) existing.subtopic = parsed.subtopic;
+          }
+          if (lQText) existing.question = lQText;
+          if (lOpts) existing.options = lOpts;
+          if (lAns !== null) existing.answerIndex = lAns;
+          if (lExp.trim()) existing.explanation = lExp;
+          if (lQOr) existing.question_or = lQOr;
+          if (lOptsOr) existing.options_or = lOptsOr;
+          if (lOptExps) existing.optionExplanations = lOptExps;
+          if (lImg) existing.imageUrl = lImg;
+        } else if (lQText && lOpts) {
+          const parsed = parseTopicPair(lTopicRaw, lSubRaw);
+          const entry: ExplorerQuestion = {
+            id,
+            qNum: out.length + 1,
+            exam: lExam || "General",
+            year: lYear,
+            paper: lPaper,
+            subject: lSubj || lPaper || "General",
+            topic: parsed.topic || "General",
+            subtopic: parsed.subtopic || "",
+            question: lQText,
+            options: lOpts,
+            answerIndex: lAns ?? 0,
+            explanation: lExp,
+            ...(lQOr ? { question_or: lQOr } : {}),
+            ...(lOptsOr ? { options_or: lOptsOr } : {}),
+            ...(lOptExps ? { optionExplanations: lOptExps } : {}),
+            ...(lImg ? { imageUrl: lImg } : {}),
+          };
+          byId.set(id, entry);
+          out.push(entry);
+        }
       }
-      return { exam: ex || "General", year: String(rawYear || "").trim() };
-    };
+    }
+
     for (const q of out) {
       const next = normalizeExam(q.exam, q.year, `${q.id} ${q.paper}`);
       q.exam = next.exam;
       if (!q.year || /ag.?aso/i.test(q.id)) q.year = next.year;
     }
     return out;
-  }, []);
+  }, [liveQuestions]);
 
   const examCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -220,6 +308,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
   const [questionTimes, setQuestionTimes] = useState<Record<string, number>>({});
   const [testReview, setTestReview] = useState<string[]>([]);
   const [tutorRevealed, setTutorRevealed] = useState<Record<string, boolean>>({});
+  const [testLang, setTestLang] = useState<"en" | "or">("en");
   const activeTestQRef = React.useRef<string>("");
   const finalizeTestRef = React.useRef<(remainingSecs: number) => void>(() => {});
 
@@ -436,6 +525,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
     setQuestionTimes({});
     setTestReview([]);
     setTutorRevealed({});
+    setTestLang("en");
     setSecondsLeft(Math.max(5, Math.round(qs.length * 1.2)) * 60);
     setViewMode("test");
     if (inline) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1696,6 +1786,10 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                 const isBookmarked = bookmarkSet.has(q.id);
                 const isMarked = testReview.includes(q.id);
                 const isTutorRevealed = testMode === "tutor" && (picked !== undefined || Boolean(tutorRevealed[q.id]));
+                const hasOdia = Boolean(q.question_or || (q.options_or && q.options_or.length > 0));
+                const activeTestLang: "en" | "or" = hasOdia ? testLang : "en";
+                const displayQuestionText = activeTestLang === "or" && q.question_or ? q.question_or : q.question;
+                const displayOptions = activeTestLang === "or" && q.options_or && q.options_or.length > 0 ? q.options_or : q.options;
                 const subjNorm = String(q.subject || "").trim().toLowerCase();
                 const topicVal = String(q.topic || "").trim();
                 const subVal = String(q.subtopic || "").trim();
@@ -1728,6 +1822,24 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                           </div>
 
                           <div className="flex items-center gap-2 shrink-0">
+                            {hasOdia && (
+                              <div className="flex items-center rounded-lg border border-border bg-background p-0.5 font-mono text-[11px] font-bold">
+                                <button
+                                  type="button"
+                                  onClick={() => setTestLang("en")}
+                                  className={`px-2 py-0.5 rounded transition ${activeTestLang === "en" ? "bg-[#00DDB0] text-slate-950" : "text-text-secondary hover:text-text-primary"}`}
+                                >
+                                  EN
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setTestLang("or")}
+                                  className={`px-2 py-0.5 rounded transition ${activeTestLang === "or" ? "bg-[#00DDB0] text-slate-950" : "text-text-secondary hover:text-text-primary"}`}
+                                >
+                                  {"\u0B13\u0B21\u0B3C\u0B3F\u0B06"}
+                                </button>
+                              </div>
+                            )}
                             <button
                               type="button"
                               onClick={() => handleToggleBookmark(q.id)}
@@ -1785,7 +1897,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                         ) : (
                           <>
                             <div className="whitespace-pre-line text-sm font-medium leading-relaxed text-text-primary">
-                              {q.question}
+                              {displayQuestionText}
                             </div>
                             {q.imageUrl && (
                               <img
@@ -1796,7 +1908,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                             )}
 
                             <div className="space-y-2.5">
-                              {q.options.map((opt, idx) => {
+                              {displayOptions.map((opt, idx) => {
                                 const isPicked = picked === idx;
                                 const isCorrectOpt = idx === q.answerIndex;
                                 let rowCls = "border-border bg-background hover:border-emerald-500/50 text-text-primary";

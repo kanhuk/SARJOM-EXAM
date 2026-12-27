@@ -63,7 +63,6 @@ import {Suspense, useEffect, useMemo, useState, useRef, useCallback } from "reac
 
 import { useSearchParams } from "next/navigation";
 
-import { getContent } from "@/lib/api";
 
 import { supabase } from "@/lib/supabase";
 
@@ -1710,7 +1709,6 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   }, [initialResolvedExam]);
 
   const [examSearch, setExamSearch] = useState("");
-  const [workspaceMode, setWorkspaceMode] = useState<"explorer" | "papers">("explorer");
 
   const [examDropdownOpen, setExamDropdownOpen] = useState(false);
 
@@ -1722,33 +1720,43 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   useEffect(() => {
     let active = true;
-    const qs = new URLSearchParams();
-    if (selectedExam && selectedExam !== "All") qs.set("exam", selectedExam);
-    if (selectedYear && selectedYear !== "All") qs.set("year", selectedYear);
-    if (!qs.toString()) return;
-    void fetch(`/api/pyqs?${qs.toString()}`, { cache: "no-store" })
+    void fetch("/api/pyqs", { cache: "no-store" })
       .then((r) => r.json())
       .then((data) => {
         if (!active || !data?.success || !Array.isArray(data.records) || data.records.length === 0) return;
         setQuestions((prev) => {
-          const seen = new Set(prev.map((q) => String(q.id)));
-          const merged = [...prev];
+          const byId = new Map(prev.map((item) => [String(item.id), item]));
           for (const rec of data.records) {
-            if (rec?.id && rec?.metadata?.question && !seen.has(String(rec.id))) {
-              seen.add(String(rec.id));
-              merged.push({
-                id: String(rec.id),
-                title: rec.title || rec.metadata.question,
-                metadata: rec.metadata,
-              } as Question);
-            }
+            const id = String(rec?.id || "").trim();
+            const dbMeta = rec?.metadata;
+            if (!id || !dbMeta || typeof dbMeta !== "object") continue;
+            const existing = byId.get(id);
+            if (!existing && !dbMeta.question) continue;
+            const mergedMeta = existing
+              ? {
+                  ...existing.metadata,
+                  ...dbMeta,
+                  ...(typeof dbMeta.explanation === "string" && dbMeta.explanation.trim()
+                    ? {}
+                    : { explanation: existing.metadata?.explanation || "" }),
+                  ...(Array.isArray(dbMeta.options) && dbMeta.options.length > 0
+                    ? {}
+                    : { options: existing.metadata?.options || [] }),
+                }
+              : dbMeta;
+            byId.set(id, {
+              ...(existing || {}),
+              id,
+              title: rec.title || dbMeta.question || existing?.title || "",
+              metadata: mergedMeta,
+            } as Question);
           }
-          return merged;
+          return Array.from(byId.values());
         });
       })
       .catch(() => {});
     return () => { active = false; };
-  }, [selectedExam, selectedYear]);
+  }, []);
 
   const [selectedSubjectFilter, setSelectedSubjectFilter] = useState<string>("All");
 
@@ -1827,6 +1835,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
         options?: string[];
         answerIndex: number;
         explanation?: string;
+        question_or?: string;
+        options_or?: string[];
+        optionExplanations?: string[];
         imageUrl?: string;
       }>;
       answers: Record<string, number>;
@@ -1889,6 +1900,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
           options: Array.isArray(q.options) ? q.options : [],
           answerIndex: q.answerIndex,
           explanation: q.explanation || "",
+          question_or: q.question_or,
+          options_or: q.options_or,
+          optionExplanations: q.optionExplanations,
           imageUrl: q.imageUrl,
         },
       })) as unknown as Question[];
@@ -2286,55 +2300,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-  useEffect(() => {
 
-    let active = true;
-
-    getContent("pyq")
-
-      .then((response) => {
-
-        const records = Array.isArray(response.records) ? response.records : [];
-
-        if (active && records.length > 0) {
-
-          const parsed = records.map((r: any) => ({
-
-            id: r.id,
-
-            title: r.title || r.metadata?.question,
-
-            metadata: r.metadata
-
-          })).filter((q: any) => q.metadata?.question);
-
-          if (parsed.length > 0) {
-
-            setQuestions((prev) => {
-
-              const byId = new Map(prev.map((item) => [item.id, item]));
-
-              parsed.forEach((item: Question) => byId.set(item.id, item));
-
-              return Array.from(byId.values());
-
-            });
-
-          }
-
-        }
-
-      })
-
-      .catch(() => {})
-
-      .finally(() => {});
-
-
-
-    return () => { active = false; };
-
-  }, []);
 
 
 
@@ -3614,478 +3580,11 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            {/* WORKSPACE_MODE_SWITCH */}
-            <div className={`mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-2.5 shadow-sm${explorerViewMode !== "hub" ? " hidden" : ""}`}>
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setWorkspaceMode("explorer")}
-                  className={`rounded-xl px-4 py-2 text-xs font-extrabold transition ${
-                    workspaceMode === "explorer"
-                      ? "bg-emerald-600 text-white shadow-sm"
-                      : "bg-background text-text-secondary border border-border hover:border-emerald-500/50 hover:text-text-primary"
-                  }`}
-                >
-                  Smart Explorer &amp; Mini-Sets
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setWorkspaceMode("papers")}
-                  className={`rounded-xl px-4 py-2 text-xs font-extrabold transition ${
-                    workspaceMode === "papers"
-                      ? "bg-emerald-600 text-white shadow-sm"
-                      : "bg-background text-text-secondary border border-border hover:border-emerald-500/50 hover:text-text-primary"
-                  }`}
-                >
-                  Full Official Papers ({counts.pyq})
-                </button>
-              </div>
-              <span className="hidden sm:inline text-[11px] font-medium text-text-secondary pr-2">
-                {workspaceMode === "explorer"
-                  ? ""
-                  : "Complete year-wise official papers in CBT & Tutor mode"}
-              </span>
-            </div>
-
-            {workspaceMode === "explorer" && (
-              <div className="mt-4">
-                <PyqExplorer inline initialExam={selectedExam || "All"} bookmarkedIds={bookmarkedIds} onToggleBookmark={toggleBookmark}  onViewModeChange={setExplorerViewMode} onSessionComplete={handleExplorerSessionComplete} />
-              </div>
-            )}
-
-            {workspaceMode === "papers" && (
-              <div>
-            {/* EXAM SELECTOR BAR */}
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4 text-text-primary shadow-md relative">
-
-              <div className="flex flex-wrap items-center gap-3">
-
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-400">
-
-                  SELECT EXAM:
-
-                </span>
-
-
-
-                <div className="relative">
-
-                  <button
-
-                    type="button"
-
-                    onClick={() => setExamDropdownOpen(!examDropdownOpen)}
-
-                    className="flex items-center gap-3 rounded-xl border border-border bg-background px-3.5 py-1.5 text-xs font-bold text-text-primary transition hover:border-emerald-500 dark:hover:border-amber-400"
-
-                  >
-
-                    <span>{selectedExam || "Select Exam"}</span>
-
-                    <span className="text-xs text-text-secondary">▼</span>
-
-                  </button>
-
-
-
-                  {examDropdownOpen && (
-
-                    <div className="absolute left-0 top-full z-[9999] mt-2 w-72 sm:w-80 rounded-xl border border-border bg-surface p-2 shadow-2xl">
-
-                      <input
-
-                        type="text"
-
-                        value={examSearch}
-
-                        onChange={(e) => setExamSearch(e.target.value)}
-
-                        placeholder="Search exam..."
-
-                        className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-text-primary outline-none focus:border-emerald-500 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:focus:border-amber-400"
-
-                        autoFocus
-
-                      />
-
-                      <div className="mt-2 max-h-60 space-y-1 overflow-y-auto pr-0.5">
-
-                        {ALL_REGISTRY_EXAMS.filter((ex) => !examSearch.trim() || ex.toLowerCase().includes(examSearch.trim().toLowerCase())).map((exam) => (
-
-                          <button
-
-                            key={exam}
-
-                            type="button"
-
-                            onClick={() => {
-
-                              setSelectedExam(exam);
-                              setSelectedSubjectFilter("All");
-                              setSelectedYear("All");
-                              setExamDropdownOpen(false);
-                              setExamSearch("");
-
-                            }}
-
-                            className={`w-full rounded-lg px-3 py-1.5 text-left text-xs font-semibold ${
-
-                              selectedExam === exam ? "bg-emerald-500/15 text-emerald-900 font-bold ring-1 ring-emerald-500/30 dark:bg-amber-400/15 dark:text-amber-300 dark:ring-amber-400/30" : "text-text-primary hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-
-                            }`}
-
-                          >
-
-                            {exam}
-
-                          </button>
-
-                        ))}
-
-                      </div>
-
-                    </div>
-
-                  )}
-
-                </div>
-                <div data-testid="TopSelectSubjectDropdown" className="flex items-center gap-2 ml-2">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-amber-400">
-                    SELECT SUBJECT:
-                  </span>
-                  <select
-                    value={selectedSubjectFilter}
-                    onChange={(e) => setSelectedSubjectFilter(e.target.value)}
-                    className="rounded-xl border border-border bg-background px-3.5 py-1.5 text-xs font-bold text-text-primary outline-none transition hover:border-emerald-500 dark:hover:border-amber-400"
-                  >
-                    {availableExamSubjects.map((sub) => (
-                      <option key={sub} value={sub}>
-                        {sub === "All" ? "All Subjects" : sub}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-              </div>
-
-
-
-              <div className="flex items-center gap-4">
-
-                <button
-
-                  type="button"
-
-                  onClick={() => setActiveToolView("admin-reports")}
-
-                  className="rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 font-mono text-xs font-bold text-[#78350F] hover:bg-amber-400/20"
-
-                >
-
-                  Reports Desk ({reportsList.length})
-
-                </button>
-
-                <div className="font-mono text-xs text-text-secondary">
-
-                  Tests: <span className="font-bold text-emerald-600 dark:text-amber-400">{currentExamCatalog.length}</span>
-
-                </div>
-
-              </div>
-
+            <div className="mt-4">
+              <PyqExplorer inline initialExam={selectedExam || "All"} liveQuestions={questions} bookmarkedIds={bookmarkedIds} onToggleBookmark={toggleBookmark} onViewModeChange={setExplorerViewMode} onSessionComplete={handleExplorerSessionComplete} />
             </div>
 
 
-
-            {/* MAIN TABS */}
-
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-
-              <button
-
-                type="button"
-
-                onClick={() => {
-
-                  setActiveTab("pyq");
-
-                  setSelectedYear("All");
-
-                }}
-
-                className={`rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all ${
-
-                  activeTab === "pyq"
-
-                    ? "bg-[#00DDB0] text-slate-950 shadow-md"
-
-                    : "bg-surface text-text-secondary hover:text-text-primary border border-border"
-
-                }`}
-
-              >
-
-                Previous Year Papers ({counts.pyq})
-
-              </button>
-
-              <button
-
-                type="button"
-
-                onClick={() => {
-
-                  setActiveTab("subject");
-
-                  setSelectedSubjectFilter("All");
-
-                }}
-
-                className={`rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all ${
-
-                  activeTab === "subject"
-
-                    ? "bg-[#00DDB0] text-slate-950 shadow-md"
-
-                    : "bg-surface text-text-secondary hover:text-text-primary border border-border"
-
-                }`}
-
-              >
-
-                Subject-wise Tests ({counts.subject})
-
-              </button>
-
-              <button
-
-                type="button"
-
-                onClick={() => {
-
-                  setActiveTab("topic");
-
-                  setSelectedSubjectFilter("All");
-
-                }}
-
-                className={`rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all ${
-
-                  activeTab === "topic"
-
-                    ? "bg-[#00DDB0] text-slate-950 shadow-md"
-
-                    : "bg-surface text-text-secondary hover:text-text-primary border border-border"
-
-                }`}
-
-              >
-
-                Topic-wise Tests ({counts.topic})
-
-              </button>
-
-            </div>
-
-
-
-            {/* SUB FILTERS */}
-
-            {activeTab === "pyq" && (
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-xs">
-
-                <span className="font-bold text-slate-400 mr-2 uppercase text-[11px]">FILTER BY YEAR:</span>
-
-                {availableExamYears.map((yr) => (
-
-                  <button
-
-                    key={yr}
-
-                    type="button"
-
-                    onClick={() => setSelectedYear(yr)}
-
-                    className={`px-3 py-1 rounded-xl uppercase transition ${
-
-                      selectedYear === yr
-
-                        ? "bg-[#00DDB0]/15 border border-[#00DDB0] text-emerald-600 dark:text-amber-400 font-bold"
-
-                        : "bg-surface border border-border text-text-secondary hover:text-text-primary"
-
-                    }`}
-
-                  >
-
-                    {yr === "All" ? "All Years" : yr}
-
-                  </button>
-
-                ))}
-
-              </div>
-
-            )}
-
-
-
-            {(activeTab === "subject" || activeTab === "topic") && (
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-xs">
-
-                <span className="font-bold text-slate-400 mr-2 uppercase text-[11px]">SELECT SUBJECT:</span>
-
-                {["All", "General Awareness", "Reasoning", "Mathematics", "Language Core"].map((sub) => (
-
-                  <button
-
-                    key={sub}
-
-                    type="button"
-
-                    onClick={() => setSelectedSubjectFilter(sub)}
-
-                    className={`px-3.5 py-1.5 rounded-xl transition ${
-
-                      selectedSubjectFilter === sub
-
-                        ? "bg-[#00DDB0] text-slate-950 font-bold shadow"
-
-                        : "bg-surface border border-border text-text-secondary hover:text-text-primary"
-
-                    }`}
-
-                  >
-
-                    {sub}
-
-                  </button>
-
-                ))}
-
-              </div>
-
-            )}
-
-
-
-                        {/* 4 CARDS PER ROW GRID */}
-
-            <section className="mt-6">
-
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-
-                {dedupePaperCards(displayCards).map((card: any) => (
-
-                  <div
-
-                    key={card.id}
-
-                    data-pyq-card="paper"
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-surface p-5 text-slate-900 shadow-sm dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100"
-
-                  >
-
-                    <div>
-
-                      <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-[15px] font-extrabold text-slate-900 tracking-tight leading-snug dark:text-white">
-                        {(() => {
-                          const exam = String(card.exam || "OPSC ASO").trim();
-                          const paper = String(card.paper || "").trim();
-                          const year = String(card.year || "").trim();
-                          return [exam, paper, year].filter(Boolean).join(" ");
-                        })()}
-                      </h3>
-                      {(() => {
-                        const cleanDate = String(card.shift || "")
-                          .replace(/\b(Official|Live Paper|Official\s*\/\s*Live Paper)\b/gi, "")
-                          .replace(/\s*\/\s*/g, " ")
-                          .trim();
-                        return cleanDate ? (
-                          <span className="inline-flex items-center whitespace-nowrap shrink-0 rounded-lg bg-slate-100 border border-slate-200/80 px-2.5 py-1 font-mono text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400">
-                            {cleanDate}
-                          </span>
-                        ) : null;
-                      })()}
-                    </div>
-
-
-
-                      <p className="mt-1 text-[12.5px] font-medium text-slate-500 dark:text-slate-400 leading-snug">
-
-                        {(() => {
-                          const s = String(card.subject || "").trim();
-                          if (/all subjects|full paper/i.test(s)) return "Full Paper";
-                          if (/language core|english\s*&\s*odia|odia\s*&\s*english/i.test(s)) return "Odia & English";
-                          if (/^english language$/i.test(s)) return "English";
-                          if (/reasoning\s*&\s*mathematics/i.test(s)) return "Reasoning & Maths";
-                          return s;
-                        })()}
-
-                      </p>
-
-
-
-                      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[10px] font-medium text-slate-600 border-t border-slate-100 pt-3 dark:text-slate-400 dark:border-slate-800">
-
-                        <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">📝 {card.questionsCount} Qs</span>
-
-                        <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">⏱ {card.durationMinutes} Mins</span>
-
-                        {card.isBilingual && <span className="inline-flex items-center whitespace-nowrap shrink-0 rounded-md bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 text-emerald-800 font-bold dark:bg-emerald-500/15 dark:border-emerald-500/25 dark:text-emerald-300">🌐 Odia/Eng</span>}
-
-                      </div>
-
-                    </div>
-
-
-
-                    <div className="mt-4 flex items-center gap-2.5 border-t border-slate-100 pt-3.5 dark:border-slate-800">
-
-                      <button
-
-                        type="button"
-
-                        onClick={() => triggerInstructions(card, "cbt")}
-
-                        className="flex-1 rounded-xl bg-[#059669] py-2.5 text-center font-mono text-[11px] font-bold text-white shadow-[0_3px_10px_-2px_rgba(5,150,105,0.35)] transition-colors hover:bg-[#047857] "
-
-                      >
-
-                        CBT Mode
-
-                      </button>
-
-                      <button
-
-                        type="button"
-
-                        onClick={() => triggerInstructions(card, "tutor")}
-
-                        className="flex-1 rounded-xl border border-slate-200 bg-slate-50 py-2.5 text-center font-mono text-[11px] font-bold text-slate-700 transition-colors hover:border-emerald-600/40 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:text-emerald-300"
-
-                      >
-
-                        Tutor Mode
-
-                      </button>
-
-                    </div>
-
-                  </div>
-
-                ))}
-
-              </div>
-
-            </section>
-              </div>
-            )}
 
           </>
 
