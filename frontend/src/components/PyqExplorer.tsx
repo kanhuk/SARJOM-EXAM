@@ -1032,26 +1032,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
           </div>
         </div>
         )
-      ) : (
-        bookmarkIds.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs">
-            <span className="font-semibold text-text-secondary">
-              Quick Revision Vault:
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              {bookmarkIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={launchBookmarksPractice}
-                  className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300 hover:bg-amber-500/20"
-                >
-                  ★ Bookmarked ({bookmarkIds.length})
-                </button>
-              )}
-            </div>
-          </div>
-        )
-      )}
+      ) : null}
 
       <div className={innerClass}>
         {/* ================= HUB MODE ================= */}
@@ -1077,9 +1058,9 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                   <label
                     htmlFor="pyq-explorer-exam-select"
-                    className="w-16 shrink-0 text-[11px] font-bold uppercase text-text-secondary"
+                    className="w-24 shrink-0 text-[11px] font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-300"
                   >
-                    Exam
+                    Select Exam
                   </label>
                   <select
                     id="pyq-explorer-exam-select"
@@ -1104,7 +1085,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
 
                 {/* YEAR */}
                 <div className="flex flex-col sm:flex-row sm:items-start gap-2">
-                  <span className="w-16 shrink-0 pt-1 text-[11px] font-bold uppercase text-text-secondary">Year</span>
+                  <span className="w-24 shrink-0 pt-1 text-[11px] font-extrabold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">Year</span>
                   <div className="flex flex-wrap gap-1.5">
                     <button
                       type="button"
@@ -1146,7 +1127,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
 
                 {/* SUBJECT */}
                 <div className="flex flex-col sm:flex-row sm:items-start gap-2">
-                  <span className="w-16 shrink-0 pt-1 text-[11px] font-bold uppercase text-text-secondary">Subject</span>
+                  <span className="w-24 shrink-0 pt-1 text-[11px] font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-300">Subject</span>
                   <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1">
                     <button
                       type="button"
@@ -1189,7 +1170,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
               <div className="lg:col-span-4 rounded-2xl border border-border bg-surface p-4 flex flex-col justify-between gap-4">
                 <div className="space-y-3">
                   <div>
-                    <label className="mb-1 block text-[11px] font-bold uppercase text-text-secondary">Topic</label>
+                    <label className="mb-1 block text-[11px] font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300">Topic</label>
                     <select
                       value={selectedTopic}
                       onChange={(e) => {
@@ -1208,7 +1189,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[11px] font-bold uppercase text-text-secondary">Sub-topic</label>
+                    <label className="mb-1 block text-[11px] font-extrabold uppercase tracking-wide text-violet-700 dark:text-violet-300">Sub-topic</label>
                     <select
                       value={selectedSubtopic}
                       disabled={subtopicCounts.length === 0}
