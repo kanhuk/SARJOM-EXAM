@@ -1860,13 +1860,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   useEffect(() => {
 
-    if (mode === "cbt" || mode === "tutor") {
-
-      document.body.style.overflow = "hidden";
-
-      document.documentElement.style.overflow = "hidden";
-
-    } else {
+    if (false) {} else {
 
       document.body.style.overflow = "";
 
@@ -3085,9 +3079,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
     setSubmitted(false);
 
-    setMode("cbt"); enterBrowserFullscreen();
-
-  }
+    setMode("cbt"); }
 
 
 
@@ -3243,9 +3235,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   return (
 
-    <div className={mode === "cbt" || mode === "tutor" ? "fixed inset-0 z-[9999] h-screen w-screen overflow-hidden bg-background text-text-primary transition-colors" : "min-h-screen w-full bg-background text-text-primary transition-colors py-6 px-4 sm:px-6"}>
+    <div className={mode === "cbt" || mode === "tutor" ? "w-full bg-background text-text-primary transition-colors py-4 px-3 sm:px-6" : "min-h-screen w-full bg-background text-text-primary transition-colors py-6 px-4 sm:px-6"}>
 
-      <div className={mode === "cbt" || mode === "tutor" ? "h-full w-full flex flex-col" : "max-w-[1380px] mx-auto"}>
+      <div className={mode === "cbt" || mode === "tutor" ? "max-w-[1380px] mx-auto flex flex-col" : "max-w-[1380px] mx-auto"}>
 
         
 
@@ -3527,7 +3519,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
               </div>
               <span className="hidden sm:inline text-[11px] font-medium text-text-secondary pr-2">
                 {workspaceMode === "explorer"
-                  ? "Filter by Exam, Year, Subject, Topic & Sub-topic ? 25-Q Mini-Sets ? Trend Matrix"
+                  ? ""
                   : "Complete year-wise official papers in CBT & Tutor mode"}
               </span>
             </div>
@@ -4140,9 +4132,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                           setActiveToolView("catalog");
 
-                          setMode("tutor"); enterBrowserFullscreen();
-
-                        }}
+                          setMode("tutor"); }}
 
                         className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-1.5 font-mono text-[11px] font-bold text-white shadow-xs transition hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-400 dark:hover:text-slate-950 whitespace-nowrap shrink-0"
 
@@ -4758,7 +4748,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
                 <div className="flex justify-center">
                   <button
                     type="button"
-                    onClick={() => { enterBrowserFullscreen(); launchExamSession(); }}
+                    onClick={() => { launchExamSession(); }}
                     disabled={!instructionsAccepted}
                     className="rounded-xl bg-emerald-600 px-6 py-2.5 font-mono text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
                   >
@@ -4777,7 +4767,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
         {(mode === "cbt" || mode === "tutor") && (
 
-          <div className="fixed inset-0 z-[9999] h-screen w-screen overflow-hidden flex flex-col bg-background text-text-primary select-none transition-colors">
+          <div className="w-full min-h-[75vh] max-h-[85vh] overflow-y-auto rounded-2xl border border-border flex flex-col bg-background text-text-primary select-none shadow-lg transition-colors">
 
             {reportSuccessToast && (
 
