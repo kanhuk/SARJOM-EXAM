@@ -171,16 +171,18 @@ export async function GET(request: NextRequest) {
   const supabase = getSupabase();
 
   if (supabase) {
-    for (let from = 0; from < 4000; from += 1000) {
+    const pageSize = 1000;
+    for (let from = 0; from < 20000; from += pageSize) {
       const { data, error } = await supabase
         .from("content")
         .select("id,title,metadata")
         .eq("content_type", "pyq")
-        .range(from, from + 999);
+        .order("id", { ascending: true })
+        .range(from, from + pageSize - 1);
 
       if (error || !data || data.length === 0) break;
       dbRecords.push(...data);
-      if (data.length < 1000) break;
+      if (data.length < pageSize) break;
     }
   }
 
