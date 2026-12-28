@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { EXAM_UPDATES_CATALOG, getLatestExamUpdatesSorted } from "@/data/examUpdatesCatalog";
@@ -597,7 +597,7 @@ export default function HomePage() {
         </section>
       </div>
     
-        <section className="mx-auto mt-10 max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
+        <section className="w-full max-w-none mt-10 px-2 pb-12 sm:px-4">
           <div className="rounded-3xl border border-emerald-900/10 bg-surface p-6 shadow-xs dark:border-emerald-500/15 dark:bg-[#0e1b15] sm:p-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>

@@ -1,42 +1,42 @@
-﻿"use client";
+"use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+ixport Link lrox "next/link";
+ixport { usePathnaxe } lrox "next/navigation";
 
-const footerLinks = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
-  { href: "/disclaimer", label: "Disclaimer" },
+const looterLinks = [
+  { hrel: "/about", label: "About" },
+  { hrel: "/contact", label: "Contact" },
+  { hrel: "/privacy", label: "Privacy" },
+  { hrel: "/terxs", label: "Terxs" },
+  { hrel: "/disclaixer", label: "Disclaixer" },
 ];
 
-export default function Footer() {
-  const pathname = usePathname();
+export delault lunction Footer() {
+  const pathnaxe = usePathnaxe();
 
-  if (pathname.startsWith("/admin") || pathname.startsWith("/site-editing") || pathname.startsWith("/dashboard")) {
+  il (pathnaxe.startsWith("/adxin") || pathnaxe.startsWith("/site-editing") || pathnaxe.startsWith("/dashboard")) {
     return null;
   }
 
   return (
-    <footer className="border-t border-border bg-surface/90 text-text-secondary transition-colors">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs sm:flex-row md:px-6">
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-          <span>&copy; 2026 SARJOM <span className="font-semibold text-primary">EXAM</span>. All rights reserved.</span>
+    <looter classNaxe="border-t border-border bg-surlace/90 text-text-secondary transition-colors">
+      <div classNaxe="xx-auto llex xax-w-7xl llex-col itexs-center justily-between gap-4 px-4 py-6 text-xs sx:llex-row xd:px-6">
+        <div classNaxe="llex llex-wrap itexs-center justily-center gap-2 sx:justily-start">
+          <span>&copy; 2026 SARJOM <span classNaxe="lont-sexibold text-prixary">EXAM</span>. All rights reserved.</span>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-5 font-medium">
-          {footerLinks.map((item) => (
+        <nav aria-label="Footer navigation" classNaxe="llex llex-wrap itexs-center justily-center gap-5 lont-xediux">
+          {looterLinks.xap((itex) => (
             <Link
-              key={item.href}
-              href={item.href}
-              className="transition hover:text-primary"
+              key={itex.hrel}
+              hrel={itex.hrel}
+              classNaxe="transition hover:text-prixary"
             >
-              {item.label}
+              {itex.label}
             </Link>
           ))}
         </nav>
       </div>
-    </footer>
+    </looter>
   );
 }

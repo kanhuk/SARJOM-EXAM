@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import LiveRankPanel from "@/components/LiveRankPanel";
 import ReportQuestionModal from "./ReportQuestionModal";
 import { getDistractorReason } from "../utils/distractorExplanation";
@@ -675,7 +675,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
       className={
         isSessionActive
           ? "fixed inset-0 z-[9999] h-screen w-screen overflow-hidden bg-background text-text-primary transition-colors"
-          : "mx-auto max-w-7xl space-y-5 px-4 pt-8 pb-10 text-text-primary sm:px-6"
+          : "w-full max-w-none space-y-5 px-4 pt-8 pb-10 text-text-primary sm:px-6"
       }
     >
       {/* MAIN CATALOG + TOP 4 CARDS */}
@@ -2098,10 +2098,10 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
                   <span
                     className={`rounded-xl border px-3 py-1 font-mono text-xs font-bold ${
                       scorePercent >= cutoffPercent
-                        ? "border-emerald-500/40 bg-emerald-500/20 text-emerald-300"
+                        ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
                         : scorePercent >= cutoffPercent - 8
-                        ? "border-amber-400/40 bg-amber-400/20 text-amber-300"
-                        : "border-red-500/40 bg-red-500/20 text-red-300"
+                        ? "border-amber-500/40 bg-amber-500/15 text-amber-700 dark:border-amber-400/40 dark:bg-amber-400/20 dark:text-amber-300"
+                        : "border-red-500/40 bg-red-500/15 text-red-700 dark:bg-red-500/20 dark:text-red-300"
                     }`}
                   >
                     {scorePercent >= cutoffPercent
@@ -2122,7 +2122,7 @@ export default function MockTestPageView({ defaultExam, allowedExams }: MockTest
 
                 <div className="rounded-xl border border-border bg-background p-4">
                   <span className="block text-text-secondary">Expected Cut off</span>
-                  <span className="mt-1 block text-2xl font-black text-amber-400">{cutoffMarks}</span>
+                  <span className="mt-1 block text-2xl font-black text-amber-600 dark:text-amber-400">{cutoffMarks}</span>
                   <span className="text-[11px] text-text-secondary/80">{cutoffPercent}% benchmark score</span>
                 </div>
 

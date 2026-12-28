@@ -3326,7 +3326,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
     <div className={mode === "cbt" || mode === "tutor" ? "w-full bg-background text-text-primary transition-colors py-4 px-3 sm:px-6" : "min-h-screen w-full bg-background text-text-primary transition-colors py-6 px-4 sm:px-6"}>
 
-      <div className={mode === "cbt" || mode === "tutor" ? "max-w-[1380px] mx-auto flex flex-col" : "max-w-[1380px] mx-auto"}>
+      <div className={mode === "cbt" || mode === "tutor" ? "w-full max-w-none flex flex-col" : "w-full max-w-none"}>
 
         
 

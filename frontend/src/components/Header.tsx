@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -166,8 +166,8 @@ export function Header() {
   };
 
   return (
-    <header className={`sticky top-2.5 z-50 mx-auto rounded-2xl border px-2 text-text-primary transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-out sm:px-3 ${scrolled ? "w-[calc(100%-1.5rem)] max-w-6xl border-border/70 bg-surface shadow-sm sm:w-[calc(100%-2.5rem)]" : "w-[calc(100%-1.5rem)] max-w-6xl border-border/50 bg-surface shadow-none sm:w-[calc(100%-2.5rem)]"}`}>
-      <div className={`mx-auto grid items-center gap-3 transition-all duration-300 ease-out md:px-4 ${scrolled ? "max-w-6xl grid-cols-[auto_1fr_auto] px-3 py-1.5" : "max-w-6xl grid-cols-[auto_1fr_auto] px-3 py-1.5"}`}>
+    <header className={`sticky top-0 z-50 w-full border-b px-2 text-text-primary transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-out sm:px-4 ${scrolled ? "w-full max-w-none border-border/70 bg-surface shadow-sm" : "w-full max-w-none border-border/50 bg-surface shadow-none"}`}>
+      <div className={`mx-auto grid items-center gap-3 transition-all duration-300 ease-out md:px-4 ${scrolled ? "w-full max-w-none grid-cols-[auto_1fr_auto] px-3 py-1.5" : "w-full max-w-none grid-cols-[auto_1fr_auto] px-3 py-1.5"}`}>
         <div className="flex items-center gap-2 justify-self-start">
           <button
             type="button"

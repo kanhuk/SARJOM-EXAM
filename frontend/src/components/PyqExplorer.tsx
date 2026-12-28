@@ -929,7 +929,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
     ? "w-full text-text-primary space-y-5"
     : "fixed inset-0 z-[9990] overflow-y-auto bg-background text-text-primary";
 
-  const innerClass = inline ? "space-y-6" : "mx-auto max-w-7xl space-y-6 px-4 py-5";
+  const innerClass = inline ? "space-y-6" : "w-full max-w-none space-y-6 px-2 py-5 sm:px-4";
 
   return (
     <div className={outerClass}>
@@ -982,7 +982,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
           </header>
         ) : (
 <div className={`${inline ? "rounded-2xl border border-border bg-surface" : "sticky top-0 z-20 border-b border-border bg-surface/95 backdrop-blur"}`}>
-          <div className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 ${inline ? "" : "mx-auto max-w-7xl"}`}>
+          <div className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 ${inline ? "" : "w-full max-w-none"}`}>
             <div className="flex items-center gap-3">
               {viewMode !== "hub" ? (
                 <button
