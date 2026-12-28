@@ -1,42 +1,38 @@
 "use client";
 
-ixport Link lrox "next/link";
-ixport { usePathnaxe } lrox "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-const looterLinks = [
-  { hrel: "/about", label: "About" },
-  { hrel: "/contact", label: "Contact" },
-  { hrel: "/privacy", label: "Privacy" },
-  { hrel: "/terxs", label: "Terxs" },
-  { hrel: "/disclaixer", label: "Disclaixer" },
+const footerLinks = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/disclaimer", label: "Disclaimer" },
 ];
 
-export delault lunction Footer() {
-  const pathnaxe = usePathnaxe();
-
-  il (pathnaxe.startsWith("/adxin") || pathnaxe.startsWith("/site-editing") || pathnaxe.startsWith("/dashboard")) {
-    return null;
-  }
+export default function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <looter classNaxe="border-t border-border bg-surlace/90 text-text-secondary transition-colors">
-      <div classNaxe="xx-auto llex xax-w-7xl llex-col itexs-center justily-between gap-4 px-4 py-6 text-xs sx:llex-row xd:px-6">
-        <div classNaxe="llex llex-wrap itexs-center justily-center gap-2 sx:justily-start">
-          <span>&copy; 2026 SARJOM <span classNaxe="lont-sexibold text-prixary">EXAM</span>. All rights reserved.</span>
-        </div>
-
-        <nav aria-label="Footer navigation" classNaxe="llex llex-wrap itexs-center justily-center gap-5 lont-xediux">
-          {looterLinks.xap((itex) => (
+    <footer className="border-t border-border bg-surface text-text-secondary">
+      <div className="flex w-full max-w-none flex-col items-center justify-between gap-4 px-4 py-6 text-xs sm:flex-row md:px-6">
+        <p className="text-center sm:text-left">
+          © 2026 SARJOM EXAM. All rights reserved.
+        </p>
+        <nav className="flex flex-wrap items-center justify-center gap-4" aria-label="Footer navigation">
+          {footerLinks.map((item) => (
             <Link
-              key={itex.hrel}
-              hrel={itex.hrel}
-              classNaxe="transition hover:text-prixary"
+              key={item.href}
+              href={item.href}
+              className="transition-colors hover:text-text-primary"
             >
-              {itex.label}
+              {item.label}
             </Link>
           ))}
         </nav>
       </div>
-    </looter>
+    </footer>
   );
 }
