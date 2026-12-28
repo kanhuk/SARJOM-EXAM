@@ -3324,7 +3324,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
   return (
 
-    <div className={mode === "cbt" || mode === "tutor" ? "w-full bg-background text-text-primary transition-colors py-4 px-3 sm:px-6" : "min-h-screen w-full bg-background text-text-primary transition-colors py-6 px-4 sm:px-6"}>
+    <div className={mode === "cbt" || mode === "tutor" ? "w-full max-w-none bg-background text-text-primary transition-colors py-0 px-0" : "min-h-screen w-full max-w-none bg-background text-text-primary transition-colors py-1 px-0"}>
 
       <div className={mode === "cbt" || mode === "tutor" ? "w-full max-w-none flex flex-col" : "w-full max-w-none"}>
 
@@ -3338,7 +3338,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
             {pendingTest && (
 
-              <div className="mb-6 rounded-2xl border border-amber-300/80 bg-amber-50/80 p-4 text-text-primary shadow-sm dark:border-amber-400/30 dark:bg-[#0E1626] dark:text-white flex flex-wrap items-center justify-between gap-4">
+              <div className="mb-3 rounded-2xl border border-amber-300/80 bg-amber-50/80 p-3 text-text-primary shadow-sm dark:border-amber-400/30 dark:bg-[#0E1626] dark:text-white flex flex-wrap items-center justify-between gap-3">
 
                 <div className="flex flex-wrap items-center gap-1.5">
 
@@ -4211,7 +4211,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
         {mode === "instructions" && activePaper && (
           <div
             data-admin-static-card="true"
-            className="mx-auto max-w-4xl space-y-6 rounded-2xl border border-border bg-surface p-6 text-text-primary shadow-sm sm:p-8"
+            className="w-full max-w-none space-y-6 rounded-2xl border border-border bg-surface p-4 text-text-primary shadow-sm sm:p-6"
           >
             <div className="border-b border-border pb-4">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-amber-400">
@@ -4319,7 +4319,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
         {(mode === "cbt" || mode === "tutor") && (
 
-          <div className="w-full min-h-[75vh] max-h-[85vh] overflow-y-auto rounded-2xl border border-border flex flex-col bg-background text-text-primary select-none shadow-lg transition-colors">
+          <div data-cbt-shell="true" className="w-full h-[calc(100dvh-56px)] min-h-[calc(100dvh-56px)] flex flex-col overflow-hidden bg-background text-text-primary select-none transition-colors">
 
             {reportSuccessToast && (
 
@@ -4333,7 +4333,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            <header className="w-full h-11 sm:h-12 border-b border-border bg-surface px-3 sm:px-5 flex items-center justify-between flex-shrink-0 z-20 transition-colors">
+            <header className="w-full h-9 border-b border-border bg-surface px-2 sm:px-3 flex items-center justify-between flex-shrink-0 z-20 transition-colors">
 
               <div className="flex items-center gap-3 min-w-0">
 
@@ -4373,7 +4373,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-              <div className="flex items-center gap-3 flex-shrink-0">
+              <div className="flex items-center gap-1.5 flex-shrink-0">
 
                 {activePaper?.isBilingual && (
 
@@ -4452,17 +4452,17 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            <div className="flex-1 flex min-h-0 overflow-hidden">
+            <div className="flex-1 flex min-h-0 overflow-hidden gap-0.5 px-0">
 
-              <div className="flex-1 min-w-0 flex flex-col overflow-y-auto px-3 pt-2.5 pb-16 sm:px-6 sm:pt-3 sm:pb-16">
+              <div className="flex-1 min-w-0 flex flex-col overflow-y-auto px-0 pt-0 pb-0.5 sm:px-0.5 sm:pt-0 sm:pb-0.5">
 
                 {q ? (
 
-                  <div className="max-w-4xl w-full mx-auto flex flex-col flex-1 justify-between">
+                  <div className="w-full max-w-none flex flex-col gap-1.5">
 
                     <div>
 
-                      <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 md:gap-3"><div className="contents md:flex md:flex-1 md:items-center md:gap-2.5 md:min-w-0 md:overflow-hidden">
+                      <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 md:gap-1.5"><div className="contents md:flex md:flex-1 md:items-center md:gap-2.5 md:min-w-0 md:overflow-hidden">
 
                           <span className="font-mono text-xs font-black text-emerald-600 dark:text-amber-400 shrink-0 whitespace-nowrap order-1 md:order-none">
 
@@ -4596,7 +4596,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       {(activeQLang === "or" ? q.metadata?.passage_or || q.metadata?.passage : q.metadata?.passage) && (
 
-                        <div className="mt-2.5 rounded-xl border border-indigo-500/30 bg-[#0B1322] p-3 sm:p-4">
+                        <div className="mt-1.5 rounded-xl border border-indigo-500/30 bg-[#0B1322] p-2.5 sm:p-3">
 
                           <div className="mb-2 flex items-center justify-between gap-2">
 
@@ -4630,7 +4630,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                      <div className="mt-2.5 text-[14px] sm:text-[15.5px] font-medium text-text-primary leading-snug font-sans whitespace-pre-line">
+                      <div className="mt-1.5 text-[14px] sm:text-[15.5px] font-medium text-text-primary leading-snug font-sans whitespace-pre-line">
 
                         {activeQuestionText}
 
@@ -4638,7 +4638,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                      <div className="mt-3.5 space-y-2">
+                      <div className="mt-2 space-y-1.5">
 
                         {options.map((opt, i) => {
 
@@ -4726,7 +4726,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                       {mode === "tutor" && (
 
-                        <div className="mt-5 rounded-2xl border border-indigo-500/30 bg-[#0B1322] p-4.5 space-y-3">
+                        <div className="mt-1 rounded-2xl border border-indigo-500/30 bg-[#0B1322] p-3 space-y-1">
 
                           <div className="flex items-center justify-between">
 
@@ -4764,7 +4764,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
                           {showExplanation[q.id] && (
 
-                            <div className="pt-3 border-t border-border font-mono text-xs space-y-2 animate-in fade-in duration-150">
+                            <div className="pt-3 border-t border-border font-mono text-xs space-y-1 animate-in fade-in duration-150">
 
                               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold">
 
@@ -4796,7 +4796,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                    <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5">
 
                       <div className="flex flex-wrap items-center gap-2">
 

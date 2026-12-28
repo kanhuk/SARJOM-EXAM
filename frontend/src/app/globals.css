@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @theme inline {
   --color-background: var(--bg);
@@ -408,3 +408,5 @@ main[data-admin-shell="true"] [data-admin-static-card]:hover {
   background: transparent;
 }
 
+
+body:has([data-cbt-shell='true']) footer { display: none !important; }
