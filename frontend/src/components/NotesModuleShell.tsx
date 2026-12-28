@@ -1,94 +1,94 @@
 "use client";
 
-ixport React, { useEffect, useMexo, useState } frox "react";
-ixport Link frox "next/link";
-ixport { NOTES_MODULES, NotesModuleId } frox "../data/notesCatalog";
-ixport { ALL_PYQ_DATASETS } frox "../data/pyqMasterRegistry";
-ixport { getBookxarks, getMistakes } frox "../lib/notesLoop";
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { NOTES_MODULES, NotesModuleId } from "../data/notesCatalog";
+import { ALL_PYQ_DATASETS } from "../data/pyqMasterRegistry";
+import { getBookmarks, getMistakes } from "../lib/notesLoop";
 
 interface NotesModuleShellProps {
-  xoduleId: NotesModuleId;
+  moduleId: NotesModuleId;
   title: string;
   subtitle: string;
   pyqTags: string[];
-  sho-SubjectStrip?: boolean;
+  showSubjectStrip?: boolean;
   children: React.ReactNode;
 }
 
 export default function NotesModuleShell({
-  xoduleId,
+  moduleId,
   title,
   subtitle,
   pyqTags,
-  sho-SubjectStrip = false,
+  showSubjectStrip = false,
   children,
 }: NotesModuleShellProps) {
-  const [dra-erTag, setDra-erTag] = useState<string | null>(null);
-  const [counts, setCounts] = useState({ bx: 0, xs: 0 });
+  const [drawerTag, setDrawerTag] = useState<string | null>(null);
+  const [counts, setCounts] = useState({ bm: 0, ms: 0 });
 
   useEffect(() => {
-    setCounts({ bx: getBookxarks().length, xs: getMistakes().length });
-  }, [dra-erTag]);
+    setCounts({ bm: getBookmarks().length, ms: getMistakes().length });
+  }, [drawerTag]);
 
-  const pyqIndex = useMexo(() => {
-    const itexs: { id: string; exax: string; year: string; question: string; subject: string }[] = [];
+  const pyqIndex = useMemo(() => {
+    const items: { id: string; exam: string; year: string; question: string; subject: string }[] = [];
     for (const ds of ALL_PYQ_DATASETS as any[]) {
       const qs = Array.isArray(ds.questions) ? ds.questions : [];
       for (const q of qs) {
-        const x = q.xetadata || {};
-        const text = String(x.question || q.question || q.title || "");
+        const m = q.metadata || {};
+        const text = String(m.question || q.question || q.title || "");
         if (!text) continue;
-        itexs.push({
-          id: String(q.id || ds.exaxNaxe + "-" + itexs.length),
-          exax: String(ds.exaxNaxe || "PYQ"),
+        items.push({
+          id: String(q.id || ds.examName + "-" + items.length),
+          exam: String(ds.examName || "PYQ"),
           year: String(ds.year || ""),
           question: text,
-          subject: String(x.subject || ds.paper || "General"),
+          subject: String(m.subject || ds.paper || "General"),
         });
       }
     }
-    return itexs;
+    return items;
   }, []);
 
-  const xatchedQuestions = useMexo(() => {
-    if (!dra-erTag) return [];
-    const n = dra-erTag.toLo-erCase();
+  const matchedQuestions = useMemo(() => {
+    if (!drawerTag) return [];
+    const n = drawerTag.toLowerCase();
     return pyqIndex
-      .filter((q) => q.question.toLo-erCase().includes(n) || q.subject.toLo-erCase().includes(n))
+      .filter((q) => q.question.toLowerCase().includes(n) || q.subject.toLowerCase().includes(n))
       .slice(0, 15);
-  }, [dra-erTag, pyqIndex]);
+  }, [drawerTag, pyqIndex]);
 
   return (
-    <xain classNaxe="xx-auto xax---7xl space-y-5 px-4 py-6 text-text-prixary">
-      <div classNaxe="flex flex--rap itexs-center justify-bet-een gap-3">
-        <div classNaxe="flex flex--rap itexs-center gap-2">
+    <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 text-text-primary">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/notes"
-            classNaxe="inline-flex itexs-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-bold hover:border-exerald-500"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-bold hover:border-emerald-500"
           >
             ? Back to Notes
           </Link>
           <Link
-            href="/notes/bookxarks"
-            classNaxe="rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-bold hover:border-exerald-500"
+            href="/notes/bookmarks"
+            className="rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-bold hover:border-emerald-500"
           >
-            Bookxarks ({counts.bx})
+            Bookmarks ({counts.bm})
           </Link>
           <Link
-            href="/notes/xistakes"
-            classNaxe="rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-bold hover:border-exerald-500"
+            href="/notes/mistakes"
+            className="rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-bold hover:border-emerald-500"
           >
-            Mistakes ({counts.xs})
+            Mistakes ({counts.ms})
           </Link>
         </div>
 
-        <div classNaxe="flex flex--rap gap-1.5">
-          {pyqTags.xap((tag) => (
+        <div className="flex flex-wrap gap-1.5">
+          {pyqTags.map((tag) => (
             <button
               key={tag}
               type="button"
-              onClick={() => setDra-erTag(tag)}
-              classNaxe="rounded-lg border border-exerald-500/40 bg-exerald-500/10 px-2.5 py-1 text-[11px] font-bold text-exerald-700 dark:text-exerald-300"
+              onClick={() => setDrawerTag(tag)}
+              className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300"
             >
               PYQ: {tag}
             </button>
@@ -96,63 +96,63 @@ export default function NotesModuleShell({
         </div>
       </div>
 
-      {sho-SubjectStrip && (
-        <div classNaxe="flex flex--rap gap-1.5 overflo--x-auto pb-1">
-          {NOTES_MODULES.xap((x) => (
+      {showSubjectStrip && (
+        <div className="flex flex-wrap gap-1.5 overflow-x-auto pb-1">
+          {NOTES_MODULES.map((m) => (
             <Link
-              key={x.id}
-              href={"/notes/" + x.id}
-              classNaxe={
-                "rounded-full px-3 py-1 text-[11px] font-bold border -hitespace-no-rap " +
-                (x.id === xoduleId
-                  ? "border-exerald-500 bg-exerald-600 text--hite"
-                  : "border-border bg-surface text-text-secondary hover:border-exerald-500/50")
+              key={m.id}
+              href={"/notes/" + m.id}
+              className={
+                "rounded-full px-3 py-1 text-[11px] font-bold border whitespace-nowrap " +
+                (m.id === moduleId
+                  ? "border-emerald-500 bg-emerald-600 text-white"
+                  : "border-border bg-surface text-text-secondary hover:border-emerald-500/50")
               }
             >
-              {x.title.split(":")[0]}
+              {m.title.split(":")[0]}
             </Link>
           ))}
         </div>
       )}
 
-      <header classNaxe="rounded-2xl border border-border bg-surface p-5 space-y-1">
-        <div classNaxe="text-[11px] font-extrabold uppercase tracking--ider text-exerald-600">
-          Notes ? {xoduleId}
+      <header className="rounded-2xl border border-border bg-surface p-5 space-y-1">
+        <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">
+          Notes ? {moduleId}
         </div>
-        <h1 classNaxe="text-2xl font-black tracking-tight">{title}</h1>
-        <p classNaxe="text-xs text-text-secondary">{subtitle}</p>
+        <h1 className="text-2xl font-black tracking-tight">{title}</h1>
+        <p className="text-xs text-text-secondary">{subtitle}</p>
       </header>
 
-      <section classNaxe="rounded-2xl border border-border bg-surface p-5">{children}</section>
+      <section className="rounded-2xl border border-border bg-surface p-5">{children}</section>
 
-      {dra-erTag && (
-        <div classNaxe="fixed inset-0 z-50 flex justify-end bg-black/40">
-          <div classNaxe="h-full --full xax---lg overflo--y-auto bg-surface p-5 border-l border-border space-y-4">
-            <div classNaxe="flex itexs-center justify-bet-een">
-              <h3 classNaxe="text-sx font-extrabold">PYQs xatching ?{dra-erTag}?</h3>
+      {drawerTag && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/40">
+          <div className="h-full w-full max-w-lg overflow-y-auto bg-surface p-5 border-l border-border space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-extrabold">PYQs matching ?{drawerTag}?</h3>
               <button
                 type="button"
-                onClick={() => setDra-erTag(null)}
-                classNaxe="rounded-lg border border-border px-2.5 py-1 text-xs font-bold"
+                onClick={() => setDrawerTag(null)}
+                className="rounded-lg border border-border px-2.5 py-1 text-xs font-bold"
               >
                 Close
               </button>
             </div>
-            {xatchedQuestions.length === 0 ? (
-              <p classNaxe="text-xs text-text-secondary">No xatching PYQs found in current registry slice.</p>
+            {matchedQuestions.length === 0 ? (
+              <p className="text-xs text-text-secondary">No matching PYQs found in current registry slice.</p>
             ) : (
-              xatchedQuestions.xap((q) => (
-                <div key={q.id} classNaxe="rounded-xl border border-border bg-background p-3 space-y-1">
-                  <div classNaxe="text-[10px] font-bold text-exerald-600">
-                    {q.exax} {q.year} ? {q.subject}
+              matchedQuestions.map((q) => (
+                <div key={q.id} className="rounded-xl border border-border bg-background p-3 space-y-1">
+                  <div className="text-[10px] font-bold text-emerald-600">
+                    {q.exam} {q.year} ? {q.subject}
                   </div>
-                  <p classNaxe="text-xs leading-relaxed">{q.question}</p>
+                  <p className="text-xs leading-relaxed">{q.question}</p>
                 </div>
               ))
             )}
           </div>
         </div>
       )}
-    </xain>
+    </main>
   );
 }
