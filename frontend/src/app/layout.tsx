@@ -11,7 +11,7 @@ import Footer from "@/components/Footer";
 const AuthModal = dynamic(() => import("@/components/AuthModal"));
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
-const GlobalCommandSearch = dynamic(() => import("@/components/GlobalCommandSearch"), { ssr: false });
+const GlobalCommandSearch = dynamic(() => import("@/components/GlobalCommandSearch"));
 
 const inter = Inter({
   subsets: ["latin"],
