@@ -708,7 +708,13 @@ export const opscAgAso2025Paper2Questions: QuestionData[] = [
     "question": "A cube of side 125 cm is painted red on all the faces and then cut into smaller cubes of sides 25 cm each. Find the number of smaller cubes having at least two faces painted.",
     "options": ["48","36","44","52"],
     "correctAnswer": 2,
-    "explanation": "n=5; 12(n-2)+8 = 36+8 = 44 (PDF Q.41)"
+    "explanation": "With n = 125/25 = 5, cubes with exactly two faces painted = 12(n-2) = 12 × 3 = 36 and corner cubes with three faces painted = 8. Total having at least two faces painted = 36 + 8 = 44 (PDF Q.41).",
+    optionExplanations: [
+      "Incorrect: 48 exceeds the true count by 4 (for example, adding 12 instead of the 8 corner cubes to 36). The correct total is 36 + 8 = 44.",
+      "Incorrect: 36 counts only edge cubes with exactly two faces painted (12(n-2) = 36), omitting the 8 corner cubes that have three faces painted.",
+      "Correct: For n = 125/25 = 5, exactly two-face painted cubes = 12(n-2) = 36 and three-face painted corner cubes = 8, giving 36 + 8 = 44 cubes with at least two faces painted.",
+      "Incorrect: 52 overcounts by 8 (such as counting the 8 corner cubes twice: 36 + 8 + 8 = 52). Each corner cube is counted once, giving 44."
+    ]
   }  ,
   {
     "id": "opsc-ag-aso-2025-p2-reas-037",
@@ -725,8 +731,14 @@ export const opscAgAso2025Paper2Questions: QuestionData[] = [
     "topic": "Dictionary Order",
     "question": "Arrange in dictionary order: (I) Unimportant, (II) Understand, (III) Unnecessary, (IV) Uncertain, (V) Unethical.",
     "options": ["(IV), (V), (II), (I), (III)","(IV), (II), (V), (I), (III)","(IV), (II), (V), (III), (I)","(IV), (III), (II), (I), (V)"],
-    "correctAnswer": 0,
-    "explanation": "PDF Q.43"
+    "correctAnswer": 1,
+    "explanation": "All five words begin with 'Un-'. Comparing the 3rd letter gives Uncertain (c), Understand (d), Unethical (e), Unimportant (i), and Unnecessary (n) — so the dictionary order is (IV), (II), (V), (I), (III) (PDF Q.43).",
+    optionExplanations: [
+      "Incorrect: It places (V) Unethical before (II) Understand, though the 3rd letter 'd' in Understand comes before 'e' in Unethical.",
+      "Correct: Ordering by the 3rd letter (c < d < e < i < n) gives (IV) Uncertain, (II) Understand, (V) Unethical, (I) Unimportant, (III) Unnecessary.",
+      "Incorrect: It swaps (I) Unimportant and (III) Unnecessary at the end; 'i' precedes 'n' in dictionary order.",
+      "Incorrect: It places (III) Unnecessary second, even though 'n' comes after 'd', 'e', and 'i'."
+    ]
   }  ,
   {
     "id": "opsc-ag-aso-2025-p2-reas-039",
@@ -734,8 +746,14 @@ export const opscAgAso2025Paper2Questions: QuestionData[] = [
     "topic": "Alphabet & Word Tests",
     "question": "Using LAP, BUT, CAR, SON, HID: if the second alphabet in each word is changed to the next alphabet in English, how many words have no vowels?",
     "options": ["Three","Five","Four","Two"],
-    "correctAnswer": 0,
-    "explanation": "PDF Q.44"
+    "correctAnswer": 1,
+    "explanation": "Changing the 2nd letter of each word to the next alphabet letter gives LAP → LBP, BUT → BVT, CAR → CBR, SON → SPN, and HID → HJD. None of the five resulting words contains a vowel (PDF Q.44).",
+    optionExplanations: [
+      "Incorrect: Only three would remain vowel-free only if two words still had vowels, whereas all five changed letters (B, V, B, P, J) are consonants.",
+      "Correct: Shifting each 2nd letter forward yields LBP, BVT, CBR, SPN, and HJD — all five words have no vowels.",
+      "Incorrect: It leaves out one word even though every transformed word (LBP, BVT, CBR, SPN, HJD) is completely vowel-free.",
+      "Incorrect: It undercounts by three; none of the five words retains any vowel (A, E, I, O, U) after replacing the 2nd letter."
+    ]
   }  ,
   {
     "id": "opsc-ag-aso-2025-p2-reas-040",
@@ -743,8 +761,14 @@ export const opscAgAso2025Paper2Questions: QuestionData[] = [
     "topic": "Dictionary Order",
     "question": "Using LAP, BUT, CAR, SON, HID arranged in dictionary order from left to right, which is fourth from the right?",
     "options": ["LAP","SON","BUT","CAR"],
-    "correctAnswer": 2,
-    "explanation": "PDF Q.45"
+    "correctAnswer": 3,
+    "explanation": "In dictionary order from left to right, the words are BUT, CAR, HID, LAP, SON. Counting from the right (1st: SON, 2nd: LAP, 3rd: HID, 4th: CAR, 5th: BUT), the 4th word from the right is CAR (PDF Q.45).",
+    optionExplanations: [
+      "Incorrect: LAP is 4th from the left (2nd from the right), not 4th from the right.",
+      "Incorrect: SON is last in dictionary order, so it is 1st from the right (5th from the left).",
+      "Incorrect: BUT is 1st from the left, which makes it 5th from the right rather than 4th.",
+      "Correct: Dictionary order is BUT, CAR, HID, LAP, SON; counting from the right gives SON (1st), LAP (2nd), HID (3rd), CAR (4th)."
+    ]
   }  ,
   {
     "id": "opsc-ag-aso-2025-p2-reas-041",
@@ -771,7 +795,13 @@ export const opscAgAso2025Paper2Questions: QuestionData[] = [
     "question": "The calendar for the year 2007 will be the same for the year:",
     "options": ["2014","2016","2017","2018"],
     "correctAnswer": 3,
-    "explanation": "PDF Q.48"
+    "explanation": "2007 is an ordinary year three years after leap year 2004. From 2007 through 2017 there are 1+2+1+1+1+2+1+1+1+2+1 = 14 odd days (0 mod 7), and 2018 is also an ordinary year, so 2007 repeats in 2018 (PDF Q.48).",
+    optionExplanations: [
+      "Incorrect: From 2007 to 2014 there are 9 odd days (2 mod 7), so 2014 begins two weekdays later than 2007 rather than sharing the same calendar.",
+      "Incorrect: 2016 is a leap year (366 days) with 11 odd days (4 mod 7) after 2007, so it cannot have the same calendar as ordinary year 2007.",
+      "Incorrect: From 2007 to 2017 there are 13 odd days (6 mod 7), so 2017 starts one weekday earlier than 2007.",
+      "Correct: 2007 is an ordinary year (+3 years after leap year 2004), so its calendar repeats after 11 years in ordinary year 2018 (14 odd days = 0 mod 7)."
+    ]
   }  ,
   {
     "id": "opsc-ag-aso-2025-p2-reas-044",
@@ -780,7 +810,13 @@ export const opscAgAso2025Paper2Questions: QuestionData[] = [
     "question": "Choose the appropriate number to complete the series: 1, 4, 27, 16, ?, 36, 343.",
     "options": ["125","25","87","120"],
     "correctAnswer": 0,
-    "explanation": "PDF Q.49"
+    "explanation": "The series alternates cubes of odd numbers and squares of even numbers: 1³ = 1, 2² = 4, 3³ = 27, 4² = 16, 5³ = 125, 6² = 36, 7³ = 343. Hence the missing term is 125 (PDF Q.49).",
+    optionExplanations: [
+      "Correct: Odd positions follow cubes (1³, 3³, 5³, 7³) and even positions follow squares (2², 4², 6²). The missing 5th term is 5³ = 125.",
+      "Incorrect: 25 is 5², which applies the even-position square rule instead of the odd-position cube rule (5³ = 125).",
+      "Incorrect: 87 does not equal 5³ (125) and does not fit the alternating cube/square pattern 1³, 2², 3³, 4², ?, 6², 7³.",
+      "Incorrect: 120 equals 5! (or 5³ - 5), which is 5 less than the required 5th term 5³ = 125."
+    ]
   }  ,
   {
     "id": "opsc-ag-aso-2025-p2-reas-045",
@@ -789,7 +825,13 @@ export const opscAgAso2025Paper2Questions: QuestionData[] = [
     "question": "Arrange in dictionary order: (I) Radical, (II) Radiate, (III) Racket, (IV) Radius, (V) Radar.",
     "options": ["(III), (V), (II), (I), (IV)","(III), (V), (II), (IV), (I)","(III), (V), (IV), (I), (II)","(III), (IV), (II), (I), (V)"],
     "correctAnswer": 0,
-    "explanation": "PDF Q.50"
+    "explanation": "Comparing letter-by-letter gives: Racket (Rac-) → Radar (Rada-) → Radiate (Radia-) → Radical (Radic-) → Radius (Radiu-), so the dictionary order is (III), (V), (II), (I), (IV) (PDF Q.50).",
+    optionExplanations: [
+      "Correct: Alphabetical comparison yields (III) Racket, (V) Radar, (II) Radiate, (I) Radical, (IV) Radius — i.e., (III), (V), (II), (I), (IV).",
+      "Incorrect: It places (IV) Radius before (I) Radical, though the 5th letter 'c' in Radical precedes 'u' in Radius.",
+      "Incorrect: Among the 'Radi-' words, it orders them Radius, Radical, Radiate (u, c, a), which reverses their true alphabetical order (a, c, u).",
+      "Incorrect: It places (V) Radar at the end after 'Radi-' words, whereas the 4th letter 'a' in Radar precedes 'i'."
+    ]
   }  ,
   {
     "id": "opsc-ag-aso-2025-p2-reas-046",
