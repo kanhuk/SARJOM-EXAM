@@ -141,7 +141,7 @@ export default function SignupPage() {
         <form onSubmit={submit} className="space-y-3.5">
           <div className="relative">
             <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-            <input
+            <input aria-label="Full name"
               aria-label="Full name"
               placeholder="Full name"
               required
@@ -154,7 +154,7 @@ export default function SignupPage() {
 
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-            <input
+            <input aria-label="Email address"
               aria-label="Email"
               type="email"
               placeholder="Email address"
@@ -168,7 +168,7 @@ export default function SignupPage() {
 
           <div className="relative">
             <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-            <input
+            <input aria-label="Phone number"
               aria-label="Mobile (optional)"
               type="tel"
               placeholder="Mobile number (optional)"
@@ -180,7 +180,7 @@ export default function SignupPage() {
 
           <div className="relative">
             <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-            <input
+            <input aria-label="Target exam"
               aria-label="Password"
               type={showPassword ? "text" : "password"}
               placeholder="Password (at least 8 characters)"
@@ -203,7 +203,7 @@ export default function SignupPage() {
 
           <div className="relative">
             <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-            <input
+            <input aria-label="Password"
               aria-label="Confirm password"
               type={showConfirmPassword ? "text" : "password"}
               placeholder="Confirm password"
@@ -224,7 +224,7 @@ export default function SignupPage() {
           </div>
 
           <label className="flex cursor-pointer items-start gap-2.5 pt-1 text-xs leading-relaxed text-text-secondary">
-            <input
+            <input aria-label="Agree to terms and conditions"
               type="checkbox"
               checked={agreedTerms}
               onChange={(e) => setAgreedTerms(e.target.checked)}

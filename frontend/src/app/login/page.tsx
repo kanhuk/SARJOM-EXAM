@@ -198,7 +198,7 @@ export default function LoginPage() {
             </label>
             <div className="relative mt-1.5">
               <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-              <input
+              <input aria-label="Email address"
                 id="login-email"
                 type="email"
                 autoComplete="username"
@@ -227,7 +227,7 @@ export default function LoginPage() {
             </div>
             <div className="relative mt-1.5">
               <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-              <input
+              <input aria-label="Password"
                 id="login-password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"

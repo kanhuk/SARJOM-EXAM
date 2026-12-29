@@ -364,7 +364,7 @@ export default function HomePage() {
     <main id="main-content" className="sarjom-viewport">
       <div>
         {/* PINNED ADMIN ANNOUNCEMENT BANNER */}
-        <div data-cls-slot="announcement" className="min-h-[44px]">{siteConfig?.announcementEnabled && siteConfig?.announcementText && (
+        <div data-cls-slot="announcement" className="empty:hidden">{siteConfig?.announcementEnabled && siteConfig?.announcementText && (
           <div className="mb-3 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-center text-xs sm:text-sm">
             <span className="rounded-md bg-[#126b3d] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
               {siteConfig.announcementBadge || "LIVE"}
