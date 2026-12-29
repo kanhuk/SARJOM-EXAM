@@ -48,7 +48,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${robotoMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased overflow-x-hidden">
-            <Script id="adsense-init" strategy="afterInteractive">{`
+            {process.env.NEXT_PUBLIC_ENABLE_ADS === "true" && (
+  <Script id="adsense-init" strategy="afterInteractive">{`
   (function(){
     var loaded = false;
     function loadAds(){
@@ -66,6 +67,7 @@ export default function RootLayout({
     setTimeout(loadAds, 4500);
   })();
 `}</Script>
+)}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
