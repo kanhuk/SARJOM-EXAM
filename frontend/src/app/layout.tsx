@@ -1,3 +1,4 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
 ﻿import Script from "next/script";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
@@ -159,6 +160,7 @@ export default function RootLayout({
         </ThemeProvider>
         <ScrollToTop />
           <GlobalCommandSearch />
+        <SpeedInsights />
       </body>
     </html>
   );
