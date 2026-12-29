@@ -8,7 +8,8 @@ const COMMANDS = [
   { title: "PYQ Management Studio", category: "Admin Command", href: "/admin/pyqs", keywords: "previous year questions add edit" },
   { title: "Mock Test Management", category: "Admin Command", href: "/admin/mocks", keywords: "cbt mock sets builder" },
   { title: "Reported Questions Inbox", category: "Admin Command", href: "/admin/reported-questions", keywords: "flags errors fix" },
-  { title: "Syllabus Management", category: "Admin Command", href: "/admin/syllabus", keywords: "topics curriculum" },
+    { title: "Syllabus Management", category: "Admin Command", href: "/admin/syllabus", keywords: "topics curriculum" },
+  { title: "Notes Management", category: "Admin Command", href: "/admin/notes", keywords: "notes chapters pyq draft studio" },
   { title: "Exams Management", category: "Admin Command", href: "/admin/exams", keywords: "notifications dates" },
   { title: "Home Page Management", category: "Admin Command", href: "/admin/home-page", keywords: "banner ticker" },
   { title: "Students Corner Analytics", category: "Admin Command", href: "/admin/students-corner", keywords: "candidates metrics" },
@@ -54,7 +55,7 @@ export default function AdminCommandPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="hidden items-center gap-2 rounded-xl border border-[#dce5dc] bg-[#f8fbf8] px-3 py-2 text-xs font-semibold text-slate-500 transition hover:border-[#176b3c] hover:text-[#176b3c] md:inline-flex"
+        className="hidden items-center gap-1.5 rounded-lg border border-[#dce5dc] bg-[#f8fbf8] px-2.5 py-1.5 text-xs font-semibold text-slate-500 transition hover:border-[#176b3c] hover:text-[#176b3c] md:inline-flex"
       >
         <span>Quick Jump...</span>
         <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-600">

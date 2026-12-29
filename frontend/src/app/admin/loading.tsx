@@ -10,7 +10,7 @@ export default function AdminLoading() {
         <div className="h-full w-1/3 animate-pulse rounded-full bg-[#176b3c]" />
       </div>
 
-      <div className="mx-auto max-w-[1600px] space-y-5 px-4 py-6 sm:px-6">
+      <div className="w-full space-y-5 px-1 py-5 sm:px-2 lg:px-2">
         {/* Compact top bar skeleton */}
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">

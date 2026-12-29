@@ -6,6 +6,8 @@ import { generateSarjomProPdf, type SarjomPdfQuestion } from "@/lib/sarjomPdfGen
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { parseRawExamText } from "@/lib/rawQuestionParser";
+import { SarjomAiFixModal } from "./SarjomAiFixModal";
+import { SarjomAiBatchModal } from "./SarjomAiBatchModal";
 const SubjectTopicBankView = dynamic(() => import("@/components/admin/SubjectTopicBankView"), { ssr: false, loading: () => <div className="rounded-2xl border border-[#dce8dd] bg-white p-6 text-xs font-bold text-slate-500">Loading Topic Bank…</div> });
 import { ALL_PYQ_DATASETS } from "@/data/pyqMasterRegistry";
 import PyqPdfExtractorCard from "@/components/admin/PyqPdfExtractorCard";
@@ -97,7 +99,7 @@ function getLocalCatalogFallback(): SavedPyqRecord[] {
 
 function recordToForm(rec: SavedPyqRecord): FormState {
   const m = rec.metadata || {};
-  const opts = Array.isArray(m.options) && m.options.length === 4 ? [...m.options] : ["", "", "", ""];
+  const opts = Array.isArray(m.options) && m.options.length > 0 && m.options.length <= 4 ? [0, 1, 2, 3].map((i) => (m.options?.[i] != null ? String(m.options[i]) : "")) : ["", "", "", ""];
   const optsOr =
     Array.isArray(m.options_or) && m.options_or.length === 4 ? [...m.options_or] : ["", "", "", ""];
   const optExps =
@@ -205,6 +207,9 @@ export default function PyqStudioClient() {
   const [paperFilter, setPaperFilter] = useState("ALL");
   const [subjectFilter, setSubjectFilter] = useState("ALL");
   const [auditFilter, setAuditFilter] = useState<"ALL" | "MISSING_EXP" | "EDITED_DB" | "BILINGUAL">("ALL");
+  const [examSort, setExamSort] = useState<"count" | "pending" | "alpha">("count");
+  const [aiFixRecord, setAiFixRecord] = useState<SavedPyqRecord | null>(null);
+  const [batchAiOpen, setBatchAiOpen] = useState(false);
   const [pyqPdfMode, setPyqPdfMode] = useState<"with_answers" | "questions_only">("with_answers");
   const [exportingPdf, setExportingPdf] = useState(false);
   const [page, setPage] = useState(1);
@@ -421,6 +426,83 @@ export default function PyqStudioClient() {
       subjectTotal: afterPaper.length,
     };
   }, [records, examFilter, yearFilter, paperFilter]);
+
+  const examGroups = useMemo(() => {
+    type YearAcc = { year: string; total: number; complete: number; papers: Set<string> };
+    type ExamAcc = { exam: string; total: number; complete: number; papers: Set<string>; years: Map<string, YearAcc> };
+    const map = new Map<string, ExamAcc>();
+    for (const r of records) {
+      const m = r.metadata || {};
+      const exam = String(m.examName || "Uncategorized").trim() || "Uncategorized";
+      const year = String(m.year || "Unknown").trim() || "Unknown";
+      const paper = String(m.paper || "General").trim() || "General";
+      const hasExp = Boolean(String(m.explanation || "").trim());
+      const hasOptExp =
+        Array.isArray(m.optionExplanations) &&
+        m.optionExplanations.length === 4 &&
+        m.optionExplanations.every((x) => String(x || "").trim().length > 0);
+      const isComplete = hasExp && hasOptExp;
+
+      if (!map.has(exam)) map.set(exam, { exam, total: 0, complete: 0, papers: new Set<string>(), years: new Map<string, YearAcc>() });
+      const eg = map.get(exam)!;
+      eg.total += 1;
+      if (isComplete) eg.complete += 1;
+      eg.papers.add(paper);
+
+      if (!eg.years.has(year)) eg.years.set(year, { year, total: 0, complete: 0, papers: new Set<string>() });
+      const yg = eg.years.get(year)!;
+      yg.total += 1;
+      if (isComplete) yg.complete += 1;
+      yg.papers.add(paper);
+    }
+
+    return Array.from(map.values())
+      .map((eg) => ({
+        exam: eg.exam,
+        total: eg.total,
+        complete: eg.complete,
+        paperCount: eg.papers.size,
+        years: Array.from(eg.years.values())
+          .map((yg) => ({ year: yg.year, total: yg.total, complete: yg.complete, paperCount: yg.papers.size }))
+          .sort((a, b) => b.year.localeCompare(a.year)),
+      }))
+      .sort((a, b) => b.total - a.total || a.exam.localeCompare(b.exam));
+  }, [records]);
+
+  const isAllOverview =
+    examFilter === "ALL" &&
+    yearFilter === "ALL" &&
+    paperFilter === "ALL" &&
+    subjectFilter === "ALL" &&
+    auditFilter === "ALL" &&
+    !search.trim();
+
+  const examOverviewStats = useMemo(() => {
+    let total = 0;
+    let complete = 0;
+    for (const eg of examGroups) {
+      total += eg.total;
+      complete += eg.complete;
+    }
+    const pending = Math.max(0, total - complete);
+    const pct = total
+      ? complete === total
+        ? 100
+        : Math.min(99.9, Number(((complete / total) * 100).toFixed(1)))
+      : 0;
+    return { examCount: examGroups.length, total, complete, pending, pct };
+  }, [examGroups]);
+
+  const sortedExamGroups = useMemo(() => {
+    const list = [...examGroups];
+    if (examSort === "pending") {
+      return list.sort((a, b) => (b.total - b.complete) - (a.total - a.complete) || b.total - a.total);
+    }
+    if (examSort === "alpha") {
+      return list.sort((a, b) => a.exam.localeCompare(b.exam));
+    }
+    return list.sort((a, b) => b.total - a.total || a.exam.localeCompare(b.exam));
+  }, [examGroups, examSort]);
 
   const filteredRecords = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -683,7 +765,7 @@ export default function PyqStudioClient() {
           <div className="hidden sm:block" aria-hidden="true" />
           <div className="text-center">
             <h1 className="text-2xl font-black leading-tight tracking-tight text-[#193326] sm:text-3xl">
-              PYQ Management Studio
+              PYQ Management
             </h1>
             <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
               Manage, audit, and publish PYQs across every exam and subject.
@@ -936,6 +1018,254 @@ export default function PyqStudioClient() {
           </div>
           </div>
 
+          {!isAllOverview && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#dce8dd] bg-[#f8fbf8] px-3.5 py-2 text-xs">
+              <div className="flex flex-wrap items-center gap-1.5 font-semibold text-slate-700">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setExamFilter("ALL");
+                    setYearFilter("ALL");
+                    setPaperFilter("ALL");
+                    setSubjectFilter("ALL");
+                    setAuditFilter("ALL");
+                    setSearch("");
+                  }}
+                  className="rounded-lg border border-[#cfe0d2] bg-white px-2.5 py-1 font-bold text-[#176b3c] hover:bg-[#edf7f0]"
+                >
+                  ← All Exams
+                </button>
+                {examFilter !== "ALL" && (
+                  <>
+                    <span className="text-slate-400">/</span>
+                    <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-extrabold text-[#176b3c]">{examFilter}</span>
+                  </>
+                )}
+                {yearFilter !== "ALL" && (
+                  <>
+                    <span className="text-slate-400">/</span>
+                    <span className="rounded-md bg-slate-200/70 px-2 py-0.5 font-bold text-slate-800">{yearFilter}</span>
+                  </>
+                )}
+              </div>
+              {examFilter !== "ALL" && (
+                <div className="flex flex-wrap items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => { setYearFilter("ALL"); setPaperFilter("ALL"); }}
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${yearFilter === "ALL" ? "bg-[#176b3c] text-white" : "border border-slate-200 bg-white text-slate-600"}`}
+                  >
+                    All Years
+                  </button>
+                  {(examGroups.find((g) => g.exam === examFilter)?.years || []).map((yg) => (
+                    <button
+                      key={yg.year}
+                      type="button"
+                      onClick={() => { setYearFilter(yg.year); setPaperFilter("ALL"); }}
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${yearFilter === yg.year ? "bg-[#176b3c] text-white" : "border border-slate-200 bg-white text-slate-600 hover:border-[#176b3c]"}`}
+                    >
+                      {yg.year} ({yg.total})
+                    </button>
+                  ))}
+                </div>
+              )}
+                          {(() => {
+                const pendingEligible = filteredRecords.filter((r) => {
+                  const meta = r.metadata || {};
+                  const hasMain = Boolean(String(meta.explanation || "").trim());
+                  const hasAllOpts =
+                    Array.isArray(meta.optionExplanations) &&
+                    meta.optionExplanations.length === 4 &&
+                    meta.optionExplanations.every((x) => String(x || "").trim().length > 0);
+                  const isFig = /\[\s*figure\s+required\s*\]/i.test(String(meta.question || r.title || "")) || /visual\s+pending/i.test(String(meta.explanation || ""));
+                  return !(hasMain && hasAllOpts) && !isFig;
+                });
+                if (pendingEligible.length === 0) return null;
+                const batchSize = Math.min(5, pendingEligible.length);
+                return (
+                  <button
+                    type="button"
+                    onClick={() => setBatchAiOpen(true)}
+                    data-keep-white="true"
+                    style={{ color: "#ffffff" }}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#176b3c] px-2.5 py-1 text-[11px] font-extrabold text-white transition hover:bg-[#135731]"
+                  >
+                    <img src="/logo-rounded.png" alt="" width={18} height={18} className="h-[18px] w-[18px] shrink-0 rounded-sm object-contain" /><span>Batch Draft {batchSize} Pending</span>
+                  </button>
+                );
+              })()}
+            </div>
+          )}
+
+          {isAllOverview ? (
+            <div className="space-y-3">
+              {/* Compact Live Health Strip + Quick Sort Pills */}
+              <div
+                data-admin-static-card="true"
+                className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#dce8dd] bg-white px-4 py-2.5 text-xs"
+              >
+                <div className="flex flex-wrap items-center gap-2 font-semibold text-slate-600">
+                  <span className="font-extrabold text-[#193326]">
+                    {examOverviewStats.examCount} {examOverviewStats.examCount === 1 ? "Exam" : "Exams"}
+                  </span>
+                  <span className="text-slate-300">·</span>
+                  <span>{examOverviewStats.total.toLocaleString("en-IN")} PYQs</span>
+                  <span className="text-slate-300">·</span>
+                  <span className={examOverviewStats.pending === 0 ? "font-bold text-[#176b3c]" : "font-bold text-amber-700"}>
+                    {examOverviewStats.pct}% Complete
+                  </span>
+                  {examOverviewStats.pending > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setExamFilter("ALL");
+                        setYearFilter("ALL");
+                        setPaperFilter("ALL");
+                        setSubjectFilter("ALL");
+                        setAuditFilter("MISSING_EXP");
+                      }}
+                      className="inline-flex items-center gap-1 border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-800 transition hover:bg-amber-500 hover:text-white"
+                    >
+                      <span>{examOverviewStats.pending.toLocaleString("en-IN")} Pending Audit →</span>
+                    </button>
+                  ) : (
+                    <span className="border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-[#176b3c]">
+                      100% Audited
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1">
+                  {(
+                    [
+                      ["count", "Most Qs"],
+                      ["pending", "Pending First"],
+                      ["alpha", "A–Z"],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setExamSort(key)}
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                        examSort === key
+                          ? "bg-[#176b3c] text-white"
+                          : "border border-[#dce8dd] bg-[#f8fbf8] text-slate-600 hover:border-[#176b3c] hover:text-[#176b3c]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* 3x3 Pro Exam Grid */}
+              <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                {sortedExamGroups.map((eg) => {
+                  const pending = Math.max(0, eg.total - eg.complete);
+                  const isFull = eg.total > 0 && pending === 0;
+                  const pct = eg.total ? (isFull ? 100 : Math.min(99, Math.floor((eg.complete / eg.total) * 100))) : 0;
+                  return (
+                    <div
+                      key={eg.exam}
+                      data-admin-static-card="true"
+                      className="flex flex-col justify-between rounded-2xl border border-[#dce8dd] bg-white p-4 transition hover:border-[#176b3c]/50"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <h2 className="text-base font-black text-[#193326]">{eg.exam}</h2>
+                            <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                              {eg.years.length} {eg.years.length === 1 ? "year" : "years"} · {eg.paperCount}{" "}
+                              {eg.paperCount === 1 ? "paper" : "papers"}
+                            </p>
+                          </div>
+                          <span className="border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-[#176b3c]">
+                            {eg.total.toLocaleString("en-IN")} Qs
+                          </span>
+                        </div>
+
+                        <div className="mt-3">
+                          <div className="mb-1 flex items-center justify-between text-[10px] font-bold text-slate-500">
+                            <span>Explanation Coverage</span>
+                            <span className={isFull ? "text-[#176b3c]" : "text-amber-700"}>{pct}%</span>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden bg-slate-100">
+                            <div
+                              className={`h-full rounded-full ${isFull ? "bg-[#176b3c]" : "bg-amber-500"}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="mt-3.5 flex flex-wrap gap-1.5">
+                          {eg.years.map((yg) => {
+                            const yrFull = yg.total > 0 && yg.complete === yg.total;
+                            return (
+                              <button
+                                key={yg.year}
+                                type="button"
+                                onClick={() => {
+                                  setExamFilter(eg.exam);
+                                  setYearFilter(yg.year);
+                                  setPaperFilter("ALL");
+                                  setSubjectFilter("ALL");
+                                }}
+                                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
+                                  yrFull
+                                    ? "border-emerald-200 bg-[#f3faf5] text-[#176b3c] hover:bg-[#176b3c] hover:text-white"
+                                    : "border-amber-200 bg-amber-50/70 text-amber-900 hover:bg-amber-500 hover:text-white"
+                                }`}
+                              >
+                                <span>{yg.year}</span>
+                                <span className="opacity-75">({yg.total})</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                        <span className="text-[11px] font-semibold text-slate-500">
+                          {eg.complete.toLocaleString("en-IN")}/{eg.total.toLocaleString("en-IN")} complete
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          {pending > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setExamFilter(eg.exam);
+                                setYearFilter("ALL");
+                                setPaperFilter("ALL");
+                                setSubjectFilter("ALL");
+                                setAuditFilter("MISSING_EXP");
+                              }}
+                              className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-800 transition hover:bg-amber-500 hover:text-white"
+                            >
+                              Fix {pending} Pending
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setExamFilter(eg.exam);
+                              setYearFilter("ALL");
+                              setPaperFilter("ALL");
+                              setSubjectFilter("ALL");
+                            }}
+                            className="rounded-lg bg-[#176b3c] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#135731]"
+                          >
+                            View All Years →
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <>
           {/* Separate Question Bank List Card */}
           <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
@@ -1010,6 +1340,33 @@ export default function PyqStudioClient() {
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2">
+                      {(() => {
+                        const hasMain = Boolean(String(m.explanation || "").trim());
+                        const hasAllOpts =
+                          Array.isArray(m.optionExplanations) &&
+                          m.optionExplanations.length === 4 &&
+                          m.optionExplanations.every((x) => String(x || "").trim().length > 0);
+                        const needsAiFix = !(hasMain && hasAllOpts);
+                        return (
+                          <button
+                            type="button"
+                            onClick={() => setAiFixRecord(rec)}
+                            className={
+                              needsAiFix
+                                ? "inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-extrabold text-amber-900 transition hover:bg-amber-500 hover:text-white"
+                                : "inline-flex items-center gap-1.5 rounded-lg border border-[#cfe0d2] bg-[#f8fbf8] px-2.5 py-1.5 text-xs font-bold text-[#176b3c] transition hover:bg-[#edf7f0]"
+                            }
+                          >
+                            <img
+                            src="/logo-rounded.png"
+                            alt=""
+                            width={18} height={18}
+                            className="h-[18px] w-[18px] shrink-0 rounded-sm object-contain"
+                          />
+                            <span>{needsAiFix ? "Fix by Sarjom AI" : "Sarjom AI"}</span>
+                          </button>
+                        );
+                      })()}
                       <button
                         type="button"
                         onClick={() => startEdit(rec)}
@@ -1084,6 +1441,8 @@ export default function PyqStudioClient() {
             </div>
           )}
         </div>
+            </>
+          )}
         </div>
       )}
 
@@ -1123,7 +1482,7 @@ export default function PyqStudioClient() {
                 </span>
 
                 {isDirty && (
-                  <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
+                  <span className="bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
                     ● Unsaved Changes
                   </span>
                 )}
@@ -1766,11 +2125,11 @@ export default function PyqStudioClient() {
               {bulkJson.trim() && (() => {
                 const st = parseBulkJsonStatus(bulkJson);
                 return st.valid ? (
-                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-[#176b3c]">
+                  <span className="border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-[#176b3c]">
                     Valid JSON ({st.count} {st.count === 1 ? "question" : "questions"} ready)
                   </span>
                 ) : (
-                  <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-700">
+                  <span className="border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-700">
                     Invalid JSON Array
                   </span>
                 );
@@ -1806,6 +2165,93 @@ export default function PyqStudioClient() {
           </div>
         </div>
       )}
+      {aiFixRecord && (() => {
+        const isIncomplete = (r: SavedPyqRecord) => {
+          const meta = r.metadata || {};
+          const hasMain = Boolean(String(meta.explanation || "").trim());
+          const hasAllOpts =
+            Array.isArray(meta.optionExplanations) &&
+            meta.optionExplanations.length === 4 &&
+            meta.optionExplanations.every((x) => String(x || "").trim().length > 0);
+          return !(hasMain && hasAllOpts);
+        };
+        const curIdx = filteredRecords.findIndex((r) => r.id === aiFixRecord.id);
+        const pendingCandidates = [
+          ...(curIdx >= 0 ? filteredRecords.slice(curIdx + 1) : []),
+          ...(curIdx > 0 ? filteredRecords.slice(0, curIdx) : []),
+        ].filter((r) => r.id !== aiFixRecord.id && isIncomplete(r));
+        const nextPending = pendingCandidates[0] || null;
+
+        return (
+          <SarjomAiFixModal
+            key={aiFixRecord.id}
+            formData={recordToForm(aiFixRecord) as unknown as Record<string, unknown>}
+            rawMetadata={(aiFixRecord.metadata || {}) as Record<string, unknown>}
+            hasNextPending={Boolean(nextPending)}
+            pendingRemaining={pendingCandidates.length + 1}
+            onClose={() => setAiFixRecord(null)}
+            onOpenFullEdit={() => {
+              const target = aiFixRecord;
+              setAiFixRecord(null);
+              startEdit(target);
+            }}
+            onApproved={async (savedId, advanceNext) => {
+              const updated = await loadRecords();
+              if (advanceNext && nextPending) {
+                const refreshed = updated.find((r) => r.id === nextPending.id) || nextPending;
+                setAiFixRecord(refreshed);
+                setBanner({
+                  type: "ok",
+                  text: `Saved "${savedId}". Next pending: ${refreshed.id}`,
+                });
+                return;
+              }
+              setAiFixRecord(null);
+              setBanner({
+                type: "ok",
+                text: `Explanation approved & saved for "${savedId}".`,
+              });
+            }}
+          />
+        );
+      })()}
+      {batchAiOpen && (() => {
+        const eligibleBatch = filteredRecords
+          .filter((r) => {
+            const meta = r.metadata || {};
+            const hasMain = Boolean(String(meta.explanation || "").trim());
+            const hasAllOpts =
+              Array.isArray(meta.optionExplanations) &&
+              meta.optionExplanations.length === 4 &&
+              meta.optionExplanations.every((x) => String(x || "").trim().length > 0);
+            const isFig =
+              /\[\s*figure\s+required\s*\]/i.test(String(meta.question || r.title || "")) ||
+              /visual\s+pending/i.test(String(meta.explanation || ""));
+            return !(hasMain && hasAllOpts) && !isFig;
+          })
+          .slice(0, 5)
+          .map((r) => ({
+            id: r.id,
+            formData: recordToForm(r) as unknown as Record<string, unknown>,
+            rawMetadata: (r.metadata || {}) as Record<string, unknown>,
+          }));
+
+        if (eligibleBatch.length === 0) return null;
+        return (
+          <SarjomAiBatchModal
+            entries={eligibleBatch}
+            onClose={() => setBatchAiOpen(false)}
+            onCompleted={async ({ savedCount }) => {
+              setBatchAiOpen(false);
+              await loadRecords();
+              setBanner({
+                type: "ok",
+                text: `Batch approved: ${savedCount} explanations saved live.`,
+              });
+            }}
+          />
+        );
+      })()}
     </div>
   );
 }

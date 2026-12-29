@@ -2,6 +2,7 @@
 
 import { adminTabClass } from "@/lib/adminTabStyles";
 import { AdminNoticeBanner } from "@/components/admin/AdminNoticeBanner";
+import { SarjomAiTriageModal } from "@/components/admin/SarjomAiTriageModal";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -51,6 +52,7 @@ export default function ReportedQuestionsPage() {
   const [editorError, setEditorError] = useState<string | null>(null);
   const [editor, setEditor] = useState<EditorState | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [triageReport, setTriageReport] = useState<ReportRec | null>(null);
 
   async function loadReports() {
     setLoading(true);
@@ -77,7 +79,7 @@ export default function ReportedQuestionsPage() {
     setTimeout(() => setToastMsg(null), 4000);
   }
 
-  async function openProFixer(rep: ReportRec) {
+  async function openProFixer(rep: ReportRec, prefillExplanation?: string) {
     const m = rep.metadata || {};
     const qId = (m.questionId || "").trim();
     setEditorOpen(true);
@@ -101,7 +103,7 @@ export default function ReportedQuestionsPage() {
             question: data.question.question || m.questionText || "",
             options: [opts[0] || "", opts[1] || "", opts[2] || "", opts[3] || ""],
             correctIndex: Number(data.question.correctIndex ?? 0),
-            explanation: data.question.explanation || "",
+            explanation: prefillExplanation ?? (data.question.explanation || ""),
             examName: data.question.examName || m.examName || "Odisha Police SI",
             subject: data.question.subject || m.subject || "General",
           });
@@ -119,7 +121,7 @@ export default function ReportedQuestionsPage() {
         question: m.questionText || rep.title || "",
         options: ["", "", "", ""],
         correctIndex: 0,
-        explanation: "",
+        explanation: prefillExplanation || "",
         examName: m.examName || "Odisha Police SI",
         subject: m.subject || "General",
       });
@@ -349,6 +351,13 @@ export default function ReportedQuestionsPage() {
 
                   <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
                     <button
+  type="button"
+  onClick={() => setTriageReport(rep)}
+  className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-900 transition hover:bg-amber-500 hover:text-white"
+>
+  <img src="/logo-rounded.png" alt="" width={18} height={18} className="h-[18px] w-[18px] shrink-0 rounded-sm object-contain" /><span>Triage by Sarjom AI</span>
+</button>
+                    <button
                       type="button"
                       onClick={() => void openProFixer(rep)}
                       className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
@@ -378,6 +387,23 @@ export default function ReportedQuestionsPage() {
           </div>
         )}
       </div>
+
+      {triageReport && (
+        <SarjomAiTriageModal
+          key={triageReport.id}
+          report={triageReport}
+          onClose={() => setTriageReport(null)}
+          onApplyToEditor={(draftExp) => {
+            const target = triageReport;
+            setTriageReport(null);
+            void openProFixer(target, draftExp);
+          }}
+          onMarkResolved={async (repId) => {
+            await markResolved(repId);
+            setTriageReport(null);
+          }}
+        />
+      )}
 
       {/* PRO INLINE QUESTION FIXER MODAL */}
       {editorOpen && (

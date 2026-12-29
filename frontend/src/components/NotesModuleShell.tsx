@@ -59,7 +59,7 @@ export default function NotesModuleShell({
   }, [drawerTag, pyqIndex]);
 
   return (
-    <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 text-text-primary">
+    <main className="w-full min-w-0 max-w-none space-y-5 px-3 py-5 sm:px-5 lg:px-6 text-text-primary">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <Link

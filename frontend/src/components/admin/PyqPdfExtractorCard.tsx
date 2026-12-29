@@ -237,7 +237,7 @@ export default function PyqPdfExtractorCard({
         });
         const akData = await akRes.json();
         if (!akRes.ok || !akData.success) {
-          throw new Error(`Answer Key parse failed: ${akData.error || "Gemini API error"}`);
+          throw new Error(`Answer Key parse failed: ${akData.error || "Sarjom AI error"}`);
         }
         answerKeyMap = akData.answerKey || {};
         const keyCount = Object.keys(answerKeyMap).length;
@@ -249,7 +249,7 @@ export default function PyqPdfExtractorCard({
       const isPdf = selectedFile.type === "application/pdf" || selectedFile.name.toLowerCase().endsWith(".pdf");
 
       if (!isPdf) {
-        setProgressText("Compressing image & sending to Gemini AI...");
+        setProgressText("Compressing image & sending to Sarjom AI...");
         setProgressPct(55);
         const img = await compressImageFileToJpeg(selectedFile);
         const res = await fetch("/api/admin/pyqs/parse-pdf", {
@@ -308,7 +308,7 @@ export default function PyqPdfExtractorCard({
         const chunkImages = await renderPdfPagesToJpegs(pdfDoc, chunk);
 
         setProgressText(
-          `Gemini AI extracting ${label} (Batch ${idx + 1}/${chunks.length}) ? ${accumulated.length} Qs so far...`
+          `Sarjom AI extracting ${label} (Batch ${idx + 1}/${chunks.length}) · ${accumulated.length} Qs so far...`
         );
 
         let res: Response | null = null;
@@ -345,13 +345,13 @@ export default function PyqPdfExtractorCard({
             await new Promise((r) => setTimeout(r, 2500 * (attempt + 1)));
             continue;
           }
-          throw new Error(`${label} failed: ${data.error || "Gemini API error"}`);
+          throw new Error(`${label} failed: ${data.error || "Sarjom AI error"}`);
         }
 
         const got = Array.isArray(data.questions) ? data.questions : [];
         appendUnique(got);
         if (got.length === 0 && (idx === chunks.length - 1 || idx >= 2)) {
-          setProgressText(`Warning: ${label} returned 0 valid Qs (model: ${data.model || "unknown"}, raw: ${data.rawCount ?? 0}).`);
+          setProgressText(`Warning: ${label} returned 0 valid Qs (raw: ${data.rawCount ?? 0}).`);
         }
 
         const pct = Math.round(basePct + ((idx + 1) / chunks.length) * (100 - basePct));
@@ -505,7 +505,7 @@ export default function PyqPdfExtractorCard({
           onClick={handleExtract}
           className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-800 disabled:opacity-50"
         >
-          {extracting ? "Extracting with Gemini..." : "Extract Questions"}
+          {extracting ? "Extracting with Sarjom AI..." : "Extract Questions"}
         </button>
       </div>
     </div>

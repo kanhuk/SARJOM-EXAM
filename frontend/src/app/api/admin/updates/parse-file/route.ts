@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         error:
-          "GEMINI_API_KEY configured nahi hai. Ise frontend/.env.local (local) aur Vercel Environment Variables (live) mein add karein.",
+          "Sarjom AI abhi server par configured nahi hai. Server environment check karein.",
       },
       500,
     );
@@ -267,7 +267,7 @@ export async function POST(request: NextRequest) {
       return jsonRes(
         {
           success: false,
-          error: `Gemini extract failed (${code}, model: ${modelName}): ${lastErrTxt.slice(0, 220)}`,
+          error: `Sarjom AI could not read this file (${code}). Dobara try karein ya clearer pages select karein.`,
         },
         502,
       );
@@ -288,7 +288,7 @@ export async function POST(request: NextRequest) {
       .trim();
 
     if (!rawText) {
-      return jsonRes({ success: false, error: "Gemini ne khaali response diya." }, 502);
+      return jsonRes({ success: false, error: "Sarjom AI ne khaali response diya. Dobara try karein." }, 502);
     }
 
     let parsed: unknown;
@@ -298,7 +298,7 @@ export async function POST(request: NextRequest) {
       return jsonRes(
         {
           success: false,
-          error: "Gemini output valid JSON nahi tha. Dobara try karein ya kam/clearer pages select karein.",
+          error: "Sarjom AI output valid format mein nahi tha. Dobara try karein ya kam/clearer pages select karein.",
         },
         502,
       );
@@ -347,7 +347,7 @@ export async function POST(request: NextRequest) {
     return jsonRes({
       success: true,
       data,
-      model: modelName,
+      model: "Sarjom AI",
       filesCount: uploadedFiles.length,
       totalSizeBytes: totalBytes,
     });

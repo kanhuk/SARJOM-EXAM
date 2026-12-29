@@ -54,6 +54,7 @@ export default function AdminUpdatesStudioPage() {
   const [activeTab, setActiveTab] = useState<"publish" | "list">("publish");
   const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [extractingFile, setExtractingFile] = useState(false);
+  const [draftingPaste, setDraftingPaste] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [uploadedFileName, setUploadedFileName] = useState("");
   const [uploadedFileMeta, setUploadedFileMeta] = useState("");
@@ -607,7 +608,7 @@ export default function AdminUpdatesStudioPage() {
     setUploadedFileMsg(
       file.size > 3.5 * 1024 * 1024
         ? `Badi file (${formatFileSize(file.size)}) compress karke is being read...`
-        : "Gemini se notice read karke form is auto-filling...",
+        : "Sarjom AI is reading the notice and auto-filling the form...",
     );
     setStatusMsg({
       type: "ok",
@@ -796,6 +797,75 @@ export default function AdminUpdatesStudioPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  async function handleDraftFromPaste() {
+    if (!rawNoticePaste.trim()) {
+      setStatusMsg({ type: "err", text: "Paste a notice or notification text first." });
+      return;
+    }
+    setDraftingPaste(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch("/api/admin/sarjom-ai/draft-update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          rawText: rawNoticePaste,
+          stateHint: form.state,
+          kindHint: form.kind,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        success?: boolean;
+        error?: string;
+        data?: Record<string, unknown>;
+      };
+      if (!res.ok || !json.success || !json.data) {
+        throw new Error(json.error || "Could not draft update from pasted text.");
+      }
+      const d = json.data;
+      const lines = (v: unknown) =>
+        Array.isArray(v) ? v.map((x) => String(x ?? "").trim()).filter(Boolean).join("\n") : "";
+      const faqsText = Array.isArray(d.faqs)
+        ? d.faqs
+            .map((f) => {
+              const obj = (f || {}) as Record<string, unknown>;
+              const q = String(obj.question ?? "").trim();
+              const a = String(obj.answer ?? "").trim();
+              return q && a ? `Q: ${q}\nA: ${a}` : "";
+            })
+            .filter(Boolean)
+            .join("\n\n")
+        : "";
+
+      setForm((prev) => ({
+        ...prev,
+        state: (d.state as typeof prev.state) || prev.state,
+        kind: (d.kind as typeof prev.kind) || prev.kind,
+        examTag: String(d.examTag ?? prev.examTag),
+        title: String(d.title ?? prev.title),
+        shortNotice: String(d.shortNotice ?? prev.shortNotice),
+        summary: String(d.summary ?? prev.summary),
+        metaDescription: String(d.metaDescription ?? prev.metaDescription),
+        officialPortalLabel: String(d.officialPortalLabel ?? prev.officialPortalLabel),
+        examHighlightsText: lines(d.examHighlights) || prev.examHighlightsText,
+        overviewText: lines(d.overview) || prev.overviewText,
+        patternNotesText: lines(d.patternNotes) || prev.patternNotesText,
+        syllabusPointsText: lines(d.syllabusPoints) || prev.syllabusPointsText,
+        preparationPlanText: lines(d.preparationPlan) || prev.preparationPlanText,
+        faqsText: faqsText || prev.faqsText,
+      }));
+      setStatusMsg({ type: "ok", text: "Sarjom AI draft applied. Verify dates, vacancies, and portal link before publishing." });
+    } catch (err: unknown) {
+      setStatusMsg({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to draft update.",
+      });
+    } finally {
+      setDraftingPaste(false);
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const looksLikeCodeTitle =
@@ -962,6 +1032,18 @@ export default function AdminUpdatesStudioPage() {
                 placeholder='Paste JSON { "title": "..." }, [SECTION] block, or raw notice text...'
                 className="mt-2.5 min-h-[68px] w-full flex-1 resize-y rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-[11px] leading-snug text-slate-800 outline-none focus:border-[#176b3c] focus:bg-white"
               />
+              <div className="mt-2 flex items-center justify-between gap-2">
+                <span className="text-[11px] text-slate-500">AI extracts fields into the form for manual review.</span>
+                <button
+                  type="button"
+                  disabled={draftingPaste || extractingFile}
+                  onClick={() => void handleDraftFromPaste()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#176b3c]/35 bg-[#f2f9f4] px-3 py-1.5 text-xs font-extrabold text-[#176b3c] shadow-2xs transition hover:border-[#176b3c] hover:bg-[#176b3c] hover:text-white disabled:opacity-50"
+                >
+                  <img src="/logo-rounded.png" alt="" width={18} height={18} className="h-[18px] w-[18px] shrink-0 rounded-sm object-contain" />
+                  <span>{draftingPaste ? "Drafting..." : "Draft with Sarjom AI"}</span>
+                </button>
+              </div>
             </div>
 
             <div data-admin-static-card="true" className="flex flex-col rounded-2xl border border-[#dce7dd] bg-white p-3.5 shadow-xs">
