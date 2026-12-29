@@ -364,7 +364,7 @@ export default function HomePage() {
     <main id="main-content" className="sarjom-viewport">
       <div>
         {/* PINNED ADMIN ANNOUNCEMENT BANNER */}
-        {siteConfig?.announcementEnabled && siteConfig?.announcementText && (
+        <div data-cls-slot="announcement" className="min-h-0">{siteConfig?.announcementEnabled && siteConfig?.announcementText && (
           <div className="mb-3 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-center text-xs sm:text-sm">
             <span className="rounded-md bg-[#126b3d] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
               {siteConfig.announcementBadge || "LIVE"}
@@ -381,7 +381,7 @@ export default function HomePage() {
               </span>
             )}
           </div>
-        )}
+        )}</div>
 
         {/* HERO SECTION */}
         <header className="sarjom-hero-matrix !pt-3 !pb-4 sm:!pt-4 sm:!pb-5 !bg-transparent !border-0 !shadow-none">
@@ -393,14 +393,14 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <p className="sarjom-descriptor">{siteConfig?.heroSubtitle || "Complete official syllabus, authentic previous year question papers, and full-length mock tests with timely exam alerts—built for serious aspirants."}</p>
+          <p className="sarjom-descriptor">"Complete official syllabus, authentic previous year question papers, and full-length mock tests with timely exam alerts—built for serious aspirants."</p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <Link
               href={siteConfig?.primaryCtaLink || "/pyq"}
               className="rounded-xl bg-[#126b3d] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#059669]"
             >
-              {siteConfig?.primaryCtaLabel || "Start PYQ Practice"}
+              "Start PYQ Practice"
             </Link>
             <Link
               href="/syllabus"
