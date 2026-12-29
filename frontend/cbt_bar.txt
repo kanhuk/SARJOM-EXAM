@@ -1,0 +1,86 @@
+﻿4805:                           type="button"
+4806: 
+4807:                           onClick={() => setMobilePaletteOpen(true)}
+4808: 
+4809:                           className="lg:hidden rounded-xl border border-[#00DDB0]/40 bg-[#00DDB0]/15 px-3 py-2 font-mono text-xs font-bold text-emerald-600 dark:text-amber-400"
+4810: 
+4811:                         >
+4812: 
+4813:                           Palette ({answered}/{activeQuestions.length})
+4814: 
+4815:                         </button>
+4816: 
+4817:                         <button
+4818: 
+4819:                           type="button"
+4820: 
+4821:                           disabled={current === 0}
+4822: 
+4823:                           onClick={() => setCurrent((i) => i - 1)}
+4824: 
+4825:                           className="rounded-xl border border-border bg-background px-4 py-2 font-mono text-xs font-bold text-text-secondary hover:text-white disabled:opacity-30"
+4826: 
+4827:                         >
+4828: 
+4829:                           Previous
+4830: 
+4831:                         </button>
+4832: 
+4833:                         <button
+4834: 
+4835:                           type="button"
+4836: 
+4837:                           onClick={() => {
+4838: 
+4839:                             setAnswers((old) => {
+4840: 
+4841:                               const copy = { ...old };
+4842: 
+4843:                               delete copy[q.id];
+4844: 
+4845:                               return copy;
+4846: 
+4847:                             });
+4848: 
+4849:                           }}
+4850: 
+4851:                           className="rounded-xl border border-border bg-background px-3.5 py-2 font-mono text-xs font-bold text-text-secondary hover:text-white"
+4852: 
+4853:                         >
+4854: 
+4855:                           Clear
+4856: 
+4857:                         </button>
+4858: 
+4859:                         <button
+4860: 
+4861:                           type="button"
+4862: 
+4863:                           onClick={() => setReview((old) => old.includes(q.id) ? old.filter((id) => id !== q.id) : [...old, q.id])}
+4864: 
+4865:                           className={`rounded-xl border px-3.5 py-2 font-mono text-xs font-bold transition ${
+4866: 
+4867:                             review.includes(q.id)
+4868: 
+4869:                               ? "border-purple-400 bg-purple-500/20 text-purple-300"
+4870: 
+4871:                               : "border-border bg-background text-text-secondary"
+4872: 
+4873:                           }`}
+4874: 
+4875:                         >
+4876: 
+4877:                           {review.includes(q.id) ? "Marked" : "Review Later"}
+4878: 
+4879:                         </button>
+4880: 
+4881:                       </div>
+4882: 
+4883: 
+4884: 
+4885:                       <button
+4886: 
+4887:                         type="button"
+4888: 
+4889:                         onClick={() => {
+4890: 

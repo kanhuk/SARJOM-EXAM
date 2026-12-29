@@ -513,7 +513,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "28000"
     ],
     "correctAnswer": 0,
-    "explanation": "A = 1/3, B = 1/2, C = 1/6. Chand's share = 96000 / 6 = Rs. 16,000."
+    "explanation": "A = 1/3, B = 1/2, C = 1/6. Chand's share = 96000 / 6 = Rs. 16,000.",
+    optionExplanations: [
+      "Correct: Since A = 1/3 and B = A + C with A + B + C = 1, we get 2B = 1 so B = 1/2 and C = 1 - 1/3 - 1/2 = 1/6. Chand's share = 96,000 / 6 = Rs. 16,000.",
+      "Incorrect: Rs. 42,000 is 7/16 of Rs. 96,000 (Rs. 26,000 above Chand's share); for comparison, Ashok gets Rs. 32,000 and Bharat gets Rs. 48,000.",
+      "Incorrect: Rs. 14,000 is Rs. 2,000 below Chand's actual 1/6 share (96,000 / 6 = Rs. 16,000).",
+      "Incorrect: Rs. 28,000 is 7/24 of the profit (Rs. 12,000 above Chand's Rs. 16,000 share)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-27",
@@ -527,7 +533,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "152.5"
     ],
     "correctAnswer": 2,
-    "explanation": "Mode = 3*(147.5) - 2*(147) = 442.5 - 294 = 148.5."
+    "explanation": "By the empirical relation Mode = 3(Median) - 2(Mean), we get Mode = 3(147.5) - 2(147) = 442.5 - 294 = 148.5.",
+    optionExplanations: [
+      "Incorrect: A mode of 154.5 is 6 above the empirical value 148.5 and would require a median of 149.5 for a mean of 147.",
+      "Incorrect: A mode of 150.5 is 2 above 148.5 (corresponding to a median of about 148.17 when the mean is 147).",
+      "Correct: Using Mode = 3(Median) - 2(Mean) gives 3(147.5) - 2(147) = 442.5 - 294 = 148.5.",
+      "Incorrect: A mode of 152.5 is 4 above 148.5 (corresponding to a median of about 148.83 when the mean is 147)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-28",
@@ -541,7 +553,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "3860"
     ],
     "correctAnswer": 0,
-    "explanation": "D/(2*60) + D/(2*66) = 63 => (D/2) * (126 / 3960) = 63 => D = 3960 km."
+    "explanation": "D/(2*60) + D/(2*66) = 63 => (D/2) * (126 / 3960) = 63 => D = 3960 km.",
+    optionExplanations: [
+      "Correct: Average speed for equal halves = (2 × 60 × 66)/(60 + 66) = 440/7 kmph. Total distance = 63 × (440/7) = 3,960 km (33 hr + 30 hr = 63 hr).",
+      "Incorrect: Covering 3,760 km (1,880 km each half) takes 1,880/60 + 1,880/66 ≈ 59.82 hours, about 3.18 hours short of 63 hours.",
+      "Incorrect: Covering 4,060 km (2,030 km each half) takes 2,030/60 + 2,030/66 ≈ 64.59 hours, about 1.59 hours over 63 hours.",
+      "Incorrect: Covering 3,860 km (1,930 km each half) takes 1,930/60 + 1,930/66 ≈ 61.41 hours, about 1.59 hours short of 63 hours."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-29",
@@ -555,7 +573,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "18370"
     ],
     "correctAnswer": 0,
-    "explanation": "SP = 14500 * 1.06 = Rs. 15,370."
+    "explanation": "At 6% sales tax on Rs. 14,500, tax = 0.06 × 14,500 = Rs. 870. Therefore, selling price = 14,500 + 870 = Rs. 15,370.",
+    optionExplanations: [
+      "Correct: 6% tax on Rs. 14,500 is Rs. 870, so the final selling price is 14,500 + 870 = Rs. 15,370.",
+      "Incorrect: Rs. 16,370 adds Rs. 1,870 (~12.90% tax), which is Rs. 1,000 above the 6% tax selling price.",
+      "Incorrect: Rs. 17,370 adds Rs. 2,870 (~19.79% tax), which is Rs. 2,000 above the 6% tax selling price.",
+      "Incorrect: Rs. 18,370 adds Rs. 3,870 (~26.69% tax), which is Rs. 3,000 above the 6% tax selling price."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-30",
@@ -569,7 +593,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "25215"
     ],
     "correctAnswer": 1,
-    "explanation": "Investment ratio = 154 : 110 = 7 : 5. Difference in 60% profit = (2/12) * 0.60 * P = 0.10 * P = 2520 => P = Rs. 25,200."
+    "explanation": "Investment ratio = 154 : 110 = 7 : 5. Difference in 60% profit = (2/12) * 0.60 * P = 0.10 * P = 2520 => P = Rs. 25,200.",
+    optionExplanations: [
+      "Incorrect: A total profit of Rs. 25,205 gives A an advantage of 0.10 × 25,205 = Rs. 2,520.50 rather than Rs. 2,520.",
+      "Correct: Investment ratio is 154:110 = 7:5. The equal 40% share cancels out, so A's extra share on the remaining 60% is (2/12) × 0.60P = 0.10P = 2,520, giving P = Rs. 25,200.",
+      "Incorrect: A total profit of Rs. 25,225 gives A an advantage of 0.10 × 25,225 = Rs. 2,522.50 rather than Rs. 2,520.",
+      "Incorrect: A total profit of Rs. 25,215 gives A an advantage of 0.10 × 25,215 = Rs. 2,521.50 rather than Rs. 2,520."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-31",
@@ -583,7 +613,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "1300"
     ],
     "correctAnswer": 1,
-    "explanation": "26% of N = 364 => N = 364 / 0.26 = 1400."
+    "explanation": "If 74% of N plus 364 equals N, then the remaining 26% of N equals 364. Thus N = 364 / 0.26 = 1,400.",
+    optionExplanations: [
+      "Incorrect: 74% of 1,500 is 1,110, and 1,110 + 364 = 1,474 (not 1,500; 26% of 1,500 is 390).",
+      "Correct: 364 represents 100% - 74% = 26% of the number, so N = 364 / 0.26 = 1,400 (check: 1,036 + 364 = 1,400).",
+      "Incorrect: 74% of 1,600 is 1,184, and 1,184 + 364 = 1,548 (not 1,600; 26% of 1,600 is 416).",
+      "Incorrect: 74% of 1,300 is 962, and 962 + 364 = 1,326 (not 1,300; 26% of 1,300 is 338)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-32",
@@ -597,7 +633,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "1840"
     ],
     "correctAnswer": 1,
-    "explanation": "Discount = 20% of 9700 = Rs. 1940."
+    "explanation": "A 20% discount on a purchase bill of Rs. 9,700 equals (20/100) × 9,700 = 0.20 × 9,700 = Rs. 1,940.",
+    optionExplanations: [
+      "Incorrect: Rs. 1,640 is only about 16.91% of Rs. 9,700 (Rs. 300 below the 20% discount).",
+      "Correct: Discount = 20% of Rs. 9,700 = 0.20 × 9,700 = Rs. 1,940.",
+      "Incorrect: Rs. 1,740 is only about 17.94% of Rs. 9,700 (Rs. 200 below the 20% discount).",
+      "Incorrect: Rs. 1,840 is only about 18.97% of Rs. 9,700 (Rs. 100 below the 20% discount)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-33",
@@ -611,7 +653,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "128"
     ],
     "correctAnswer": 2,
-    "explanation": "26x = 1924 => x = 74. Difference = (28 - 26) * 74 = 2 * 74 = 148."
+    "explanation": "26x = 1924 => x = 74. Difference = (28 - 26) * 74 = 2 * 74 = 148.",
+    optionExplanations: [
+      "Incorrect: A difference of 118 for 2 ratio parts means 1 part = 59, making the smallest number 26 × 59 = 1,534 instead of 1,924.",
+      "Incorrect: A difference of 138 gives 1 part = 69, making the smallest number 26 × 69 = 1,794 instead of 1,924.",
+      "Correct: 26x = 1,924 gives x = 74. Difference between largest (28x) and smallest (26x) = 2 × 74 = 148.",
+      "Incorrect: A difference of 128 gives 1 part = 64, making the smallest number 26 × 64 = 1,664 instead of 1,924."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-34",
@@ -625,7 +673,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "20:23:19"
     ],
     "correctAnswer": 0,
-    "explanation": "a/b = 20/19 and b/c = 19/23 => a : b : c = 20 : 19 : 23."
+    "explanation": "a/b = 20/19 and b/c = 19/23 => a : b : c = 20 : 19 : 23.",
+    optionExplanations: [
+      "Correct: 19a = 20b gives a:b = 20:19, and 23b = 19c gives b:c = 19:23. Since b is 19 in both, a:b:c = 20:19:23.",
+      "Incorrect: With 19:20:23, 19a = 361 while 20b = 400, violating 19a = 20b (a and b are swapped).",
+      "Incorrect: With 23:20:19, 19a = 437 != 400 = 20b and 23b = 460 != 361 = 19c (the ratio is reversed).",
+      "Incorrect: With 20:23:19, 19a = 380 != 460 = 20b and 23b = 529 != 361 = 19c (b and c are swapped)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-35",
@@ -639,7 +693,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "6"
     ],
     "correctAnswer": 2,
-    "explanation": "21000 * 12 = 36000 * t => t = 7 months active => joined after 12 - 7 = 5 months."
+    "explanation": "21000 * 12 = 36000 * t => t = 7 months active => joined after 12 - 7 = 5 months.",
+    optionExplanations: [
+      "Incorrect: Joining after 4 months means Bala invests for 8 months (36,000 × 8 = 288,000), exceeding Akash's 21,000 × 12 = 252,000.",
+      "Incorrect: 7 months is the duration Bala stayed active in the business, not how many months after Akash he joined (joining after 7 leaves only 5 months: 180,000).",
+      "Correct: Equal profit requires 21,000 × 12 = 36,000 × t, so t = 7 active months. Thus Bala joined after 12 - 7 = 5 months.",
+      "Incorrect: Joining after 6 months leaves 6 active months (36,000 × 6 = 216,000), yielding a 7:6 profit ratio instead of equal shares."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-36",
@@ -653,7 +713,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "4420"
     ],
     "correctAnswer": 3,
-    "explanation": "SP2 = 2380 * (130 / 70) = 34 * 130 = Rs. 4420."
+    "explanation": "At 30% loss, Rs. 2,380 is 70% of CP, so CP = 2,380 / 0.70 = Rs. 3,400. To gain 30%, SP = 3,400 × 1.30 = Rs. 4,420.",
+    optionExplanations: [
+      "Incorrect: Selling at Rs. 4,620 on CP Rs. 3,400 yields a profit of Rs. 1,220 (~35.88%), which is Rs. 200 above 30% gain.",
+      "Incorrect: Selling at Rs. 4,520 on CP Rs. 3,400 yields a profit of Rs. 1,120 (~32.94%), which is Rs. 100 above 30% gain.",
+      "Incorrect: Selling at Rs. 4,720 on CP Rs. 3,400 yields a profit of Rs. 1,320 (~38.82%), which is Rs. 300 above 30% gain.",
+      "Correct: CP = 2,380 / 0.70 = Rs. 3,400, so selling price for 30% gain = 3,400 × 1.30 = Rs. 4,420."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-37",
@@ -667,7 +733,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "5%"
     ],
     "correctAnswer": 2,
-    "explanation": "61 = 6100 * (R/100)^2 => (R/100)^2 = 1/100 => R = 10%."
+    "explanation": "61 = 6100 * (R/100)^2 => (R/100)^2 = 1/100 => R = 10%.",
+    optionExplanations: [
+      "Incorrect: At 20% p.a., the 2-year CI - SI difference on Rs. 6,100 is 6,100 × (0.20)^2 = Rs. 244, not Rs. 61.",
+      "Incorrect: At 15% p.a., the 2-year CI - SI difference on Rs. 6,100 is 6,100 × (0.15)^2 = Rs. 137.25, not Rs. 61.",
+      "Correct: For 2 years, CI - SI = P(R/100)^2, so 61 = 6,100 × (R/100)^2 gives (R/100)^2 = 1/100 and R = 10%.",
+      "Incorrect: At 5% p.a., the 2-year CI - SI difference on Rs. 6,100 is 6,100 × (0.05)^2 = Rs. 15.25, not Rs. 61."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-38",
@@ -681,7 +753,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "1728"
     ],
     "correctAnswer": 3,
-    "explanation": "40% of P = 480 => P = Rs. 1200. CI Amount = 1200 * (1.2)^2 = 1200 * 1.44 = Rs. 1728."
+    "explanation": "40% of P = 480 => P = Rs. 1200. CI Amount = 1200 * (1.2)^2 = 1200 * 1.44 = Rs. 1728.",
+    optionExplanations: [
+      "Incorrect: Rs. 1,748 is Rs. 20 above the compound amount Rs. 1,728 (the 2-year CI - SI difference is Rs. 48 on SI amount Rs. 1,680, not Rs. 68).",
+      "Incorrect: Rs. 1,758 is Rs. 30 above Rs. 1,728, implying a CI - SI difference of Rs. 78 instead of Rs. 48.",
+      "Incorrect: Rs. 1,738 is Rs. 10 above Rs. 1,728, implying a CI - SI difference of Rs. 58 instead of Rs. 48.",
+      "Correct: SI = 40% of P = 480 gives P = Rs. 1,200. Compound amount = 1,200 × (1.20)^2 = 1,200 × 1.44 = Rs. 1,728."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-39",
@@ -695,7 +773,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "5.2125"
     ],
     "correctAnswer": 0,
-    "explanation": "(85/8) / 2 = 85 / 16 = 5.3125."
+    "explanation": "Dividing the fraction 85/8 by 2 multiplies the denominator by 2: (85/8) / 2 = 85/16 = 5 + 5/16 = 5.3125.",
+    optionExplanations: [
+      "Correct: (85/8) / 2 = 85/16 = 5.3125 (check: 5.3125 × 16 = 85).",
+      "Incorrect: 5.5125 × 16 = 88.2, which is 0.20 above the exact quotient 5.3125.",
+      "Incorrect: 5.4125 × 16 = 86.6, which is 0.10 above the exact quotient 5.3125.",
+      "Incorrect: 5.2125 × 16 = 83.4, which is 0.10 below the exact quotient 5.3125."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-40",
@@ -709,7 +793,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "79.22"
     ],
     "correctAnswer": 2,
-    "explanation": "Ratio = 14:15:16 (sum = 45). Weighted average = (14*70 + 15*75 + 16*80)/45 = (980 + 1125 + 1280)/45 = 3385 / 45 = 75.22."
+    "explanation": "Ratio = 14:15:16 (sum = 45). Weighted average = (14*70 + 15*75 + 16*80)/45 = (980 + 1125 + 1280)/45 = 3385 / 45 = 75.22.",
+    optionExplanations: [
+      "Incorrect: An overall average of 77.22 requires about 17,375 total marks across 225 students, 450 above the actual 16,925.",
+      "Incorrect: 81.22 exceeds even the highest class average (80), which is impossible for a weighted mean.",
+      "Correct: Ratio of students is 14:15:16 (sum 45), so weighted average = (14×70 + 15×75 + 16×80)/45 = 3,385/45 = 677/9 ≈ 75.22.",
+      "Incorrect: An overall average of 79.22 requires about 17,825 total marks across 225 students, 900 above the actual 16,925."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-41",
@@ -723,7 +813,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "464/990"
     ],
     "correctAnswer": 3,
-    "explanation": "0.4686868... = (468 - 4) / 990 = 464 / 990."
+    "explanation": "Let x = 0.4686868...; then 1,000x - 10x = 468.6868... - 4.6868... = 464, so x = 464/990 (= 232/495).",
+    optionExplanations: [
+      "Incorrect: 463/990 equals 0.4676767..., subtracting 5 instead of the non-repeating digit 4 from 468.",
+      "Incorrect: 462/990 equals 0.4666666... (7/15), subtracting 6 instead of 4 from 468.",
+      "Incorrect: 465/990 equals 0.4696969..., subtracting 3 instead of 4 from 468.",
+      "Correct: For a mixed recurring decimal 0.4(68), the fraction is (468 - 4)/990 = 464/990 = 0.4686868..."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-42",
@@ -737,7 +833,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "6340"
     ],
     "correctAnswer": 2,
-    "explanation": "D/78 + D/80 = 158 => D * (158 / 6240) = 158 => D = 6240 km."
+    "explanation": "D/78 + D/80 = 158 => D * (158 / 6240) = 158 => D = 6240 km.",
+    optionExplanations: [
+      "Incorrect: A one-way distance of 6,440 km gives total travel time 6,440×(1/78 + 1/80) ≈ 163.06 hours, not 158 hours.",
+      "Incorrect: A one-way distance of 6,140 km gives total travel time 6,140×(1/78 + 1/80) ≈ 155.47 hours, not 158 hours.",
+      "Correct: D/78 + D/80 = 158 simplifies to D × (158/6,240) = 158, giving D = 6,240 km (80 hr + 78 hr = 158 hr).",
+      "Incorrect: A one-way distance of 6,340 km gives total travel time 6,340×(1/78 + 1/80) ≈ 160.53 hours, not 158 hours."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-43",
@@ -751,7 +853,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "120"
     ],
     "correctAnswer": 3,
-    "explanation": "LCM(540, 180, 108) = 540. 2(A+B+C) = 1 + 3 + 5 = 9 => A+B+C = 4.5. Time = 540 / 4.5 = 120 days."
+    "explanation": "LCM(540, 180, 108) = 540. 2(A+B+C) = 1 + 3 + 5 = 9 => A+B+C = 4.5. Time = 540 / 4.5 = 120 days.",
+    optionExplanations: [
+      "Incorrect: At the combined rate of 4.5 units/day (of LCM 540), 130 days completes 585 units (45 units over the required work).",
+      "Incorrect: At 4.5 units/day, 140 days completes 630 units (90 units over the required 540 units).",
+      "Incorrect: At 4.5 units/day, 110 days completes only 495 units (45 units short of 540).",
+      "Correct: With total work = LCM(540, 180, 108) = 540, 2(A+B+C) = 1 + 3 + 5 = 9, so A+B+C = 4.5 units/day and time = 540/4.5 = 120 days."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-44",
@@ -765,7 +873,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "122"
     ],
     "correctAnswer": 0,
-    "explanation": "20% of 320 = 64; 40% of 460 = 184. x = 184 - 64 = 120."
+    "explanation": "First compute both percentages: 20% of 320 = 64 and 40% of 460 = 184. Therefore, x = 184 - 64 = 120.",
+    optionExplanations: [
+      "Correct: 40% of 460 = 184 and 20% of 320 = 64, so 64 is 184 - 64 = 120 less than 184.",
+      "Incorrect: Adding 126 to 64 gives 190, which is 6 more than 40% of 460 (184).",
+      "Incorrect: Adding 124 to 64 gives 188, which is 4 more than 40% of 460 (184).",
+      "Incorrect: Adding 122 to 64 gives 186, which is 2 more than 40% of 460 (184)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-45",
@@ -779,7 +893,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "23"
     ],
     "correctAnswer": 1,
-    "explanation": "Downstream = 54 kmph, Upstream = 27 kmph. D/54 + D/27 = 1.5 => 3D/54 = 3/2 => D = 27 km."
+    "explanation": "Downstream = 54 kmph, Upstream = 27 kmph. D/54 + D/27 = 1.5 => 3D/54 = 3/2 => D = 27 km.",
+    optionExplanations: [
+      "Incorrect: A 21 km one-way trip takes 21/54 + 21/27 = 7/6 hr (70 min), which is 20 minutes short of 90 minutes.",
+      "Correct: Downstream speed = 54 kmph and upstream = 27 kmph. D/54 + D/27 = 1.5 gives 3D/54 = 3/2, so D = 27 km (30 min + 60 min = 90 min).",
+      "Incorrect: A 25 km one-way trip takes 25/18 hr ≈ 83.33 min, which is about 6.67 minutes short of 90 minutes.",
+      "Incorrect: A 23 km one-way trip takes 23/18 hr ≈ 76.67 min, which is about 13.33 minutes short of 90 minutes."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-46",
@@ -793,7 +913,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "145"
     ],
     "correctAnswer": 0,
-    "explanation": "Milk = 45% of 260 = 117 L (becomes 30% of new mixture). New volume = 117 / 0.30 = 390 L. Water added = 390 - 260 = 130 litres."
+    "explanation": "Milk = 45% of 260 = 117 L (becomes 30% of new mixture). New volume = 117 / 0.30 = 390 L. Water added = 390 - 260 = 130 litres.",
+    optionExplanations: [
+      "Correct: Milk = 45% of 260 = 117 L (unchanged). For 70% water (30% milk), total volume = 117/0.30 = 390 L, so water added = 390 - 260 = 130 L.",
+      "Incorrect: Adding 140 L gives 283 L water in 400 L total = 70.75% water (10 L too much).",
+      "Incorrect: Adding 135 L gives 278 L water in 395 L total ≈ 70.38% water (5 L too much).",
+      "Incorrect: Adding 145 L gives 288 L water in 405 L total ≈ 71.11% water (15 L too much)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-47",
@@ -807,7 +933,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "27"
     ],
     "correctAnswer": 3,
-    "explanation": "Speed = 1620 / 60 = 27 kmph."
+    "explanation": "Using Speed = Distance / Time for 1,620 km covered in 60 hours gives Speed = 1,620 / 60 = 162 / 6 = 27 kmph.",
+    optionExplanations: [
+      "Incorrect: Travelling at 29 kmph for 60 hours covers 1,740 km, which is 120 km more than 1,620 km.",
+      "Incorrect: Travelling at 25 kmph for 60 hours covers 1,500 km, which is 120 km less than 1,620 km.",
+      "Incorrect: Travelling at 23 kmph for 60 hours covers 1,380 km, which is 240 km less than 1,620 km.",
+      "Correct: Speed = 1,620 km / 60 hr = 27 kmph (check: 27 × 60 = 1,620 km)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-48",
@@ -821,7 +953,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "116.9"
     ],
     "correctAnswer": 2,
-    "explanation": "6th number = (6*114.3 + 6*115.5) - 11*114.9 = 1378.8 - 1263.9 = 114.9."
+    "explanation": "6th number = (6*114.3 + 6*115.5) - 11*114.9 = 1378.8 - 1263.9 = 114.9.",
+    optionExplanations: [
+      "Incorrect: 112.9 is 2.0 below the symmetric midpoint 114.9 (since 114.3 and 115.5 are each 0.6 away from 114.9).",
+      "Incorrect: 110.9 is 4.0 below the exact 6th number 114.9 (1,378.8 - 1,263.9 = 114.9).",
+      "Correct: 6th number = (6×114.3 + 6×115.5) - 11×114.9 = 1,378.8 - 1,263.9 = 114.9.",
+      "Incorrect: 116.9 is 2.0 above the exact 6th number 114.9 (combined deviation of first and last six cancels to 0)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-49",
@@ -835,7 +973,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "14/9"
     ],
     "correctAnswer": 2,
-    "explanation": "For 13/7: 13/7 - 2*(7/13) = 13/7 - 14/13 = (169 - 98) / 91 = 71/91."
+    "explanation": "For 13/7: 13/7 - 2*(7/13) = 13/7 - 14/13 = (169 - 98) / 91 = 71/91.",
+    optionExplanations: [
+      "Incorrect: 15/9 (= 5/3) minus twice its reciprocal (6/5) equals (25 - 18)/15 = 7/15 ≈ 0.4667, not 71/91 (≈ 0.7802).",
+      "Incorrect: 17/11 minus twice its reciprocal (22/17) equals (289 - 242)/187 = 47/187 ≈ 0.2513, not 71/91.",
+      "Correct: 13/7 - 2(7/13) = 13/7 - 14/13 = (169 - 98)/91 = 71/91.",
+      "Incorrect: 14/9 minus twice its reciprocal (18/14 = 9/7) equals (98 - 81)/63 = 17/63 ≈ 0.2698, not 71/91."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-math-50",
@@ -849,7 +993,13 @@ export const osscCgl2022Oct12Shift1Questions: QuestionData[] = [
       "21500"
     ],
     "correctAnswer": 1,
-    "explanation": "Younger (14 yrs) compounds for 3 yrs, elder (15 yrs) for 2 yrs => P1 : P2 = 10 : 11. Younger's share = (10 / 21) * 44100 = Rs. 21,000."
+    "explanation": "Younger (14 yrs) compounds for 3 yrs, elder (15 yrs) for 2 yrs => P1 : P2 = 10 : 11. Younger's share = (10 / 21) * 44100 = Rs. 21,000.",
+    optionExplanations: [
+      "Incorrect: Rs. 20,500 grows to Rs. 27,285.50 in 3 years while the elder's Rs. 23,600 grows to Rs. 28,556 in 2 years (not equal).",
+      "Correct: Younger (3 yrs) and elder (2 yrs) satisfy P1(1.1)^3 = P2(1.1)^2, so P1:P2 = 10:11. Younger's share = (10/21) × 44,100 = Rs. 21,000 (both reach Rs. 27,951).",
+      "Incorrect: Rs. 21,750 grows to Rs. 28,949.25 in 3 years while the elder's Rs. 22,350 grows to Rs. 27,043.50 in 2 years (not equal).",
+      "Incorrect: Rs. 21,500 grows to Rs. 28,616.50 in 3 years while the elder's Rs. 22,600 grows to Rs. 27,346 in 2 years (not equal)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s1-reas-01",

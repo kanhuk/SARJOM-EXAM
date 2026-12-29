@@ -333,7 +333,7 @@
       "optionExplanations": [
         "Correct: Only Statement 1 is correct.",
         "Incorrect: Statements 2 and 3 are incorrect.",
-        "Incorrect: \"All three\" does not match the verified count/statements for this question.",
+        "Incorrect: 'All three' is not the verified count/combination for this question.",
         "Incorrect: Statement 1 is correct."
       ],
       "verified": true,
@@ -859,7 +859,7 @@
       "explanation": "Extremophiles are organisms adapted to severe conditions: hyperthermophiles can reproduce above 100°C (boiling point of water), psychrophiles can survive below 0°C (freezing point of water), and acidophiles thrive in solutions with pH well below 3.",
       "optionExplanations": [
         "Incorrect: All three statements describing extremophilic microorganisms are correct.",
-        "Incorrect: \"Only two\" does not match the verified count/statements for this question.",
+        "Incorrect: 'Only two' is not the verified count/combination for this question.",
         "Correct: All three statements (1, 2, and 3) are scientifically true.",
         "Incorrect: Microorganisms exist that thrive in extreme heat, extreme cold, and strong acidity."
       ],
@@ -1572,8 +1572,8 @@
       "explanation": "None of the listed dynasties were established in the early eighth century AD (700s AD). The Hoysala, Yadava, and Kakatiya dynasties emerged around the 10th to 12th centuries AD in Southern and Central India, while the Gahadavala dynasty was established in the late 11th century AD in Northern India.",
       "optionExplanations": [
         "Incorrect: None of the given dynasties were established in the early eighth century AD.",
-        "Incorrect: \"Only two\" does not match the verified count/statements for this question.",
-        "Incorrect: \"Only three\" does not match the verified count/statements for this question.",
+        "Incorrect: 'Only two' is not the verified count/combination for this question.",
+        "Incorrect: 'Only three' is not the verified count/combination for this question.",
         "Correct: All four dynasties (Hoysala, Gahadavala, Kakatiya, and Yadava) were established much later, between the 10th and 12th centuries AD."
       ],
       "verified": true,
@@ -1851,7 +1851,7 @@
       "explanation": "An accelerometer measures proper acceleration (changes in speed and orientation due to gravity). It is used in automotive safety for rapid deceleration detection to trigger airbags, in laptops as free-fall sensors to protect hard drives, and in smartphones to detect tilt for screen rotation. Therefore, all three actions require an accelerometer.",
       "optionExplanations": [
         "Incorrect: All three listed applications rely on accelerometers.",
-        "Incorrect: \"Only two\" does not match the verified count/statements for this question.",
+        "Incorrect: 'Only two' is not the verified count/combination for this question.",
         "Correct: Accelerometers are essential components in car crash sensors, laptop free-fall protection, and smartphone screen orientation.",
         "Incorrect: Accelerometers are required in all three cases."
       ],
@@ -2688,7 +2688,7 @@
       "explanation": "According to the Flag Code of India, the standard sizes of the flag are specified in ratios like 6300x4200, 3600x2400, etc., but 600 mm x 400 mm is not one of the standard sizes listed (standard sizes are typically given in specific dimensions like 150x100mm, 450x300mm, 600x400mm is incorrect or not a standard designation compared to others, Thus 600 mm x 400 mm is not among the official standard sizes, making Statement-I incorrect while Statement-II correctly states the 3:2 aspect ratio).",
       "optionExplanations": [
         "Incorrect: Statement-I is incorrect.",
-        "Incorrect: \"Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I\" does not match the verified count/statements for this question.",
+        "Incorrect: 'Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I' is not the verified count/combination for this question.",
         "Incorrect: Statement-II is correct.",
         "Correct: Statement-I is incorrect as 600 mm x 400 mm is not a prescribed standard size in the Flag Code, whereas Statement-II correctly states the 3:2 ratio."
       ],
@@ -2781,7 +2781,7 @@
       "explanation": "The US-EU Trade and Technology Council (TTC) was indeed launched to coordinate approaches to key global trade, economic, and technology issues. Statement-II is incorrect because their stated goal is democratic values, trade growth, and cooperation, not to bring technological progress and physical productivity under centralized 'control' in the stated authoritarian sense.",
       "optionExplanations": [
         "Incorrect: Statement-II is incorrect.",
-        "Incorrect: \"Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I\" does not match the verified count/statements for this question.",
+        "Incorrect: 'Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I' is not the verified count/combination for this question.",
         "Correct: The TTC was launched by the USA and EU, but Statement-II misrepresents the stated objectives and language of the council.",
         "Incorrect: Statement-I is correct."
       ],
@@ -2874,7 +2874,7 @@
       "explanation": "The Global Compact for Safe, Orderly and Regular Migration (GCM) was adopted by a majority of UN member states, but not all countries voted for it (e.g., the US voted against). It is a non-binding cooperative framework and primarily addresses international migration rather than internal migration.",
       "optionExplanations": [
         "Incorrect: None of the three statements are correct.",
-        "Incorrect: \"Only two\" does not match the verified count/statements for this question.",
+        "Incorrect: 'Only two' is not the verified count/combination for this question.",
         "Incorrect: None of the three statements are correct as the GCM is non-binding, not unanimously adopted by all UN members, and focuses on international migration.",
         "Correct: All statements 1, 2, and 3 are incorrect."
       ],

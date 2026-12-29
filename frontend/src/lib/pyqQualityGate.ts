@@ -21,11 +21,15 @@ export function evaluatePyqQualityGate(item: Record<string, unknown>): PyqQualit
   if (!Number.isInteger(ans) || ans < 0 || ans > 3) issues.push("invalid_answerIndex");
   if (exp.length < 50) issues.push("short_explanation");
 
-  const normOptExp = optExp.map((s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()).filter(Boolean);
-  const hasDuplicateOptionExp = optExp.length !== 4 || new Set(normOptExp).size < 4;
+  const hasOptExp = optExp.length > 0;
+  const normOptExp = optExp
+    .map((s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim())
+    .filter(Boolean);
+  const hasDuplicateOptionExp =
+    hasOptExp && (optExp.length !== 4 || normOptExp.length !== 4 || new Set(normOptExp).size < 4);
   if (hasDuplicateOptionExp) issues.push("duplicate_optionExplanations");
 
-  const combined = exp + " " + optExp.join(" ");
+  const combined = exp + (hasOptExp ? " " + optExp.join(" ") : "");
   const hasReasoningLeak = /\b(wait,|let'?s verify|let'?s check|according to the image|verify upsc key)\b/i.test(combined);
   if (hasReasoningLeak) issues.push("reasoning_leak");
 

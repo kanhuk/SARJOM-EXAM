@@ -154,7 +154,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
           exam,
           year,
           paper,
-          subject: rawSubject || "General",
+          subject: normalizeSubject(rawSubject || "General"),
           topic: topic || "General",
           subtopic: subtopic || "",
           question: String(m.question || q.question || q.title || ""),
@@ -221,7 +221,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
             exam: lExam || "General",
             year: lYear,
             paper: lPaper,
-            subject: lSubj || lPaper || "General",
+            subject: normalizeSubject(lSubj || lPaper || "General"),
             topic: parsed.topic || "General",
             subtopic: parsed.subtopic || "",
             question: lQText,
@@ -272,6 +272,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
   useEffect(() => { onViewModeChange?.(viewMode); }, [viewMode, onViewModeChange]);
   const [activeSetTitle, setActiveSetTitle] = useState<string>("");
   const [activeQuestions, setActiveQuestions] = useState<ExplorerQuestion[]>([]);
+  const [showPalette, setShowPalette] = useState<boolean>(false);
 
   // Sub-topic Mini-Sets state
   const [miniSetSubject, setMiniSetSubject] = useState<string>("");
@@ -1772,8 +1773,8 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                 const unansweredCount = activeQuestions.length - answeredCount;
 
                 return (
-                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                    <div className="lg:col-span-9 rounded-2xl border border-border bg-surface p-5 flex flex-col justify-between gap-5 shadow-sm">
+                  <div className="w-full">
+                    <div className="w-full rounded-2xl border border-border bg-surface p-5 flex flex-col justify-between gap-5 shadow-sm">
                       <div className="space-y-4">
                         <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 md:gap-3">
                           <div className="flex flex-wrap md:flex-nowrap items-center gap-2 min-w-0 flex-1">
@@ -1793,7 +1794,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                             )}
                           </div>
 
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="flex flex-wrap sm:flex-nowrap items-center justify-end gap-2 sm:shrink-0">
                             {hasOdia && (
                               <div className="flex items-center rounded-lg border border-border bg-background p-0.5 font-mono text-[11px] font-bold">
                                 <button
@@ -1835,6 +1836,19 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                             >
                               <span>⚑</span>
                               <span>Report</span>
+                            </button>
+                          
+                            <button
+                              type="button"
+                              onClick={() => setShowPalette(true)}
+                              aria-label="Open Question Palette"
+                              className="flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/5 px-2.5 sm:px-3 py-1 font-mono text-xs font-bold text-text-primary transition hover:border-emerald-500 hover:bg-emerald-500/15 whitespace-nowrap"
+                            >
+                              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                              <span>Palette</span>
+                              <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-700 dark:text-emerald-300">
+                                {testIdx + 1}/{activeQuestions.length}
+                              </span>
                             </button>
                           </div>
                         </div>
@@ -1879,12 +1893,14 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                               />
                             )}
 
-                            <div className="space-y-2.5">
+                            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                               {displayOptions.map((opt, idx) => {
                                 const isPicked = picked === idx;
                                 const isCorrectOpt = idx === q.answerIndex;
+                                const isEliminated = !!eliminated[q.id]?.[idx];
                                 let rowCls = "border-border bg-background hover:border-emerald-500/50 text-text-primary";
                                 let badgeCls = "border-border bg-surface text-text-secondary";
+                                let textCls = "leading-relaxed";
                                 if (isTutorRevealed) {
                                   if (isCorrectOpt) {
                                     rowCls = "border-emerald-500 bg-emerald-500/15 font-semibold text-text-primary";
@@ -1892,25 +1908,64 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                                   } else if (isPicked) {
                                     rowCls = "border-rose-500 bg-rose-500/15 font-semibold text-text-primary";
                                     badgeCls = "border-rose-600 bg-rose-600 text-white";
+                                  } else if (isEliminated) {
+                                    rowCls = "border-border/60 bg-background/50 text-text-secondary/60";
+                                    textCls = "leading-relaxed line-through";
                                   }
+                                } else if (isEliminated) {
+                                  rowCls = "border-dashed border-border/70 bg-background/40 text-text-secondary/60 opacity-65";
+                                  badgeCls = "border-border/60 bg-surface/60 text-text-secondary/60";
+                                  textCls = "leading-relaxed line-through";
                                 } else if (isPicked) {
                                   rowCls = "border-emerald-500 bg-emerald-500/15 font-semibold text-text-primary";
                                   badgeCls = "border-emerald-600 bg-emerald-600 text-white";
                                 }
                                 return (
-                                  <button
+                                  <div
                                     key={idx}
-                                    type="button"
-                                    onClick={() => setTestAnswers((prev) => ({ ...prev, [q.id]: idx }))}
-                                    className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-xs transition ${rowCls}`}
+                                    className={`flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${rowCls}`}
                                   >
-                                    <span
-                                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-bold ${badgeCls}`}
+                                    <button
+                                      type="button"
+                                      disabled={isEliminated && !isTutorRevealed}
+                                      onClick={() => {
+                                        if (isEliminated) return;
+                                        setTestAnswers((prev) => ({ ...prev, [q.id]: idx }));
+                                      }}
+                                      className={`flex min-w-0 flex-1 items-center gap-3 py-0.5 text-left ${isEliminated && !isTutorRevealed ? "cursor-not-allowed" : "cursor-pointer"}`}
                                     >
-                                      {String.fromCharCode(65 + idx)}
-                                    </span>
-                                    <span className="leading-relaxed">{opt}</span>
-                                  </button>
+                                      <span
+                                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-bold ${badgeCls}`}
+                                      >
+                                        {String.fromCharCode(65 + idx)}
+                                      </span>
+                                      <span className={textCls}>{opt}</span>
+                                    </button>
+                                    {!isTutorRevealed && (
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          handleToggleEliminate(e, q.id, idx);
+                                          if (!isEliminated && picked === idx) {
+                                            setTestAnswers((prev) => {
+                                              const copy = { ...prev };
+                                              delete copy[q.id];
+                                              return copy;
+                                            });
+                                          }
+                                        }}
+                                        title={isEliminated ? "Restore option" : "Eliminate option"}
+                                        aria-label={isEliminated ? `Restore option ${String.fromCharCode(65 + idx)}` : `Eliminate option ${String.fromCharCode(65 + idx)}`}
+                                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold transition ${
+                                          isEliminated
+                                            ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
+                                            : "border-transparent text-text-secondary/60 hover:border-rose-400/50 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-300"
+                                        }`}
+                                      >
+                                        {isEliminated ? "\u21BA" : "\u2715"}
+                                      </button>
+                                    )}
+                                  </div>
                                 );
                               })}
                             </div>
@@ -2027,65 +2082,90 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                       </div>
                     </div>
 
-                    <div className="lg:col-span-3 rounded-2xl border border-border bg-surface p-4 flex flex-col justify-between gap-4 shadow-sm">
-                      <div className="space-y-3 min-h-0 flex flex-col flex-1">
-                        <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-text-secondary shrink-0">
-                          Question Palette
-                        </h4>
+                    {/* Slide-over Question Palette Drawer */}
+                    {showPalette && (
+                      <div className="fixed inset-0 z-50 flex justify-end">
+                        <div
+                          className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
+                          onClick={() => setShowPalette(false)}
+                        />
+                        <div className="relative z-10 flex h-full w-[85vw] max-w-xs flex-col justify-between gap-4 border-l border-border bg-surface p-4 shadow-2xl">
+                          <div className="flex min-h-0 flex-1 flex-col space-y-3">
+                            <div className="flex shrink-0 items-center justify-between gap-2">
+                              <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">
+                                Question Palette
+                              </h4>
+                              <button
+                                type="button"
+                                onClick={() => setShowPalette(false)}
+                                aria-label="Close Question Palette"
+                                className="rounded-lg border border-border bg-background px-2 py-1 font-mono text-xs font-bold text-text-secondary transition hover:border-emerald-500/50 hover:text-text-primary"
+                              >
+                                &times;
+                              </button>
+                            </div>
 
-                        <div className="grid grid-cols-2 gap-2 text-[11px] font-mono text-text-secondary shrink-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-2.5 w-2.5 rounded bg-emerald-500" />
-                            <span>Answered ({answeredCount})</span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-2.5 w-2.5 rounded bg-red-500" />
-                            <span>Not Answered ({unansweredCount})</span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-2.5 w-2.5 rounded bg-purple-500" />
-                            <span>Review ({testReview.length})</span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-2.5 w-2.5 rounded bg-text-secondary/50" />
-                            <span>Total ({activeQuestions.length})</span>
-                          </div>
-                        </div>
+                            <div className="grid shrink-0 grid-cols-2 gap-2 font-mono text-[11px] text-text-secondary">
+                              <div className="flex items-center gap-1.5">
+                                <span className="h-2.5 w-2.5 rounded bg-emerald-500" />
+                                <span>Answered ({answeredCount})</span>
+                              </div>
+                              <div className="flex items-center gap-1.5">
+                                <span className="h-2.5 w-2.5 rounded bg-red-500" />
+                                <span>Not Answered ({unansweredCount})</span>
+                              </div>
+                              <div className="flex items-center gap-1.5">
+                                <span className="h-2.5 w-2.5 rounded bg-purple-500" />
+                                <span>Review ({testReview.length})</span>
+                              </div>
+                              <div className="flex items-center gap-1.5">
+                                <span className="h-2.5 w-2.5 rounded bg-text-secondary/50" />
+                                <span>Total ({activeQuestions.length})</span>
+                              </div>
+                            </div>
 
-                        <div className="flex-1 overflow-y-auto max-h-[340px] pr-1">
-                          <div className="grid grid-cols-5 gap-2">
-                            {activeQuestions.map((item, idx) => {
-                              const isCurrent = idx === testIdx;
-                              const isAns = testAnswers[item.id] !== undefined;
-                              const isRev = testReview.includes(item.id);
-                              let bg = "bg-background text-text-secondary border border-border hover:border-emerald-500/50";
-                              if (isAns && isRev) bg = "bg-purple-600 text-white font-bold ring-2 ring-emerald-400";
-                              else if (isRev) bg = "bg-purple-600 text-white font-bold";
-                              else if (isAns) bg = "bg-emerald-600 text-white font-bold";
-                              else if (isCurrent) bg = "bg-red-500 text-white font-bold";
-                              return (
-                                <button
-                                  key={item.id}
-                                  type="button"
-                                  onClick={() => setTestIdx(idx)}
-                                  className={`h-8 rounded-lg font-mono text-xs transition ${bg}`}
-                                >
-                                  {idx + 1}
-                                </button>
-                              );
-                            })}
+                            <div className="flex-1 overflow-y-auto pr-1">
+                              <div className="grid grid-cols-5 gap-2">
+                                {activeQuestions.map((item, idx) => {
+                                  const isCurrent = idx === testIdx;
+                                  const isAns = testAnswers[item.id] !== undefined;
+                                  const isRev = testReview.includes(item.id);
+                                  let bg = "bg-background text-text-secondary border border-border hover:border-emerald-500/50";
+                                  if (isAns && isRev) bg = "bg-purple-600 text-white font-bold ring-2 ring-emerald-400";
+                                  else if (isRev) bg = "bg-purple-600 text-white font-bold";
+                                  else if (isAns) bg = "bg-emerald-600 text-white font-bold";
+                                  else if (isCurrent) bg = "bg-red-500 text-white font-bold";
+                                  return (
+                                    <button
+                                      key={item.id}
+                                      type="button"
+                                      onClick={() => {
+                                        setTestIdx(idx);
+                                        setShowPalette(false);
+                                      }}
+                                      className={`h-8 rounded-lg font-mono text-xs transition ${bg}`}
+                                    >
+                                      {idx + 1}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
                           </div>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowPalette(false);
+                              handleSubmitTest();
+                            }}
+                            className="w-full shrink-0 rounded-xl bg-[#00DDB0] py-2.5 font-mono text-xs font-bold text-slate-950 transition hover:bg-[#00f2c3]"
+                          >
+                            Submit Test
+                          </button>
                         </div>
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={handleSubmitTest}
-                        className="w-full rounded-xl bg-rose-600 py-2.5 font-mono text-xs font-bold text-white transition hover:bg-rose-700 shrink-0"
-                      >
-                        Submit Test
-                      </button>
-                    </div>
+                    )}
                   </div>
                 );
               })()
@@ -2185,4 +2265,18 @@ function CompactSelect({
       )}
     </div>
   );
+}
+
+function normalizeSubject(raw: string): string {
+  const s = raw.trim();
+  const lower = s.toLowerCase();
+  if (
+    lower === "english" ||
+    lower === "general english" ||
+    lower === "english language" ||
+    lower === "english grammar"
+  ) {
+    return "English Grammar";
+  }
+  return s || "General";
 }

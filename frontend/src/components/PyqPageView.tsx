@@ -1559,13 +1559,21 @@ function resolveCanonicalExamName(rawName: string, catalogExams: string[]): stri
 
 
 
-function PyqPage({ defaultExam, allowedExams }: { defaultExam?: string; allowedExams?: string[] } = {}) {
+function PyqPage({
+  defaultExam,
+  allowedExams,
+  initialRecords = [],
+}: {
+  defaultExam?: string;
+  allowedExams?: string[];
+  initialRecords?: Array<{ id: string; title?: string | null; metadata?: Record<string, unknown> | null }>;
+} = {}) {
 
   return (
 
     <Suspense fallback={<div className="min-h-screen bg-background px-6 py-16 text-center text-text-secondary"><p className="text-lg font-semibold text-text-primary leading-snug">Previous Year Questions (PYQ) Practice</p><p className="mt-2 text-sm text-text-secondary leading-snug">Timed practice sets, syllabus wise questions, and exam archives for competitive exam preparation.</p></div>}>
 
-      <PyqContentInner defaultExam={defaultExam} allowedExams={allowedExams} />
+      <PyqContentInner defaultExam={defaultExam} allowedExams={allowedExams} initialRecords={initialRecords} />
 
     </Suspense>
 
@@ -1575,7 +1583,7 @@ function PyqPage({ defaultExam, allowedExams }: { defaultExam?: string; allowedE
 
 
 
-function PyqContentInner({ defaultExam, allowedExams }: { defaultExam?: string; allowedExams?: string[] } = {}) {
+function PyqContentInner({ defaultExam, allowedExams, initialRecords = [] }: { defaultExam?: string; allowedExams?: string[]; initialRecords?: Array<{ id: string; title?: string | null; metadata?: Record<string, unknown> | null }> } = {}) {
 
   const params = useSearchParams();
 
@@ -1586,14 +1594,34 @@ function PyqContentInner({ defaultExam, allowedExams }: { defaultExam?: string; 
 
 
 const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolean>>({});
-  const [questions, setQuestions] = useState<Question[]>([
-    ...REGISTRY_QUESTIONS,
-    ...fallbackExtractedQuestions.filter((item) => !(
-      item.metadata.examName?.toLowerCase() === "odisha police si" &&
-      ["2023", "2019", "2017", "2016"].includes(item.metadata.year || "") &&
-      ["paper 1", "paper 2", "prelim paper"].includes(item.metadata.paper?.toLowerCase() || "")
-    ))
-  ]);
+  const [questions, setQuestions] = useState<Question[]>(() => {
+    const base = [
+      ...REGISTRY_QUESTIONS,
+      ...fallbackExtractedQuestions.filter((item) => !(
+        item.metadata.examName?.toLowerCase() === "odisha police si" &&
+        ["2023", "2019", "2017", "2016"].includes(item.metadata.year || "") &&
+        ["paper 1", "paper 2", "prelim paper"].includes(item.metadata.paper?.toLowerCase() || "")
+      ))
+    ];
+    if (!Array.isArray(initialRecords) || initialRecords.length === 0) return base;
+    const byId = new Map(base.map((item) => [String(item.id), item]));
+    for (const rec of initialRecords) {
+      const id = String(rec?.id || "").trim();
+      const dbMeta = rec?.metadata as Record<string, unknown> | null | undefined;
+      if (!id || !dbMeta || typeof dbMeta !== "object") continue;
+      const existing = byId.get(id);
+      const metaQuestion = typeof dbMeta.question === "string" ? dbMeta.question : "";
+      if (!existing && !metaQuestion) continue;
+      const mergedMeta = existing ? { ...existing.metadata, ...dbMeta } : dbMeta;
+      byId.set(id, {
+        ...(existing || {}),
+        id,
+        title: String(rec?.title || metaQuestion || existing?.title || ""),
+        metadata: mergedMeta as Question["metadata"],
+      } as Question);
+    }
+    return Array.from(byId.values());
+  });
 
   useEffect(() => {
     let active = true;
@@ -1719,6 +1747,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   const [selectedYear, setSelectedYear] = useState<string>("All");
 
   useEffect(() => {
+    if (Array.isArray(initialRecords) && initialRecords.length > 0) return;
     let active = true;
     void fetch("/api/pyqs", { cache: "no-store" })
       .then((r) => r.json())
@@ -4319,7 +4348,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
         {(mode === "cbt" || mode === "tutor") && (
 
-          <div data-cbt-shell="true" className="w-full h-[calc(100dvh-56px)] min-h-[calc(100dvh-56px)] flex flex-col overflow-hidden bg-background text-text-primary select-none transition-colors">
+          <div data-cbt-shell="true" className="w-full h-[calc(100dvh-48px)] min-h-[calc(100dvh-48px)] flex flex-col overflow-hidden bg-background text-text-primary select-none transition-colors">
 
             {reportSuccessToast && (
 
@@ -4333,7 +4362,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            <header className="w-full h-9 border-b border-border bg-surface px-2 sm:px-3 flex items-center justify-between flex-shrink-0 z-20 transition-colors">
+            <header className="w-full h-8 border-b border-border bg-surface px-2 sm:px-3 flex items-center justify-between flex-shrink-0 z-20 transition-colors">
 
               <div className="flex items-center gap-3 min-w-0">
 
@@ -4452,9 +4481,9 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-            <div className="flex-1 flex min-h-0 overflow-hidden gap-0.5 px-0">
+            <div className="flex-1 flex min-h-0 overflow-hidden gap-0.5 px-0 pt-0.5">
 
-              <div className="flex-1 min-w-0 flex flex-col overflow-y-auto px-0 pt-0 pb-0.5 sm:px-0.5 sm:pt-0 sm:pb-0.5">
+              <div className="flex-1 min-w-0 flex flex-col items-stretch justify-start overflow-y-auto px-0 pt-0 pb-2 sm:px-0.5 sm:pt-0 sm:pb-2">
 
                 {q ? (
 
@@ -4796,7 +4825,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
 
 
 
-                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5">
+                    <div className="mt-2 flex flex-wrap items-center justify-start gap-2.5 border-t border-border pt-2">
 
                       <div className="flex flex-wrap items-center gap-2">
 

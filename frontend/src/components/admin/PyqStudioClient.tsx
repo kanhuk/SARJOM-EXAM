@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import dynamic from "next/dynamic";
 import { adminTabClass, ADMIN_TAB_ACTIVE } from "@/lib/adminTabStyles";
@@ -1711,14 +1711,20 @@ export default function PyqStudioClient() {
                           question: "Exact question text",
                           options: ["Option A", "Option B", "Option C", "Option D"],
                           answerIndex: 0,
-                          explanation: "Concise verified explanation referencing the official answer key.",
+                          explanation: "Verified explanation (50+ chars) confirming the correct answer with key facts.",
+                          optionExplanations: [
+                            "Correct: Specific reason why Option A is right.",
+                            "Incorrect: Specific factual/grammatical reason why Option B is wrong.",
+                            "Incorrect: Specific factual/grammatical reason why Option C is wrong.",
+                            "Incorrect: Specific factual/grammatical reason why Option D is wrong.",
+                          ],
                         },
                       ];
                       const prompt = [
                         "Convert every MCQ from the attached PDF/image into a valid JSON array ONLY (no markdown fences, no extra text).",
                         "Use this exact object schema for each question:",
                         JSON.stringify(sample, null, 2),
-                        "Rules: options must have 4 strings; answerIndex must be 0, 1, 2, or 3; preserve exact numbers/dates.",
+                        "Rules: options must have exactly 4 strings; answerIndex must be 0, 1, 2, or 3; preserve exact numbers/dates; explanation must be verified and at least 50 characters; optionExplanations MUST have exactly 4 unique strings aligned with options [A, B, C, D] - put \"Correct: ...\" at answerIndex and a specific, fact-based \"Incorrect: ...\" explanation for EACH of the other 3 options (no generic/repeated fallback lines); do not include meta-text like \"wait,\", \"let's verify\", or \"according to the image\".",
                       ].join("\n\n");
                       try {
                         await navigator.clipboard.writeText(prompt);
@@ -1785,7 +1791,7 @@ export default function PyqStudioClient() {
                 } catch {}
               }}
               className="min-h-[240px] w-full rounded-xl border border-slate-200 bg-[#fbfdfb] p-3.5 font-mono text-xs leading-relaxed text-slate-800 outline-none focus:border-[#176b3c]"
-              placeholder={`[\n  {\n    "examName": "OPSC ASO",\n    "year": "2022",\n    "paper": "Paper 1",\n    "subject": "General Awareness",\n    "topic": "Indian Polity",\n    "question": "Sample question text...",\n    "options": ["Opt A", "Opt B", "Opt C", "Opt D"],\n    "answerIndex": 1,\n    "explanation": "Verified explanation..."\n  }\n]`}
+              placeholder={`[\n  {\n    "examName": "OPSC ASO",\n    "year": "2022",\n    "paper": "Paper 1",\n    "subject": "General Awareness",\n    "topic": "Indian Polity",\n    "question": "Sample question text...",\n    "options": ["Opt A", "Opt B", "Opt C", "Opt D"],\n    "answerIndex": 1,\n    "explanation": "Verified explanation...",\n    "optionExplanations": [\n      "Incorrect: Why Option A is wrong...",\n      "Correct: Why Option B is right...",\n      "Incorrect: Why Option C is wrong...",\n      "Incorrect: Why Option D is wrong..."\n    ]\n  }\n]`}
             />
             <div className="flex justify-center">
               <button
