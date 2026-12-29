@@ -205,7 +205,7 @@ export default function LoginPage() {
                 required
                 placeholder="you@example.com"
                 value={email}
-                onChange={(e) = aria-label="email"> setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full rounded-xl border border-border bg-background py-3 pl-10 pr-4 text-sm text-text-primary outline-none transition placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
@@ -234,7 +234,7 @@ export default function LoginPage() {
                 required
                 placeholder="Enter your password"
                 value={password}
-                onChange={(e) = aria-label="field"> setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
                 className="w-full rounded-xl border border-border bg-background py-3 pl-10 pr-11 text-sm text-text-primary outline-none transition placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
               <button
