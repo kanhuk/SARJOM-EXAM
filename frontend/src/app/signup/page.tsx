@@ -227,7 +227,7 @@ export default function SignupPage() {
             <input
               type="checkbox"
               checked={agreedTerms}
-              onChange={(e) = aria-label="checkbox"> setAgreedTerms(e.target.checked)}
+              onChange={(e) => setAgreedTerms(e.target.checked)}
               className="mt-0.5 h-4 w-4 rounded border-border accent-primary"
             />
             <span>
