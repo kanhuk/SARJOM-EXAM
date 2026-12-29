@@ -13,7 +13,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "248.57"
     ],
     "correctAnswer": 3,
-    "explanation": "LHS = 616.27. ? = 864.84 - 616.27 = 248.57."
+    "explanation": "First evaluate LHS: 933.58 - 317.31 = 616.27. Rearranging 616.27 = 864.84 - ? gives ? = 864.84 - 616.27 = 248.57.",
+    optionExplanations: [
+      "Incorrect: Substituting 244.57 gives 864.84 - 244.57 = 620.27 on the RHS, which is 4.00 above the LHS (616.27).",
+      "Incorrect: Substituting 242.57 gives 864.84 - 242.57 = 622.27 on the RHS, which is 6.00 above the LHS (616.27).",
+      "Incorrect: Substituting 246.57 gives 864.84 - 246.57 = 618.27 on the RHS, which is 2.00 above the LHS (616.27).",
+      "Correct: 933.58 - 317.31 = 616.27, so ? = 864.84 - 616.27 = 248.57."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-02",
@@ -27,7 +33,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "129.6"
     ],
     "correctAnswer": 3,
-    "explanation": "0.30 * 0.40 * 1.50 * 2.00 * 360 = 0.36 * 360 = 129.6."
+    "explanation": "0.30 * 0.40 * 1.50 * 2.00 * 360 = 0.36 * 360 = 129.6.",
+    optionExplanations: [
+      "Incorrect: 12.96 is one-tenth of the true value (a decimal shift left, equivalent to 0.036 × 360 instead of 0.36 × 360).",
+      "Incorrect: 1,296 is ten times the true value (a decimal shift right, equivalent to 3.6 × 360 instead of 0.36 × 360).",
+      "Incorrect: 1.296 is one-hundredth of the true value (equivalent to 0.0036 × 360 instead of 0.36 × 360).",
+      "Correct: 0.30 × 0.40 × 1.50 × 2.00 = 0.36, and 0.36 × 360 = 129.6 (stepwise: 720 → 1,080 → 432 → 129.6)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-03",
@@ -41,7 +53,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "10"
     ],
     "correctAnswer": 0,
-    "explanation": "Upstream = 155/31 = 5 kmph; Downstream = 224/32 = 7 kmph. Still water speed = (5 + 7)/2 = 6 kmph."
+    "explanation": "Upstream = 155/31 = 5 kmph; Downstream = 224/32 = 7 kmph. Still water speed = (5 + 7)/2 = 6 kmph.",
+    optionExplanations: [
+      "Correct: Upstream speed U = 155/31 = 5 kmph and downstream speed D = 224/32 = 7 kmph. Boat speed in still water = (D + U)/2 = (7 + 5)/2 = 6 kmph.",
+      "Incorrect: 12 kmph is simply U + D (5 + 7) without dividing by 2 to get the average still-water speed.",
+      "Incorrect: 8 kmph is 2 kmph above 6 kmph; it implies U + D = 16 kmph instead of 12 kmph.",
+      "Incorrect: 10 kmph is 4 kmph above 6 kmph; it implies U + D = 20 kmph instead of 12 kmph."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-04",
@@ -55,7 +73,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "80"
     ],
     "correctAnswer": 0,
-    "explanation": "LCM(225, 150, 90) = 450. 2(A+B+C) = 2 + 3 + 5 = 10 => A+B+C = 5. Time = 450 / 5 = 90 days."
+    "explanation": "LCM(225, 150, 90) = 450. 2(A+B+C) = 2 + 3 + 5 = 10 => A+B+C = 5. Time = 450 / 5 = 90 days.",
+    optionExplanations: [
+      "Correct: LCM(225, 150, 90) = 450 units. Daily rates satisfy 2(A+B+C) = 2 + 3 + 5 = 10, so A+B+C = 5 units/day and time = 450/5 = 90 days.",
+      "Incorrect: At the combined rate of 5 units/day, 75 days completes only 375 units (75 units short of 450).",
+      "Incorrect: At 5 units/day, 85 days completes only 425 units (25 units short of 450).",
+      "Incorrect: At 5 units/day, 80 days completes only 400 units (50 units short of 450)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-05",
@@ -69,7 +93,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "28000"
     ],
     "correctAnswer": 2,
-    "explanation": "A = 1/3, B = 1/2, C = 1/6. Chettu's share = 90000 / 6 = Rs. 15,000."
+    "explanation": "A = 1/3, B = 1/2, C = 1/6. Chettu's share = 90000 / 6 = Rs. 15,000.",
+    optionExplanations: [
+      "Incorrect: Rs. 14,000 is Rs. 1,000 below Chettu's 1/6 share (90,000 / 6 = Rs. 15,000).",
+      "Incorrect: Rs. 45,000 is Baku's share (1/2 of Rs. 90,000), not Chettu's share.",
+      "Correct: With A = 1/3 and B = A + C, we get 2B = 1 so B = 1/2 and C = 1 - 1/3 - 1/2 = 1/6. Chettu receives 90,000/6 = Rs. 15,000.",
+      "Incorrect: Rs. 28,000 is Rs. 13,000 above Chettu's Rs. 15,000 share (Ajay gets Rs. 30,000 and Baku gets Rs. 45,000)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-06",
@@ -83,7 +113,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "2000"
     ],
     "correctAnswer": 3,
-    "explanation": "19% of N = 380 => N = 380 / 0.19 = 2000."
+    "explanation": "If 81% of a number N added to 380 equals N itself, then the remaining 19% of N equals 380, giving N = 380 / 0.19 = 2,000.",
+    optionExplanations: [
+      "Incorrect: 81% of 2,400 is 1,944, and 1,944 + 380 = 2,324 rather than 2,400 (19% of 2,400 is 456).",
+      "Incorrect: 81% of 1,800 is 1,458, and 1,458 + 380 = 1,838 rather than 1,800 (19% of 1,800 is 342).",
+      "Incorrect: 81% of 2,200 is 1,782, and 1,782 + 380 = 2,162 rather than 2,200 (19% of 2,200 is 418).",
+      "Correct: 380 equals 100% - 81% = 19% of N, so N = 380 / 0.19 = 2,000 (check: 1,620 + 380 = 2,000)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-07",
@@ -97,7 +133,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "525"
     ],
     "correctAnswer": 0,
-    "explanation": "Greater number = (9 / 17) * 935 = 9 * 55 = 495."
+    "explanation": "Ratio parts total 8 + 9 = 17, so 1 part = 935 / 17 = 55. Hence the greater number is 9 × 55 = 495 (and the smaller is 440).",
+    optionExplanations: [
+      "Correct: Total ratio parts = 8 + 9 = 17, so 1 part = 935/17 = 55 and the greater number = 9 × 55 = 495.",
+      "Incorrect: 505 is not divisible by 9; paired with 430 (to sum to 935), the ratio becomes 430:505 = 86:101 instead of 8:9.",
+      "Incorrect: 515 is not divisible by 9; paired with 420, the ratio becomes 420:515 = 84:103 instead of 8:9.",
+      "Incorrect: 525 is not divisible by 9; paired with 410, the ratio becomes 410:525 = 82:105 instead of 8:9."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-08",
@@ -111,7 +153,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "2316"
     ],
     "correctAnswer": 2,
-    "explanation": "SP = 3700 * 0.80 * 0.85 = 3700 * 0.68 = Rs. 2516."
+    "explanation": "Successive discounts of 20% and 15% leave 0.80 × 0.85 = 0.68 (68%) of the marked price, so SP = 3,700 × 0.68 = Rs. 2,516.",
+    optionExplanations: [
+      "Incorrect: Rs. 2,216 reflects a ~40.11% total discount (Rs. 300 below the true selling price Rs. 2,516).",
+      "Incorrect: Rs. 2,416 reflects a ~34.70% total discount (Rs. 100 below the true selling price Rs. 2,516).",
+      "Correct: After 20% off (Rs. 2,960) and then 15% off (Rs. 444 discount), the final SP is Rs. 2,516 (32% net discount).",
+      "Incorrect: Rs. 2,316 reflects a ~37.41% total discount (Rs. 200 below the true selling price Rs. 2,516)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-09",
@@ -125,7 +173,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "26"
     ],
     "correctAnswer": 2,
-    "explanation": "Speed = 1652 / 59 = 28 kmph."
+    "explanation": "Using Speed = Distance / Time for 1,652 km covered in 59 hours gives Speed = 1,652 / 59 = 28 kmph (check: 59 × 28 = 1,652).",
+    optionExplanations: [
+      "Incorrect: Travelling at 30 kmph for 59 hours covers 1,770 km, which is 118 km more than 1,652 km.",
+      "Incorrect: Travelling at 24 kmph for 59 hours covers 1,416 km, which is 236 km less than 1,652 km.",
+      "Correct: Speed = 1,652 km / 59 hr = 28 kmph (check: 59 × 28 = 1,652 km).",
+      "Incorrect: Travelling at 26 kmph for 59 hours covers 1,534 km, which is 118 km less than 1,652 km."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-10",
@@ -139,7 +193,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "15700"
     ],
     "correctAnswer": 2,
-    "explanation": "Total 5-yr SI = 33800 - 26000 = Rs. 7800 => 1-yr SI = Rs. 1560 (6% overall). By alligation: X : Y = (6 - 4) : (9 - 6) = 2 : 3. Y's share = (3 / 5) * 26000 = Rs. 15,600."
+    "explanation": "Total 5-yr SI = 33800 - 26000 = Rs. 7800 => 1-yr SI = Rs. 1560 (6% overall). By alligation: X : Y = (6 - 4) : (9 - 6) = 2 : 3. Y's share = (3 / 5) * 26000 = Rs. 15,600.",
+    optionExplanations: [
+      "Incorrect: If Y = Rs. 15,800 and X = Rs. 10,200, 5-year SI = 4,590 + 3,160 = Rs. 7,750 (Rs. 50 below Rs. 7,800).",
+      "Incorrect: If Y = Rs. 15,500 and X = Rs. 10,500, 5-year SI = 4,725 + 3,100 = Rs. 7,825 (Rs. 25 above Rs. 7,800).",
+      "Correct: 1-yr SI = (33,800 - 26,000)/5 = Rs. 1,560 (6% overall). Alligation gives X:Y = (6-4):(9-6) = 2:3, so Y = (3/5) × 26,000 = Rs. 15,600.",
+      "Incorrect: If Y = Rs. 15,700 and X = Rs. 10,300, 5-year SI = 4,635 + 3,140 = Rs. 7,775 (Rs. 25 below Rs. 7,800)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-11",
@@ -153,7 +213,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "274"
     ],
     "correctAnswer": 0,
-    "explanation": "Middle even number = 270, so the three numbers are 268, 270, 272 => largest = 272."
+    "explanation": "Middle even number = 270, so the three numbers are 268, 270, 272 => largest = 272.",
+    optionExplanations: [
+      "Correct: For three consecutive even numbers, the average equals the middle term (270), so the numbers are 268, 270, 272 and the largest is 272.",
+      "Incorrect: If 276 were the largest, the three consecutive even numbers would be 272, 274, 276 with average 274 instead of 270.",
+      "Incorrect: 270 is the middle number (the average itself), not the largest.",
+      "Incorrect: If 274 were the largest, the three consecutive even numbers would be 270, 272, 274 with average 272 instead of 270."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-12",
@@ -167,7 +233,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "284"
     ],
     "correctAnswer": 1,
-    "explanation": "Milk = 40% of 280 = 112 L (becomes 20% of new mixture). New volume = 112 / 0.20 = 560 L. Water added = 560 - 280 = 280 litres."
+    "explanation": "Milk = 40% of 280 = 112 L (becomes 20% of new mixture). New volume = 112 / 0.20 = 560 L. Water added = 560 - 280 = 280 litres.",
+    optionExplanations: [
+      "Incorrect: Adding 282 L makes water 450 L in 562 L total (≈80.07% water, 2 L more than required).",
+      "Correct: Milk = 40% of 280 = 112 L (becomes 20% of new mixture). New volume = 112/0.20 = 560 L, so water added = 560 - 280 = 280 L.",
+      "Incorrect: Adding 286 L makes water 454 L in 566 L total (≈80.21% water, 6 L more than required).",
+      "Incorrect: Adding 284 L makes water 452 L in 564 L total (≈80.14% water, 4 L more than required)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-13",
@@ -181,7 +253,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "1750"
     ],
     "correctAnswer": 1,
-    "explanation": "B's time = 2175 / 1.25 = 1740 days."
+    "explanation": "Since B is 25% more efficient than A, the efficiency ratio A:B is 4:5 and time ratio is 5:4. Hence B takes 2,175 × (4/5) = 1,740 days.",
+    optionExplanations: [
+      "Incorrect: At 1.25× A's rate, 1,760 days corresponds to A taking 1,760 × 1.25 = 2,200 days (25 days over 2,175).",
+      "Correct: B's efficiency is 1.25 = 5/4 times A's, so B finishes in 2,175 / 1.25 = 1,740 days.",
+      "Incorrect: At 1.25× A's rate, 1,730 days corresponds to A taking 2,162.5 days (12.5 days under 2,175).",
+      "Incorrect: At 1.25× A's rate, 1,750 days corresponds to A taking 2,187.5 days (12.5 days over 2,175)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-14",
@@ -195,7 +273,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "86.20"
     ],
     "correctAnswer": 0,
-    "explanation": "Ratio = 15:16:17 (sum = 48). Weighted average = (15*75 + 16*80 + 17*85)/48 = (1125 + 1280 + 1445)/48 = 3850 / 48 = 80.208 -> 80.20."
+    "explanation": "Ratio = 15:16:17 (sum = 48). Weighted average = (15*75 + 16*80 + 17*85)/48 = (1125 + 1280 + 1445)/48 = 3850 / 48 = 80.208 -> 80.20.",
+    optionExplanations: [
+      "Correct: Student ratio is 15:16:17 (sum 48), so weighted mean = (15×75 + 16×80 + 17×85)/48 = 3,850/48 = 1,925/24 ≈ 80.208 (truncated option 80.20).",
+      "Incorrect: An average of 82.20 across 240 students requires 19,728 total marks, which is 478 marks above the actual 19,250.",
+      "Incorrect: An average of 84.20 across 240 students requires 20,208 total marks, which is 958 marks above the actual 19,250.",
+      "Incorrect: 86.20 exceeds even the highest class average (85), which is impossible for a weighted mean."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-15",
@@ -209,7 +293,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "29.04"
     ],
     "correctAnswer": 0,
-    "explanation": "P = (19C2 * 31C1) / 50C3 = (171 * 31) / 19600 = 5301 / 19600 = 27.04%."
+    "explanation": "P = (19C2 * 31C1) / 50C3 = (171 * 31) / 19600 = 5301 / 19600 = 27.04%.",
+    optionExplanations: [
+      "Correct: P = (19C2 × 31C1) / 50C3 = (171 × 31) / 19,600 = 5,301 / 19,600 ≈ 27.046%, matching the truncated option 27.04%.",
+      "Incorrect: 33.04% is about 6.00 percentage points above the exact probability (27.046%).",
+      "Incorrect: 31.04% is about 4.00 percentage points above the exact probability (27.046%).",
+      "Incorrect: 29.04% is about 2.00 percentage points above the exact probability (27.046%)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-16",
@@ -223,7 +313,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "6442"
     ],
     "correctAnswer": 2,
-    "explanation": "D/(2*78) + D/(2*84) = 81 => (D/2) * (162 / 6552) = 81 => D = 6552 km."
+    "explanation": "D/(2*78) + D/(2*84) = 81 => (D/2) * (162 / 6552) = 81 => D = 6552 km.",
+    optionExplanations: [
+      "Incorrect: A total distance of 6,772 km (3,386 km each half) takes 3,386/78 + 3,386/84 ≈ 83.72 hours instead of 81 hours.",
+      "Incorrect: A total distance of 6,662 km (3,331 km each half) takes 3,331/78 + 3,331/84 ≈ 82.36 hours instead of 81 hours.",
+      "Correct: D/(2×78) + D/(2×84) = 81 simplifies to D × 162/13,104 = 81, giving D = 6,552 km (42 hr + 39 hr = 81 hr).",
+      "Incorrect: A total distance of 6,442 km (3,221 km each half) takes 3,221/78 + 3,221/84 ≈ 79.64 hours instead of 81 hours."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-17",
@@ -237,7 +333,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "19:18:21"
     ],
     "correctAnswer": 3,
-    "explanation": "a/b = 19/18 and b/c = 18/21 => a : b : c = 19 : 18 : 21."
+    "explanation": "a/b = 19/18 and b/c = 18/21 => a : b : c = 19 : 18 : 21.",
+    optionExplanations: [
+      "Incorrect: For 18:19:21, 18a = 324 while 19b = 361, violating 18a = 19b (a and b are swapped).",
+      "Incorrect: For 21:18:19, 18a = 378 != 342 = 19b and 21b = 378 != 342 = 18c (the ratio is reversed).",
+      "Incorrect: For 18:21:19, 18a = 324 != 399 = 19b and 21b = 441 != 342 = 18c.",
+      "Correct: 18a = 19b gives a:b = 19:18 and 21b = 18c gives b:c = 18:21; matching b = 18 gives a:b:c = 19:18:21."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-18",
@@ -251,7 +353,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "71"
     ],
     "correctAnswer": 3,
-    "explanation": "6th player = (6*69 + 6*73) - 11*71 = 852 - 781 = 71 kg."
+    "explanation": "6th player = (6*69 + 6*73) - 11*71 = 852 - 781 = 71 kg.",
+    optionExplanations: [
+      "Incorrect: 73 kg is 2 kg above the exact 6th player weight of 71 kg (852 - 781 = 71).",
+      "Incorrect: 77 kg is 6 kg above the exact 6th player weight of 71 kg.",
+      "Incorrect: 75 kg is 4 kg above the exact 6th player weight of 71 kg.",
+      "Correct: 6th player = (6×69 + 6×73) - 11×71 = (414 + 438) - 781 = 852 - 781 = 71 kg."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-19",
@@ -265,7 +373,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "10%"
     ],
     "correctAnswer": 3,
-    "explanation": "57 = 5700 * (R/100)^2 => (R/100)^2 = 1/100 => R = 10%."
+    "explanation": "57 = 5700 * (R/100)^2 => (R/100)^2 = 1/100 => R = 10%.",
+    optionExplanations: [
+      "Incorrect: At 20% p.a., the 2-year CI - SI difference on Rs. 5,700 is 5,700 × (0.20)^2 = Rs. 228, not Rs. 57.",
+      "Incorrect: At 15% p.a., the 2-year CI - SI difference on Rs. 5,700 is 5,700 × (0.15)^2 = Rs. 128.25, not Rs. 57.",
+      "Incorrect: At 5% p.a., the 2-year CI - SI difference on Rs. 5,700 is 5,700 × (0.05)^2 = Rs. 14.25, not Rs. 57.",
+      "Correct: Using CI - SI = P(R/100)^2 for 2 years gives 57 = 5,700 × (R/100)^2, so (R/100)^2 = 1/100 and R = 10%."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-20",
@@ -279,7 +393,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "272"
     ],
     "correctAnswer": 3,
-    "explanation": "Total = 13 * 414 = 5382. Sum of known 12 numbers = 5110. X = 5382 - 5110 = 272."
+    "explanation": "Total = 13 * 414 = 5382. Sum of known 12 numbers = 5110. X = 5382 - 5110 = 272.",
+    optionExplanations: [
+      "Incorrect: X = 276 gives total 5,110 + 276 = 5,386, yielding a mean of ≈414.31 instead of 414.",
+      "Incorrect: X = 274 gives total 5,110 + 274 = 5,384, yielding a mean of ≈414.15 instead of 414.",
+      "Incorrect: X = 278 gives total 5,110 + 278 = 5,388, yielding a mean of ≈414.46 instead of 414.",
+      "Correct: Required total = 13 × 414 = 5,382; known 12 values sum to 5,110, so X = 5,382 - 5,110 = 272."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-21",
@@ -293,7 +413,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "114.9"
     ],
     "correctAnswer": 1,
-    "explanation": "6th number = (6*116.3 + 6*117.5) - 11*116.9 = 1402.8 - 1285.9 = 116.9."
+    "explanation": "6th number = (6*116.3 + 6*117.5) - 11*116.9 = 1402.8 - 1285.9 = 116.9.",
+    optionExplanations: [
+      "Incorrect: 112.9 is 4.0 below the exact 6th number 116.9 (since 116.3 and 117.5 are symmetric around 116.9).",
+      "Correct: 6th number = (6×116.3 + 6×117.5) - 11×116.9 = (697.8 + 705.0) - 1,285.9 = 1,402.8 - 1,285.9 = 116.9.",
+      "Incorrect: 110.9 is 6.0 below the exact 6th number 116.9.",
+      "Incorrect: 114.9 is 2.0 below the exact 6th number 116.9."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-22",
@@ -307,7 +433,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "0.718888"
     ],
     "correctAnswer": 2,
-    "explanation": "(657 - 557 + 457) / 900 = 557 / 900 = 0.618888..."
+    "explanation": "All three fractions share denominator 900, so (657 - 557 + 457) / 900 = 557 / 900 = 0.618888... (557/9 = 61 remainder 8).",
+    optionExplanations: [
+      "Incorrect: 0.518888... equals 467/900, which is 0.10 lower than the exact sum 557/900.",
+      "Incorrect: 0.418888... equals 377/900, which is 0.20 lower than the exact sum 557/900.",
+      "Correct: (657 - 557 + 457)/900 = 557/900 = 0.618888... (matching 0.618888).",
+      "Incorrect: 0.718888... equals 647/900, which is 0.10 higher than the exact sum 557/900."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-23",
@@ -321,7 +453,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "79"
     ],
     "correctAnswer": 2,
-    "explanation": "Milk = 90 L, Water = 60 L. For 2:3 ratio, Water = (3/2)*90 = 135 L. Water added = 135 - 60 = 75 litres."
+    "explanation": "Milk = 90 L, Water = 60 L. For 2:3 ratio, Water = (3/2)*90 = 135 L. Water added = 135 - 60 = 75 litres.",
+    optionExplanations: [
+      "Incorrect: Adding 81 L makes water 141 L, giving a milk-to-water ratio of 90:141 = 30:47 (6 L over 75 L).",
+      "Incorrect: Adding 77 L makes water 137 L, giving a ratio of 90:137 instead of 2:3 (2 L over 75 L).",
+      "Correct: Milk = 90 L and water = 60 L. For a 2:3 ratio, water must be (3/2)×90 = 135 L, so water added = 135 - 60 = 75 L.",
+      "Incorrect: Adding 79 L makes water 139 L, giving a ratio of 90:139 instead of 2:3 (4 L over 75 L)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-24",
@@ -335,7 +473,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "18740"
     ],
     "correctAnswer": 1,
-    "explanation": "A = 3*12 = 36, B = 2*12 = 24, C = 6*6 + 3*6 = 54. Ratio = 6 : 4 : 9 (sum = 19). A's profit = (6 / 19) * 53010 = 6 * 2790 = Rs. 16,740."
+    "explanation": "A = 3*12 = 36, B = 2*12 = 24, C = 6*6 + 3*6 = 54. Ratio = 6 : 4 : 9 (sum = 19). A's profit = (6 / 19) * 53010 = 6 * 2790 = Rs. 16,740.",
+    optionExplanations: [
+      "Incorrect: Rs. 17,740 is Rs. 1,000 above A's actual 6/19 share (Rs. 16,740) and implies a total profit of about Rs. 56,177.",
+      "Correct: Time-weighted ratio is A:B:C = 3×12 : 2×12 : (6×6 + 3×6) = 36:24:54 = 6:4:9 (sum 19). A's share = (6/19)×53,010 = 6×2,790 = Rs. 16,740.",
+      "Incorrect: Rs. 19,740 is Rs. 3,000 above A's Rs. 16,740 share (for comparison, B gets Rs. 11,160 and C gets Rs. 25,110).",
+      "Incorrect: Rs. 18,740 is Rs. 2,000 above A's actual Rs. 16,740 share."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-25",
@@ -349,7 +493,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "0.0029132"
     ],
     "correctAnswer": 1,
-    "explanation": "126 * 232 = 29232; 3 + 4 = 7 decimal places => 0.0029232."
+    "explanation": "126 * 232 = 29232; 3 + 4 = 7 decimal places => 0.0029232.",
+    optionExplanations: [
+      "Incorrect: 0.0029332 corresponds to a product of 29,332, which is 100 higher than 126 × 232 = 29,232.",
+      "Correct: 126 × 232 = 29,232, and with 3 + 4 = 7 decimal places the product is 0.0029232.",
+      "Incorrect: 0.0029432 corresponds to a product of 29,432, which is 200 higher than 126 × 232 = 29,232.",
+      "Incorrect: 0.0029132 corresponds to a product of 29,132, which is 100 lower than 126 × 232 = 29,232."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-26",
@@ -363,7 +513,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "555/900"
     ],
     "correctAnswer": 0,
-    "explanation": "0.5055555... = (505 - 50) / 900 = 455 / 900."
+    "explanation": "Let x = 0.5055555...; then 1,000x - 100x = 505.5555... - 50.5555... = 455, so x = 455/900 (= 91/180).",
+    optionExplanations: [
+      "Correct: For the mixed recurring decimal 0.50(5), the fraction is (505 - 50)/900 = 455/900 = 91/180 = 0.5055555...",
+      "Incorrect: 453/900 equals 0.5033333..., which subtracts 52 instead of the non-repeating part 50 from 505.",
+      "Incorrect: 457/900 equals 0.5077777..., which subtracts 48 instead of 50 from 505.",
+      "Incorrect: 555/900 equals 0.6166666..., which is 100/900 higher than 455/900 (fails to subtract 50 correctly)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-27",
@@ -377,7 +533,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "2545"
     ],
     "correctAnswer": 0,
-    "explanation": "SI = (12200 * 45 * 0.5) / 100 = 122 * 22.5 = Rs. 2745."
+    "explanation": "SI = (12200 * 45 * 0.5) / 100 = 122 * 22.5 = Rs. 2745.",
+    optionExplanations: [
+      "Correct: With T = 6 months = 0.5 year, SI = (12,200 × 45 × 0.5) / 100 = 122 × 22.5 = Rs. 2,745.",
+      "Incorrect: Rs. 2,845 is Rs. 100 above Rs. 2,745, corresponding to ~46.64% p.a. over 6 months instead of 45%.",
+      "Incorrect: Rs. 2,645 is Rs. 100 below Rs. 2,745, corresponding to ~43.36% p.a. over 6 months instead of 45%.",
+      "Incorrect: Rs. 2,545 is Rs. 200 below Rs. 2,745, corresponding to ~41.72% p.a. over 6 months instead of 45%."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-28",
@@ -391,7 +553,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "65(2/7)"
     ],
     "correctAnswer": 2,
-    "explanation": "LCM(82, 123, 164) = 492. Rates: A=6, B=4, C=3. 3-day cycle = 6 + 7 + 9 = 22 units. 22 cycles (66 days) = 484 units. Day 67 (A): +6 = 490. Remaining 2 units by B+C (7/day) = 2/7 day => 67(2/7) days."
+    "explanation": "LCM(82, 123, 164) = 492. Rates: A=6, B=4, C=3. 3-day cycle = 6 + 7 + 9 = 22 units. 22 cycles (66 days) = 484 units. Day 67 (A): +6 = 490. Remaining 2 units by B+C (7/day) = 2/7 day => 67(2/7) days.",
+    optionExplanations: [
+      "Incorrect: 20 cycles (60 days) finish 440 units; Day 61 (A = 6) + 2/7 of Day 62 (B+C = 7) totals only 448 units (44 short of 492).",
+      "Incorrect: 21 cycles (63 days) finish 462 units; adding 2/7 of Day 64 (A = 6) totals ~463.71 units (~28.29 short of 492).",
+      "Correct: LCM(82, 123, 164) = 492 with A=6, B=4, C=3. Each 3-day cycle (A, B+C, A+C) does 6+7+9 = 22 units. After 22 cycles (66 days = 484 units) and Day 67 (A = 6 → 490), B+C finish the last 2 units in 2/7 day, totaling 67(2/7) days.",
+      "Incorrect: 21 cycles (63 days = 462) plus Day 64 (A = 6) and Day 65 (B+C = 7) reach 475; adding 2/7 of Day 66 (A+C = 9) totals ~477.57 units (~14.43 short of 492)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-29",
@@ -405,7 +573,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "185"
     ],
     "correctAnswer": 1,
-    "explanation": "2P interest in 19 years => for 21 times (20P interest = 10 * 2P): 10 * 19 = 190 years."
+    "explanation": "2P interest in 19 years => for 21 times (20P interest = 10 * 2P): 10 * 19 = 190 years.",
+    optionExplanations: [
+      "Incorrect: At the same SI rate (2P per 19 years), 195 years earns ~20.53P interest, making the amount ~21.53 times principal (5 years over).",
+      "Correct: Tripling means earning 2P interest in 19 years. Becoming 21 times requires 20P interest (10 × 2P), taking 10 × 19 = 190 years.",
+      "Incorrect: 197 years earns ~20.74P interest, making the amount ~21.74 times principal (7 years over).",
+      "Incorrect: 185 years earns ~19.47P interest, making the amount ~20.47 times principal (5 years short)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-30",
@@ -419,7 +593,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "13:11"
     ],
     "correctAnswer": 3,
-    "explanation": "By alligation: (96 - 83) : (83 - 72) = 13 : 11."
+    "explanation": "By alligation with cheaper = Rs. 72/kg, dearer = Rs. 96/kg, and mean = Rs. 83/kg, the required ratio is (96 - 83) : (83 - 72) = 13 : 11.",
+    optionExplanations: [
+      "Incorrect: 11:13 reverses the alligation differences and yields a mixture priced at (11×72 + 13×96)/24 = Rs. 85/kg.",
+      "Incorrect: Mixing in ratio 13:10 gives (13×72 + 10×96)/23 ≈ Rs. 82.43/kg instead of Rs. 83/kg.",
+      "Incorrect: Mixing in ratio 10:13 gives (10×72 + 13×96)/23 ≈ Rs. 85.57/kg instead of Rs. 83/kg.",
+      "Correct: Alligation gives (96 - 83) : (83 - 72) = 13 : 11 (check: (13×72 + 11×96)/24 = 1,992/24 = Rs. 83/kg)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-31",
@@ -433,7 +613,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "320"
     ],
     "correctAnswer": 1,
-    "explanation": "Successive discount = 15 + 10 - 1.5 = 23.5%. Difference = 1.5% of 22000 = Rs. 330."
+    "explanation": "Successive discount = 15 + 10 - 1.5 = 23.5%. Difference = 1.5% of 22000 = Rs. 330.",
+    optionExplanations: [
+      "Incorrect: Rs. 300 is Rs. 30 below the actual difference of Rs. 330 (~1.36% of Rs. 22,000 instead of 1.5%).",
+      "Correct: Successive discounts of 15% and 10% equal 15 + 10 - (15×10)/100 = 23.5%. Difference from 25% = 1.5% of Rs. 22,000 = Rs. 330.",
+      "Incorrect: Rs. 310 is Rs. 20 below the actual difference of Rs. 330 (~1.41% of Rs. 22,000 instead of 1.5%).",
+      "Incorrect: Rs. 320 is Rs. 10 below the actual difference of Rs. 330 (~1.45% of Rs. 22,000 instead of 1.5%)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-32",
@@ -447,7 +633,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "2026"
     ],
     "correctAnswer": 0,
-    "explanation": "40% of P = 560 => P = Rs. 1400. CI Amount = 1400 * (1.2)^2 = 1400 * 1.44 = Rs. 2016."
+    "explanation": "40% of P = 560 => P = Rs. 1400. CI Amount = 1400 * (1.2)^2 = 1400 * 1.44 = Rs. 2016.",
+    optionExplanations: [
+      "Correct: SI = 40% of P = 560 gives P = Rs. 1,400. Compound amount = 1,400 × (1.20)^2 = 1,400 × 1.44 = Rs. 2,016.",
+      "Incorrect: Rs. 2,036 is Rs. 20 above Rs. 2,016 (implies a 2-year CI - SI difference of Rs. 76 instead of Rs. 56 on SI amount Rs. 1,960).",
+      "Incorrect: Rs. 2,006 is Rs. 10 below Rs. 2,016 (implies a CI - SI difference of Rs. 46 instead of Rs. 56).",
+      "Incorrect: Rs. 2,026 is Rs. 10 above Rs. 2,016 (implies a CI - SI difference of Rs. 66 instead of Rs. 56)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-33",
@@ -461,7 +653,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "1/5"
     ],
     "correctAnswer": 3,
-    "explanation": "Only digit 5 at units place makes the number divisible by 5 => P = 1/5."
+    "explanation": "Only digit 5 at units place makes the number divisible by 5 => P = 1/5.",
+    optionExplanations: [
+      "Incorrect: 4/5 (96/120) is the probability that the number is NOT divisible by 5 (ending in 6, 7, 8, or 9).",
+      "Incorrect: 3/5 (72/120) is the probability of forming an odd number (ending in 5, 7, or 9), not specifically a multiple of 5.",
+      "Incorrect: 2/5 (48/120) is the probability of forming an even number (ending in 6 or 8) or assumes two qualifying units digits such as 0 and 5.",
+      "Correct: Only digit 5 at the units place makes the number divisible by 5 (1 choice out of 5 digits), giving 4!/5! = 24/120 = 1/5."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-34",
@@ -475,7 +673,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "27"
     ],
     "correctAnswer": 3,
-    "explanation": "Total cost = 108 * 22.5 = Rs. 2430. New volume = 2430 / 18 = 135 litres. Water added = 135 - 108 = 27 litres."
+    "explanation": "Total cost = 108 * 22.5 = Rs. 2430. New volume = 2430 / 18 = 135 litres. Water added = 135 - 108 = 27 litres.",
+    optionExplanations: [
+      "Incorrect: Adding 29 L brings total volume to 137 L, reducing cost to 2,430/137 ≈ Rs. 17.74/L instead of Rs. 18/L.",
+      "Incorrect: Adding 31 L brings total volume to 139 L, reducing cost to 2,430/139 ≈ Rs. 17.48/L instead of Rs. 18/L.",
+      "Incorrect: Adding 33 L brings total volume to 141 L, reducing cost to 2,430/141 ≈ Rs. 17.23/L instead of Rs. 18/L.",
+      "Correct: Total cost = 108 × 22.5 = Rs. 2,430; at Rs. 18/L the volume must be 2,430/18 = 135 L, so water added = 135 - 108 = 27 L."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-35",
@@ -489,7 +693,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "320"
     ],
     "correctAnswer": 2,
-    "explanation": "765(2M + 3B) = 612(3M + 2B) => 5(2M + 3B) = 4(3M + 2B) => 2M = 7B => M=3.5, B=1. Total work = 765 * 10 = 7650. 5M + 5B = 22.5/day. Days = 7650 / 22.5 = 340 days."
+    "explanation": "765(2M + 3B) = 612(3M + 2B) => 5(2M + 3B) = 4(3M + 2B) => 2M = 7B => M=3.5, B=1. Total work = 765 * 10 = 7650. 5M + 5B = 22.5/day. Days = 7650 / 22.5 = 340 days.",
+    optionExplanations: [
+      "Incorrect: At the combined rate of 22.5 units/day for 5M + 5B, 310 days completes only 6,975 units (675 short of 7,650).",
+      "Incorrect: At 22.5 units/day, 330 days completes only 7,425 units (225 short of 7,650).",
+      "Correct: 765(2M+3B) = 612(3M+2B) simplifies to 5(2M+3B) = 4(3M+2B), so 2M = 7B (M=3.5, B=1). Total work = 765×10 = 7,650; 5M+5B = 22.5/day, taking 7,650/22.5 = 340 days.",
+      "Incorrect: At 22.5 units/day, 320 days completes only 7,200 units (450 short of 7,650)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-36",
@@ -503,7 +713,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "14:7:8"
     ],
     "correctAnswer": 2,
-    "explanation": "Akash = 4*12 = 48, Babu = 7*12 = 84, Charan = 7*6 = 42. Dividing by 6 gives 8 : 14 : 7."
+    "explanation": "Akash = 4*12 = 48, Babu = 7*12 = 84, Charan = 7*6 = 42. Dividing by 6 gives 8 : 14 : 7.",
+    optionExplanations: [
+      "Incorrect: 8:7:14 swaps Babu and Charan, wrongly giving Charan twice Babu's share even though Charan invested for half the year.",
+      "Incorrect: 7:8:14 assigns Charan's ratio (7) to Akash, Akash's (8) to Babu, and Babu's (14) to Charan.",
+      "Correct: Capital × time gives Akash = 4×12 = 48, Babu = 7×12 = 84, and Charan = 7×6 = 42. Dividing by 6 yields 8 : 14 : 7.",
+      "Incorrect: 14:7:8 assigns Babu's share (14) to Akash and misaligns all three partners' capital-time products."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-37",
@@ -517,7 +733,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "574"
     ],
     "correctAnswer": 1,
-    "explanation": "Speed = 55 / (59 - 54) = 11 m/s. Train length = 11 * 54 = 594 m."
+    "explanation": "Speed = 55 / (59 - 54) = 11 m/s. Train length = 11 * 54 = 594 m.",
+    optionExplanations: [
+      "Incorrect: At 11 m/s, a 584 m train takes 584/11 ≈ 53.09 s to pass the man (10 m short of 594 m).",
+      "Correct: Extra 59 - 54 = 5 s covers the 55 m bridge, so speed = 55/5 = 11 m/s and train length = 11 × 54 = 594 m.",
+      "Incorrect: At 11 m/s, a 564 m train takes 564/11 ≈ 51.27 s to pass the man (30 m short of 594 m).",
+      "Incorrect: At 11 m/s, a 574 m train takes 574/11 ≈ 52.18 s to pass the man (20 m short of 594 m)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-38",
@@ -531,7 +753,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "2.7125"
     ],
     "correctAnswer": 0,
-    "explanation": "(45/8) / 2 = 45 / 16 = 2.8125."
+    "explanation": "Dividing 45/8 by 2 multiplies the denominator by 2: (45/8) / 2 = 45/16 = 2 + 13/16 = 2.8125.",
+    optionExplanations: [
+      "Correct: (45/8) / 2 = 45/16 = 2.8125 (check: 2.8125 × 16 = 45).",
+      "Incorrect: 2.9125 × 16 = 46.6, which is 0.10 above the exact quotient 2.8125.",
+      "Incorrect: 2.6125 × 16 = 41.8, which is 0.20 below the exact quotient 2.8125.",
+      "Incorrect: 2.7125 × 16 = 43.4, which is 0.10 below the exact quotient 2.8125."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-39",
@@ -545,7 +773,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "84.48"
     ],
     "correctAnswer": 0,
-    "explanation": "Total CP = 48*55 + 52*75 = 2640 + 3900 = 6540 for 100 kg => CP/kg = Rs. 65.40. SP/kg = 65.40 * 1.20 = Rs. 78.48."
+    "explanation": "Total CP = 48*55 + 52*75 = 2640 + 3900 = 6540 for 100 kg => CP/kg = Rs. 65.40. SP/kg = 65.40 * 1.20 = Rs. 78.48.",
+    optionExplanations: [
+      "Correct: Total CP = 48×55 + 52×75 = 2,640 + 3,900 = Rs. 6,540 for 100 kg (Rs. 65.40/kg). For 20% gain, SP = 65.40 × 1.20 = Rs. 78.48/kg.",
+      "Incorrect: Selling at Rs. 82.48/kg against CP Rs. 65.40/kg gives a profit of ~26.12% (Rs. 4 above Rs. 78.48).",
+      "Incorrect: Selling at Rs. 80.48/kg against CP Rs. 65.40/kg gives a profit of ~23.06% (Rs. 2 above Rs. 78.48).",
+      "Incorrect: Selling at Rs. 84.48/kg against CP Rs. 65.40/kg gives a profit of ~29.17% (Rs. 6 above Rs. 78.48)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-40",
@@ -559,7 +793,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "16760"
     ],
     "correctAnswer": 0,
-    "explanation": "SP = 15500 * 1.08 = Rs. 16,740."
+    "explanation": "At 8% sales tax on a printed price of Rs. 15,500, tax = 0.08 × 15,500 = Rs. 1,240. Selling price = 15,500 + 1,240 = Rs. 16,740.",
+    optionExplanations: [
+      "Correct: 8% tax on Rs. 15,500 is Rs. 1,240, so final selling price = 15,500 + 1,240 = Rs. 16,740.",
+      "Incorrect: Rs. 16,780 adds Rs. 1,280 (~8.26% tax), which is Rs. 40 above the 8% tax selling price.",
+      "Incorrect: Rs. 16,800 adds Rs. 1,300 (~8.39% tax), which is Rs. 60 above the 8% tax selling price.",
+      "Incorrect: Rs. 16,760 adds Rs. 1,260 (~8.13% tax), which is Rs. 20 above the 8% tax selling price."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-41",
@@ -573,7 +813,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "16600"
     ],
     "correctAnswer": 0,
-    "explanation": "Printed price = 19266 / 1.14 = Rs. 16,900."
+    "explanation": "Since Rs. 19,266 includes 14% sales tax (114% of printed price), Printed Price = 19,266 / 1.14 = Rs. 16,900.",
+    optionExplanations: [
+      "Correct: Printed price = 19,266 / 1.14 = Rs. 16,900 (check: 16,900 + 14% tax Rs. 2,366 = Rs. 19,266).",
+      "Incorrect: Adding 14% tax to Rs. 16,800 gives Rs. 19,152 (Rs. 114 below Rs. 19,266).",
+      "Incorrect: Adding 14% tax to Rs. 16,700 gives Rs. 19,038 (Rs. 228 below Rs. 19,266).",
+      "Incorrect: Adding 14% tax to Rs. 16,600 gives Rs. 18,924 (Rs. 342 below Rs. 19,266)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-42",
@@ -587,7 +833,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "610"
     ],
     "correctAnswer": 2,
-    "explanation": "Speed = (8225 / 47) * (18 / 5) = 175 * 3.6 = 630 kmph."
+    "explanation": "Speed = (8225 / 47) * (18 / 5) = 175 * 3.6 = 630 kmph.",
+    optionExplanations: [
+      "Incorrect: 640 kmph (~177.78 m/s) covers ~8,355.56 m in 47 seconds rather than 8,225 m.",
+      "Incorrect: 620 kmph (~172.22 m/s) covers ~8,094.44 m in 47 seconds rather than 8,225 m.",
+      "Correct: Speed = 8,225/47 = 175 m/s; converting to kmph gives 175 × (18/5) = 35 × 18 = 630 kmph.",
+      "Incorrect: 610 kmph (~169.44 m/s) covers ~7,963.89 m in 47 seconds rather than 8,225 m."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-43",
@@ -601,7 +853,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "83.4% decrease"
     ],
     "correctAnswer": 0,
-    "explanation": "Multiplier = 1.15 * 1.20 * 1.30 = 1.794 => 79.4% increase."
+    "explanation": "Multiplier = 1.15 * 1.20 * 1.30 = 1.794 => 79.4% increase.",
+    optionExplanations: [
+      "Correct: Volume multiplier = 1.15 × 1.20 × 1.30 = 1.38 × 1.30 = 1.794, giving a 79.4% increase.",
+      "Incorrect: An 83.4% increase corresponds to a multiplier of 1.834, which is 4.0 percentage points above 79.4%.",
+      "Incorrect: All three dimensions increase, so volume must increase rather than decrease by 79.4%.",
+      "Incorrect: This is wrong in both magnitude (4.0 percentage points off) and direction (decrease instead of increase)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-44",
@@ -615,7 +873,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "48"
     ],
     "correctAnswer": 0,
-    "explanation": "1/T = 1/66 + 1/132 = 3/132 = 1/44 => 44 days."
+    "explanation": "With total work = LCM(66, 132) = 132 units, Antonio does 2 units/day and Brady does 1 unit/day, so together they finish in 132 / 3 = 44 days.",
+    optionExplanations: [
+      "Correct: 1/T = 1/66 + 1/132 = 3/132 = 1/44, so together they complete the work in 44 days.",
+      "Incorrect: At a combined rate of 3 units/day (of 132), 46 days covers 138 units (6 units over).",
+      "Incorrect: At 3 units/day, 50 days covers 150 units (18 units over).",
+      "Incorrect: At 3 units/day, 48 days covers 144 units (12 units over)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-45",
@@ -629,7 +893,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "40000"
     ],
     "correctAnswer": 2,
-    "explanation": "Remaining savings = 100 - 54 = 46% of savings = 9200 => Savings = Rs. 20,000. Salary = 20000 / 0.80 = Rs. 25,000."
+    "explanation": "Remaining savings = 100 - 54 = 46% of savings = 9200 => Savings = Rs. 20,000. Salary = 20000 / 0.80 = Rs. 25,000.",
+    optionExplanations: [
+      "Incorrect: Rs. 20,000 is Srithar's total savings (80% of salary), not his full salary.",
+      "Incorrect: A salary of Rs. 35,000 gives Rs. 28,000 savings and 46% remaining = Rs. 12,880 (Rs. 3,680 above Rs. 9,200).",
+      "Correct: Total donated = 18% + 18% + 18% = 54% of savings. Remaining 46% = Rs. 9,200 gives savings = Rs. 20,000; since savings = 80% of salary, salary = 20,000/0.80 = Rs. 25,000.",
+      "Incorrect: A salary of Rs. 40,000 gives Rs. 32,000 savings and 46% remaining = Rs. 14,720 (Rs. 5,520 above Rs. 9,200)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-46",
@@ -643,7 +913,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "156.5"
     ],
     "correctAnswer": 1,
-    "explanation": "Mode = 3*(149.5) - 2*(149) = 448.5 - 298 = 150.5."
+    "explanation": "Using the empirical formula Mode = 3(Median) - 2(Mean), we get Mode = 3(149.5) - 2(149) = 448.5 - 298 = 150.5.",
+    optionExplanations: [
+      "Incorrect: A mode of 152.5 is 2.0 above 150.5 (requiring a median of about 150.17 for a mean of 149).",
+      "Correct: Mode = 3(149.5) - 2(149) = 448.5 - 298 = 150.5.",
+      "Incorrect: A mode of 154.5 is 4.0 above 150.5 (requiring a median of about 150.83 for a mean of 149).",
+      "Incorrect: A mode of 156.5 is 6.0 above 150.5 (requiring a median of 151.5 for a mean of 149)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-47",
@@ -657,7 +933,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "286"
     ],
     "correctAnswer": 3,
-    "explanation": "17th tower = 33*286 - 16*286 - 16*286 = 286 m."
+    "explanation": "Total height of 33 towers = 33 × 286; subtracting first 16 (16 × 286) and last 16 (16 × 286) leaves the 17th tower = (33 - 32) × 286 = 286 m.",
+    optionExplanations: [
+      "Incorrect: A 306 m 17th tower raises the 33-tower total to 9,458 m (average ~286.61 m instead of 286 m).",
+      "Incorrect: A 276 m 17th tower lowers the 33-tower total to 9,428 m (average ~285.70 m instead of 286 m).",
+      "Incorrect: A 296 m 17th tower raises the 33-tower total to 9,448 m (average ~286.30 m instead of 286 m).",
+      "Correct: 17th tower height = 33×286 - 16×286 - 16×286 = 286 m."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-48",
@@ -671,7 +953,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "23055"
     ],
     "correctAnswer": 0,
-    "explanation": "SP = 19100 * 1.05 = Rs. 20,055."
+    "explanation": "At a 5% gain on CP = Rs. 19,100, profit = 0.05 × 19,100 = Rs. 955, so SP = 19,100 + 955 = Rs. 20,055.",
+    optionExplanations: [
+      "Correct: SP = 19,100 × 1.05 = 19,100 + 955 = Rs. 20,055 (5% gain).",
+      "Incorrect: Rs. 21,055 yields a gain of Rs. 1,955 (~10.24%), Rs. 1,000 above the 5% gain price.",
+      "Incorrect: Rs. 22,055 yields a gain of Rs. 2,955 (~15.47%), Rs. 2,000 above the 5% gain price.",
+      "Incorrect: Rs. 23,055 yields a gain of Rs. 3,955 (~20.71%), Rs. 3,000 above the 5% gain price."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-49",
@@ -685,7 +973,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "160"
     ],
     "correctAnswer": 1,
-    "explanation": "Milk = 17*17 = 289 L, Water = 18*17 = 306 L. For 3:2 ratio, Milk = (3/2)*306 = 459 L. Milk added = 459 - 289 = 170 litres."
+    "explanation": "Milk = 17*17 = 289 L, Water = 18*17 = 306 L. For 3:2 ratio, Milk = (3/2)*306 = 459 L. Milk added = 459 - 289 = 170 litres.",
+    optionExplanations: [
+      "Incorrect: Adding 180 L makes milk 469 L against 306 L water, giving ratio 469:306 ≈ 1.533 instead of 1.5 (3:2).",
+      "Correct: 1 part = 595/35 = 17 L, so milk = 289 L and water = 306 L. For 3:2 ratio, milk = (3/2)×306 = 459 L; milk added = 459 - 289 = 170 L.",
+      "Incorrect: Adding 190 L makes milk 479 L against 306 L water, giving ratio 479:306 ≈ 1.565 instead of 1.5 (3:2).",
+      "Incorrect: Adding 160 L makes milk 449 L against 306 L water, giving ratio 449:306 ≈ 1.467 instead of 1.5 (3:2)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-math-50",
@@ -699,7 +993,13 @@ export const osscCgl2022Oct12Shift2Questions: QuestionData[] = [
       "349"
     ],
     "correctAnswer": 1,
-    "explanation": "0.25 * 0.50 * 0.75 * 0.80 * 4520 = 0.075 * 4520 = 339."
+    "explanation": "0.25 * 0.50 * 0.75 * 0.80 * 4520 = 0.075 * 4520 = 339.",
+    optionExplanations: [
+      "Incorrect: 329 is 10 below 339 and fails divisibility by 3 (3+2+9 = 14), even though 75% (3/4) introduces factor 3.",
+      "Correct: 0.25 × 0.50 × 0.75 × 0.80 = (1/4)(1/2)(3/4)(4/5) = 3/40 = 0.075, and 0.075 × 4,520 = 339.",
+      "Incorrect: 359 is 20 above 339 and fails divisibility by 3 (3+5+9 = 17).",
+      "Incorrect: 349 is 10 above 339 and fails divisibility by 3 (3+4+9 = 16)."
+    ]
   },
   {
     "id": "ossc-cgl-2022-12oct-s2-reas-01",
