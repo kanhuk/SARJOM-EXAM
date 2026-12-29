@@ -1179,7 +1179,7 @@ function DashboardWorkspace() {
                   <Image src="/logo-rounded.png" alt="SARJOM EXAM" width={36} height={36} className="h-9 w-9 rounded-full object-contain" />
                   <span className="flex flex-col leading-none">
                     <span className="font-serif text-sm font-bold uppercase tracking-[0.04em] text-text-primary">SARJOM</span>
-                    <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.3em] text-emerald-700 dark:text-emerald-400">EXAM</span>
+                    <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.3em] text-emerald-800 dark:text-emerald-400">EXAM</span>
                   </span>
                 </Link>
               </div>
@@ -1442,7 +1442,7 @@ function DashboardWorkspace() {
                         Automatically scheduled from your PYQ &amp; Mock Test accuracy so weak topics get revised first
                       </p>
                     </div>
-                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
                       {revisionQueue.filter((r) => r.dueLabel === "Due Today").length} Due Today
                     </span>
                   </div>
@@ -1460,8 +1460,8 @@ function DashboardWorkspace() {
                                 rev.dueLabel === "Due Today"
                                   ? "bg-rose-500/15 text-rose-600 dark:text-rose-300"
                                   : rev.dueLabel === "In 3 Days"
-                                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                                    : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                    ? "bg-amber-500/15 text-amber-900 dark:text-amber-300"
+                                    : "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
                               }`}
                             >
                               {rev.dueLabel}
@@ -1480,7 +1480,7 @@ function DashboardWorkspace() {
                         <button
                           type="button"
                           onClick={() => navigateTab(rev.mode === "MOCK" ? "mock" : "pyq")}
-                          className="shrink-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[11px] font-bold text-emerald-700 transition hover:border-emerald-500 dark:text-amber-200"
+                          className="shrink-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[11px] font-bold text-emerald-800 transition hover:border-emerald-500 dark:text-amber-200"
                         >
                           Revise →
                         </button>
@@ -1665,7 +1665,7 @@ function DashboardWorkspace() {
                       value={examSearch}
                       onChange={(e) => setExamSearch(e.target.value)}
                       placeholder="Search exam name (e.g. OPSC ASO, UGC NET, UPSC, OSSC)..."
-                      className="mt-3 w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder:text-slate-400 outline-none focus:border-amber-400"
+                      className="mt-3 w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder:text-slate-300 outline-none focus:border-amber-400"
                     />
 
                     <div className="mt-3 grid max-h-56 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -1698,7 +1698,7 @@ function DashboardWorkspace() {
                         );
                       })}
                       {!filteredCatalogue.length && (
-                        <p className="col-span-full py-4 text-center text-xs text-slate-400">
+                        <p className="col-span-full py-4 text-center text-xs text-slate-300">
                           No matching exam found for "{examSearch}".
                         </p>
                       )}
@@ -2086,7 +2086,7 @@ function DashboardWorkspace() {
                             >
                               {att.mode}
                             </span>
-                            <span className="text-[11px] font-bold text-emerald-700 dark:text-amber-200">
+                            <span className="text-[11px] font-bold text-emerald-800 dark:text-amber-200">
                               {att.exam}
                             </span>
                             <span className="text-[11px] text-text-secondary">
@@ -2100,7 +2100,7 @@ function DashboardWorkspace() {
                           <span
                             className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
                               att.accuracy >= 75
-                                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
                                 : "bg-rose-500/15 text-rose-700 dark:text-rose-300"
                             }`}
                           >
@@ -2173,7 +2173,7 @@ function DashboardWorkspace() {
                 <div className="space-y-4 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                     <div>
-                      <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200">
+                      <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200">
                         {activeSyllabusRecord.conductingBody}
                       </span>
                       <h2 className="mt-2 text-lg font-extrabold">{activeSyllabusRecord.title}</h2>
@@ -2192,7 +2192,7 @@ function DashboardWorkspace() {
                     {activeSyllabusRecord.metadata.papers.map((paper, pIdx) => (
                       <div key={pIdx} className="rounded-2xl border border-border bg-background p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5">
-                          <h3 className="text-sm font-extrabold text-emerald-700 dark:text-amber-200">
+                          <h3 className="text-sm font-extrabold text-emerald-800 dark:text-amber-200">
                             {paper.name}
                           </h3>
                           <span className="text-[11px] font-bold text-text-secondary">
@@ -2231,7 +2231,7 @@ function DashboardWorkspace() {
                         className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-sm"
                       >
                         <div>
-                          <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200">
+                          <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200">
                             {toShortExamLabel(track.examName)}
                           </span>
                           <h2 className="mt-2.5 text-sm font-extrabold">{track.subject}</h2>
@@ -2361,7 +2361,7 @@ function DashboardWorkspace() {
                                 key={exam.id}
                                 className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold transition ${
                                   checked
-                                    ? "bg-emerald-500/15 text-emerald-700 dark:bg-amber-400/15 dark:text-amber-200"
+                                    ? "bg-emerald-500/15 text-emerald-800 dark:bg-amber-400/15 dark:text-amber-200"
                                     : "text-text-primary hover:bg-background"
                                 }`}
                               >
@@ -2396,7 +2396,7 @@ function DashboardWorkspace() {
                         {selectedExams.map((ex) => (
                           <span
                             key={ex.id}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200"
                           >
                             <span>{toShortExamLabel(ex.name)}</span>
                             <button

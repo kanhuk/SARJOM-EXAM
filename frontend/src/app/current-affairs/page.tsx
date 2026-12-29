@@ -115,7 +115,7 @@ export default function CurrentAffairsPage() {
         <div className="bg-transparent py-2 sm:py-3">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-800 dark:text-emerald-400">
                 SARJOM EXAM CURRENT AFFAIRS
               </p>
               <h1 className="mt-2 font-serif text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -248,7 +248,7 @@ export default function CurrentAffairsPage() {
                         <span className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200">
                           {entry.category}
                         </span>
-                        <span className="text-slate-500 dark:text-slate-400">
+                        <span className="text-slate-700 dark:text-slate-400">
                           {entry.dateLabel}
                         </span>
                         {isMistake && (
@@ -287,7 +287,7 @@ export default function CurrentAffairsPage() {
 
                     {detailMode === "full" && (
                       <div className="mt-4 rounded-xl bg-slate-50 p-3.5 text-sm leading-relaxed text-slate-700 dark:bg-slate-900/80 dark:text-slate-300">
-                        <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-400">
                           <BookOpen className="h-3.5 w-3.5" />
                           <span>Detailed Context</span>
                         </div>
@@ -300,7 +300,7 @@ export default function CurrentAffairsPage() {
                         {cleanCopy(entry.staticAnchor)}
                       </div>
                       <div className="flex items-center gap-2 rounded-xl bg-amber-50/90 px-3.5 py-2.5 font-semibold text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">
-                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-300" />
+                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-900 dark:text-amber-300" />
                         <span>{cleanCopy(entry.memoryHook)}</span>
                       </div>
                     </div>
@@ -314,7 +314,7 @@ export default function CurrentAffairsPage() {
             <div data-admin-static-card="true" className="rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-xs dark:border-emerald-500/15 dark:bg-[#0e1b15]">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
                     INSTANT RECALL QUIZ
                   </p>
                   <h3 className="mt-1 font-serif text-lg font-bold text-slate-950 dark:text-white">
@@ -384,7 +384,7 @@ export default function CurrentAffairsPage() {
 
                       {hasAnswered && (
                         <p className="mt-2.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                          <strong className={isRight ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}>
+                          <strong className={isRight ? "text-emerald-800 dark:text-emerald-400" : "text-amber-900 dark:text-amber-400"}>
                             {isRight ? "Correct: " : "Key Takeaway: "}
                           </strong>
                           {cleanCopy(entry.quiz.explanation)}

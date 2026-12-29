@@ -115,7 +115,7 @@ export default async function AuthorProfilePage({ params }: PageProps) {
 
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-3 py-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-400">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>{author.verifiedLabel}</span>
                 </span>
