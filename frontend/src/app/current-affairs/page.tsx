@@ -111,7 +111,7 @@ export default function CurrentAffairsPage() {
 
   return (
     <div className="min-h-screen bg-[#f4faf6] text-slate-900 dark:bg-[#09120e] dark:text-slate-100">
-      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+      <div className="w-full max-w-none px-0 py-3 sm:py-4">
         <div className="bg-transparent py-2 sm:py-3">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -123,7 +123,7 @@ export default function CurrentAffairsPage() {
                   ? "ଦୈନିକ ଓ ମାସିକ କରେଣ୍ଟ ଆଫେୟାର୍ସ ଏବଂ ତୁରନ୍ତ ରିଭିଜନ୍"
                   : "Current Affairs Built for Clear Recall and Fast Revision"}
               </h1>
-              <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-2 w-full max-w-none text-sm text-slate-600 dark:text-slate-300">
                 {lang === "or"
                   ? "ସଂକ୍ଷିପ୍ତ ମୁଖ୍ୟ ପଏଣ୍ଟ, ଷ୍ଟାଟିକ୍ ଲିଙ୍କ୍, ମନେ ରଖିବା ସୂତ୍ର ଏବଂ ସଙ୍ଗେ ସଙ୍ଗେ MCQ ଅଭ୍ୟାସ ସହିତ ପ୍ରସ୍ତୁତ।"
                   : "Crisp exam points, static GK anchors, memory hooks, and instant MCQs designed to stay in memory across exams."}
@@ -206,7 +206,7 @@ export default function CurrentAffairsPage() {
           )}
         </div>
 
-        <div className="mt-4 grid gap-5 lg:grid-cols-[1.65fr_1fr]">
+        <div className="mt-3 grid gap-3 lg:grid-cols-[1.65fr_1fr]">
           <div className="space-y-5">
             {filteredEntries.length === 0 ? (
               <div data-admin-static-card="true" className="rounded-2xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#0e1b15]">

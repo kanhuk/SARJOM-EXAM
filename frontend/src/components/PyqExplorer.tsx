@@ -1372,7 +1372,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
 
             {/* BLOCK 3: INLINE ANALYSIS MATRIX */}
             <div className="rounded-2xl border border-border bg-surface p-4">
-              <div className="mb-3">
+              <div className="mb-3 text-center">
                 <h3 className="text-sm font-extrabold">
                   Analysis — Year-wise Weightage ({selectedExam === "All" ? "All Exams" : selectedExam})
                 </h3>

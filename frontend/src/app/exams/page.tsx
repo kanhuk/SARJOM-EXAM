@@ -660,13 +660,13 @@ export default function ExamsPage() {
   return (
     <div className="min-h-screen bg-background pb-24 text-text-primary transition-colors">
       {/* HERO HEADER (CLEAN, NO EXTRA PILL) */}
-      <div data-admin-static-card="true" className="relative overflow-hidden bg-transparent px-4 py-4 sm:py-5">
+      <div data-admin-static-card="true" className="relative overflow-hidden bg-transparent px-0 py-3 sm:py-4">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(18,107,61,0.10),transparent_65%)]" />
-        <div className="relative z-10 mx-auto max-w-6xl text-center">
+        <div className="relative z-10 w-full max-w-none text-center">
           <h1 className="text-2xl font-black tracking-tight text-text-primary sm:text-4xl lg:text-[40px]">
             Competitive Exams
           </h1>
-          <p className="mx-auto mt-2.5 max-w-5xl text-sm leading-relaxed text-text-secondary sm:text-[15px] lg:whitespace-nowrap">
+          <p className="mt-2.5 w-full max-w-none text-sm leading-relaxed text-text-secondary sm:text-[15px]">
             Eligibility, selection stages, cut-offs, and study resources.
           </p>
 
@@ -674,7 +674,7 @@ export default function ExamsPage() {
       </div>
 
       {/* UNIFIED FILTER TOOLBAR + 3-COLUMN GRID */}
-      <main className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+      <main className="w-full max-w-none px-0 pt-2">
         <div data-admin-static-card="true" className="rounded-2xl border border-border bg-surface p-3.5 shadow-xs">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             {/* Search Input */}
@@ -773,7 +773,7 @@ export default function ExamsPage() {
             </p>
           </div>
         ) : (
-          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {filteredExams.map((exam) => {
               const cleanTitle = exam.title.replace(/\s*\(Exam:\s*[^)]+\)/i, "").trim();
               const matchedUpdate = findLiveUpdateForExam(exam, liveUpdates);

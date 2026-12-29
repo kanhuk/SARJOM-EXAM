@@ -824,7 +824,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
   const dvDoneCount = dvItems.filter((item) => dvChecked[`${dvProfileKey}::${item}`]).length;
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <main className="w-full max-w-none px-0 py-3 sm:py-4">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
         <div>
           <span className="sarjom-kicker-sm">ASPIRANT UTILITIES</span>
@@ -901,7 +901,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2">
             {ageResults.map((r) => (
               <div
                 key={r.id}

@@ -167,7 +167,7 @@ export function Header() {
 
   return (
     <header className={`sticky top-0 z-50 w-full border-b px-2 text-text-primary transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-out sm:px-4 ${scrolled ? "w-full max-w-none border-border/70 bg-surface shadow-sm" : "w-full max-w-none border-border/50 bg-surface shadow-none"}`}>
-      <div className={`mx-auto grid items-center gap-3 transition-all duration-300 ease-out md:px-4 ${scrolled ? "w-full max-w-none grid-cols-[auto_1fr_auto] px-3 py-1.5" : "w-full max-w-none grid-cols-[auto_1fr_auto] px-3 py-1.5"}`}>
+      <div className={`grid w-full max-w-none items-center gap-3 transition-all duration-300 ease-out md:px-4 ${scrolled ? "w-full max-w-none grid-cols-[auto_1fr_auto] px-2.5 py-0.5" : "w-full max-w-none grid-cols-[auto_1fr_auto] px-2.5 py-0.5"}`}>
         <div className="flex items-center gap-2 justify-self-start">
           <button
             type="button"
@@ -185,7 +185,7 @@ export function Header() {
               alt="SARJOM EXAM"
               width={64}
               height={64}
-              className={`${scrolled ? "h-8 w-8 md:h-9 md:w-9" : "h-9 w-9 md:h-11 md:w-11"} rounded-full object-contain transition-all duration-200 ease-out`}
+              className={`${scrolled ? "h-8 w-8 md:h-9 md:w-9" : "h-8 w-8 md:h-9 md:w-9"} rounded-full object-contain transition-all duration-200 ease-out`}
               priority
             />
             <span className="flex flex-col items-center leading-none">
