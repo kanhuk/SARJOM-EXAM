@@ -201,7 +201,7 @@ export function SyllabusInteractiveClient({ record }: { record: ExamSyllabusReco
             width={280}
             height={280}
             className="h-64 w-64 object-contain"
-          />
+           decoding="async" loading="lazy"/>
         </div>
         <div className="sarjom-syllabus-footer hidden">
           <span className="font-black tracking-wide text-[#176b3c]">
@@ -225,7 +225,7 @@ export function SyllabusInteractiveClient({ record }: { record: ExamSyllabusReco
                 width={48}
                 height={48}
                 className="h-11 w-11 rounded-full border border-[#176b3c]/25 bg-white object-contain"
-              />
+               decoding="async" loading="lazy"/>
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-base font-black text-[#124729]">SARJOM EXAM</span>

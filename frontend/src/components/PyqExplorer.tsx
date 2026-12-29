@@ -850,7 +850,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
     src={q.imageUrl}
     alt={q.id || "question-figure"}
     className="mt-3 max-h-80 rounded border border-slate-200 bg-white p-2 object-contain"
-  />
+   decoding="async" loading="lazy"/>
 )}
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -1890,7 +1890,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                                 src={q.imageUrl}
                                 alt={q.id || "question-figure"}
                                 className="mt-2 max-h-80 rounded border border-slate-200 bg-white p-2 object-contain"
-                              />
+                               decoding="async" loading="lazy"/>
                             )}
 
                             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

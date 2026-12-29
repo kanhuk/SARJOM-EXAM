@@ -25,7 +25,7 @@ export function InlinePyqText({ text }: { text: string }) {
               width={14}
               height={14}
               className="h-3.5 w-3.5 shrink-0 rounded-sm object-contain"
-            />
+             decoding="async" loading="lazy"/>
             <span>{part.label}</span>
             <span aria-hidden="true">→</span>
           </Link>

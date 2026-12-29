@@ -1306,7 +1306,7 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
                     src={outputDataUrl}
                     alt="Formatted exam upload preview"
                     className="max-h-52 rounded-lg border border-border bg-white shadow-sm"
-                  />
+                   decoding="async" loading="lazy"/>
                   <p className="mt-2 font-mono text-xs font-extrabold text-[#176b3c] dark:text-emerald-300">
                     Ready: {outputKb} KB · JPEG
                   </p>

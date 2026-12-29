@@ -407,7 +407,7 @@ export default async function ExamUpdateArticlePage({ params }: PageProps) {
                 src={article.noticeImageUrl}
                 alt={article.noticeImageCaption || article.title}
                 className="mx-auto max-h-[680px] w-auto rounded-xl object-contain"
-              />
+               decoding="async" loading="lazy"/>
               <figcaption className="mt-2.5 text-center text-xs text-text-secondary">
                 {article.noticeImageCaption || "Official Exam Notice Copy"}
               </figcaption>
