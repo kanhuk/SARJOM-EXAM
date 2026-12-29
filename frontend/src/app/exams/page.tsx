@@ -703,7 +703,6 @@ export default function ExamsPage() {
             <div className="relative sm:w-64 lg:w-64">
               <Filter className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#126b3d] dark:text-emerald-400" />
               <select aria-label="Filter exams by state"
-                aria-label="Filter by exam stream"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="w-full cursor-pointer appearance-none rounded-xl border border-border bg-background py-2.5 pr-8 pl-9 text-xs font-extrabold text-text-primary outline-none transition focus:border-[#126b3d]"
