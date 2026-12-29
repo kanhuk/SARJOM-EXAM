@@ -414,3 +414,11 @@ body:has([data-cbt-shell='true']) footer { display: none !important; }
   overflow-anchor: none;
   contain: layout style;
 }
+
+/* a11y-contrast-guard */
+html:not(.dark) .text-slate-400 {
+  color: #475569;
+}
+html:not(.dark) .text-slate-500 {
+  color: #334155;
+}

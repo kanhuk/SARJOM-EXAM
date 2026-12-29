@@ -457,7 +457,7 @@ export default function HomePage() {
                     i
                   </span>
                   <div>
-                    <h4 className="text-sm font-bold text-text-primary">No exact matches found</h4>
+                    <h3 className="text-sm font-bold text-text-primary">No exact matches found</h3>
                     <p className="mt-0.5 text-xs text-text-secondary">
                       {result.message || "Try searching with an official exam name or syllabus topic."}
                     </p>
