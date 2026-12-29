@@ -15,6 +15,7 @@ const adminLinks = [
   { href: "/admin/reported-questions", label: "Reported Questions", icon: "⚑" },
   { href: "/admin/students-corner", label: "Students Corner", icon: "♙" },
   { href: "/admin/syllabus", label: "Syllabus Management", icon: "▧" },
+  { href: "/admin/notes", label: "Notes Studio", icon: "✦" },
 ];
 
 const editingLinks = [
@@ -152,8 +153,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   if (!isLogin && (!mounted || (checking && !hasCachedSession) || (!checking && !authenticated))) {
     return (
       <div className="min-h-screen bg-[#f4f7f3] text-[#193326]">
-        <div className="border-b border-[#dfe8df] bg-white/95 px-4 py-4 sm:px-7">
-          <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4">
+        <div className="border-b border-[#dfe8df] bg-white/95 px-1 py-3.5 sm:px-2 lg:px-2">
+          <div className="mx-auto flex max-w-none w-full items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 animate-pulse rounded-xl bg-[#e6efe8]" />
               <div className="h-10 w-36 animate-pulse rounded-xl bg-[#176b3c]/20" />
@@ -166,7 +167,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </div>
         </div>
 
-        <div className="mx-auto max-w-[1500px] px-4 py-6 sm:px-7 lg:px-9">
+        <div className="w-full px-1 py-5 sm:px-2 lg:px-2">
           <div className="mb-5 flex items-center justify-between">
             <p className="text-xs font-bold uppercase tracking-wider text-[#176b3c]">
               Verifying admin session…
@@ -268,25 +269,25 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       </aside>
 
       <header className="sticky top-0 z-30 border-b border-[#dfe8df] bg-white/95 backdrop-blur">
-        <div className="flex min-h-[76px] flex-wrap items-center gap-3 px-4 py-3 sm:px-7">
+        <div className="flex min-h-[56px] flex-wrap items-center gap-2 px-2 py-1.5 sm:px-3">
           <button
             type="button"
             aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
             aria-controls="sarjom-workspace-sidebar"
             aria-expanded={sidebarOpen}
             onClick={() => setSidebarOpen((open) => !open)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#dce5dc] text-xl text-[#176b3c] transition hover:bg-[#edf6ef]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#dce5dc] text-base text-[#176b3c] transition hover:bg-[#edf6ef]"
           >
             {sidebarOpen ? "✕" : "☰"}
           </button>
 
 
-          <nav aria-label="Main workspaces" className="order-3 flex w-full items-center gap-2 sm:order-none sm:w-auto">
+          <nav aria-label="Main workspaces" className="order-3 flex w-full items-center gap-1.5 sm:order-none sm:w-auto">
             <Link
               href="/admin"
               aria-current={!isEditing ? "page" : undefined}
-              className={`flex-1 rounded-xl px-3 py-2.5 text-center text-sm font-bold transition sm:flex-none ${
-                !isEditing ? "bg-[#176b3c] text-white shadow-sm" : "border border-[#dfe8df] bg-white text-slate-600 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+              className={`flex-1 rounded-lg px-2.5 py-1.5 text-center text-xs font-bold transition sm:flex-none ${
+                !isEditing ? "bg-[#176b3c] text-white shadow-2xs" : "border border-[#dfe8df] bg-white text-slate-600 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
               }`}
             >
               Admin Command
@@ -294,30 +295,29 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             <Link
               href="/site-editing"
               aria-current={isEditing ? "page" : undefined}
-              className={`flex-1 rounded-xl px-3 py-2.5 text-center text-sm font-bold transition sm:flex-none ${
-                isEditing ? "bg-[#176b3c] text-white shadow-sm" : "border border-[#dfe8df] bg-white text-slate-600 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
+              className={`flex-1 rounded-lg px-2.5 py-1.5 text-center text-xs font-bold transition sm:flex-none ${
+                isEditing ? "bg-[#176b3c] text-white shadow-2xs" : "border border-[#dfe8df] bg-white text-slate-600 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
               }`}
             >
               Site Editing
             </Link>
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2.5">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
             <AdminCommandPalette />
             <a
               href="/"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#dce5dc] bg-white px-3.5 py-2.5 text-xs font-bold text-[#176b3c] shadow-xs transition hover:bg-[#edf6ef] sm:text-sm"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#dce5dc] bg-white px-2.5 py-1.5 text-xs font-bold text-[#176b3c] transition hover:bg-[#edf6ef]"
             >
               <span className="hidden sm:inline">View Website</span>
               <span className="sm:hidden">Website</span>
-              <span aria-hidden="true">↗</span>
             </a>
 
             <button
               type="button"
               onClick={signOut}
               disabled={signingOut}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/70 px-3.5 py-2.5 text-xs font-bold text-rose-600 shadow-xs transition hover:bg-rose-100 hover:border-rose-300 disabled:opacity-50 sm:text-sm"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50/70 px-2.5 py-1.5 text-xs font-bold text-rose-600 transition hover:bg-rose-100 hover:border-rose-300 disabled:opacity-50"
             >
               <span>{signingOut ? "Signing out…" : "Logout"}</span>
             </button>
@@ -325,7 +325,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
       </header>
 
-      <main data-admin-shell="true" className="mx-auto w-full max-w-[1500px] px-4 pb-6 pt-2 sm:px-7 sm:pb-7 sm:pt-3 lg:px-9 lg:pb-9 lg:pt-3">
+      <main data-admin-shell="true" className="w-full px-1 pb-6 pt-2 sm:px-2 sm:pb-7 sm:pt-3 lg:px-2 lg:pb-9 lg:pt-3">
         {children}
       </main>
     </div>

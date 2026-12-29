@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -6,7 +6,6 @@ import { ALL_EXAM_SYLLABI } from "@/data/examSyllabusCatalog";
 import { TOTAL_CATALOG_PYQ_COUNT } from "@/data/pyqMasterRegistry";
 
 const REAL_CATALOG_PYQ_COUNT = TOTAL_CATALOG_PYQ_COUNT;
-import { fetchWithInstantCache } from "@/lib/sarjomCache";
 
 const ADMIN_CARD_TONES: Record<string, string> = {
   "/admin/exams": "border-[#dce8dd] hover:border-[#176b3c]",
@@ -16,6 +15,7 @@ const ADMIN_CARD_TONES: Record<string, string> = {
   "/admin/reported-questions": "border-amber-200 hover:border-amber-500",
   "/admin/students-corner": "border-[#dce8dd] hover:border-[#176b3c]",
   "/admin/syllabus": "border-[#dce8dd] hover:border-[#176b3c]",
+  "/admin/notes": "border-[#dce8dd] hover:border-[#176b3c]",
 };
 
 export default function AdminPage() {
@@ -35,19 +35,32 @@ export default function AdminPage() {
     totalExams: ALL_EXAM_SYLLABI.length,
   });
 
+  const [notesCount, setNotesCount] = useState<number | null>(null);
+
   useEffect(() => {
     try {
       localStorage.removeItem("sarjom_cache_admin-dashboard-stats");
       localStorage.removeItem("sarjom_cache_admin-dashboard-stats-v2");
     } catch {}
+
     fetch(`/api/admin/stats?t=${Date.now()}`, { cache: "no-store", credentials: "include" })
       .then((r) => r.json())
       .then((d) => {
         if (d?.success && d.stats) {
           setStats((prev) => ({
+            ...prev,
             ...d.stats,
             totalPyqs: Math.max(REAL_CATALOG_PYQ_COUNT, Number(d.stats.totalPyqs || 0)),
           }));
+        }
+      })
+      .catch(() => {});
+
+    fetch(`/api/admin/notes?t=${Date.now()}`, { cache: "no-store", credentials: "include" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.success && Array.isArray(d.notes)) {
+          setNotesCount(d.notes.length);
         }
       })
       .catch(() => {});
@@ -67,7 +80,7 @@ export default function AdminPage() {
       description: "Create and publish dedicated CBT Mock Test sets completely separate from PYQs.",
       href: "/admin/mocks",
       icon: "✦",
-      badge: stats ? `${stats.dbMocks} Mock Sets` : "Loading Mocks...",
+      badge: `${stats.dbMocks} Mock Sets`,
       accent: "from-teal-500 to-cyan-600",
     },
     {
@@ -75,7 +88,7 @@ export default function AdminPage() {
       description: "Review canonical exam records, blueprints, and publication status.",
       href: "/admin/exams",
       icon: "◎",
-      badge: stats ? `${stats.totalExams} Exams` : "Active",
+      badge: `${stats.totalExams} Exams`,
       accent: "from-sky-500 to-blue-600",
     },
     {
@@ -83,7 +96,7 @@ export default function AdminPage() {
       description: "Review student-reported answer key or option issues and mark them resolved.",
       href: "/admin/reported-questions",
       icon: "⚑",
-      badge: stats ? `${stats.pendingReports} Pending Reports` : "Live Inbox",
+      badge: `${stats.pendingReports} Pending Reports`,
       accent: "from-amber-500 to-orange-600",
     },
     {
@@ -91,8 +104,16 @@ export default function AdminPage() {
       description: "Add and publish exam syllabi and topic checklists without editing code.",
       href: "/admin/syllabus",
       icon: "▧",
-      badge: stats ? `${stats.totalSyllabi} Syllabi` : "Active Studio",
+      badge: `${stats.totalSyllabi} Syllabi`,
       accent: "from-indigo-500 to-violet-600",
+    },
+    {
+      title: "Notes Studio",
+      description: "Create and publish structured study notes with Sarjom AI, Photo OCR, and 2-page PDF batching.",
+      href: "/admin/notes",
+      icon: "✎",
+      badge: notesCount !== null ? `${notesCount} Notes` : "Active Studio",
+      accent: "from-emerald-600 to-teal-700",
     },
     {
       title: "Health & JSON Backup",
@@ -112,7 +133,7 @@ export default function AdminPage() {
     },
   ];
 
-    return (
+  return (
     <div className="space-y-6">
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((card) => (
@@ -125,7 +146,11 @@ export default function AdminPage() {
             <div className="flex h-full flex-col justify-between">
               <div>
                 <div className="grid grid-cols-[2.25rem_minmax(0,1fr)_2.25rem] items-center gap-2">
-                  <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm font-bold transition-transform duration-200 group-hover:scale-[1.06] ${ADMIN_CARD_TONES[card.href] || "bg-[#edf7f0] text-[#176b3c] border-[#dce8dd]"}`}>
+                  <span
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm font-bold transition-transform duration-200 group-hover:scale-[1.06] ${
+                      ADMIN_CARD_TONES[card.href] || "border-[#dce8dd] bg-[#edf7f0] text-[#176b3c]"
+                    }`}
+                  >
                     {card.icon}
                   </span>
                   <h2 className="truncate text-center text-base font-black text-[#193326]">

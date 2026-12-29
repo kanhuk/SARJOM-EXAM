@@ -152,7 +152,7 @@ function sanitizeQuestions(
 async function callGemini(apiKey: string, parts: GeminiPart[]) {
   const primaryModel = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
   const modelsToTry = Array.from(
-    new Set([primaryModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash"])
+    new Set([primaryModel, "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash"])
   );
 
   let modelName = primaryModel;
@@ -198,7 +198,7 @@ async function callGemini(apiKey: string, parts: GeminiPart[]) {
     return {
       ok: false as const,
       status: code >= 400 && code < 600 ? code : 502,
-      error: `Gemini extract failed (${code}, model: ${modelName}): ${lastErrTxt.slice(0, 220)}`,
+      error: `Sarjom AI could not extract this batch (${code}). Please retry with fewer or clearer pages.`,
     };
   }
 
@@ -377,7 +377,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: "GEMINI_API_KEY configured nahi hai. Ise frontend/.env.local (local) aur Vercel Environment Variables (live) mein add karein.",
+        error: "Sarjom AI abhi server par configured nahi hai. Server environment check karein.",
       },
       { status: 500 }
     );
@@ -448,7 +448,7 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        model: res.modelName,
+        model: "Sarjom AI",
         count: Object.keys(answerKey).length,
         answerKey,
       });
@@ -519,7 +519,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      model: res.modelName,
+      model: "Sarjom AI",
       count: questions.length,
       rawCount: rawItems.length,
       questions,
