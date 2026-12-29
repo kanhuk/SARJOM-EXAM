@@ -680,7 +680,7 @@ export default function ExamsPage() {
             {/* Search Input */}
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-              <input
+              <input aria-label="Search exams"
                 type="text"
                 placeholder="Search by exam name, conducting board, or qualification..."
                 value={searchQuery}
@@ -702,7 +702,7 @@ export default function ExamsPage() {
             {/* Stream Category Dropdown */}
             <div className="relative sm:w-64 lg:w-64">
               <Filter className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#126b3d] dark:text-emerald-400" />
-              <select
+              <select aria-label="Filter exams by state"
                 aria-label="Filter by exam stream"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
@@ -966,7 +966,7 @@ export default function ExamsPage() {
                   <label className="mb-1 block text-xs font-semibold text-text-secondary">
                     Your Email Address
                   </label>
-                  <input
+                  <input aria-label="Exam alert title"
                     type="email"
                     required
                     placeholder="aspirant@example.com"
@@ -979,7 +979,7 @@ export default function ExamsPage() {
                   <label className="mb-1 block text-xs font-semibold text-text-secondary">
                     Which Year or Shift Paper Do You Need?
                   </label>
-                  <textarea
+                  <textarea aria-label="Exam alert summary"
                     rows={3}
                     placeholder="E.g., Please upload 2023 and 2024 solved papers..."
                     value={userMsg}

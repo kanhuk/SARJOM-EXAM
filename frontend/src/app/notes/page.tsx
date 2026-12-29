@@ -171,7 +171,7 @@ export default function NotesHubPage() {
           Complete Exam Notes
         </h1>
         <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-end">
-          <input
+          <input aria-label="Search notes"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search topic, article, or exam..."
@@ -190,7 +190,7 @@ export default function NotesHubPage() {
       <section className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
         <label className="space-y-1 text-xs font-bold text-slate-700">
           <span>1. Select Subject</span>
-          <select
+          <select aria-label="Filter by subject"
             value={selectedSubject}
             onChange={(e) => onSubjectChange(e.target.value)}
             className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
@@ -204,7 +204,7 @@ export default function NotesHubPage() {
 
         <label className="space-y-1 text-xs font-bold text-slate-700">
           <span>2. Select Chapter</span>
-          <select
+          <select aria-label="Filter by chapter"
             value={selectedChapter}
             onChange={(e) => onChapterChange(e.target.value)}
             className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
@@ -218,7 +218,7 @@ export default function NotesHubPage() {
 
         <label className="space-y-1 text-xs font-bold text-slate-700">
           <span>3. Select Topic</span>
-          <select
+          <select aria-label="Filter by topic"
             value={selectedTopic}
             onChange={(e) => onTopicChange(e.target.value)}
             className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
@@ -232,7 +232,7 @@ export default function NotesHubPage() {
 
         <label className="space-y-1 text-xs font-bold text-slate-700">
           <span>4. Select Sub-Topic</span>
-          <select
+          <select aria-label="Filter by sub-topic"
             value={selectedSubTopic}
             onChange={(e) => setSelectedSubTopic(e.target.value)}
             className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
