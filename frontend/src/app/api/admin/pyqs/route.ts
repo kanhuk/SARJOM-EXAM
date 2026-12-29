@@ -280,15 +280,14 @@ export async function POST(req: Request) {
 
     const { data, error } = await supabase.from("content").upsert(rows, { onConflict: "id" }).select();
     if (error) {
-      if (error.message.toLowerCase().includes("row-level security")) {
-        writeLocalSavedPyqs(rows);
-        return NextResponse.json(
-          { success: true, count: rows.length, records: rows, storage: "local-sync" },
-          { status: 201 }
-        );
-      }
-      revalidatePath("/"); revalidatePath("/pyq");
-      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+      return NextResponse.json(
+        {
+          success: false,
+          error: error.message,
+          hint: "Check SUPABASE_SERVICE_ROLE_KEY and RLS policies on content table.",
+        },
+        { status: error.message.toLowerCase().includes("row-level security") ? 403 : 500 }
+      );
     }
 
     writeLocalSavedPyqs(rows);
