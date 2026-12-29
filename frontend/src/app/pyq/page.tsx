@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
-import PyqPageView from "@/components/PyqPageView";
+import nextDynamic from "next/dynamic";
+const PyqPageView = nextDynamic(() => import("@/components/PyqPageView"), { loading: () => <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-text-secondary">Loading PYQ explorer…</div> });
 
 export const dynamic = "force-dynamic";
 
