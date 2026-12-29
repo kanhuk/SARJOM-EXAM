@@ -374,17 +374,17 @@ function ExamDetailContent() {
           aria-label="Breadcrumb"
           className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400"
         >
-          <Link href="/" className="hover:text-[#176b3c]">Home</Link>
+          <Link href="/" className="hover:text-[#0f4c2a] dark:hover:text-emerald-300">Home</Link>
           <span>/</span>
-          <Link href="/exams" className="hover:text-[#176b3c]">Exams</Link>
+          <Link href="/exams" className="hover:text-[#0f4c2a] dark:hover:text-emerald-300">Exams</Link>
           <span>/</span>
-          <span className="font-bold text-[#176b3c] dark:text-emerald-400">{cleanTitle}</span>
+          <span className="font-bold text-[#125530] dark:text-emerald-300">{cleanTitle}</span>
         </nav>
 
         {/* UNIFIED HERO & KEY FACTS HEADER (MATCHES /SYLLABUS THEME) */}
         <header className="rounded-3xl border border-[#d6e8da] bg-white p-6 shadow-xs dark:border-emerald-900/50 dark:bg-[#0d1c16] sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#176b3c] dark:text-emerald-400">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#125530] dark:text-emerald-300">
               {record.conductingBody}
             </span>
 
@@ -419,7 +419,7 @@ function ExamDetailContent() {
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Total Marks Structure
               </div>
-              <div className="mt-0.5 text-xs font-extrabold text-[#176b3c] dark:text-emerald-400">
+              <div className="mt-0.5 text-xs font-extrabold text-[#125530] dark:text-emerald-300">
                 {marksDisplay}
               </div>
             </div>
@@ -444,21 +444,21 @@ function ExamDetailContent() {
             </Link>
             <Link
               href={`/pyq?q=${encodeURIComponent(record.pyqTopicHint || cleanTitle)}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-800 transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-800 transition hover:border-[#176b3c] hover:text-[#0f4c2a] dark:hover:text-emerald-300 dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
             >
               <BookOpen className="h-3.5 w-3.5 text-[#176b3c]" />
               <span>Practice PYQs</span>
             </Link>
             <Link
               href={`/mock-test?exam=${encodeURIComponent(cleanTitle)}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-800 transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-800 transition hover:border-[#176b3c] hover:text-[#0f4c2a] dark:hover:text-emerald-300 dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
             >
               <PlayCircle className="h-3.5 w-3.5 text-[#176b3c]" />
               <span>Attempt Mock Test</span>
             </Link>
             <Link
               href="/updates"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-800 transition hover:border-[#176b3c] hover:text-[#176b3c] dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-800 transition hover:border-[#176b3c] hover:text-[#0f4c2a] dark:hover:text-emerald-300 dark:border-slate-700 dark:bg-[#0f221a] dark:text-slate-200"
             >
               <Bell className="h-3.5 w-3.5 text-[#176b3c]" />
               <span>Latest Notices</span>
@@ -524,7 +524,7 @@ function ExamDetailContent() {
                           {row.subject}
                         </td>
                         <td className="px-4 py-3 font-bold">{displayQs}</td>
-                        <td className="px-4 py-3 font-bold text-[#176b3c] dark:text-emerald-400">
+                        <td className="px-4 py-3 font-bold text-[#125530] dark:text-emerald-300">
                           {row.marks > 0 ? row.marks : "Qualifying"}
                         </td>
                         <td className="px-4 py-3">{row.duration}</td>
@@ -544,7 +544,7 @@ function ExamDetailContent() {
         <section className="mt-6 overflow-hidden rounded-3xl border border-[#d6e8da] bg-white shadow-2xs dark:border-emerald-900/40 dark:bg-[#0d1c16]">
           <div className="px-5 py-4 sm:px-6">
             <div className="flex items-center gap-2">
-              <Award className="h-4 w-4 text-[#176b3c] dark:text-emerald-400" />
+              <Award className="h-4 w-4 text-[#125530] dark:text-emerald-300" />
               <h2 className="text-sm font-black text-slate-900 dark:text-white">
                 Category-Wise Cut-Off Trends
               </h2>
@@ -576,7 +576,7 @@ function ExamDetailContent() {
                             <td className="px-5 py-3 font-extrabold text-slate-900 dark:text-white">
                               {row.year}
                             </td>
-                            <td className="px-5 py-3 font-extrabold text-[#176b3c] dark:text-emerald-400">
+                            <td className="px-5 py-3 font-extrabold text-[#125530] dark:text-emerald-300">
                               {row.ur}
                             </td>
                           </tr>
@@ -603,7 +603,7 @@ function ExamDetailContent() {
                           <td className="px-5 py-3 font-extrabold text-slate-900 dark:text-white">
                             {row.year}
                           </td>
-                          <td className="px-4 py-3 font-extrabold text-[#176b3c] dark:text-emerald-400">
+                          <td className="px-4 py-3 font-extrabold text-[#125530] dark:text-emerald-300">
                             {row.ur}
                           </td>
                           <td className="px-4 py-3 font-bold text-slate-700 dark:text-slate-300">
