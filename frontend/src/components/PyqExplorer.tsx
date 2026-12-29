@@ -1062,25 +1062,22 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                   >
                     Select Exam
                   </label>
-                  <select
-                    id="pyq-explorer-exam-select"
-                    value={selectedExam}
-                    onChange={(e) => {
-                      setSelectedExam(e.target.value);
-                      setSelectedYear("All");
-                      setSelectedSubject("All");
-                      setSelectedTopic("All");
-                      setSelectedSubtopic("All");
-                    }}
-                    className="w-full sm:w-auto min-w-[240px] rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-bold text-text-primary outline-none transition focus:border-emerald-500"
-                  >
-                    <option value="All">All Exams ({allQuestions.length})</option>
-                    {examCounts.map(([exam, count]) => (
-                      <option key={exam} value={exam}>
-                        {exam} ({count})
-                      </option>
-                    ))}
-                  </select>
+                  <div className="w-full sm:w-64">
+                    <CompactSelect
+                      value={selectedExam}
+                      onChange={(val) => {
+                        setSelectedExam(val);
+                        setSelectedYear("All");
+                        setSelectedSubject("All");
+                        setSelectedTopic("All");
+                        setSelectedSubtopic("All");
+                      }}
+                      options={[
+                        { value: "All", label: "All Exams", count: allQuestions.length },
+                        ...examCounts.map(([exam, count]) => ({ value: exam, label: exam, count })),
+                      ]}
+                    />
+                  </div>
                 </div>
 
                 {/* YEAR */}
@@ -1171,40 +1168,34 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                 <div className="space-y-3">
                   <div>
                     <label className="mb-1 block text-[11px] font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300">Topic</label>
-                    <select
+                    <CompactSelect
                       value={selectedTopic}
-                      onChange={(e) => {
-                        setSelectedTopic(e.target.value);
+                      onChange={(val) => {
+                        setSelectedTopic(val);
                         setSelectedSubtopic("All");
                       }}
-                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold outline-none focus:border-emerald-500"
-                    >
-                      <option value="All">All topics ({subjectPool.length})</option>
-                      {topicCounts.map(([t, c]) => (
-                        <option key={t} value={t}>
-                          {t} ({c})
-                        </option>
-                      ))}
-                    </select>
+                      options={[
+                        { value: "All", label: "All topics", count: subjectPool.length },
+                        ...topicCounts.map(([t, c]) => ({ value: t, label: t, count: c })),
+                      ]}
+                    />
                   </div>
 
                   <div>
                     <label className="mb-1 block text-[11px] font-extrabold uppercase tracking-wide text-violet-700 dark:text-violet-300">Sub-topic</label>
-                    <select
+                    <CompactSelect
                       value={selectedSubtopic}
                       disabled={subtopicCounts.length === 0}
-                      onChange={(e) => setSelectedSubtopic(e.target.value)}
-                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold outline-none focus:border-emerald-500 disabled:opacity-50"
-                    >
-                      <option value="All">
-                        {subtopicCounts.length > 0 ? `All sub-topics (${subtopicCounts.length})` : "Choose a topic first"}
-                      </option>
-                      {subtopicCounts.map(([st, c]) => (
-                        <option key={st} value={st}>
-                          {st} ({c})
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(val) => setSelectedSubtopic(val)}
+                      options={[
+                        {
+                          value: "All",
+                          label: subtopicCounts.length > 0 ? "All sub-topics" : "Choose a topic first",
+                          count: subtopicCounts.length > 0 ? subtopicCounts.length : undefined,
+                        },
+                        ...subtopicCounts.map(([st, c]) => ({ value: st, label: st, count: c })),
+                      ]}
+                    />
                   </div>
                 </div>
 
@@ -1266,11 +1257,11 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
 
             {/* BLOCK 2: SUB-TOPIC MINI-SETS */}
             <div className="rounded-2xl border border-border bg-surface p-4 space-y-4">
-              <div className="flex justify-center">
+              <div className="relative flex flex-col items-center justify-center gap-3 w-full">
                 <div>
-                  <h3 className="text-sm font-extrabold text-center">Sub-topic Sets</h3>
+                  <h3 className="text-sm font-extrabold text-center">Sub-topic Sets ({selectedExam === "All" ? "All Exams" : selectedExam})</h3>
                   <p className="text-xs text-text-secondary">
-                    Short timed sets of up to {MINI_SET_SIZE} questions, grouped by Subject &amp; Topic. Tap any set pill to start.
+                    <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" /><span>Up to {MINI_SET_SIZE}Q topic sets. Tap a pill to start.</span></span>
                   </p>
                 </div>
                 <input
@@ -1278,7 +1269,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                   value={miniSetSearch}
                   onChange={(e) => setMiniSetSearch(e.target.value)}
                   placeholder="Find a sub-topic..."
-                  className="w-56 rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-emerald-500"
+                  className="w-56 shrink-0 sm:absolute sm:right-0 rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -1377,7 +1368,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
                   Analysis — Year-wise Weightage ({selectedExam === "All" ? "All Exams" : selectedExam})
                 </h3>
                 <p className="text-xs text-text-secondary">
-                  Expand ▸ any Subject to see Topic trends. Click any number to practise those exact questions.
+                  <span className="inline-flex items-center justify-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" /><span>Expand a subject for topic trends; tap a count to practice.</span></span>
                 </p>
               </div>
 
@@ -2127,6 +2118,71 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
         }}
         onSubmit={handleReportSubmit}
       />
+    </div>
+  );
+}
+
+function CompactSelect({
+  value,
+  onChange,
+  options,
+  disabled = false,
+}: {
+  value: string;
+  onChange: (val: string) => void;
+  options: { value: string; label: string; count?: number }[];
+  disabled?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const active = options.find((o) => o.value === value) || options[0];
+
+  return (
+    <div className="relative w-full">
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2 text-left text-xs font-semibold outline-none transition hover:border-emerald-500/60 focus:border-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <span className="truncate">
+          {active?.label}
+          {active?.count !== undefined ? ` (${active.count})` : ""}
+        </span>
+        <span className="shrink-0 text-[10px] text-text-secondary">{open ? "▲" : "▼"}</span>
+      </button>
+
+      {open && !disabled && (
+        <>
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-60 overflow-y-auto rounded-xl border border-border bg-surface p-1 shadow-xl">
+            {options.map((opt) => {
+              const selected = opt.value === value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => {
+                    onChange(opt.value);
+                    setOpen(false);
+                  }}
+                  className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
+                    selected
+                      ? "bg-emerald-500/15 font-bold text-emerald-600 dark:text-emerald-300"
+                      : "text-text-primary hover:bg-background"
+                  }`}
+                >
+                  <span className="truncate">{opt.label}</span>
+                  {opt.count !== undefined && (
+                    <span className="shrink-0 font-mono text-[10px] text-text-secondary">
+                      {opt.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
     </div>
   );
 }
