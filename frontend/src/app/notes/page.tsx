@@ -473,7 +473,7 @@ export default function NotesHubPage() {
       >
         {/* Left Navigation Sidebar */}
         {!focusMode && (
-          <aside className="flex max-h-[82vh] flex-col rounded-2xl border border-slate-200 bg-white p-4">
+          <aside className="flex max-h-[78vh] flex-col border-r border-slate-200/80 bg-transparent pr-4">
             <div className="mb-3 space-y-2 border-b border-slate-100 pb-3">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-extrabold uppercase tracking-wide text-slate-600">
@@ -579,7 +579,7 @@ export default function NotesHubPage() {
         )}
 
         {/* Right Reader Workspace */}
-        <article className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+        <article className="space-y-5 bg-transparent px-1 py-2 sm:px-3">
           {!activeNote ? (
             <div className="py-12 text-center">
               <BookOpen className="mx-auto h-10 w-10 text-slate-300" />
@@ -702,7 +702,7 @@ export default function NotesHubPage() {
                       {(activeNote.examTags || []).slice(0, 4).map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-[#dce8dd] bg-[#f7fbf8] px-2.5 py-0.5 text-[#176b3c]"
+                          className="text-slate-500"
                         >
                           {tag}
                         </span>
@@ -713,7 +713,7 @@ export default function NotesHubPage() {
                   {/* Direct PYQ Practice Bridge */}
                   <Link
                     href={`/pyqs?subject=${encodeURIComponent(activeNote.normalizedSubject)}`}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#176b3c] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#125530]"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[#176b3c]/50 hover:text-[#176b3c]"
                   >
                     Practice {activeNote.normalizedSubject} PYQs
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -722,7 +722,7 @@ export default function NotesHubPage() {
 
                 {/* Quick Jump Table of Contents */}
                 {visibleSections.length > 2 && (
-                  <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+                  <div className="border-y border-slate-200/70 py-2.5">
                     <p className="mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
                       Quick Jump ({visibleSections.length} Sections)
                     </p>
@@ -747,7 +747,7 @@ export default function NotesHubPage() {
                   <section
                     key={sec.id}
                     id={`sec-${sec.id}`}
-                    className="scroll-mt-24 rounded-2xl border border-[#dce8dd] bg-[#fafdfb] p-5 transition hover:border-[#176b3c]/35"
+                    className="scroll-mt-24 border-b border-slate-200/80 py-5 last:border-b-0"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
