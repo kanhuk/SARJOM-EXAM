@@ -92,7 +92,6 @@ export default function NotesHubPage() {
       .catch(() => { if (active) setAdminState("public"); });
     return () => { active = false; };
   }, []);
-  if (adminState !== "admin") return <SarjomNotesBrandLoader />;
   const [notes, setNotes] = useState<NoteDocument[]>(STARTER_NOTES);
   const [source, setSource] = useState<"starter" | "database">("starter");
   const [loading, setLoading] = useState(true);
@@ -326,6 +325,9 @@ export default function NotesHubPage() {
       : selectedSubject !== "ALL" && MODULE_LABS[selectedSubject]
         ? MODULE_LABS[selectedSubject]
         : null;
+  if (adminState !== "admin") return <SarjomNotesBrandLoader />;
+
+
 
   return (
     <main className="w-full min-w-0 max-w-none space-y-2.5 px-0 py-2" data-notes-source={source}>
