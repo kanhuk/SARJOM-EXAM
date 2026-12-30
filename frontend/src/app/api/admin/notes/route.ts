@@ -8,6 +8,7 @@ import {
   type NoteDocLike,
   type NoteSectionItem,
 } from "@/lib/notes-dedup";
+import { autoSyncSectionsWithPyqs } from "@/lib/notes-pyq-sync";
 import {
   buildCanonicalNoteSlug,
   resolveCanonicalNoteTaxonomy,
@@ -140,6 +141,8 @@ export async function POST(req: NextRequest) {
     subTopic: String(s.subTopic || subTopic).trim(),
     body: String(s.body || "").trim(),
   }));
+    const autoSynced = autoSyncSectionsWithPyqs({ subject, topic, sections: incomingSections });
+    incomingSections.splice(0, incomingSections.length, ...autoSynced.sections);
 
   const incomingExamTags = Array.isArray(body.examTags) ? body.examTags.map(String) : [];
   const incomingSources = Array.isArray(body.sources) ? body.sources.map(String) : [];

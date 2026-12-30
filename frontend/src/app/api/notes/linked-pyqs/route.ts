@@ -86,16 +86,17 @@ export async function GET(req: NextRequest) {
       else if (topicOk) topicMatches.push(r);
     }
 
-    let pool = exactMatches;
-    let matchLevel: "subtopic" | "topic" | "subject" = "subtopic";
+    let pool: typeof rows = [];
+    let matchLevel: "subtopic" | "topic" | "subject" | "none" = "none";
 
-    if (pool.length === 0 && topicMatches.length > 0) {
-      pool = topicMatches;
-      matchLevel = "topic";
-    } else if (pool.length < 3 && topicMatches.length > 0) {
-      pool = [...exactMatches, ...topicMatches];
-      matchLevel = "topic";
-    } else if (pool.length === 0) {
+    if (subtopic) {
+      pool = exactMatches;
+      matchLevel = exactMatches.length > 0 ? "subtopic" : "none";
+    } else if (topic) {
+      const strictTopic = exactMatches.length > 0 ? exactMatches : topicMatches;
+      pool = strictTopic;
+      matchLevel = strictTopic.length > 0 ? "topic" : "none";
+    } else if (rows.length > 0) {
       pool = rows;
       matchLevel = "subject";
     }

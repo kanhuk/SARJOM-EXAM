@@ -260,7 +260,7 @@ export const STARTER_NOTES: NoteDocument[] = [
           "Contrast markers (however, yet, although, rather) usually carry the examiner's favourite question.",
           "Keep vocabulary-in-context anchored to the immediate clause, not dictionary defaults."
         ],
-        trapNote: "Do not confuse a cited counter-argument with the author's final stand."
+        trapNote: "Do not confuse a cited counter-argument with the author's final stand. [[pyq:upsc-2026-csat-q8|PYQ · UPSC CSE Prelims 2026]]"
       }
     ]
   },
@@ -298,7 +298,7 @@ export const STARTER_NOTES: NoteDocument[] = [
           "Singular head + 'as well as' + plural noun -> singular verb.",
           "Check pronoun antecedent number ('each', 'every', 'none' context) before fixing verb tense."
         ],
-        trapNote: "Never rely on ear-feel for collective nouns; check whether the sentence stresses unity or individual action."
+        trapNote: "Never rely on ear-feel for collective nouns; check whether the sentence stresses unity or individual action. [[pyq:pyq-d7eca341-cf3d-493b-954d-27caa560ba43|PYQ · UPSC CSE Prelims 2023]]"
       }
     ]
   },
@@ -335,7 +335,7 @@ export const STARTER_NOTES: NoteDocument[] = [
           "Adopted on 26 November 1949; commenced on 26 January 1950.",
           "42nd Amendment (1976) is known as the Mini-Constitution."
         ],
-        trapNote: "Do not confuse Cabinet Mission Plan (1946) with Cripps Mission (1942)."
+        trapNote: "Do not confuse Cabinet Mission Plan (1946) with Cripps Mission (1942). [[pyq:pyq-1c1db8c3-1505-4e55-8234-0cee0a8f0807|PYQ · UPSC CSE Prelims 2023]]"
       }
     ]
   },
@@ -372,7 +372,7 @@ export const STARTER_NOTES: NoteDocument[] = [
           "President's prior recommendation is required before introducing an Article 3 bill.",
           "OCI cardholders do not get voting rights or Article 16 public employment parity."
         ],
-        trapNote: "Cession of Indian territory to a foreign state requires a constitutional amendment (Article 368)."
+        trapNote: "Cession of Indian territory to a foreign state requires a constitutional amendment (Article 368). [[pyq:upsc-2022-gs1-q13|PYQ · UPSC CSE Prelims 2022]]"
       }
     ]
   },
@@ -409,7 +409,7 @@ export const STARTER_NOTES: NoteDocument[] = [
           "Art. 40: Village Panchayats; Art. 44: Uniform Civil Code; Art. 50: Separation of judiciary from executive.",
           "Fundamental Duties are enforceable only via parliamentary legislation."
         ],
-        trapNote: "Swaran Singh Committee had recommended penalty/punishment for non-compliance, which was not adopted."
+        trapNote: "Swaran Singh Committee had recommended penalty/punishment for non-compliance, which was not adopted. [[pyq:pyq-a47e9022-9315-425d-946f-78957d9fca82|PYQ · UPSC CSE Prelims 2023]]"
       }
     ]
   },
@@ -435,7 +435,7 @@ export const STARTER_NOTES: NoteDocument[] = [
           "Money Bill (Art. 110): introduced only in Lok Sabha with President's prior recommendation.",
           "Joint sitting (Art. 108) does not apply to Money Bills or Constitutional Amendment Bills."
         ],
-        trapNote: "Governor has no suspensive-override equivalent if reserving a bill for President's consideration (Art. 201)."
+        trapNote: "Governor has no suspensive-override equivalent if reserving a bill for President's consideration (Art. 201). [[pyq:pyq-83825fe1-8f3b-42e7-8c2c-bccfbac97ca4|PYQ · UPSC CSE Prelims 2023]]"
       },
       {
         id: "sec-pol-parl-1",
@@ -446,7 +446,7 @@ export const STARTER_NOTES: NoteDocument[] = [
           "Zero Hour is an Indian innovation (not mentioned in Rules of Procedure).",
           "Independent members are disqualified if they join any political party after election."
         ],
-        trapNote: "Merger protection requires at least two-thirds of the legislature party members to agree."
+        trapNote: "Merger protection requires at least two-thirds of the legislature party members to agree. [[pyq:upsc-2022-gs1-q20|PYQ · UPSC CSE Prelims 2022]]"
       }
     ]
   },
@@ -472,7 +472,7 @@ export const STARTER_NOTES: NoteDocument[] = [
           "Finance Commission (Art. 280) is quasi-judicial and constituted every 5 years.",
           "Inter-State Council (Art. 263) is established by the President."
         ],
-        trapNote: "CAG audits Union and State accounts, but does not audit local bodies directly in the same manner as state budgets."
+        trapNote: "CAG audits Union and State accounts, but does not audit local bodies directly in the same manner as state budgets. [[pyq:upsc-2026-csat-q44|PYQ · UPSC CSE Prelims 2026]]"
       },
       {
         id: "sec-pol-pri-1",
@@ -483,7 +483,7 @@ export const STARTER_NOTES: NoteDocument[] = [
           "11th Schedule: 29 subjects; 12th Schedule: 18 subjects.",
           "Mandatory reservation for SCs/STs in proportion to population and at least one-third (many states 50%) for women."
         ],
-        trapNote: "If dissolved before term, fresh elections must occur within 6 months; reconstituted body serves only the remainder term."
+        trapNote: "If dissolved before term, fresh elections must occur within 6 months; reconstituted body serves only the remainder term. [[pyq:pyq-0aa88837-97d4-4bc1-92f3-502476466282|PYQ · UPSC CSE Prelims 2023]]"
       }
     ]
   },
@@ -555,7 +555,7 @@ export const STARTER_NOTES: NoteDocument[] = [
         keyPoints: [
           "99th Amendment (NJAC) was struck down by the Supreme Court in 2015."
         ],
-        trapNote: "Verify exact year vs commencement date for 73rd/74th (enacted 1992, effective 1993)."
+        trapNote: "Verify exact year vs commencement date for 73rd/74th (enacted 1992, effective 1993). [[pyq:upsc-2024-gs1-q6|PYQ · UPSC CSE Prelims 2024]]"
       }
     ]
   },
@@ -590,7 +590,7 @@ export const STARTER_NOTES: NoteDocument[] = [
         keyPoints: [
           "Check post-retirement re-employment bars separately for each commission in recent amendments."
         ],
-        trapNote: "Do not classify NITI Aayog as a statutory body."
+        trapNote: "Do not classify NITI Aayog as a statutory body. [[pyq:pyq-2f86c617-778b-4b8e-aaaf-41f584b7fbe2|PYQ · UPSC CSE Prelims 2023]]"
       }
     ]
   },
@@ -634,7 +634,7 @@ export const STARTER_NOTES: NoteDocument[] = [
         heading: "Core Provisions & Exam Hooks",
         subTopic: "Part 1",
         body: "Constituent Assembly, committees, drafting & adoption. Revise articles, committees, and landmark cases alongside PYQs.",
-        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements."
+        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements. [[pyq:upsc-2023-p1-q14|PYQ · UPSC CSE Prelims 2023]]"
       }
     ]
   },
@@ -956,7 +956,7 @@ export const STARTER_NOTES: NoteDocument[] = [
         heading: "Core Provisions & Exam Hooks",
         subTopic: "Part 3",
         body: "Election, powers, ordinances & impeachment. Revise articles, committees, and landmark cases alongside PYQs.",
-        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements."
+        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements. [[pyq:pyq-10987147-ea68-4438-a7e4-076d54b18c32|PYQ · UPSC CSE Prelims 2023]]"
       }
     ]
   },
@@ -978,7 +978,7 @@ export const STARTER_NOTES: NoteDocument[] = [
         heading: "Core Provisions & Exam Hooks",
         subTopic: "Part 3",
         body: "Election, removal & Rajya Sabha role. Revise articles, committees, and landmark cases alongside PYQs.",
-        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements."
+        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements. [[pyq:upsc-2024-gs1-q18|PYQ · UPSC CSE Prelims 2024]]"
       }
     ]
   },
@@ -1110,7 +1110,7 @@ export const STARTER_NOTES: NoteDocument[] = [
         heading: "Core Provisions & Exam Hooks",
         subTopic: "Part 3",
         body: "Objectives, composition & functions. Revise articles, committees, and landmark cases alongside PYQs.",
-        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements."
+        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements. [[pyq:pyq-d4376cc8-cc2c-41d2-a698-01087fadf409|PYQ · UPSC CSE Prelims 2023]]"
       }
     ]
   },
@@ -1352,7 +1352,7 @@ export const STARTER_NOTES: NoteDocument[] = [
         heading: "Core Provisions & Exam Hooks",
         subTopic: "Part 5",
         body: "74th Amendment & urban local bodies. Revise articles, committees, and landmark cases alongside PYQs.",
-        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements."
+        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements. [[pyq:upsc-2024-gs1-q4|PYQ · UPSC CSE Prelims 2024]]"
       }
     ]
   },
@@ -1572,7 +1572,7 @@ export const STARTER_NOTES: NoteDocument[] = [
         heading: "Core Provisions & Exam Hooks",
         subTopic: "Part 7",
         body: "97th Amendment, Eighth Schedule & All-India Services. Revise articles, committees, and landmark cases alongside PYQs.",
-        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements."
+        trapNote: "Check exact constitutional articles, amendments, and exceptions before marking statements. [[pyq:upsc-2026-csat-q12|PYQ · UPSC CSE Prelims 2026]]"
       }
     ]
   },

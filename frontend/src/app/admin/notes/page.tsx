@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { PDFDocument } from "pdf-lib";
 import type { MergePlan, NoteDocLike, NoteSectionItem } from "@/lib/notes-dedup";
+import { NotePyqSyncDrawer } from "@/components/admin/NotePyqSyncDrawer";
 import { PYQ_SUBJECTS, getTopicsForSubject, getSubtopicsForTopic } from "@/lib/pyqTaxonomy";
 
 type AdminNoteRow = {
@@ -33,7 +34,7 @@ type BatchJob = {
   sections: NoteSectionItem[];
 };
 
-type StudioTab = "all-notes" | "sarjom-ai" | "photo" | "pdf-2page";
+type StudioTab = "all-notes" | "sarjom-ai" | "photo" | "pdf-2page" | "pyq-sync";
 
 type ExtractedEntry = {
   jobId: string;
@@ -818,6 +819,7 @@ export default function AdminNotesStudioPage() {
     { id: "photo", label: "Photo / Image OCR" },
     { id: "pdf-2page", label: "Large PDF (2-Page Batch)" },
     { id: "all-notes", label: `All Notes (${dbNotes.length})` },
+    { id: "pyq-sync", label: "PYQ Sync Studio" },
   ];
 
   return (
@@ -833,10 +835,12 @@ export default function AdminNotesStudioPage() {
               Sarjom AI, Photo OCR &amp; 2-Page PDF Batching · Auto Chapter/Topic Grouping &amp; Duplicate Detection
             </p>
           </div>
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#176b3c]">
-            {dbNotes.length} Live Notes Indexed
-          </span>
-        </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#176b3c]">
+              {dbNotes.length} Live Notes Indexed
+            </span>
+          </div>
+            </div>
 
         <div className="flex flex-wrap items-center gap-2 border-b border-[#dce8dd] pb-3">
           {tabs.map((tab) => {
@@ -880,7 +884,9 @@ export default function AdminNotesStudioPage() {
       )}
 
       {/* ALL NOTES TAB */}
-      {activeTab === "all-notes" ? (
+      {activeTab === "pyq-sync" ? (
+        <NotePyqSyncDrawer inline onSaved={() => { void loadExistingNotes(); }} />
+      ) : activeTab === "all-notes" ? (
         <div className="space-y-4">
           <div
             data-admin-static-card="true"
