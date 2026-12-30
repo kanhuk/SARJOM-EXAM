@@ -1,7 +1,7 @@
 export interface ImportedPyqQuestion {
   id: string;
   number: number;
-  exam: "UPSC CSE";
+  exam: "UPSC CSE Prelims";
   paper: "GS Paper I";
   year: 2020;
   answerKeySetB: string;
@@ -122,7 +122,7 @@ export const UPSC_GS1_2020_QUESTIONS: ImportedPyqQuestion[] = Array.from({ lengt
   return {
     id: "upsc-gs1-2020-q" + num,
     number: num,
-    exam: "UPSC CSE",
+    exam: "UPSC CSE Prelims",
     paper: "GS Paper I",
     year: 2020,
     answerKeySetB: ans,
@@ -136,7 +136,7 @@ export const UPSC_GS1_2020_QUESTIONS: ImportedPyqQuestion[] = Array.from({ lengt
 });
 
 export const PYQ_UPSC_GS1_2020_DATASET = {
-  examName: "UPSC CSE",
+  examName: "UPSC CSE Prelims",
   paper: "GS Paper I",
   year: 2020,
   questions: UPSC_GS1_2020_QUESTIONS,

@@ -11,7 +11,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -38,7 +38,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None of the pairs"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -65,7 +65,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -92,7 +92,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -119,7 +119,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Rann of Kutch"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -146,7 +146,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Titanium"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -173,7 +173,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Kazakhstan"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -200,7 +200,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Uganda"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -227,7 +227,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -254,7 +254,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -281,7 +281,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -308,7 +308,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -335,7 +335,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "The World Wide Fund for Nature"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -362,7 +362,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -389,7 +389,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Wasp"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -416,7 +416,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -443,7 +443,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -470,7 +470,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -497,7 +497,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Sloth bear"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -524,7 +524,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -551,7 +551,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -578,7 +578,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -605,7 +605,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "A company extends loans, technical knowledge and material inputs to a number of small farmers in an area so that they produce the agricultural commodity required by the company for its manufacturing process and commercial production"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -632,7 +632,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -659,7 +659,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -686,7 +686,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All five"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -713,7 +713,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -740,7 +740,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Equality before law"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -767,7 +767,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -794,7 +794,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "It secures social justice, social equality and social security."
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -821,7 +821,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -848,7 +848,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -875,7 +875,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -902,7 +902,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -929,7 +929,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -956,7 +956,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -983,7 +983,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Magadha"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1010,7 +1010,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1037,7 +1037,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "shrines of Jain Tirthankaras"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1064,7 +1064,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "A king defeated in a battle committing ritual suicide by starving himself to death"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1091,7 +1091,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1118,7 +1118,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1145,7 +1145,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Vaishnavism"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1172,7 +1172,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Virupaksha"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1199,7 +1199,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Muhammad Shah"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1226,7 +1226,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "The Charter Act of 1833"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1253,7 +1253,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1280,7 +1280,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1307,7 +1307,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1334,7 +1334,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1361,7 +1361,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1388,7 +1388,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1415,7 +1415,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Japan"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1442,7 +1442,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1469,7 +1469,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1496,7 +1496,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1523,7 +1523,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Only five"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1550,7 +1550,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Infrared waves are a part of visible spectrum of electromagnetic waves of solar radiation."
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1577,7 +1577,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1604,7 +1604,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Producing biochar from thermo-chemical conversion of biomass"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1631,7 +1631,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1658,7 +1658,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Sending drones to inaccessible areas to collect plant and animal samples from land surfaces and water bodies"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1685,7 +1685,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Assessing the efficacy of drugs by conducting series of drug trials in a population"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1712,7 +1712,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1739,7 +1739,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1766,7 +1766,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "a numeric value that measures the fluctuations of a stock to changes in the overall stock market"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1793,7 +1793,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1820,7 +1820,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is incorrect"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1847,7 +1847,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1874,7 +1874,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1901,7 +1901,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Somalia"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1928,7 +1928,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1955,7 +1955,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -1982,7 +1982,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "construction of railways in Colonial India"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2009,7 +2009,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2036,7 +2036,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2063,7 +2063,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2090,7 +2090,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2117,7 +2117,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2144,7 +2144,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2171,7 +2171,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2198,7 +2198,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2225,7 +2225,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2252,7 +2252,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2279,7 +2279,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2306,7 +2306,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2333,7 +2333,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2360,7 +2360,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2387,7 +2387,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2414,7 +2414,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2441,7 +2441,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Successful coups"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2468,7 +2468,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "None"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2495,7 +2495,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "General Studies",
@@ -2522,7 +2522,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "86th Amendment"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "Indian Polity",
@@ -2549,7 +2549,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "Economy & Environment",
@@ -2576,7 +2576,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Regulating the functions of Non-banking Financial Institutions"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "Economy",
@@ -2603,7 +2603,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "All four"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "Economy",
@@ -2630,7 +2630,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Infrared waves are a part of visible spectrum of electromagnetic waves of solar radiation."
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "Geography",
@@ -2657,7 +2657,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Statement-I is incorrect but Statement-II is correct"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "Geography",
@@ -2684,7 +2684,7 @@ export const UPSC_CSE_2023_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "Paper 1",
     "subject": "Geography",

@@ -11,7 +11,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -32,7 +32,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Biodegradable MSW is inadequate"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -53,7 +53,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -74,7 +74,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "No global market for profits"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -95,7 +95,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "1, 2, 3 and 4"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -116,7 +116,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -137,7 +137,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "SODBHU"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -158,7 +158,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "All five"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -179,7 +179,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Not sufficient even together"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -200,7 +200,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "83, 89, 91, 97"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -221,7 +221,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Absence of laws causes arbitrary bans"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -242,7 +242,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Leads to robust supply chains"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -263,7 +263,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Regenerate forests as needed"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -284,7 +284,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "15"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -305,7 +305,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Infinitely many"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -326,7 +326,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "221"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -347,7 +347,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "1"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -368,7 +368,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "100"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -389,7 +389,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "911"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -410,7 +410,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "24"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -431,7 +431,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "New industries only renewable"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -452,7 +452,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Loss of tradition caused habits"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -473,7 +473,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Fortify all foods"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -494,7 +494,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -515,7 +515,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -536,7 +536,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Cannot be determined"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -557,7 +557,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "7, 11 and 13"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -578,7 +578,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "18"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -599,7 +599,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "72"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -620,7 +620,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -641,7 +641,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Cut agri/industry demand"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -662,7 +662,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Prioritize health & nutrition for growth"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -683,7 +683,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Mitigation impossible"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -704,7 +704,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "45"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -725,7 +725,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "21"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -746,7 +746,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -767,7 +767,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "4"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -788,7 +788,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "8"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -809,7 +809,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "31"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -830,7 +830,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "9"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -851,7 +851,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Redesign for self-employment"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -872,7 +872,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Scientists must be philosophers"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -893,7 +893,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Liberty"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -914,7 +914,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "4"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -935,7 +935,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "DDCA"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -956,7 +956,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "9"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -977,7 +977,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -998,7 +998,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1019,7 +1019,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1040,7 +1040,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Three"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1061,7 +1061,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Too few or too many choices both hurt"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1082,7 +1082,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "1, 2 and 3"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1103,7 +1103,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "2 and 3"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1124,7 +1124,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1145,7 +1145,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "35"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1166,7 +1166,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "36"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1187,7 +1187,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "9"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1208,7 +1208,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "24"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1229,7 +1229,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1250,7 +1250,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither follows"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1271,7 +1271,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Develop agroecosystems alongside agri"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1292,7 +1292,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Move factories to villages"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1313,7 +1313,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Parents unaware"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1334,7 +1334,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "17"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1355,7 +1355,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "M"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1376,7 +1376,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither sufficient"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1397,7 +1397,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither sufficient"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1418,7 +1418,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither sufficient"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1439,7 +1439,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither sufficient"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1460,7 +1460,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither sufficient"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1481,7 +1481,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1502,7 +1502,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Replace all farms with organic"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1523,7 +1523,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Developed nations sole cause"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1544,7 +1544,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "R <= S"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1565,7 +1565,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "9"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1586,7 +1586,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1607,7 +1607,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "9238"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1628,7 +1628,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "66"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1649,7 +1649,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "Saturday"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1670,7 +1670,7 @@ export const UPSC_CSE_2023_CSAT_PAPER_2 = [
       "4:30 p.m."
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2023",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",

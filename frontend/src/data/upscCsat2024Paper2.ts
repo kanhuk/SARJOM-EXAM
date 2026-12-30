@@ -11,7 +11,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "1, 2 and 4"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -32,7 +32,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -53,7 +53,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -74,7 +74,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -95,7 +95,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "16"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -116,7 +116,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "0"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -137,7 +137,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "25%"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -158,7 +158,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "7 hours"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -179,7 +179,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "200"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -200,7 +200,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Not possible"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -221,7 +221,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "High density makes planning impossible"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -242,7 +242,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -263,7 +263,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Inevitable for well-informed life"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -284,7 +284,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -305,7 +305,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "2, 3 and 37"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -326,7 +326,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "4%"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -347,7 +347,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "9"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -368,7 +368,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "4"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -389,7 +389,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "6"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -410,7 +410,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "1, 2 and 3"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -431,7 +431,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -452,7 +452,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Return to agriculture"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -473,7 +473,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Pursue truth and be responsible for social welfare"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -494,7 +494,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "A, A, D, C"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -515,7 +515,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "20,000"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -536,7 +536,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "62.25%"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -557,7 +557,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "93.75%"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -578,7 +578,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "35%"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -599,7 +599,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "36 years"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -620,7 +620,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -641,7 +641,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -662,7 +662,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -683,7 +683,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Friends and foes"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -704,7 +704,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "1, 2 and 3"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -725,7 +725,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "8"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -746,7 +746,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "63 kg"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -767,7 +767,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "6 times"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -788,7 +788,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "2033"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -809,7 +809,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -830,7 +830,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "20 deg"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -851,7 +851,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -872,7 +872,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -893,7 +893,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -914,7 +914,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Adolescents are stubborn"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -935,7 +935,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "60"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -956,7 +956,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "86"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -977,7 +977,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "1,350"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -998,7 +998,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Cannot be determined"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1019,7 +1019,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Four triplets"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1040,7 +1040,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1061,7 +1061,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Rock-dissolving acid"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1082,7 +1082,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1103,7 +1103,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "GM predators"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1124,7 +1124,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "11"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1145,7 +1145,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "6"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1166,7 +1166,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "South-West"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1187,7 +1187,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "North-East"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1208,7 +1208,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1229,7 +1229,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1250,7 +1250,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1271,7 +1271,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Irresponsible media uncontrollable"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1292,7 +1292,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Security and privacy risks"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1313,7 +1313,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Inequalities inevitable"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1334,7 +1334,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1355,7 +1355,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1376,7 +1376,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1397,7 +1397,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1418,7 +1418,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1439,7 +1439,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1460,7 +1460,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1481,7 +1481,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Dynamic resistance"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1502,7 +1502,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1523,7 +1523,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1544,7 +1544,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither SP nor RQ"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1565,7 +1565,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "-25"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1586,7 +1586,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1607,7 +1607,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "5940"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1628,7 +1628,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "AANERA"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1649,7 +1649,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "176"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1670,7 +1670,7 @@ export const UPSC_CSE_2024_CSAT_PAPER_2 = [
       "Insufficient data"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2024",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",

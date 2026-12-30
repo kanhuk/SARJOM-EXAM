@@ -11,7 +11,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "World Bank"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -32,7 +32,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -53,7 +53,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -74,7 +74,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -95,7 +95,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -116,7 +116,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -137,7 +137,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2, 3 and 4"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -158,7 +158,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Foreign firm transfers shares deriving substantial value from Indian assets"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -179,7 +179,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -200,7 +200,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -221,7 +221,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "3 only"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -242,7 +242,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -263,7 +263,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -284,7 +284,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -305,7 +305,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "3 only"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -326,7 +326,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -347,7 +347,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -368,7 +368,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -389,7 +389,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -410,7 +410,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "2 and 4 only"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -431,7 +431,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Wheat"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -452,7 +452,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -473,7 +473,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Lake Volta"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -494,7 +494,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Tungabhadra"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -515,7 +515,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "3 only"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -536,7 +536,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Entire Mediterranean coastline"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -557,7 +557,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2, 3, 4 and 5"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -578,7 +578,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2, 3 and 4"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -599,7 +599,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Second half of July"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -620,7 +620,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "All four pairs"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -641,7 +641,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2, 3 and 4"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -662,7 +662,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -683,7 +683,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -704,7 +704,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Comet rendezvous probe"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -725,7 +725,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Wireless Communication"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -746,7 +746,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -767,7 +767,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -788,7 +788,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "2 and 3"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -809,7 +809,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -830,7 +830,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2, 3, 4, 5, 6 and 7"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -851,7 +851,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "UNEP-World Bank agency"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -872,7 +872,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2, 3, 4 and 5"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -893,7 +893,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Aquatic plants absorbing heavy metals and excess nutrients"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -914,7 +914,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1 and 2 only"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -935,7 +935,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "2 and 3"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -956,7 +956,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "2 and 3"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -977,7 +977,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "White Ibis"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -998,7 +998,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2, 4, 5 and 6"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1019,7 +1019,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Salt licks for wildlife"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1040,7 +1040,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Offshore wind harvesting"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1061,7 +1061,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 4"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1082,7 +1082,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Weapons"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1103,7 +1103,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "3 only"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1124,7 +1124,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1145,7 +1145,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "2, 3 and 4"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1166,7 +1166,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "All three pairs"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1187,7 +1187,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "3 only"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1208,7 +1208,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Sayyids"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1229,7 +1229,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1250,7 +1250,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1271,7 +1271,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1292,7 +1292,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "All four States"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1313,7 +1313,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1334,7 +1334,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1355,7 +1355,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1376,7 +1376,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1397,7 +1397,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1 and 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1418,7 +1418,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Reserve Bank of India"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1439,7 +1439,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1460,7 +1460,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "All four pairs"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1481,7 +1481,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "NTMIS"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1502,7 +1502,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 4"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1523,7 +1523,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Special Category State"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1544,7 +1544,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1565,7 +1565,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "National Water Development Agency"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1586,7 +1586,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1 and 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1607,7 +1607,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Arctic Council trade pact"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1628,7 +1628,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1649,7 +1649,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1 and 4"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1670,7 +1670,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Mandatory project environmental costing"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1691,7 +1691,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1712,7 +1712,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "3 only"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1733,7 +1733,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "3, 4 and 5"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1754,7 +1754,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "3 only"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1775,7 +1775,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1796,7 +1796,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "ICJ no-man's-land ruling"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1817,7 +1817,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "All four pairs"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1838,7 +1838,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "All four pairs"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1859,7 +1859,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "3 only"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1880,7 +1880,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Spider"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1901,7 +1901,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "All four pairs"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1922,7 +1922,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "All four pairs"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1943,7 +1943,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Magical forces irrational"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1964,7 +1964,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Aurangzeb"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -1985,7 +1985,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Salvation only via meditation"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -2006,7 +2006,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 2 and 3"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -2027,7 +2027,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "Protect against pathogens"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -2048,7 +2048,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -2069,7 +2069,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",
@@ -2090,7 +2090,7 @@ export const UPSC_CSE_2022_GS1_PAPER_1 = [
       "1, 3 and 4"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2022",
     "paper": "GS Paper 1",
     "subject": "General Studies",

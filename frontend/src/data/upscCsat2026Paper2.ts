@@ -11,7 +11,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -32,7 +32,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "13"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -53,7 +53,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "10"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -74,7 +74,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "5"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -95,7 +95,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "6"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -116,7 +116,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -137,7 +137,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "None of the above"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -158,7 +158,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1 and 3 only"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -179,7 +179,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "14"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -200,7 +200,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -221,7 +221,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "2 and 3 only"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -242,7 +242,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "3 only"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -263,7 +263,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -284,7 +284,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -305,7 +305,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "All the three"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -326,7 +326,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -347,7 +347,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "29"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -368,7 +368,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "79"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -389,7 +389,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -410,7 +410,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -431,7 +431,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "4:56:32 PM"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -452,7 +452,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "6"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -473,7 +473,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "02% decrease"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -494,7 +494,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Q is a sister of the husband of S"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -515,7 +515,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "4"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -536,7 +536,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1 only"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -557,7 +557,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "2 and 3"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -578,7 +578,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "P, Q and R"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -599,7 +599,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "21"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -620,7 +620,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "6"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -641,7 +641,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -662,7 +662,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "AI has raised alarm of worker replacement"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -683,7 +683,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1 and 2"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -704,7 +704,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "2 only"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -725,7 +725,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -746,7 +746,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "6 km, North"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -767,7 +767,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "47"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -788,7 +788,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "27:18"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -809,7 +809,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -830,7 +830,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "7"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -851,7 +851,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "3 only"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -872,7 +872,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "2 only"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -893,7 +893,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "2, 3 and 4 only"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -914,7 +914,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1, 3 and 4"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -935,7 +935,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "3:2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -956,7 +956,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "18"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -977,7 +977,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "POST"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -998,7 +998,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "7"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1019,7 +1019,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "100"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1040,7 +1040,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "5.4"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1062,7 +1062,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "3 only"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1083,7 +1083,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "A-2, B-3, C-4, D-1"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1104,7 +1104,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "A-3, B-2, C-4, D-1"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1125,7 +1125,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "2 and 3"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1146,7 +1146,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "A-2, B-4, C-1, D-3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1167,7 +1167,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "2 and 3"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1188,7 +1188,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1 only"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1209,7 +1209,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "10,750"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1230,7 +1230,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "31"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1251,7 +1251,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Insufficient data"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1272,7 +1272,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Select this option if the question cannot be answered even using any of the statements"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1293,7 +1293,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Select this option if the question cannot be answered even using any of the statements"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1314,7 +1314,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Select this option if the question cannot be answered even using any of the statements"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1335,7 +1335,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Select this option if the question cannot be answered even using any of the statements"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1356,7 +1356,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Select this option if the question cannot be answered even using any of the statements"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1377,7 +1377,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1398,7 +1398,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Thematic zones inspired by temples"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1419,7 +1419,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Q > P"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1440,7 +1440,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "12"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1462,7 +1462,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "14"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1483,7 +1483,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1, 2 and 3"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1504,7 +1504,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "3 only"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1525,7 +1525,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "9"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1546,7 +1546,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "1"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1567,7 +1567,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "8"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1588,7 +1588,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1609,7 +1609,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "Neither 1 nor 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1630,7 +1630,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "bb"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1652,7 +1652,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "131"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1674,7 +1674,7 @@ export const UPSC_CSE_2026_CSAT_PAPER_2 = [
       "14.05"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2026",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",

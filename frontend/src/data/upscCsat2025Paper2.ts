@@ -11,7 +11,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Classroom needs to be reimagined and teaching re-invented"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -32,7 +32,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -53,7 +53,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Inequality inevitable"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -74,7 +74,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -95,7 +95,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "7"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -117,7 +117,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "6"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -138,7 +138,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "15"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -159,7 +159,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "SPQR"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -181,7 +181,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "24m"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -202,7 +202,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "11"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -224,7 +224,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Migration caused stagnation"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -245,7 +245,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -266,7 +266,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Convert to machine-made"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -287,7 +287,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -308,7 +308,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "23"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -329,7 +329,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "None of the above"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -350,7 +350,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "7"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -371,7 +371,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "More than 8"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -392,7 +392,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "More than 4"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -413,7 +413,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "C, B, B, A, C"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -434,7 +434,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Formulate strategies at State/region level"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -455,7 +455,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -476,7 +476,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Insecurity, more than poverty, must be addressed"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -497,7 +497,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -518,7 +518,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -539,7 +539,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "64"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -560,7 +560,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "240 km"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -581,7 +581,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "1082"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -602,7 +602,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -623,7 +623,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "9"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -644,7 +644,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Stop all exploitation"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -665,7 +665,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -686,7 +686,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Timing plays a crucial role"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -707,7 +707,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -728,7 +728,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "9"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -749,7 +749,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "More than 6"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -770,7 +770,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "More than three"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -792,7 +792,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "June, April"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -813,7 +813,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Cannot be determined"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -834,7 +834,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "p(10^4 - k^2) = q*10^8"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -856,7 +856,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "No use in India"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -877,7 +877,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Trust is important though it entails risk"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -898,7 +898,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -919,7 +919,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -940,7 +940,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Cannot be determined"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -961,7 +961,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Cannot be determined"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -982,7 +982,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Cannot be determined"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1003,7 +1003,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "k / 2"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1025,7 +1025,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1046,7 +1046,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "None"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1067,7 +1067,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Mutual dependence"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1088,7 +1088,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1109,7 +1109,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Multiple loyalties"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1130,7 +1130,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1151,7 +1151,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "37 km"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1172,7 +1172,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "2197"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1193,7 +1193,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "3"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1215,7 +1215,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1236,7 +1236,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1258,7 +1258,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither together"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1279,7 +1279,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Replace with wild"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1300,7 +1300,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1321,7 +1321,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Opposition indispensable for balance and governance"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1342,7 +1342,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1363,7 +1363,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Only five"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1384,7 +1384,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "630000"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1405,7 +1405,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "71813"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1426,7 +1426,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "6"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1447,7 +1447,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "6"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1469,7 +1469,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "30"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1490,7 +1490,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Subsidise manufacturers"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1511,7 +1511,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1532,7 +1532,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Only survival option"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1553,7 +1553,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 1,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1574,7 +1574,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "16 minutes"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1595,7 +1595,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "3"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1617,7 +1617,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "481"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1638,7 +1638,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "9"
     ],
     "answerIndex": 3,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1659,7 +1659,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Cannot be concluded"
     ],
     "answerIndex": 0,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
@@ -1680,7 +1680,7 @@ export const UPSC_CSE_2025_CSAT_PAPER_2 = [
       "Neither I nor II"
     ],
     "answerIndex": 2,
-    "examName": "UPSC CSE",
+    "examName": "UPSC CSE Prelims",
     "year": "2025",
     "paper": "CSAT (Paper 2)",
     "subject": "CSAT",
