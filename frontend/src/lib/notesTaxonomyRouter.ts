@@ -117,6 +117,7 @@ function pickCanonicalSubtopic(subject: string, topic: string, hints: string[] =
   if (subs.length === 0) return hints[0] || topic;
   for (const hint of hints) {
     const h = normToken(hint);
+    if (!h) continue;
     const exact = subs.find((st) => normToken(st) === h);
     if (exact) return exact;
     const partial = subs.find((st) => normToken(st).includes(h));
@@ -125,94 +126,64 @@ function pickCanonicalSubtopic(subject: string, topic: string, hints: string[] =
   return subs[0];
 }
 
-// High-precision rules mapped strictly to PYQ_TAXONOMY runtime keys (ASCII-safe hints)
+// Ordered from most-specific to broader; Stage 1 checks ONLY chapter/topic/subTopic so body words cannot hijack routing.
 const TAXONOMY_RULES: RuleSpec[] = [
-  // Polity & Governance
+  // Art & Culture (keep festivals, dances, paintings ahead of Geography words)
   {
-    pattern: /\b(constitutional writ|article\s*32|article\s*226|habeas corpus|mandamus|certiorari|quo warranto|fundamental right|right to equality)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["fundamental rights duties and directive principles"],
-    subTopicHints: ["fundamental rights", "equality", "remedies"],
+    pattern: /\b(indian painting|traditional art form|madhubani|warli|pattachitra|miniature painting|ajanta painting)\b/i,
+    subject: "Art & Culture",
+    topicHints: ["paintings"],
   },
   {
-    pattern: /\b(directive principle|dpsp|articles?\s*36[\s\-\u2013]*51)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["fundamental rights duties and directive principles"],
-    subTopicHints: ["directive principles"],
+    pattern: /\b(odissi|kathak|bharatanatyam|kuchipudi|kathakali|manipuri|mohiniyattam|classical dance|folk dance|martial art dance|traditional martial art|indian dances?|musical instrument|tabla|sitar|sarangi|hindustani|carnatic)\b/i,
+    subject: "Art & Culture",
+    topicHints: ["music dance and theatre"],
+    subTopicHints: ["classical dance", "music", "dance"],
   },
   {
-    pattern: /\b(fundamental dut|article\s*51\s*a|swaran singh)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["fundamental rights duties and directive principles"],
-    subTopicHints: ["fundamental duties"],
+    pattern: /\b(festivals?|hindu lunar|hindu calendar|bhadrapada|phalguna|regional new year|new year celebration|crafts|gi tag)\b/i,
+    subject: "Art & Culture",
+    topicHints: ["festivals crafts and heritage"],
+    subTopicHints: ["festival"],
   },
   {
-    pattern: /\b(high court|supreme court|judiciary|tribunal|lok adalat|judicial review|collegium)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["judiciary"],
-    subTopicHints: ["high court", "supreme court"],
-  },
-  {
-    pattern: /\b(attorney general|part\s*(v|5)\b|union executive|prime minister|president|vice[\s-]*president|governor|chief minister|council of ministers|constitutional post|incumbent)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["union and state executive"],
-    subTopicHints: ["president", "prime minister", "attorney general", "other"],
-  },
-  {
-    pattern: /\b(lok sabha|rajya sabha|parliament|money bill|speaker|joint sitting|parliamentary committee)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["parliament"],
-    subTopicHints: ["lok sabha", "parliament"],
-  },
-  {
-    pattern: /\b(panchayati raj|73rd amendment|74th amendment|municipality|gram sabha|balwant rai|local government)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["local government"],
-    subTopicHints: ["panchayati raj"],
-  },
-  {
-    pattern: /\b(election commission|anti[\s-]*defection|tenth schedule|political part|electoral)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["elections and political parties"],
-    subTopicHints: ["election commission"],
-  },
-  {
-    pattern: /\b(comptroller and auditor|\bcag\b|finance commission|upsc|public service commission|niti aayog|constitutional bod)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["constitutional and statutory bodies"],
-    subTopicHints: ["cag", "comptroller", "other"],
-  },
-  {
-    pattern: /\b(constitutional amendment|amendments?\b|state reorganization|article\s*368|basic structure|42nd amendment|44th amendment)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["amendment of the constitution"],
-    subTopicHints: ["amendment acts", "amendment"],
-  },
-  {
-    pattern: /\b(article\s*371|special provision|emergency provision|article\s*352|article\s*356|article\s*360|centre[\s-]*state|federalism)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["federalism emergency and special provisions"],
-    subTopicHints: ["special provisions", "emergency"],
-  },
-  {
-    pattern: /\b(preamble|parts of (?:the )?indian constitution|age limit|schedules? of (?:the )?constitution|constituent assembly|drafting committee)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["making and features of the constitution"],
-    subTopicHints: ["preamble", "parts", "constituent assembly"],
-  },
-  {
-    pattern: /\b(right to information|\brti\b\s*act)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["right to information"],
-  },
-  {
-    pattern: /\b(yojana|abhiyan|pm[\s-]*kisan|ayushman|mgnrega|ujjwala|welfare scheme)\b/i,
-    subject: "Polity & Governance",
-    topicHints: ["welfare schemes"],
-    subTopicHints: ["social welfare"],
+    pattern: /\b(nagara|dravida|vesara|temple architecture|konark|khajuraho|unesco|world heritage)\b/i,
+    subject: "Art & Culture",
+    topicHints: ["indian architecture"],
   },
 
-  // Modern History (check GOI Acts / Land Revenue / Viceroys / INC)
+  // Economy & Agriculture (check Green Revolution, Five Year Plans, Crop Seasons BEFORE Earth/Climatology/Gandhian)
+  {
+    pattern: /\b(green revolution|crop seasons?|indian agriculture|agricultural development|kharif|rabi|zaid|food grain|oilseed|cropping pattern)\b/i,
+    subject: "Economy & Agriculture",
+    topicHints: ["crops and cropping patterns"],
+    subTopicHints: ["crop", "kharif", "food grain"],
+  },
+  {
+    pattern: /\b(five year plans?|planning in india|sectors? of (?:the )?indian economy|primary.*secondary.*tertiary|macro and micro|economics terms|\bgdp\b|\bgnp\b|national income)\b/i,
+    subject: "Economy & Agriculture",
+    topicHints: ["growth development and national income"],
+    subTopicHints: ["planning", "five year", "national income", "sectors"],
+  },
+  {
+    pattern: /\b(unemployment|poverty|inequality|disguised|structural unemployment|gini|lorenz)\b/i,
+    subject: "Economy & Agriculture",
+    topicHints: ["poverty inequality and employment"],
+    subTopicHints: ["unemployment", "poverty"],
+  },
+  {
+    pattern: /\b(reserve bank|\brbi\b|monetary policy|money supply|\bm1\b|\bm2\b|\bm3\b|repo rate|\bcrr\b|\bslr\b|banking system|inflation|\bcpi\b|\bwpi\b)\b/i,
+    subject: "Economy & Agriculture",
+    topicHints: ["money banking and monetary policy"],
+    subTopicHints: ["rbi", "monetary", "banking"],
+  },
+  {
+    pattern: /\b(\bgst\b|budget|fiscal deficit|taxation|public finance|balance of payment|\bfdi\b)\b/i,
+    subject: "Economy & Agriculture",
+    topicHints: ["public finance budget and taxation"],
+  },
+
+  // Modern History (check Viceroys/GOI Acts/Land Revenue BEFORE Polity Executive)
   {
     pattern: /\b(goi act\s*1909|goi act\s*1919|goi act\s*1935|government of india act|morley[\s-]*minto|montagu[\s-]*chelmsford|regulating act|charter act|pitt'?s india act)\b/i,
     subject: "Modern History",
@@ -241,7 +212,7 @@ const TAXONOMY_RULES: RuleSpec[] = [
     topicHints: ["revolt of 1857"],
   },
   {
-    pattern: /\b(gandhi|champaran|non[\s-]*cooperation|civil disobedience|dandi|quit india|khilafat|rowlatt|1921[\s\-\u2013]*1935)\b/i,
+    pattern: /\b(mahatma gandhi|m\.?k\.?\s*gandhi|gandhian|champaran|non[\s-]*cooperation|civil disobedience|dandi|quit india|khilafat|rowlatt|salt satyagraha)\b/i,
     subject: "Modern History",
     topicHints: ["gandhian phase"],
   },
@@ -256,9 +227,94 @@ const TAXONOMY_RULES: RuleSpec[] = [
     topicHints: ["towards independence"],
   },
 
+  // Polity & Governance (specific constitutional features BEFORE generic amendment/judiciary/executive)
+  {
+    pattern: /\b(preamble|age limits? in indian constitution|constitutional offices and eligibility|parts of (?:the )?indian constitution|constitutional parts and articles|schedules? of (?:the )?constitution|constituent assembly|drafting committee)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["making and features of the constitution"],
+    subTopicHints: ["preamble", "parts", "constituent assembly"],
+  },
+  {
+    pattern: /\b(constitutional bodies|comptroller and auditor|\bcag\b|finance commission|upsc|public service commission|niti aayog)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["constitutional and statutory bodies"],
+    subTopicHints: ["cag", "comptroller", "other"],
+  },
+  {
+    pattern: /\b(constitutional writ|article\s*32|article\s*226|habeas corpus|mandamus|certiorari|quo warranto|fundamental rights?|right to equality)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["fundamental rights duties and directive principles"],
+    subTopicHints: ["fundamental rights", "equality", "remedies"],
+  },
+  {
+    pattern: /\b(directive principles?|dpsp|articles?\s*36[\s\-\u2013]*51)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["fundamental rights duties and directive principles"],
+    subTopicHints: ["directive principles"],
+  },
+  {
+    pattern: /\b(fundamental dut(?:y|ies)|article\s*51\s*a|swaran singh)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["fundamental rights duties and directive principles"],
+    subTopicHints: ["fundamental duties"],
+  },
+  {
+    pattern: /\b(constitutional amendments?|most repeated constitutional amendments?|state reorganization|article\s*368|basic structure|42nd amendment|44th amendment)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["amendment of the constitution"],
+    subTopicHints: ["amendment acts", "amendment"],
+  },
+  {
+    pattern: /\b(panchayati raj|73rd amendment|74th amendment|municipality|gram sabha|balwant rai|local government)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["local government"],
+    subTopicHints: ["panchayati raj"],
+  },
+  {
+    pattern: /\b(election commission|anti[\s-]*defection|tenth schedule|political part|electoral)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["elections and political parties"],
+    subTopicHints: ["election commission"],
+  },
+  {
+    pattern: /\b(article\s*371|special provisions? for states|emergency provision|article\s*352|article\s*356|article\s*360|centre[\s-]*state|federalism)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["federalism emergency and special provisions"],
+    subTopicHints: ["special provisions", "emergency"],
+  },
+  {
+    pattern: /\b(high courts?|supreme courts?|judiciary|tribunal|lok adalat|judicial review|collegium)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["judiciary"],
+    subTopicHints: ["high court", "supreme court"],
+  },
+  {
+    pattern: /\b(attorney general|part\s*(?:v|5)\b|union executive|prime ministers?|presidents?|vice[\s-]*presidents?|governors?(?!\s*[\s-]*general)|chief ministers?|council of ministers|constitutional posts?|incumbents)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["union and state executive"],
+    subTopicHints: ["president", "prime minister", "attorney general", "other"],
+  },
+  {
+    pattern: /\b(lok sabha|rajya sabha|parliament|money bill|speaker|joint sitting|parliamentary committee)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["parliament"],
+    subTopicHints: ["lok sabha", "parliament"],
+  },
+  {
+    pattern: /\b(right to information|\brti\b\s*act)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["right to information"],
+  },
+  {
+    pattern: /\b(yojana|abhiyan|pm[\s-]*kisan|ayushman|mgnrega|ujjwala|welfare scheme)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["welfare schemes"],
+    subTopicHints: ["social welfare"],
+  },
+
   // Medieval History
   {
-    pattern: /\b(chola administration|land grant.*chola|brahmadeya|vellanvagai|ur\b.*sabha|nagaram)\b/i,
+    pattern: /\b(chola administration|land grant.*chola|brahmadeya|vellanvagai|nagaram)\b/i,
     subject: "Medieval History",
     topicHints: ["early medieval kingdoms"],
     subTopicHints: ["chola", "south"],
@@ -269,12 +325,12 @@ const TAXONOMY_RULES: RuleSpec[] = [
     topicHints: ["delhi sultanate"],
   },
   {
-    pattern: /\b(vijayanagar|vijayanagara|krishnadevaraya|bahmani|hampi|sangama.*saluva.*tuluva)\b/i,
+    pattern: /\b(vijayanagar|vijayanagara|krishnadevaraya|bahmani|hampi)\b/i,
     subject: "Medieval History",
     topicHints: ["vijayanagara and bahmani"],
   },
   {
-    pattern: /\b(mughal|babur|panipat.*babur|akbar|jahangir|shah jahan|aurangzeb|mansabdari|din[\s-]*i[\s-]*ilahi)\b/i,
+    pattern: /\b(mughal|babur|akbar|jahangir|shah jahan|aurangzeb|mansabdari|din[\s-]*i[\s-]*ilahi)\b/i,
     subject: "Medieval History",
     topicHints: ["mughal empire"],
   },
@@ -323,33 +379,20 @@ const TAXONOMY_RULES: RuleSpec[] = [
     topicHints: ["sources of ancient indian history"],
   },
 
-  // Art & Culture
+  // Geography (specific sub-branches BEFORE Physical Geography)
   {
-    pattern: /\b(indian painting|traditional art form|madhubani|warli|pattachitra|miniature painting|ajanta painting)\b/i,
-    subject: "Art & Culture",
-    topicHints: ["paintings"],
+    pattern: /\b(grasslands?|pampas|prairies|steppes|savanna|velds|downs)\b/i,
+    subject: "Geography",
+    topicHints: ["places in the world"],
   },
   {
-    pattern: /\b(odissi|kathak|bharatanatyam|kuchipudi|kathakali|manipuri|mohiniyattam|classical dance|folk dance|martial art dance|musical instrument|tabla|sitar|sarangi|hindustani|carnatic)\b/i,
-    subject: "Art & Culture",
-    topicHints: ["music dance and theatre"],
-    subTopicHints: ["classical dance", "music", "dance"],
+    pattern: /\b(important mines?|mineral deposits?|minerals?\b|coal|iron ore|bauxite|petroleum|refinery|port)\b/i,
+    subject: "Geography",
+    topicHints: ["economic geography"],
+    subTopicHints: ["mineral"],
   },
   {
-    pattern: /\b(festival|hindu lunar|hindu calendar|bhadrapada|phalguna|new year festival|regional new year|crafts|gi tag)\b/i,
-    subject: "Art & Culture",
-    topicHints: ["festivals crafts and heritage"],
-    subTopicHints: ["festival"],
-  },
-  {
-    pattern: /\b(nagara|dravida|vesara|temple architecture|konark|khajuraho|unesco|world heritage)\b/i,
-    subject: "Art & Culture",
-    topicHints: ["indian architecture"],
-  },
-
-  // Geography
-  {
-    pattern: /\b(solstice|equinox|earth movement|rotation|revolution|latitude|longitude|solar system|planet|eclipse)\b/i,
+    pattern: /\b(solstice|equinox|earth movements?|earth(?:'s)?\s+(?:rotation|revolution)|orbital revolution|latitude|longitude|solar system|planet|eclipse)\b/i,
     subject: "Geography",
     topicHints: ["the universe and the earth"],
     subTopicHints: ["earth", "rotation", "solstice"],
@@ -367,69 +410,27 @@ const TAXONOMY_RULES: RuleSpec[] = [
     subTopicHints: ["atmosphere", "monsoon"],
   },
   {
-    pattern: /\b(grassland|pampas|prairies|steppes|savanna|velds|downs)\b/i,
-    subject: "Geography",
-    topicHints: ["places in the world"],
-  },
-  {
-    pattern: /\b(himalaya|highest peak|meghalaya|neighbouring countr|international line|radcliffe|macmahon|durand|western ghat|eastern ghat|mountain pass|island)\b/i,
-    subject: "Geography",
-    topicHints: ["physical geography of india"],
-    subTopicHints: ["himalaya", "peak", "boundar"],
-  },
-  {
-    pattern: /\b(river|dams?\b|prayag|confluence|drainage|lake|chilika|waterfall|lifeline.*sorrow|ganga|brahmaputra|godavari|mahanadi|kaveri|narmada|tapi)\b/i,
-    subject: "Geography",
-    topicHints: ["rivers lakes and drainage"],
-    subTopicHints: ["river", "lake", "dam"],
-  },
-  {
     pattern: /\b(census\s*2011|indian census|sex ratio|literacy|population density|demograph|urbanisation)\b/i,
     subject: "Geography",
     topicHints: ["population settlement and society"],
     subTopicHints: ["census", "population"],
   },
   {
-    pattern: /\b(important mine|mineral deposit|coal|iron ore|bauxite|petroleum|refinery|port)\b/i,
-    subject: "Geography",
-    topicHints: ["economic geography"],
-    subTopicHints: ["mineral"],
-  },
-  {
-    pattern: /\b(sobriquet|nickname.*cit|important cities of india)\b/i,
+    pattern: /\b(sobriquet|nickname.*cit|important cities of india|important cities)\b/i,
     subject: "Geography",
     topicHints: ["places in india"],
   },
-
-  // Economy & Agriculture
   {
-    pattern: /\b(sectors? of (?:the )?indian economy|primary.*secondary.*tertiary|five year plan|planning in india|macro and micro|economics terms|\bgdp\b|\bgnp\b|national income)\b/i,
-    subject: "Economy & Agriculture",
-    topicHints: ["growth development and national income"],
-    subTopicHints: ["planning", "five year", "national income", "sectors"],
+    pattern: /\b(rivers?|dams?\b|prayag|confluence|drainage|lakes?|chilika|waterfall|lifelines? and sorrows?)\b/i,
+    subject: "Geography",
+    topicHints: ["rivers lakes and drainage"],
+    subTopicHints: ["river", "lake", "dam"],
   },
   {
-    pattern: /\b(unemployment|poverty|inequality|disguised|structural unemployment|gini|lorenz)\b/i,
-    subject: "Economy & Agriculture",
-    topicHints: ["poverty inequality and employment"],
-    subTopicHints: ["unemployment", "poverty"],
-  },
-  {
-    pattern: /\b(reserve bank|\brbi\b|monetary policy|money supply|m1|m2|m3|repo rate|crr|slr|banking system|inflation|cpi|wpi)\b/i,
-    subject: "Economy & Agriculture",
-    topicHints: ["money banking and monetary policy"],
-    subTopicHints: ["rbi", "monetary", "banking"],
-  },
-  {
-    pattern: /\b(\bgst\b|budget|fiscal deficit|taxation|public finance|balance of payment|\bfdi\b)\b/i,
-    subject: "Economy & Agriculture",
-    topicHints: ["public finance budget and taxation"],
-  },
-  {
-    pattern: /\b(crop season|kharif|rabi|zaid|green revolution|food grain|oilseed|cropping pattern)\b/i,
-    subject: "Economy & Agriculture",
-    topicHints: ["crops and cropping patterns"],
-    subTopicHints: ["crop", "kharif", "food grain"],
+    pattern: /\b(himalayas?|highest peaks?|meghalaya|neighbouring countr|international lines?|radcliffe|macmahon|durand|western ghats?|eastern ghats?|mountain pass|island)\b/i,
+    subject: "Geography",
+    topicHints: ["physical geography of india"],
+    subTopicHints: ["himalaya", "peak", "boundar"],
   },
 
   // Environment
@@ -446,17 +447,17 @@ const TAXONOMY_RULES: RuleSpec[] = [
 
   // Science & Technology
   {
-    pattern: /\b(si units?|fundamental and derived unit|scientific instrument|barometer|hygrometer|anemometer|refraction|ohm'?s law|thermodynamics)\b/i,
+    pattern: /\b(si units?|fundamental and derived units?|scientific instruments?|barometer|hygrometer|anemometer|refraction|ohm'?s law|thermodynamics)\b/i,
     subject: "Science & Technology",
     topicHints: ["physics"],
   },
   {
-    pattern: /\b(vitriol|hydrocarbon|organic chemistry|inorganic chemistry|physical change|periodic table|atomic number|lime and calcium|chemical compound|bleaching powder|plaster of paris|acid.*base|isotope|alloy)\b/i,
+    pattern: /\b(vitriols?|hydrocarbons?|organic chemistry|inorganic chemistry|physical changes?|periodic table|atomic numbers?|lime and calcium|chemical compounds?|bleaching powder|plaster of paris|acid.*base|isotope|alloy)\b/i,
     subject: "Science & Technology",
     topicHints: ["chemistry"],
   },
   {
-    pattern: /\b(human brain|hormone|digestive system|glands?|cell organelle|mitochondria|animal kingdom|photosynthesis|chromosome|dna|rna|blood group)\b/i,
+    pattern: /\b(human brain|hormones?|digestive system|glands?|cell organelles?|mitochondria|animal kingdom|photosynthesis|chromosome|dna|rna|blood group|human physiology|human anatomy)\b/i,
     subject: "Science & Technology",
     topicHints: ["biology"],
   },
@@ -485,12 +486,12 @@ const TAXONOMY_RULES: RuleSpec[] = [
 
   // Miscellaneous
   {
-    pattern: /\b(olympic|\bcwg\b|commonwealth|asian games|sports term|number of players|fifa|cricket|hockey|badminton|tennis)\b/i,
+    pattern: /\b(olympics?|\bcwg\b|commonwealth|asian games|sports terms?|number of players|fifa|cricket|hockey|badminton|tennis)\b/i,
     subject: "Miscellaneous",
     topicHints: ["sports"],
   },
   {
-    pattern: /\b(nobel prize|bharat ratna|padma|jnanpith|booker|oscar|award|books? (?:and|&) authors?|autobiograph|fathers? of various|firsts? in india|first in india|first female)\b/i,
+    pattern: /\b(nobel prize|bharat ratna|padma|jnanpith|booker|oscar|awards?|books? (?:and|&) authors?|autobiograph|fathers? of various|firsts? in india|first in india|first female)\b/i,
     subject: "Miscellaneous",
     topicHints: ["awards books and personalities"],
     subTopicHints: ["award", "book", "personalit"],
@@ -544,7 +545,7 @@ export function resolveCanonicalNoteTaxonomy(input: {
   const mappedSubj = resolveCanonicalSubjectName(rawSubj);
   const isGenericSubj = GENERIC_SUBJECTS.has(rawSubj.toLowerCase());
 
-  // 1. Exact canonical match check (admin selected exact PYQ_TAXONOMY Subject + Topic)
+  // 0. Exact canonical Subject + Topic already chosen
   if (mappedSubj && rawTopic) {
     const validTopics = getTopicsForSubject(mappedSubj);
     const exactTopic = validTopics.find((t) => normToken(t) === normToken(rawTopic));
@@ -563,39 +564,42 @@ export function resolveCanonicalNoteTaxonomy(input: {
     }
   }
 
-  // Build weighted search corpus (chapter/topic/subTopic/headings first, then body sample)
-  const metaCorpus = [
-    rawChapter,
-    rawTopic,
-    rawSub,
-    input.title || "",
-    ...(input.sectionHeadings || []).slice(0, 8),
-  ]
-    .filter(Boolean)
-    .join(" | ");
-  const fullCorpus = `${metaCorpus} | ${(input.bodySample || "").slice(0, 600)}`;
+  // Strict 3-stage corpora so body text never hijacks an explicit topic/chapter
+  const stages: Array<{ label: string; text: string }> = [
+    { label: "topic-sub", text: [rawTopic, rawSub, rawChapter].filter(Boolean).join(" | ") },
+    { label: "headings", text: [input.title || "", ...(input.sectionHeadings || []).slice(0, 8)].filter(Boolean).join(" | ") },
+    { label: "body", text: (input.bodySample || "").slice(0, 600) },
+  ];
 
-  // 2. If admin explicitly chose a canonical subject and wants to stay inside it, try same-subject rules first
+  // 1. Respect explicit non-generic subject first if requested
   if (input.respectExplicitSubject && mappedSubj && !isGenericSubj) {
-    for (const rule of TAXONOMY_RULES) {
-      if (rule.subject === mappedSubj && rule.pattern.test(metaCorpus)) {
-        const topic = pickCanonicalTopic(rule.subject, rule.topicHints);
-        const subTopic = pickCanonicalSubtopic(
-          rule.subject,
-          topic,
-          [rawSub, ...(rule.subTopicHints || [])]
-        );
-        return { subject: rule.subject, topic, subTopic, confidence: "rule", matchedBy: "subject-rule-meta" };
+    for (const st of stages) {
+      if (!st.text.trim()) continue;
+      for (const rule of TAXONOMY_RULES) {
+        if (rule.subject === mappedSubj && rule.pattern.test(st.text)) {
+          const topic = pickCanonicalTopic(rule.subject, rule.topicHints);
+          const subTopic = pickCanonicalSubtopic(
+            rule.subject,
+            topic,
+            [rawSub, ...(rule.subTopicHints || [])]
+          );
+          return {
+            subject: rule.subject,
+            topic,
+            subTopic,
+            confidence: "rule",
+            matchedBy: `subject-rule-${st.label}`,
+          };
+        }
       }
     }
   }
 
-  // 3. Cross-subject high-precision rules on metadata first, then full text
-  for (const corpusLabel of ["meta", "body"] as const) {
-    const text = corpusLabel === "meta" ? metaCorpus : fullCorpus;
-    if (!text.trim()) continue;
+  // 2. Cross-subject strict staged matching
+  for (const st of stages) {
+    if (!st.text.trim()) continue;
     for (const rule of TAXONOMY_RULES) {
-      if (rule.pattern.test(text)) {
+      if (rule.pattern.test(st.text)) {
         const topic = pickCanonicalTopic(rule.subject, rule.topicHints);
         const subTopic = pickCanonicalSubtopic(
           rule.subject,
@@ -607,18 +611,17 @@ export function resolveCanonicalNoteTaxonomy(input: {
           topic,
           subTopic,
           confidence: "rule",
-          matchedBy: `rule-${corpusLabel}`,
+          matchedBy: `rule-${st.label}`,
         };
       }
     }
   }
 
-  // 4. Token scoring against all 373 canonical subtopics
-  const lowFull = normToken(fullCorpus);
-  const fullSet = new Set(lowFull.split(" ").filter((w) => w.length > 2 && !STOP_WORDS.has(w)));
+  // 3. Token scoring fallback across all canonical subtopics
+  const combined = `${stages[0].text} ${stages[1].text} ${stages[2].text}`;
+  const fullSet = new Set(normToken(combined).split(" ").filter((w) => w.length > 2 && !STOP_WORDS.has(w)));
   let best: FlatEntry | null = null;
   let bestScore = 0;
-
   for (const entry of getFlatTaxonomy()) {
     let score = 0;
     for (const tok of entry.tokens) {
@@ -630,7 +633,6 @@ export function resolveCanonicalNoteTaxonomy(input: {
       best = entry;
     }
   }
-
   if (best && bestScore >= 2) {
     return {
       subject: best.subject,
@@ -641,7 +643,7 @@ export function resolveCanonicalNoteTaxonomy(input: {
     };
   }
 
-  // 5. Fallback
+  // 4. Final fallback
   const fallbackSubj = mappedSubj || "Miscellaneous";
   const fallbackTopic = pickCanonicalTopic(fallbackSubj, [rawTopic, rawChapter, "Unclassified"]);
   const fallbackSub = pickCanonicalSubtopic(fallbackSubj, fallbackTopic, [rawSub, rawTopic]);
