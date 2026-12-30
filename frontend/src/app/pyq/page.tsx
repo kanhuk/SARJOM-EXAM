@@ -1,8 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import nextDynamic from "next/dynamic";
-import { cookies } from "next/headers";
-import { isValidAdminSession } from "@/lib/admin-session";
-const PyqPageView = nextDynamic(() => import("@/components/PyqPageView"), { loading: () => <SarjomBrandLoader /> });
+
+const PyqPageView = nextDynamic(() => import("@/components/PyqPageView"), {
+  loading: () => <SarjomBrandLoader />,
+});
 
 export const dynamic = "force-dynamic";
 
@@ -38,10 +39,11 @@ async function getInitialPyqs() {
     "";
   if (!url || !key) return [];
 
+  const { createClient } = await import("@supabase/supabase-js");
   const supabase = createClient(url, key, { auth: { persistSession: false } });
   const rows: Array<{ id: string; title: string | null; metadata: Record<string, unknown> | null }> = [];
 
-  for (let from = 0; from < 20000; from += 1000) {
+  for (let from = 0; from < 2000; from += 1000) {
     const { data, error } = await supabase
       .from("content")
       .select("id,title,metadata")
@@ -56,14 +58,6 @@ async function getInitialPyqs() {
 }
 
 export default async function PyqPage() {
-  const cookieStore = await cookies();
-  const cookieHeader = cookieStore.getAll().map((c) => `${c.name}=${c.value}`).join("; ");
-  const isAdmin = Boolean(cookieHeader && await isValidAdminSession({ headers: new Headers({ cookie: cookieHeader }) } as never));
-  if (!isAdmin) {
-    return (
-      <SarjomBrandLoader />
-    );
-  }
   const initialRecords = await getInitialPyqs();
   return <PyqPageView initialRecords={initialRecords} />;
 }
