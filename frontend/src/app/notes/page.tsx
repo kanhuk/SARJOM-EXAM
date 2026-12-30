@@ -573,7 +573,7 @@ export default function NotesHubPage() {
                         </span>
                       </div>
                       <div
-                        className={`mt-0.5 text-sm leading-snug ${
+                        className={`mt-0.5 text-xs leading-snug ${
                           isActive ? "font-extrabold text-[#176b3c]" : "font-bold text-slate-800"
                         }`}
                       >
@@ -704,7 +704,7 @@ export default function NotesHubPage() {
               <div className="space-y-3">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                    <h2 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
                       {activeNote.topic}
                     </h2>
                     {activeNote.summary && (
@@ -774,7 +774,7 @@ export default function NotesHubPage() {
                         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#176b3c] text-[11px] font-extrabold text-white">
                           {idx + 1}
                         </span>
-                        <h3 className="text-base font-extrabold text-slate-900">{sec.heading}</h3>
+                        <h3 className="text-sm font-bold text-slate-900">{sec.heading}</h3>
                       </div>
                       {sec.subTopic && (
                         <button
