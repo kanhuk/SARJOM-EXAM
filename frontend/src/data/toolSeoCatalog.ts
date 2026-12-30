@@ -57,14 +57,6 @@ export const TOOL_SEO_CATALOG: ToolSeoItem[] = [
     keywords: ["UPSC mains answer writing pad", "OPSC OCS mains word counter", "online mains answer timer"],
   },
   {
-    slug: "active-recall-flashcards",
-    tabId: "flashcards",
-    title: "Odisha GK, Polity & Economy Active Recall Flashcards",
-    h1: "Active Recall Revision Flashcards",
-    description: "Master high-yield Odisha GK, Indian Polity, Economy, and Static facts using spaced-repetition active recall flashcards.",
-    keywords: ["Odisha GK flashcards", "OPSC revision flashcards", "UPSC polity active recall cards"],
-  },
-  {
     slug: "pomodoro-study-timer",
     tabId: "pomodoro",
     title: "Deep-Focus Study Pomodoro Timer with Brown Noise",

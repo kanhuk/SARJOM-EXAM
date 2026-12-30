@@ -131,14 +131,6 @@ export const NOTES_MODULES: NotesModuleCard[] = [
     odishaEdge: "Common Odisha vs India geography & history swaps.",
   },
   {
-    id: "modern-india",
-    title: "Modern India Chronology",
-    badge: "1498?1950",
-    summary: "Acts, treaties, revolts, Congress sessions aur freedom struggle linked by what led to what.",
-    pyqKeywords: ["act", "congress", "gandhi", "governor", "revolt"],
-    odishaEdge: "Paika Rebellion (1817), Utkal Sammilani & 1936 Province.",
-  },
-  {
     id: "ancient-medieval",
     title: "Ancient & Medieval Arc",
     badge: "Dynasties",

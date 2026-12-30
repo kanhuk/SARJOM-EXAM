@@ -20,6 +20,8 @@ const navItems = [
   { href: "/notes", label: "Notes" },
   { href: "/mock-test", label: "Mock Test" },
   { href: "/tools", label: "Tools" },
+  { href: "/lab", label: "Sarjom Lab" },
+  { href: "/lab/odisha", label: "Odisha" },
 ];
 
 function formatCandidateName(user: User | null): string {

@@ -14,6 +14,10 @@ function getSupabase() {
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
+function escapeIlike(v: string) {
+  return v.replace(/[%_\\]/g, "\\$&");
+}
+
 export async function GET(req: NextRequest) {
   const supabase = getSupabase();
   if (!supabase) {
@@ -31,6 +35,20 @@ export async function GET(req: NextRequest) {
 
   try {
     if (mode === "facets") {
+      const { data: rpcData, error: rpcError } = await supabase.rpc("get_pyq_facets", {
+        p_exam: exam || null,
+      });
+
+      if (!rpcError && rpcData && typeof rpcData === "object") {
+        return NextResponse.json(
+          { success: true, mode: "facets", ...(rpcData as Record<string, unknown>) },
+          {
+            status: 200,
+            headers: { "Cache-Control": "public, s-maxage=120, stale-while-revalidate=600" },
+          }
+        );
+      }
+
       const examCounts: Record<string, number> = {};
       const yearCounts: Record<string, number> = {};
       const paperCounts: Record<string, number> = {};
@@ -45,7 +63,7 @@ export async function GET(req: NextRequest) {
           .order("id", { ascending: true })
           .range(from, from + 999);
 
-        if (exam) q = q.eq("metadata->>examName", exam);
+        if (exam) q = q.ilike("metadata->>examName", `%${escapeIlike(exam)}%`);
         const { data, error } = await q;
         if (error || !data || data.length === 0) break;
 
@@ -85,9 +103,9 @@ export async function GET(req: NextRequest) {
         .eq("status", "published")
         .order("id", { ascending: true });
 
-      if (exam) query = query.eq("metadata->>examName", exam);
-      if (year) query = query.eq("metadata->>year", year);
-      if (paper) query = query.eq("metadata->>paper", paper);
+      if (exam) query = query.ilike("metadata->>examName", `%${escapeIlike(exam)}%`);
+      if (year) query = query.ilike("metadata->>year", `%${escapeIlike(year)}%`);
+      if (paper) query = query.ilike("metadata->>paper", `%${escapeIlike(paper)}%`);
 
       const { data, error, count } = await query.range(from, to);
       if (error) {

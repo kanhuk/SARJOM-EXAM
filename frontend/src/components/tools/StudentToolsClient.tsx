@@ -810,7 +810,6 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
     { id: "photo", label: "Photo & Sign Studio", icon: <ImageIcon className="h-3.5 w-3.5" /> },
     { id: "omr", label: "Digital OMR", icon: <Grid className="h-3.5 w-3.5" /> },
     { id: "mains", label: "Mains Pad", icon: <PenTool className="h-3.5 w-3.5" /> },
-    { id: "flashcards", label: "Active Recall Cards", icon: <Layers className="h-3.5 w-3.5" /> },
     { id: "focus", label: "Focus Pomodoro", icon: <Timer className="h-3.5 w-3.5" /> },
     { id: "typing", label: "Typing Test (35 WPM)", icon: <Keyboard className="h-3.5 w-3.5" /> },
     { id: "mathdrill", label: "Quant Speed Drill", icon: <Zap className="h-3.5 w-3.5" /> },
@@ -1575,7 +1574,6 @@ export function StudentToolsClient({ initialTab }: { initialTab?: string } = {})
         </section>
       )}
 
-      {/* TAB 7: ACTIVE RECALL FLASHCARDS (ANKI STYLE) */}
       {activeTab === "flashcards" && (
         <section data-admin-static-card="true" className="mt-6 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
