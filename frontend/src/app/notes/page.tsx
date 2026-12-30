@@ -309,36 +309,36 @@ export default function NotesHubPage() {
         : null;
 
   return (
-    <main className="w-full min-w-0 max-w-none space-y-4 px-0 py-4" data-notes-source={source}>
+    <main className="w-full min-w-0 max-w-none space-y-2.5 px-0 py-2" data-notes-source={source}>
       {/* Top Header */}
       {!focusMode && (
-        <header className="grid grid-cols-1 items-center gap-3 rounded-2xl border border-[#dce8dd] bg-gradient-to-br from-[#f4fbf6] via-white to-white p-5 lg:grid-cols-[1fr_auto_1fr]">
+        <header className="grid grid-cols-1 items-center gap-2.5 py-1 lg:grid-cols-[1fr_auto_1fr]">
           <div className="hidden lg:block" />
           <div className="text-center">
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               Complete Exam Notes
             </h1>
-            <p className="mt-0.5 text-xs font-medium text-slate-600">
+            <p className="mt-0.5 text-xs font-medium text-slate-500">
               {normalizedNotes.length} structured notes synced with PYQ taxonomy • {revisedSlugs.length} revised
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-end">
-            <div className="relative flex-1 sm:flex-none">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <div className="flex flex-wrap items-center justify-center gap-1.5 lg:flex-nowrap lg:justify-end">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
                 aria-label="Search notes"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search topic, article, trap..."
-                className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#176b3c] sm:w-64"
+                placeholder="Search topic, article..."
+                className="w-44 rounded-xl border border-slate-300 bg-white py-1.5 pl-8 pr-2.5 text-xs outline-none focus:border-[#176b3c] sm:w-52"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setOnlyBookmarked((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+              className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
                 onlyBookmarked
                   ? "border-amber-300 bg-amber-50 text-amber-800"
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
@@ -350,14 +350,14 @@ export default function NotesHubPage() {
 
             <Link
               href="/notes/look-alikes"
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-[#176b3c]/40 hover:text-[#176b3c]"
+              className="shrink-0 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:border-[#176b3c]/40 hover:text-[#176b3c]"
             >
               Look-Alikes
             </Link>
 
             <Link
               href="/notes/mistakes"
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-[#176b3c]/40 hover:text-[#176b3c]"
+              className="shrink-0 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:border-[#176b3c]/40 hover:text-[#176b3c]"
             >
               Mistakes
             </Link>
@@ -367,7 +367,7 @@ export default function NotesHubPage() {
 
       {/* Subject Quick Pills */}
       {!focusMode && (
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto py-0.5">
           <button
             type="button"
             onClick={() => onSubjectChange("ALL")}
