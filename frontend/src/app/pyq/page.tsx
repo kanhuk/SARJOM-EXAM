@@ -2,9 +2,32 @@ import { createClient } from "@supabase/supabase-js";
 import nextDynamic from "next/dynamic";
 import { cookies } from "next/headers";
 import { isValidAdminSession } from "@/lib/admin-session";
-const PyqPageView = nextDynamic(() => import("@/components/PyqPageView"), { loading: () => <div className="flex min-h-[65vh] flex-col items-center justify-center gap-3 bg-[#f8fbf8] p-6 text-center"><img src="/logo-rounded.png" alt="Sarjom Exam" className="h-12 w-12 animate-pulse rounded-xl object-contain" /><p className="text-xs font-extrabold tracking-wide text-[#176b3c]">SARJOM EXAM</p></div> });
+const PyqPageView = nextDynamic(() => import("@/components/PyqPageView"), { loading: () => <SarjomBrandLoader /> });
 
 export const dynamic = "force-dynamic";
+
+function SarjomBrandLoader() {
+  return (
+    <div className="flex min-h-[75vh] items-center justify-center bg-[radial-gradient(circle_at_top,#e8f5ec_0%,#f6faf7_52%,#eef5f0_100%)] px-4 py-12">
+      <div className="flex w-full max-w-sm flex-col items-center gap-4 rounded-3xl border border-[#d6e7db] bg-white/95 px-8 py-10 text-center shadow-[0_18px_50px_-18px_rgba(23,107,60,0.28)]">
+        <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[#dce8dd] bg-[#f4fbf6] shadow-sm">
+          <img
+            src="/logo-rounded.png"
+            alt="Sarjom Exam"
+            className="h-11 w-11 animate-pulse rounded-xl object-contain"
+          />
+        </div>
+        <div className="space-y-1">
+          <p className="text-sm font-black tracking-[0.18em] text-[#176b3c]">SARJOM EXAM</p>
+          <p className="text-xs font-medium text-slate-500">Preparing exam workspace...</p>
+        </div>
+        <div className="h-1.5 w-36 overflow-hidden rounded-full bg-[#e6f1e9]">
+          <div className="h-full w-1/2 animate-pulse rounded-full bg-[#176b3c]" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 async function getInitialPyqs() {
   const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || "").replace(/\/+$/, "");
@@ -38,10 +61,7 @@ export default async function PyqPage() {
   const isAdmin = Boolean(cookieHeader && await isValidAdminSession({ headers: new Headers({ cookie: cookieHeader }) } as never));
   if (!isAdmin) {
     return (
-      <div className="flex min-h-[65vh] flex-col items-center justify-center gap-3 bg-[#f8fbf8] p-6 text-center">
-        <img src="/logo-rounded.png" alt="Sarjom Exam" className="h-12 w-12 animate-pulse rounded-xl object-contain" />
-        <p className="text-xs font-extrabold tracking-wide text-[#176b3c]">SARJOM EXAM</p>
-      </div>
+      <SarjomBrandLoader />
     );
   }
   const initialRecords = await getInitialPyqs();
