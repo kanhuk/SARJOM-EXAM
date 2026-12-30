@@ -403,31 +403,11 @@ export default function NotesHubPage() {
         </div>
       )}
 
-      {/* Cascading Subject -> Topic -> Sub-topic Filter Bar */}
+      {/* Cascading Topic -> Sub-topic Filter Bar (Subject is selected via pills above) */}
       {!focusMode && (
-        <section className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
           <label className="space-y-1 text-[11px] font-extrabold uppercase tracking-wide text-slate-600">
-            <span>1. Subject</span>
-            <select
-              aria-label="Filter by subject"
-              value={selectedSubject}
-              onChange={(e) => onSubjectChange(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-[#176b3c]"
-            >
-              <option value="ALL">All Subjects ({normalizedNotes.length})</option>
-              {subjects.map((s) => {
-                const c = subjectCounts.get(s) || 0;
-                return (
-                  <option key={s} value={s}>
-                    {s} {c > 0 ? `(${c})` : ""}
-                  </option>
-                );
-              })}
-            </select>
-          </label>
-
-          <label className="space-y-1 text-[11px] font-extrabold uppercase tracking-wide text-slate-600">
-            <span>2. Topic</span>
+            <span>Topic</span>
             <select
               aria-label="Filter by topic"
               value={selectedTopic}
@@ -439,7 +419,7 @@ export default function NotesHubPage() {
                 const c = topicNoteCounts.get(t) || 0;
                 return (
                   <option key={t} value={t}>
-                    {t} {c > 0 ? `(${c})` : ""}
+                    {t} {c > 0 ? `(${c} note${c > 1 ? "s" : ""})` : ""}
                   </option>
                 );
               })}
@@ -447,7 +427,7 @@ export default function NotesHubPage() {
           </label>
 
           <label className="space-y-1 text-[11px] font-extrabold uppercase tracking-wide text-slate-600">
-            <span>3. Sub-topic</span>
+            <span>Sub-topic</span>
             <select
               aria-label="Filter by sub-topic"
               value={selectedSubTopic}
@@ -467,7 +447,7 @@ export default function NotesHubPage() {
             <button
               type="button"
               onClick={resetAll}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
