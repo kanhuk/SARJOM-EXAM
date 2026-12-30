@@ -1599,7 +1599,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
       ...REGISTRY_QUESTIONS,
       ...fallbackExtractedQuestions.filter((item) => !(
         item.metadata.examName?.toLowerCase() === "odisha police si" &&
-        ["2023", "2019", "2017", "2016"].includes(item.metadata.year || "") &&
+        ["2024", "2023", "2019", "2017", "2016"].includes(item.metadata.year || "") &&
         ["paper 1", "paper 2", "prelim paper"].includes(item.metadata.paper?.toLowerCase() || "")
       ))
     ];
@@ -1749,7 +1749,7 @@ const [openDistractorIds, setOpenDistractorIds] = useState<Record<string, boolea
   useEffect(() => {
     if (Array.isArray(initialRecords) && initialRecords.length > 0) return;
     let active = true;
-    void fetch("/api/pyqs", { cache: "no-store" })
+    void fetch("/api/pyqs?all=1", { cache: "no-store" })
       .then((r) => r.json())
       .then((data) => {
         if (!active || !data?.success || !Array.isArray(data.records) || data.records.length === 0) return;
