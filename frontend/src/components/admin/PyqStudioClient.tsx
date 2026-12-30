@@ -843,9 +843,9 @@ export default function PyqStudioClient() {
         </div>
       </div>
 
-      {banner && (
+      {banner && activeTab !== "bulk" && (
         <div
-          className={`fixed bottom-5 right-5 z-50 flex max-w-md items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-xl ${
+          className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium ${
             banner.type === "ok"
               ? "border-emerald-300 bg-emerald-50 text-emerald-900"
               : "border-rose-300 bg-rose-50 text-rose-900"
@@ -1935,7 +1935,32 @@ export default function PyqStudioClient() {
         <div data-admin-static-card="true" className="space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-5 items-start w-full">
             {/* Card 1: Smart Paste Text / JSON */}
-            <div className="min-w-0 h-fit flex flex-col space-y-2.5 rounded-2xl border border-[#dce8dd] bg-white p-4 sm:p-5">
+            <div className="relative min-w-0 h-fit flex flex-col space-y-2.5 rounded-2xl border border-[#dce8dd] bg-white p-4 sm:p-5">
+              {banner && (
+                <div
+                  data-bulk-center-notice="true"
+                  className="absolute inset-0 z-30 flex items-center justify-center rounded-2xl bg-white/70 p-4 backdrop-blur-[2px]"
+                >
+                  <div
+                    role={banner.type === "ok" ? "status" : "alert"}
+                    className={`flex max-w-md items-center justify-between gap-3 rounded-xl border px-5 py-3.5 text-sm font-semibold shadow-xl ${
+                      banner.type === "ok"
+                        ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                        : "border-rose-300 bg-rose-50 text-rose-900"
+                    }`}
+                  >
+                    <span>{banner.text}</span>
+                    <button
+                      type="button"
+                      onClick={() => setBanner(null)}
+                      aria-label="Close notice"
+                      className="shrink-0 rounded-lg px-2 py-0.5 text-sm font-bold opacity-70 transition hover:bg-black/5 hover:opacity-100"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+              )}
               <div className="space-y-3">
                 <div className="relative flex flex-col items-center text-center gap-1.5">
   <div>
