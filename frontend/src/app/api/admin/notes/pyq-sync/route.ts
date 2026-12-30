@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { isValidAdminSession } from "@/lib/admin-session";
 import {
-  loadPyqBank,
+  loadPyqBankFromSupabase,
   previewNotePyqSync,
   searchPyqBank,
   upsertInlineToken,
@@ -19,20 +20,35 @@ function getSupabase() {
 }
 
 export async function GET(req: NextRequest) {
+  if (!isValidAdminSession(req)) {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+  }
   const q = (req.nextUrl.searchParams.get("q") || "").trim();
+  const forceRefresh = req.nextUrl.searchParams.get("refresh") === "1";
   if (q.length < 2) {
     return NextResponse.json({ success: true, results: [] });
   }
-  const bank = loadPyqBank();
-  const results = searchPyqBank(q, bank, 12);
-  return NextResponse.json({ success: true, results });
+  const supabase = getSupabase();
+  const bankRes = await loadPyqBankFromSupabase(supabase, { forceRefresh });
+  const results = searchPyqBank(q, bankRes.bank, 15);
+  return NextResponse.json({
+    success: true,
+    bankSource: bankRes.source,
+    bankCount: bankRes.count,
+    warning: bankRes.warning,
+    results,
+  });
 }
 
 export async function POST(req: NextRequest) {
+  if (!isValidAdminSession(req)) {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+  }
   const body = (await req.json()) as {
-    mode?: "preview" | "apply" | "override";
+    mode?: "preview" | "apply" | "apply-exact" | "override";
     noteId?: string;
     threshold?: number;
+    forceRefresh?: boolean;
     sectionEdits?: Array<{
       sectionIndex: number;
       action: "add" | "replace" | "remove" | "lock" | "unlock";
@@ -44,16 +60,23 @@ export async function POST(req: NextRequest) {
 
   const supabase = getSupabase();
   if (!supabase) {
-    return NextResponse.json({ success: false, error: "Supabase service key missing" }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Supabase service key missing" },
+      { status: 500 }
+    );
   }
 
-  const bank = loadPyqBank();
+  const bankRes = await loadPyqBankFromSupabase(supabase, {
+    forceRefresh: Boolean(body.forceRefresh),
+  });
+  const bank = bankRes.bank;
   const bankMap = new Map(bank.map((b) => [b.id, b]));
 
   let query = supabase
     .from("content")
     .select("id,title,metadata")
     .eq("content_type", "study_note")
+    .order("title", { ascending: true })
     .limit(500);
 
   if (body.noteId) query = query.eq("id", body.noteId);
@@ -78,25 +101,32 @@ export async function POST(req: NextRequest) {
       ? (meta.sections as SyncSectionLike[]).map((s) => ({ ...s }))
       : [];
 
-    const { previews } = previewNotePyqSync({ subject, topic, sections, bank, threshold, usedIds });
+    const { previews } = previewNotePyqSync({
+      subject,
+      topic,
+      sections,
+      bank,
+      threshold,
+      usedIds,
+    });
 
     if (mode === "preview") {
-      report.push({ noteId: row.id, title: row.title, previews });
+      report.push({ noteId: row.id, title: row.title, subject, topic, previews });
       continue;
     }
 
     let changed = false;
 
-    if (mode === "apply") {
+    if (mode === "apply" || mode === "apply-exact") {
       for (const p of previews) {
-        if (!p.locked && p.suggestion) {
-          sections[p.sectionIndex].body = upsertInlineToken(
-            String(sections[p.sectionIndex].body || ""),
-            "add",
-            { pyqId: p.suggestion.pyqId, label: p.suggestion.label }
-          );
-          changed = true;
-        }
+        if (p.locked || !p.suggestion) continue;
+        if (mode === "apply-exact" && p.suggestion.matchType === "keyword") continue;
+        sections[p.sectionIndex].body = upsertInlineToken(
+          String(sections[p.sectionIndex].body || ""),
+          "add",
+          { pyqId: p.suggestion.pyqId, label: p.suggestion.label }
+        );
+        changed = true;
       }
     }
 
@@ -149,9 +179,31 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const refreshed = previewNotePyqSync({ subject, topic, sections, bank, threshold, usedIds: new Set() });
-    report.push({ noteId: row.id, title: row.title, changed, previews: refreshed.previews });
+    const refreshed = previewNotePyqSync({
+      subject,
+      topic,
+      sections,
+      bank,
+      threshold,
+      usedIds: new Set(),
+    });
+    report.push({
+      noteId: row.id,
+      title: row.title,
+      subject,
+      topic,
+      changed,
+      previews: refreshed.previews,
+    });
   }
 
-  return NextResponse.json({ success: true, mode, count: report.length, report });
+  return NextResponse.json({
+    success: true,
+    mode,
+    count: report.length,
+    bankSource: bankRes.source,
+    bankCount: bankRes.count,
+    warning: bankRes.warning,
+    report,
+  });
 }

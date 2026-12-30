@@ -1,3 +1,5 @@
+import { invalidatePyqBankCache } from "@/lib/notes-pyq-sync";
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { isValidAdminSession } from "@/lib/admin-session";
 import { MOCK_CATALOG } from "@/data/mockCatalog";
@@ -298,7 +300,109 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    return NextResponse.json({ success: true }, { status: 200 });
+    const correctLetter = ["A", "B", "C", "D"][Math.max(0, Math.min(3, Number(body?.correctIndex ?? 0)))] || "A";
+    const propagate = body?.propagate !== false;
+    const relatedReportIds: string[] = Array.isArray(body?.relatedReportIds)
+      ? Array.from(new Set(body.relatedReportIds.map((x: unknown) => String(x || "").trim()).filter(Boolean)))
+      : [];
+    let propagatedMocks = 0;
+    let resolvedReportsCount = reportId ? 1 : 0;
+
+    if (propagate) {
+      const normTarget = String(question || "").toLowerCase().replace(/\s+/g, " ").trim();
+      const mocksRes = await fetch(
+        `${url}/rest/v1/content?content_type=eq.mock&select=id,title,description,metadata&limit=200`,
+        { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store" }
+      );
+      if (mocksRes.ok) {
+        const mockRows = (await mocksRes.json()) as Array<{
+          id: string;
+          title?: string;
+          description?: string;
+          metadata?: Record<string, unknown>;
+        }>;
+        for (const mr of mockRows) {
+          if (sourceType === "mock" && String(mr.id) === parentId) continue;
+          const mm = (mr.metadata && typeof mr.metadata === "object" ? mr.metadata : {}) as Record<string, unknown>;
+          const qs = Array.isArray(mm.questions) ? [...mm.questions] : [];
+          let changed = false;
+          const nextQs = qs.map((item) => {
+            if (!item || typeof item !== "object") return item;
+            const qObj = item as Record<string, unknown>;
+            const idMatch = questionId && String(qObj.id || "") === questionId;
+            const textMatch =
+              normTarget.length >= 20 &&
+              String(qObj.question || "").toLowerCase().replace(/\s+/g, " ").trim() === normTarget;
+            if (!idMatch && !textMatch) return item;
+            changed = true;
+            return {
+              ...qObj,
+              question,
+              options,
+              correctIndex,
+              answerIndex: correctIndex,
+              explanation,
+            };
+          });
+          if (changed) {
+            const upMock = await fetch(`${url}/rest/v1/content?on_conflict=id`, {
+              method: "POST",
+              headers: {
+                apikey: key,
+                Authorization: `Bearer ${key}`,
+                "Content-Type": "application/json",
+                Prefer: "resolution=merge-duplicates,return=minimal",
+              },
+              body: JSON.stringify({
+                id: mr.id,
+                content_type: "mock",
+                title: mr.title || String(mm.title || "Mock Test"),
+                description: mr.description || String(mm.subtitle || "Updated Mock Test"),
+                status: "published",
+                metadata: { ...mm, questions: nextQs },
+              }),
+            });
+            if (upMock.ok) propagatedMocks++;
+          }
+        }
+      }
+
+      const extraToResolve = relatedReportIds.filter((rid) => rid && rid !== reportId);
+      for (const rid of extraToResolve) {
+        const rRes = await fetch(`${url}/rest/v1/content?id=eq.${encodeURIComponent(rid)}&select=id,metadata`, {
+          headers: { apikey: key, Authorization: `Bearer ${key}` },
+          cache: "no-store",
+        });
+        const rRows = rRes.ok ? await rRes.json() : [];
+        const rMeta = (Array.isArray(rRows) && rRows[0]?.metadata) || {};
+        const pRes = await fetch(`${url}/rest/v1/content?id=eq.${encodeURIComponent(rid)}`, {
+          method: "PATCH",
+          headers: {
+            apikey: key,
+            Authorization: `Bearer ${key}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({
+            status: "resolved",
+            metadata: {
+              ...rMeta,
+              reportStatus: "resolved",
+              resolvedAt: new Date().toISOString(),
+              appliedFixSummary: `Cross-propagated fix to Option ${correctLetter}`,
+            },
+          }),
+        });
+        if (pRes.ok) resolvedReportsCount++;
+      }
+    }
+
+    invalidatePyqBankCache();
+    revalidatePath("/");
+    revalidatePath("/pyq");
+    revalidatePath("/mock-test");
+
+    return NextResponse.json({ success: true, propagatedMocks, resolvedReportsCount }, { status: 200 });
   } catch (err) {
     return NextResponse.json(
       { success: false, error: err instanceof Error ? err.message : "Failed to apply question fix." },

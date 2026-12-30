@@ -20,7 +20,15 @@ export interface TriageReportItem {
 export interface SarjomAiTriageModalProps {
   report: TriageReportItem;
   onClose: () => void;
-  onApplyToEditor: (draftExplanation: string) => void;
+  onApplyToEditor: (
+    draftExplanation: string,
+    payload?: {
+      optionExplanations?: [string, string, string, string];
+      question?: string;
+      options?: [string, string, string, string];
+      correctKey?: "A" | "B" | "C" | "D";
+    }
+  ) => void;
   onMarkResolved?: (reportId: string) => Promise<void> | void;
 }
 
@@ -81,6 +89,10 @@ export function SarjomAiTriageModal({
   const [context, setContext] = useState<LoadedQuestionContext | null>(null);
   const [result, setResult] = useState<TriageResult | null>(null);
   const [draftExplanation, setDraftExplanation] = useState("");
+  const [draftOptionExplanations, setDraftOptionExplanations] = useState<[string, string, string, string]>(["", "", "", ""]);
+  const [draftQuestion, setDraftQuestion] = useState("");
+  const [draftOptions, setDraftOptions] = useState<[string, string, string, string]>(["", "", "", ""]);
+  const [draftCorrectKey, setDraftCorrectKey] = useState<"A" | "B" | "C" | "D">("A");
   const [replyDraft, setReplyDraft] = useState("");
   const [copiedReply, setCopiedReply] = useState(false);
 
@@ -198,6 +210,12 @@ export function SarjomAiTriageModal({
         replyDraft: asText(t.replyDraft),
       });
       setDraftExplanation(asText(t?.suggestedFix?.explanation));
+      setDraftOptionExplanations([
+        asText(rawOpts[0]),
+        asText(rawOpts[1]),
+        asText(rawOpts[2]),
+        asText(rawOpts[3]),
+      ]);
       setReplyDraft(asText(t.replyDraft));
     } catch (err: unknown) {
       if (err instanceof Error && err.name === "AbortError") return;
@@ -369,159 +387,121 @@ export function SarjomAiTriageModal({
           )}
 
           {loading ? (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cfe0d2] bg-[#f8fbf8] py-10 text-center">
-              <div className="h-6 w-6 animate-spin border-2 border-[#dce8dd] border-t-[#176b3c]" />
-              <p className="mt-2.5 text-xs font-extrabold text-[#193326]">
-                Reviewing reported question...
-              </p>
+            <div
+              data-testid="sarjom-triage-logo-loader"
+              className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cfe0d2] bg-[#f8fbf8] py-10 text-center"
+            >
+              <div className="relative flex h-14 w-14 items-center justify-center">
+                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/20" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/logo-rounded.png"
+                  alt="Sarjom AI"
+                  width={40}
+                  height={40}
+                  className="relative h-10 w-10 rounded-lg object-contain shadow-xs"
+                />
+              </div>
+              <p className="mt-3 text-xs font-extrabold text-[#193326]">
+                Sarjom AI is reviewing reported question...</p>
               <p className="mt-0.5 text-[11px] text-slate-500">
                 Checking question, options, and current key before suggesting edits.
               </p>
             </div>
           ) : (
-            result && (
-              <div className="space-y-3">
-                {/* Verdict & Admin Summary */}
-                <div className="rounded-xl border border-[#dce8dd] bg-white p-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {vBadge && (
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${vBadge.cls}`}
-                      >
-                        {vBadge.label}
-                      </span>
-                    )}
-                    <span className="text-[11px] font-semibold text-slate-500">
-                      Official answer key is never changed automatically.
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-800">
-                    {result.summary}
-                  </p>
-                  {result.keyConflictNote && (
-                    <div className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-950">
-                      Check Key Manually: {result.keyConflictNote}
-                    </div>
-                  )}
+            <div className="space-y-3">
+              {error && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
+                  {error}
                 </div>
-
-                {/* Suggested Explanation */}
-                <div>
-                  <div className="mb-1 flex items-center justify-between">
-                    <label className="text-xs font-extrabold text-[#193326]">
-                      Suggested Explanation (Editable)
-                    </label>
-                    <span className="text-[11px] font-medium text-slate-500">
-                      {wordCount} words
-                    </span>
-                  </div>
-                  <textarea
-                    rows={3}
-                    value={draftExplanation}
-                    onChange={(e) => setDraftExplanation(e.target.value)}
-                    className="w-full rounded-xl border border-[#cfe0d2] bg-white px-3 py-2 text-xs leading-relaxed text-slate-800 outline-none focus:border-[#176b3c] focus:ring-2 focus:ring-[#176b3c]/15"
-                  />
-                </div>
-
-                {/* Option Notes Reference */}
-                <div>
-                  <div className="mb-1 flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-[#193326]">
-                      Option Notes (Reference)
-                    </span>
-                    <span className="text-[10px] font-medium text-slate-500">
-                      Live editor rebuilds option notes on save.
-                    </span>
-                  </div>
-                  <div className="grid gap-1.5 sm:grid-cols-2">
-                    {OPTION_LABELS.map((label, idx) => (
-                      <div
-                        key={label}
-                        className={`rounded-lg border px-2.5 py-1.5 text-[11px] leading-snug ${
-                          context && idx === context.correctIndex
-                            ? "border-emerald-300 bg-emerald-50/45 text-emerald-950"
-                            : "border-slate-200 bg-slate-50/70 text-slate-700"
-                        }`}
+              )}
+              <div className="space-y-3 rounded-xl border border-[#dce8dd] bg-white p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-[#193326]">
+                    Editable Question, Options & Answer Key
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {(["A", "B", "C", "D"] as const).map((k) => (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setDraftCorrectKey(k)}
+                        className={`rounded-md border px-2 py-0.5 text-[11px] font-extrabold transition ${draftCorrectKey === k ? "border-[#176b3c] bg-[#176b3c] text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-emerald-50"}`}
                       >
-                        <strong className="mr-1">{label}:</strong>
-                        <span>{result.optionExplanations[idx] || "(empty)"}</span>
-                      </div>
+                        Key: {k}
+                      </button>
                     ))}
                   </div>
                 </div>
-
-                {/* Student Reply Draft */}
-                <div>
-                  <div className="mb-1 flex items-center justify-between">
-                    <label className="text-xs font-extrabold text-[#193326]">
-                      Draft Reply for Student
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => void handleCopyReply()}
-                      className="rounded-md border border-[#cfe0d2] bg-[#f8fbf8] px-2 py-0.5 text-[11px] font-bold text-[#176b3c] hover:bg-[#edf7f0]"
-                    >
-                      {copiedReply ? "Copied" : "Copy Reply"}
-                    </button>
-                  </div>
-                  <textarea
-                    rows={2}
-                    value={replyDraft}
-                    onChange={(e) => setReplyDraft(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs leading-snug text-slate-700 outline-none focus:border-[#176b3c]"
-                  />
+                <textarea
+                  rows={2}
+                  value={draftQuestion}
+                  onChange={(e) => setDraftQuestion(e.target.value)}
+                  placeholder="Question text..."
+                  className="w-full rounded-lg border border-slate-300 bg-[#f8fbf8] px-3 py-2 text-xs font-semibold text-[#193326] focus:border-[#176b3c] focus:outline-none"
+                />
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {(["A", "B", "C", "D"] as const).map((label, idx) => (
+                    <div key={label} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
+                      <span className="text-[11px] font-black text-[#176b3c]">{label})</span>
+                      <input
+                        type="text"
+                        value={draftOptions[idx] || ""}
+                        onChange={(e) => {
+                          const next = [...draftOptions] as [string, string, string, string];
+                          next[idx] = e.target.value;
+                          setDraftOptions(next);
+                        }}
+                        placeholder={`Option ${label}`}
+                        className="w-full bg-transparent text-xs text-slate-800 focus:outline-none"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
-            )
+              <div className="rounded-xl border border-[#dce8dd] bg-white p-3">
+                <label className="mb-1 block text-xs font-extrabold text-[#193326]">
+                  Explanation (Editable)
+                </label>
+                <textarea
+                  rows={3}
+                  value={draftExplanation}
+                  onChange={(e) => setDraftExplanation(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 bg-[#f8fbf8] px-3 py-2 text-xs text-slate-800 focus:border-[#176b3c] focus:outline-none"
+                />
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {draftOptionExplanations.map((optExp, idx) => {
+                  const label = ["A", "B", "C", "D"][idx] || String(idx + 1);
+                  return (
+                    <div key={label} className="rounded-lg border border-[#dce8dd] bg-[#f8fbf8] p-2 text-xs">
+                      <label className="mb-1 block font-extrabold text-[#193326]">
+                        Option {label} Note (Editable)
+                      </label>
+                      <input
+                        type="text"
+                        value={optExp}
+                        onChange={(e) => {
+                          const next = [...draftOptionExplanations] as [string, string, string, string];
+                          next[idx] = e.target.value;
+                          setDraftOptionExplanations(next);
+                        }}
+                        className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#176b3c] focus:outline-none"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           )}
         </div>
-
-        {/* Footer */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#dce8dd] bg-[#f8fbf8] px-4 py-2.5">
-          <span className="text-[11px] font-medium text-slate-500">
-            Review only. Nothing is saved or resolved automatically.
-          </span>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              disabled={resolving}
-              onClick={() => {
-                abortRef.current?.abort();
-                onClose();
-              }}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-            >
-              Discard
-            </button>
-            <button
-              type="button"
-              disabled={loading || resolving}
-              onClick={() => void runTriage()}
-              className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#176b3c] hover:bg-emerald-100 disabled:opacity-50"
-            >
-              Re-run
-            </button>
-            {report.status !== "resolved" && onMarkResolved && (
-              <button
-                type="button"
-                disabled={loading || resolving}
-                onClick={() => void handleMarkResolved()}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
-              >
-                {resolving ? "Resolving..." : "Mark Resolved"}
-              </button>
-            )}
-            <button
-              type="button"
-              disabled={loading || resolving || !draftExplanation.trim()}
-              onClick={() => onApplyToEditor(draftExplanation.trim())}
-              data-keep-white="true"
-              style={{ color: "#ffffff" }}
-              className="rounded-lg bg-[#176b3c] px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#135731] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              Apply Draft to Editor
-            </button>
+          <span className="text-[11px] text-slate-500">{wordCount} words</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" disabled={resolving} onClick={onClose} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50">Discard</button>
+            <button type="button" disabled={loading || resolving} onClick={() => void runTriage()} className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#176b3c] hover:bg-emerald-100 disabled:opacity-50"><img src="/logo-rounded.png" alt="" className="h-4 w-4 rounded-xs object-contain" />Re-run Sarjom AI</button>
+            {report.status !== "resolved" && onMarkResolved && (<button type="button" disabled={loading || resolving} onClick={() => void handleMarkResolved()} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50">{resolving ? "Resolving..." : "Mark Resolved"}</button>)}
+            <button type="button" disabled={loading || resolving || !draftExplanation.trim()} onClick={() => void onApplyToEditor(draftExplanation.trim(), { optionExplanations: draftOptionExplanations, question: draftQuestion.trim(), options: draftOptions, correctKey: draftCorrectKey })} data-keep-white="true" style={{ color: "#ffffff" }} className="rounded-lg bg-[#176b3c] px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#135731] disabled:cursor-not-allowed disabled:opacity-50">Apply</button>
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { invalidatePyqBankCache } from "@/lib/notes-pyq-sync";
 import { randomUUID } from "node:crypto";
 let _pyqImportSeq = 0;
 import fs from "node:fs";
@@ -159,6 +160,7 @@ function mapCatalogSet(
       paper,
       subject: String(q.subject || "General"),
       topic: String(q.topic || "General"),
+      ...(q.subtopic || q.subTopic ? { subtopic: String(q.subtopic || q.subTopic) } : {}),
       explanation: String(q.explanation || ""),
       optionExplanations: Array.isArray(q.optionExplanations) ? q.optionExplanations : [],
     },
@@ -254,7 +256,6 @@ export async function POST(req: Request) {
   try {
     const supabase = getSupabase();
     if (!supabase) {
-      revalidatePath("/"); revalidatePath("/pyq");
       return NextResponse.json({ success: false, error: "Supabase admin client not configured." }, { status: 500 });
     }
     const body = await req.json();
@@ -294,6 +295,8 @@ export async function POST(req: Request) {
     }
 
     writeLocalSavedPyqs(rows);
+    invalidatePyqBankCache();
+    revalidatePath("/"); revalidatePath("/pyq");
     return NextResponse.json({ success: true, count: rows.length, records: data ?? rows }, { status: 201 });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Failed to save question.";
@@ -303,7 +306,6 @@ export async function POST(req: Request) {
 
 export async function DELETE(request: NextRequest) {
   if (!isValidAdminSession(request)) {
-    revalidatePath("/"); revalidatePath("/pyq");
       return NextResponse.json({ success: false, error: "Admin login required." }, { status: 401 });
   }
 
@@ -324,5 +326,7 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }
 
+  invalidatePyqBankCache();
+  revalidatePath("/"); revalidatePath("/pyq");
   return NextResponse.json({ success: true }, { status: 200 });
 }

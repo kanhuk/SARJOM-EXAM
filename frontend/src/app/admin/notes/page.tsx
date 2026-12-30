@@ -826,21 +826,24 @@ export default function AdminNotesStudioPage() {
     <div className="space-y-6">
       {/* Studio Header + External Top-Level Tabs */}
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-black tracking-tight text-[#193326] sm:text-3xl">
+        <div className="grid grid-cols-1 items-center gap-2 md:grid-cols-[1fr_minmax(0,auto)_1fr]">
+          <div className="hidden md:block" aria-hidden="true" />
+          <div className="text-center">
+            <h1 className="text-2xl font-black leading-tight tracking-tight text-[#193326] sm:text-3xl">
               Admin Notes Studio
             </h1>
             <p className="mt-1 text-xs text-slate-600 sm:text-sm">
               Sarjom AI, Photo OCR &amp; 2-Page PDF Batching · Auto Chapter/Topic Grouping &amp; Duplicate Detection
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#176b3c]">
+          <div className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
+            {activeTab === "pyq-sync" && (
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#176b3c]">
               {dbNotes.length} Live Notes Indexed
             </span>
+            )}
           </div>
-            </div>
+        </div>
 
         <div className="flex flex-wrap items-center gap-2 border-b border-[#dce8dd] pb-3">
           {tabs.map((tab) => {

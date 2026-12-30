@@ -1,7 +1,10 @@
+import { revalidatePath } from "next/cache";
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { isValidAdminSession } from "@/lib/admin-session";
 import { buildAutoOptionExplanations } from "@/lib/rawQuestionParser";
+import { resolveCanonicalTopic } from "@/lib/pyqTopicNormalizer";
+import { invalidatePyqBankCache } from "@/lib/notes-pyq-sync";
 import { ALL_PYQ_DATASETS, ALL_CATALOG_PYQ_QUESTIONS } from "@/data/pyqMasterRegistry";
 
 export const runtime = "nodejs";
@@ -60,29 +63,84 @@ export async function POST(request: NextRequest) {
   const body = await request.json();
   const action = String(body?.action || "");
 
-  if (action === "autofix_explanations") {
-    const { data } = await supabase.from("content").select("*").eq("content_type", "pyq");
+  if (action === "preview_autofix" || action === "autofix_explanations") {
+    const isDryRun = action === "preview_autofix";
+    const limit = Math.min(Math.max(Number(body?.limit ?? 200) || 200, 1), 500);
+    const normalizeSubtopics = body?.normalizeSubtopics !== false;
+    const { data, error: fetchErr } = await supabase
+      .from("content")
+      .select("id,title,metadata")
+      .eq("content_type", "pyq")
+      .limit(2000);
+    if (fetchErr) return NextResponse.json({ success: false, error: fetchErr.message }, { status: 500 });
+
     const rows = data ?? [];
     let fixedCount = 0;
+    let subtopicFixedCount = 0;
+    let candidateCount = 0;
+    const samples: Array<{ id: string; subject: string; topic: string; oldSubtopic: string; newSubtopic: string; needsExp: boolean }> = [];
 
     for (const r of rows) {
-      const m = r.metadata || {};
+      const m = (r.metadata && typeof r.metadata === "object" ? r.metadata : {}) as Record<string, unknown>;
       const opts = Array.isArray(m.options) ? m.options.map(String) : [];
       const exp = Array.isArray(m.optionExplanations) ? m.optionExplanations : [];
-      if (opts.length === 4 && (exp.length < 4 || exp.some((x: unknown) => !String(x || "").trim()))) {
-        const auto = buildAutoOptionExplanations(opts, Number(m.answerIndex ?? 0), String(m.explanation || ""));
-        await supabase
+      const needsExp = opts.length === 4 && (exp.length < 4 || exp.some((x: unknown) => !String(x || "").trim()));
+
+      const subj = String(m.subject || "");
+      const topic = String(m.topic || "");
+      const oldSub = String(m.subtopic || m.subTopic || "").trim();
+      const canon = resolveCanonicalTopic(subj, topic, String(m.question || r.title || ""));
+      const newSub = canon.subTopic && canon.subTopic !== oldSub ? canon.subTopic : oldSub;
+      const needsSub = normalizeSubtopics && Boolean(canon.subTopic) && newSub !== oldSub;
+
+      if (!needsExp && !needsSub) continue;
+      candidateCount++;
+      if (samples.length < 25) {
+        samples.push({
+          id: String(r.id),
+          subject: subj,
+          topic,
+          oldSubtopic: oldSub,
+          newSubtopic: newSub,
+          needsExp,
+        });
+      }
+
+      if (!isDryRun && fixedCount < limit) {
+        const nextMeta: Record<string, unknown> = { ...m };
+        if (needsExp) {
+          nextMeta.optionExplanations = buildAutoOptionExplanations(
+            opts,
+            Number(m.answerIndex ?? 0),
+            String(m.explanation || "")
+          );
+        }
+        if (needsSub) {
+          nextMeta.subtopic = newSub;
+          subtopicFixedCount++;
+        }
+        const { error: upErr } = await supabase
           .from("content")
-          .update({
-            metadata: { ...m, optionExplanations: auto },
-            updated_at: new Date().toISOString(),
-          })
+          .update({ metadata: nextMeta, updated_at: new Date().toISOString() })
           .eq("id", r.id);
-        fixedCount++;
+        if (!upErr) fixedCount++;
       }
     }
 
-    return NextResponse.json({ success: true, fixedCount });
+    if (!isDryRun && fixedCount > 0) {
+      invalidatePyqBankCache();
+      revalidatePath("/");
+      revalidatePath("/pyq");
+    }
+
+    return NextResponse.json({
+      success: true,
+      dryRun: isDryRun,
+      candidateCount,
+      fixedCount,
+      subtopicFixedCount,
+      samples,
+    });
   }
 
   if (action === "restore_backup" && Array.isArray(body?.records)) {

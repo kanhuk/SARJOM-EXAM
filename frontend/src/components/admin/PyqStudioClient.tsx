@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { PYQ_SUBJECTS, getTopicsForSubject, getSubtopicsForTopic } from "@/lib/pyqTaxonomy";
+import { PyqDuplicateDetector } from "@/components/admin/PyqDuplicateDetector";
 import { adminTabClass, ADMIN_TAB_ACTIVE } from "@/lib/adminTabStyles";
 import { generateSarjomProPdf, type SarjomPdfQuestion } from "@/lib/sarjomPdfGenerator";
 
@@ -191,7 +192,7 @@ function parseBulkJsonStatus(raw: string): { valid: boolean; count: number } {
 }
 
 export default function PyqStudioClient() {
-  const [activeTab, setActiveTab] = useState<"manage" | "topic-bank" | "single" | "bulk">("manage");
+  const [activeTab, setActiveTab] = useState<"manage" | "topic-bank" | "single" | "bulk" | "duplicates">("manage");
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [originalSnapshot, setOriginalSnapshot] = useState<string>(JSON.stringify(EMPTY_FORM));
   const [showBilingualFields, setShowBilingualFields] = useState(false);
@@ -214,6 +215,14 @@ export default function PyqStudioClient() {
   const [examSort, setExamSort] = useState<"count" | "pending" | "alpha">("count");
   const [aiFixRecord, setAiFixRecord] = useState<SavedPyqRecord | null>(null);
   const [batchAiOpen, setBatchAiOpen] = useState(false);
+  const [batchAuditLoading, setBatchAuditLoading] = useState(false);
+  const [batchAuditResult, setBatchAuditResult] = useState<{
+    dryRun?: boolean;
+    candidateCount?: number;
+    fixedCount?: number;
+    subtopicFixedCount?: number;
+    samples?: Array<{ id: string; subject: string; topic: string; oldSubtopic: string; newSubtopic: string; needsExp: boolean }>;
+  } | null>(null);
   const [pyqPdfMode, setPyqPdfMode] = useState<"with_answers" | "questions_only">("with_answers");
   const [exportingPdf, setExportingPdf] = useState(false);
   const [page, setPage] = useState(1);
@@ -236,6 +245,37 @@ export default function PyqStudioClient() {
   useEffect(() => {
     void refreshStagedCount();
   }, [refreshStagedCount, records.length]);
+
+  async function runBatchAudit(dryRun: boolean) {
+    setBatchAuditLoading(true);
+    setBanner(null);
+    try {
+      const res = await fetch("/api/admin/health-backup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          action: dryRun ? "preview_autofix" : "autofix_explanations",
+          limit: 200,
+          normalizeSubtopics: true,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Batch audit failed.");
+      setBatchAuditResult(data);
+      setBanner({
+        type: "ok",
+        text: dryRun
+          ? `Dry-run found ${data.candidateCount} PYQs needing explanation/subtopic cleanup.`
+          : `Updated ${data.fixedCount} PYQs (${data.subtopicFixedCount} subtopics normalized).`,
+      });
+      if (!dryRun) await loadRecords();
+    } catch (err) {
+      setBanner({ type: "err", text: err instanceof Error ? err.message : "Batch audit failed." });
+    } finally {
+      setBatchAuditLoading(false);
+    }
+  }
 
   const handleSyncAndClearSupabase = async () => {
     if (syncingGithub) return;
@@ -792,6 +832,15 @@ export default function PyqStudioClient() {
           >
             Existing PYQ Bank ({records.length})
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("duplicates")}
+            className={`h-9 whitespace-nowrap rounded-xl px-3.5 text-xs font-bold transition ${
+              adminTabClass(activeTab === "duplicates", "warn")
+            }`}
+          >
+            Duplicates
+          </button>
 
           {form.id && (
             <button
@@ -868,6 +917,48 @@ export default function PyqStudioClient() {
       )}
 
       {/* TAB 1: EXISTING PYQ BANK & FULL FILTER/SEARCH */}
+      {batchAiOpen && (
+        <div data-admin-static-card="true" className="space-y-3 rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-black text-[#193326]">Batch Explanation & Subtopic Normalizer</h3>
+              <p className="text-xs text-slate-600">Preview missing 4-option explanations & canonical subtopics before applying (max 200/batch).</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button type="button" disabled={batchAuditLoading} onClick={() => void runBatchAudit(true)} className="rounded-xl border border-indigo-300 bg-white px-3 py-1.5 text-xs font-bold text-indigo-800 hover:bg-indigo-50 disabled:opacity-60">
+                {batchAuditLoading ? "Scanning..." : "Dry-Run Audit"}
+              </button>
+              <button type="button" disabled={batchAuditLoading} onClick={() => void runBatchAudit(false)} className="rounded-xl bg-[#176b3c] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#135731] disabled:opacity-60">
+                Apply Batch (200)
+              </button>
+              <button type="button" onClick={() => setBatchAiOpen(false)} className="rounded-xl border px-2.5 py-1.5 text-xs font-semibold text-slate-600">
+                Close
+              </button>
+            </div>
+          </div>
+          {batchAuditResult && (
+            <div className="rounded-xl border border-indigo-100 bg-white p-3 text-xs">
+              <div className="font-bold text-slate-800">
+                Candidates: {batchAuditResult.candidateCount ?? 0} · Updated: {batchAuditResult.fixedCount ?? 0} · Subtopics Fixed: {batchAuditResult.subtopicFixedCount ?? 0}
+              </div>
+              {Array.isArray(batchAuditResult.samples) && batchAuditResult.samples.length > 0 && (
+                <div className="mt-2 max-h-40 space-y-1 overflow-y-auto font-mono text-[11px] text-slate-600">
+                  {batchAuditResult.samples.slice(0, 10).map((sm) => (
+                    <div key={sm.id}>
+                      {sm.id}: {sm.subject} &gt; {sm.topic} | sub: "{sm.oldSubtopic}" -&gt; "{sm.newSubtopic}" | exp:{sm.needsExp ? "YES" : "ok"}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeTab === "duplicates" && (
+        <PyqDuplicateDetector onMerged={() => void loadRecords()} />
+      )}
+
       {activeTab === "topic-bank" && (
         <SubjectTopicBankView records={records} onEditRecord={startEdit} />
       )}

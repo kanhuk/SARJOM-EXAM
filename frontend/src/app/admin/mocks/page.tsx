@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Printer } from "lucide-react";
 import { parseRawExamText } from "@/lib/rawQuestionParser";
 import { generateSarjomProPdf } from "@/lib/sarjomPdfGenerator";
+import { PYQ_SUBJECTS, getTopicsForSubject, getSubtopicsForTopic } from "@/lib/pyqTaxonomy";
 
 type MockQuestionItem = {
   id?: string;
@@ -77,7 +78,7 @@ function resolveAnswerIndex(q: Record<string, unknown>): number {
 }
 
 export default function MockManagementPage() {
-  const [activeTab, setActiveTab] = useState<"manage" | "editor" | "sync" | "print">("manage");
+  const [activeTab, setActiveTab] = useState<"manage" | "editor" | "generator" | "sync" | "print">("manage");
 
   const [editingId, setEditingId] = useState("");
   const [title, setTitle] = useState("");
@@ -105,6 +106,19 @@ export default function MockManagementPage() {
   // Print tab states (Exact match with PYQ Print System)
   const [selectedPrintMockId, setSelectedPrintMockId] = useState("");
   const [printMode, setPrintMode] = useState<"with_answers" | "questions_only">("with_answers");
+  const [genSubject, setGenSubject] = useState("ALL");
+  const [genTopicMode, setGenTopicMode] = useState<"all" | "existing" | "custom">("all");
+  const [genTopic, setGenTopic] = useState("");
+  const [genSubtopicMode, setGenSubtopicMode] = useState<"all" | "existing" | "custom">("all");
+  const [genSubtopic, setGenSubtopic] = useState("");
+  const [genOdiaOnly, setGenOdiaOnly] = useState(false);
+  const [genEnglishOnly, setGenEnglishOnly] = useState(false);
+  const [genYearFrom, setGenYearFrom] = useState(2018);
+  const [genYearTo, setGenYearTo] = useState(2026);
+  const [genCount, setGenCount] = useState(25);
+  const [genBilingual, setGenBilingual] = useState(false);
+  const [genLoading, setGenLoading] = useState(false);
+  const [genQuality, setGenQuality] = useState<{ total: number; duplicateCount: number; missingOptionsCount: number; missingExplanationCount: number; bilingualCount: number } | null>(null);
   const [printLang, setPrintLang] = useState<"bilingual" | "en" | "or">("bilingual");
 
   const loadMocks = useCallback(async () => {
@@ -131,6 +145,22 @@ export default function MockManagementPage() {
       const data = await res.json();
       if (data?.success) {
         setStagedCount({ pyq: Number(data.pyqCount || 0), mock: Number(data.mockCount || 0) });
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem("sarjom_mock_builder_draft");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          window.sessionStorage.removeItem("sarjom_mock_builder_draft");
+          setQuestionsJson(JSON.stringify(parsed, null, 2));
+          setTitle((prev) => prev || "Topic Bank Mock Set");
+          setActiveTab("editor");
+          setMsg({ ok: true, text: `Loaded ${parsed.length} PYQs from Subject & Topic Bank into Editor.` });
+        }
       }
     } catch {}
   }, []);
@@ -262,6 +292,70 @@ export default function MockManagementPage() {
     setMsg({ ok: true, text: `Parsed ${parsed.length} mock questions with 4 option-by-option explanations!` });
   }
 
+  async function handleAutoGenerateMock() {
+    setGenLoading(true);
+    setMsg(null);
+    try {
+      const res = await fetch("/api/admin/mocks/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          action: "generate",
+          subject: genSubject,
+          topic: genTopicMode === "all" ? "" : genTopic,
+          subtopic: genSubtopicMode === "all" ? "" : genSubtopic,
+          odiaOnly: genOdiaOnly,
+          englishOnly: genEnglishOnly,
+          yearFrom: genYearFrom,
+          yearTo: genYearTo,
+          count: genCount,
+          preferBilingual: genBilingual,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Auto-generate failed.");
+      const qs = Array.isArray(data.questions) ? data.questions : [];
+      setQuestionsJson(JSON.stringify(qs, null, 2));
+      setGenQuality(data.quality || null);
+      if (!title.trim()) {
+        setTitle(`${exam} - ${genSubject === "ALL" ? "Mixed" : genSubject} Mock (${qs.length}Q)`);
+      }
+      setMsg({
+        ok: true,
+        text: `Generated ${qs.length} non-repeating PYQs from ${Number(data.bankCount || 0).toLocaleString("en-IN")} bank items. Review & click Publish.`,
+      });
+      setActiveTab("editor");
+    } catch (err) {
+      setMsg({ ok: false, text: err instanceof Error ? err.message : "Auto-generate failed." });
+    } finally {
+      setGenLoading(false);
+    }
+  }
+
+  async function handleQualityGateCheck() {
+    try {
+      const parsed = JSON.parse(questionsJson);
+      if (!Array.isArray(parsed)) throw new Error("Questions JSON must be an array.");
+      const res = await fetch("/api/admin/mocks/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ action: "audit", questions: parsed }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Audit failed.");
+      setGenQuality(data.quality || null);
+      const q = data.quality;
+      setMsg({
+        ok: Boolean(q?.readyToPublish),
+        text: `Quality Gate: ${q.total} Qs · ${q.duplicateCount} duplicates · ${q.missingOptionsCount} bad options · ${q.missingExplanationCount} missing exp.`,
+      });
+    } catch (err) {
+      setMsg({ ok: false, text: err instanceof Error ? err.message : "Invalid JSON." });
+    }
+  }
+
   async function handlePublish(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
@@ -309,27 +403,10 @@ export default function MockManagementPage() {
   }
 
   async function handleSyncGithub() {
-    if (syncingGithub) return;
-    setSyncingGithub(true);
-    setMsg(null);
-    try {
-      const res = await fetch("/api/admin/sync-to-github", {
-        method: "POST",
-        credentials: "include",
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.error || "GitHub sync failed.");
-      setMsg({
-        ok: true,
-        text: data.message || "Synced staged Mock & PYQ records to GitHub repository successfully!",
-      });
-      await loadMocks();
-      await refreshStagedCount();
-    } catch (err) {
-      setMsg({ ok: false, text: err instanceof Error ? err.message : "GitHub sync failed." });
-    } finally {
-      setSyncingGithub(false);
-    }
+    setMsg({
+      ok: false,
+      text: "Disabled: Supabase is now your primary live database. Use Health & JSON Backup (/admin/tools) for safe backups.",
+    });
   }
 
   async function triggerPrintPdf() {
@@ -561,6 +638,15 @@ return (
             </button>
 
             <button
+                type="button"
+                onClick={() => setActiveTab("generator")}
+                className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  adminTabClass(activeTab === "generator", "tool")
+                }`}
+              >
+                Auto Generator
+              </button>
+              <button
               type="button"
               onClick={() => setActiveTab("sync")}
               className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
@@ -753,6 +839,146 @@ return (
       )}
 
       {/* TAB 2: ADD / EDIT MOCK EDITOR */}
+      {activeTab === "generator" && (
+        <div data-admin-static-card="true" className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-6">
+          <div>
+            <h2 className="text-base font-black text-[#193326]">Blueprint Auto-Mock Generator</h2>
+            <p className="text-xs text-slate-500">Full subject ya existing/new topic-subtopic se mock draft banayein; Odia select karne par Odia-only output lock rahega.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label className="block text-[11px] font-bold uppercase text-slate-500">Subject (Full Subject)</label>
+              <select
+                value={genSubject}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setGenSubject(val);
+                  setGenTopic("");
+                  setGenSubtopic("");
+                  setGenTopicMode("all");
+                  setGenSubtopicMode("all");
+                }}
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              >
+                <option value="ALL">All Subjects</option>
+                {PYQ_SUBJECTS.map((subj) => (
+                  <option key={subj} value={subj}>{subj}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase text-slate-500">Topic</label>
+              <select
+                value={genTopicMode}
+                onChange={(e) => {
+                  const mode = e.target.value as "all" | "existing" | "custom";
+                  setGenTopicMode(mode);
+                  if (mode === "all") { setGenTopic(""); setGenSubtopicMode("all"); setGenSubtopic(""); }
+                }}
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              >
+                <option value="all">Full Subject (All Topics)</option>
+                <option value="existing">Pick Existing Topic</option>
+                <option value="custom">+ Add New Topic</option>
+              </select>
+              {genTopicMode === "existing" && (
+                <select
+                  value={genTopic}
+                  onChange={(e) => { setGenTopic(e.target.value); setGenSubtopic(""); }}
+                  className="mt-1.5 w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3 py-2 text-xs"
+                >
+                  <option value="">Select topic...</option>
+                  {(genSubject !== "ALL" ? getTopicsForSubject(genSubject) : []).map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+              )}
+              {genTopicMode === "custom" && (
+                <input
+                  value={genTopic}
+                  onChange={(e) => setGenTopic(e.target.value)}
+                  placeholder="Type new topic name..."
+                  className="mt-1.5 w-full rounded-lg border border-indigo-300 px-3 py-2 text-xs"
+                />
+              )}
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase text-slate-500">Subtopic</label>
+              <select
+                value={genSubtopicMode}
+                onChange={(e) => {
+                  const mode = e.target.value as "all" | "existing" | "custom";
+                  setGenSubtopicMode(mode);
+                  if (mode === "all") setGenSubtopic("");
+                }}
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              >
+                <option value="all">All Subtopics</option>
+                <option value="existing">Pick Existing Subtopic</option>
+                <option value="custom">+ Add New Subtopic</option>
+              </select>
+              {genSubtopicMode === "existing" && (
+                <select
+                  value={genSubtopic}
+                  onChange={(e) => setGenSubtopic(e.target.value)}
+                  className="mt-1.5 w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3 py-2 text-xs"
+                >
+                  <option value="">Select subtopic...</option>
+                  {(genSubject !== "ALL" && genTopic ? getSubtopicsForTopic(genSubject, genTopic) : []).map((st) => (
+                    <option key={st} value={st}>{st}</option>
+                  ))}
+                </select>
+              )}
+              {genSubtopicMode === "custom" && (
+                <input
+                  value={genSubtopic}
+                  onChange={(e) => setGenSubtopic(e.target.value)}
+                  placeholder="Type new subtopic name..."
+                  className="mt-1.5 w-full rounded-lg border border-indigo-300 px-3 py-2 text-xs"
+                />
+              )}
+            </div>
+            <div className="space-y-2">
+              <div>
+                <label className="block text-[11px] font-bold uppercase text-slate-500">Year Range &amp; Count</label>
+                <div className="mt-1 flex items-center gap-1.5">
+                  <input type="number" value={genYearFrom} onChange={(e) => setGenYearFrom(Number(e.target.value) || 0)} className="w-16 rounded-lg border border-slate-300 px-2 py-1.5 text-xs" />
+                  <input type="number" value={genYearTo} onChange={(e) => setGenYearTo(Number(e.target.value) || 0)} className="w-16 rounded-lg border border-slate-300 px-2 py-1.5 text-xs" />
+                  <input type="number" min={5} max={300} value={genCount} onChange={(e) => setGenCount(Number(e.target.value) || 25)} className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs" />
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-1.5">
+                  <input type="checkbox" checked={genOdiaOnly} onChange={(e) => setGenOdiaOnly(e.target.checked)} className="accent-[#176b3c]" />
+                  Odia Only
+                </label>
+                <label className="flex items-center gap-1.5">
+                  <input type="checkbox" checked={genBilingual} onChange={(e) => setGenBilingual(e.target.checked)} className="accent-[#176b3c]" />
+                  EN+OR
+                </label>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" disabled={genLoading} onClick={() => void handleAutoGenerateMock()} className="rounded-xl bg-[#176b3c] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#135731] disabled:opacity-60">
+              {genLoading ? "Generating..." : "Generate Non-Repeating Draft"}
+            </button>
+            <button type="button" disabled={!questionsJson.trim()} onClick={() => void handleQualityGateCheck()} className="rounded-xl border border-indigo-300 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-800 hover:bg-indigo-100 disabled:opacity-50">
+              Run Quality Gate
+            </button>
+          </div>
+          {genQuality && (
+            <div className="flex flex-wrap gap-2 text-xs font-bold">
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">Total: {genQuality.total}</span>
+              <span className={`rounded-full px-3 py-1 ${genQuality.duplicateCount ? "bg-rose-100 text-rose-800" : "bg-emerald-50 text-[#176b3c]"}`}>Duplicates: {genQuality.duplicateCount}</span>
+              <span className={`rounded-full px-3 py-1 ${genQuality.missingOptionsCount ? "bg-rose-100 text-rose-800" : "bg-emerald-50 text-[#176b3c]"}`}>Bad Options: {genQuality.missingOptionsCount}</span>
+              <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-800">Missing Exp: {genQuality.missingExplanationCount}</span>
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-indigo-800">Bilingual: {genQuality.bilingualCount}</span>
+            </div>
+          )}
+        </div>
+      )}
+
       {activeTab === "editor" && (
         <form data-admin-static-card="true" onSubmit={handlePublish} className="space-y-4 rounded-2xl border border-[#dce8dd] bg-white p-5 sm:p-7">
           {editingId && (

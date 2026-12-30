@@ -42,7 +42,7 @@ export default function ReportedQuestionsPage() {
   const [reports, setReports] = useState<ReportRec[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [filterTab, setFilterTab] = useState<"all" | "pending" | "resolved">("all");
+  const [filterTab, setFilterTab] = useState<"all" | "pending" | "resolved">("pending");
   const [searchQuery, setSearchQuery] = useState("");
 
   // Pro Inline Editor Drawer State
@@ -242,18 +242,6 @@ export default function ReportedQuestionsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/admin/pyqs"
-            className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
-          >
-            PYQ Studio
-          </Link>
-          <Link
-            href="/admin/mocks"
-            className="rounded-xl border border-[#dce8dd] bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#f0f7f1] hover:text-[#176b3c]"
-          >
-            Mock Studio
-          </Link>
           <button
             type="button"
             onClick={() => void loadReports()}

@@ -73,7 +73,26 @@ function estimateReadMinutes(note: NoteDocument): number {
 const REVISED_STORAGE_KEY = "sarjom_notes_revised_v1";
 const BOOKMARK_STORAGE_KEY = "sarjom_notes_bookmarks_v1";
 
+function SarjomNotesBrandLoader() {
+  return (
+    <div className="flex min-h-[65vh] flex-col items-center justify-center gap-3 bg-[#f8fbf8] p-6 text-center">
+      <img src="/logo-rounded.png" alt="Sarjom Exam" className="h-12 w-12 animate-pulse rounded-xl object-contain" />
+      <p className="text-xs font-extrabold tracking-wide text-[#176b3c]">SARJOM EXAM</p>
+    </div>
+  );
+}
+
 export default function NotesHubPage() {
+  const [adminState, setAdminState] = React.useState<"loading" | "admin" | "public">("loading");
+  React.useEffect(() => {
+    let active = true;
+    fetch("/api/admin/session", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { authenticated: false }))
+      .then((d) => { if (active) setAdminState(d?.authenticated ? "admin" : "public"); })
+      .catch(() => { if (active) setAdminState("public"); });
+    return () => { active = false; };
+  }, []);
+  if (adminState !== "admin") return <SarjomNotesBrandLoader />;
   const [notes, setNotes] = useState<NoteDocument[]>(STARTER_NOTES);
   const [source, setSource] = useState<"starter" | "database">("starter");
   const [loading, setLoading] = useState(true);
