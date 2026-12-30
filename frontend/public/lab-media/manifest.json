@@ -1,0 +1,57 @@
+{
+  "bhimbetka-shelters.jpg": {
+    "ok": false,
+    "error": "HTTP 404",
+    "fallbackUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhimbetka_rock_shelters,_Madhya_Pradesh,_India.jpg?width=1200"
+  },
+  "dancing-girl.jpg": {
+    "ok": true,
+    "bytes": 129735,
+    "localPath": "/lab-media/dancing-girl.jpg"
+  },
+  "konark-wheel.jpg": {
+    "ok": true,
+    "bytes": 553854,
+    "localPath": "/lab-media/konark-wheel.jpg"
+  },
+  "jagannath-puri.jpg": {
+    "ok": true,
+    "bytes": 210223,
+    "localPath": "/lab-media/jagannath-puri.jpg"
+  },
+  "lingaraj-bhubaneswar.jpg": {
+    "ok": false,
+    "error": "HTTP 404",
+    "fallbackUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Lingaraja_Temple,_Bhubaneswar.jpg?width=1200"
+  },
+  "rajarani-temple.jpg": {
+    "ok": true,
+    "bytes": 83561,
+    "localPath": "/lab-media/rajarani-temple.jpg"
+  },
+  "mukteshwar-temple.jpg": {
+    "ok": false,
+    "error": "HTTP 404",
+    "fallbackUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mukteswar_Temple_Bhubaneswar.jpg?width=1200"
+  },
+  "brihadisvara-thanjavur.jpg": {
+    "ok": true,
+    "bytes": 622587,
+    "localPath": "/lab-media/brihadisvara-thanjavur.jpg"
+  },
+  "kedarnath-temple.jpg": {
+    "ok": false,
+    "error": "HTTP 404",
+    "fallbackUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kedarnath_Temple_in_Uttarakhand.jpg?width=1200"
+  },
+  "meenakshi-madurai.jpg": {
+    "ok": false,
+    "error": "HTTP 404",
+    "fallbackUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman_Temple_gopuram.jpg?width=1200"
+  },
+  "ramanathaswamy-rameswaram.jpg": {
+    "ok": true,
+    "bytes": 732480,
+    "localPath": "/lab-media/ramanathaswamy-rameswaram.jpg"
+  }
+}
