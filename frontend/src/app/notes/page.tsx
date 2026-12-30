@@ -313,7 +313,19 @@ export default function NotesHubPage() {
       {/* Top Header */}
       {!focusMode && (
         <header className="grid grid-cols-1 items-center gap-2.5 py-1 lg:grid-cols-[1fr_auto_1fr]">
-          <div className="hidden lg:block" />
+          <div className="flex items-center justify-center lg:justify-start">
+            <div className="relative w-full max-w-xs">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <input
+                aria-label="Search notes"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search topic, article..."
+                className="w-full rounded-xl border border-slate-300 bg-white py-1.5 pl-8 pr-2.5 text-xs outline-none focus:border-[#176b3c]"
+              />
+            </div>
+          </div>
+
           <div className="text-center">
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               Complete Exam Notes
@@ -324,17 +336,6 @@ export default function NotesHubPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-1.5 lg:flex-nowrap lg:justify-end">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-              <input
-                aria-label="Search notes"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search topic, article..."
-                className="w-44 rounded-xl border border-slate-300 bg-white py-1.5 pl-8 pr-2.5 text-xs outline-none focus:border-[#176b3c] sm:w-52"
-              />
-            </div>
-
             <button
               type="button"
               onClick={() => setOnlyBookmarked((v) => !v)}
