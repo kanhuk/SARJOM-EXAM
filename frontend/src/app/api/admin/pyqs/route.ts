@@ -99,6 +99,7 @@ function normalizeQuestionPayload(raw: Record<string, unknown>) {
   const paper = typeof raw.paper === "string" && raw.paper.trim() ? raw.paper.trim() : "Paper 1";
   const subject = typeof raw.subject === "string" && raw.subject.trim() ? raw.subject.trim() : "General Awareness";
   const topic = typeof raw.topic === "string" && raw.topic.trim() ? raw.topic.trim() : "General";
+  const subtopic = typeof raw.subtopic === "string" ? raw.subtopic.trim() : typeof raw.subTopic === "string" ? raw.subTopic.trim() : "";
   const explanation = typeof raw.explanation === "string" ? raw.explanation.trim() : "";
 
   if (!question) throw new Error("Question text is required.");
@@ -128,6 +129,7 @@ function normalizeQuestionPayload(raw: Record<string, unknown>) {
     paper,
     subject,
     topic,
+    ...(subtopic ? { subtopic } : {}),
     explanation,
     optionExplanations,
   };
