@@ -845,7 +845,7 @@ export default function PyqStudioClient() {
 
       {banner && (
         <div
-          className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium ${
+          className={`fixed bottom-5 right-5 z-50 flex max-w-md items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-xl ${
             banner.type === "ok"
               ? "border-emerald-300 bg-emerald-50 text-emerald-900"
               : "border-rose-300 bg-rose-50 text-rose-900"
