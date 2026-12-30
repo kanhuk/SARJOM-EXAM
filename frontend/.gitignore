@@ -6,3 +6,6 @@ SARJOM_SOURCE_BACKUPS
 .env.local
 .vercel
 .env*
+
+# Local Supabase/JSON backups
+backups/
