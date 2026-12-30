@@ -20,6 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import { InlinePyqText } from "@/components/notes/InlinePyqText";
+import { LinkedPyqsPanel } from "@/components/notes/LinkedPyqsPanel";
 import { STARTER_NOTES, type NoteDocument } from "@/lib/notes-pyq";
 import {
   PYQ_SUBJECTS,
@@ -808,6 +809,13 @@ export default function NotesHubPage() {
                   </section>
                 ))}
               </div>
+
+              {/* Auto-linked Real PYQs for this Topic / Sub-topic */}
+              <LinkedPyqsPanel
+                subject={activeNote.normalizedSubject}
+                topic={activeNote.topic}
+                subtopic={selectedSubTopic !== "ALL" ? selectedSubTopic : activeNote.subTopic}
+              />
 
               {/* Next / Previous Note Navigation */}
               {filtered.length > 1 && (
