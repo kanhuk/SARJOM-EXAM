@@ -128,6 +128,18 @@ function pickCanonicalSubtopic(subject: string, topic: string, hints: string[] =
 
 // Ordered from most-specific to broader; Stage 1 checks ONLY chapter/topic/subTopic so body words cannot hijack routing.
 const TAXONOMY_RULES: RuleSpec[] = [
+  // High-priority overrides (prevent cross-subject keyword clashes)
+  {
+    pattern: /\b(human health|nutrition|vitamins?\b|mineral deficienc|deficiency diseases?)\b/i,
+    subject: "Science & Technology",
+    topicHints: ["health and diseases"],
+  },
+  {
+    pattern: /\b(chapters?\s+under\s+part\s*(?:v|5)|parts?\s+of\s+(?:the\s+)?indian\s+constitution)\b/i,
+    subject: "Polity & Governance",
+    topicHints: ["making and features of the constitution"],
+    subTopicHints: ["parts", "features", "preamble"],
+  },
   // Art & Culture (keep festivals, dances, paintings ahead of Geography words)
   {
     pattern: /\b(indian painting|traditional art form|madhubani|warli|pattachitra|miniature painting|ajanta painting)\b/i,
@@ -384,9 +396,10 @@ const TAXONOMY_RULES: RuleSpec[] = [
     pattern: /\b(grasslands?|pampas|prairies|steppes|savanna|velds|downs)\b/i,
     subject: "Geography",
     topicHints: ["places in the world"],
+    subTopicHints: ["grassland", "biome", "region", "continent", "other"],
   },
   {
-    pattern: /\b(important mines?|mineral deposits?|minerals?\b|coal|iron ore|bauxite|petroleum|refinery|port)\b/i,
+    pattern: /\b(important mines?|mineral deposits?|minerals?(?!\s*deficienc)\b|coal|iron ore|bauxite|petroleum|refinery|port)\b/i,
     subject: "Geography",
     topicHints: ["economic geography"],
     subTopicHints: ["mineral"],
