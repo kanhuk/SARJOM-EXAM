@@ -403,36 +403,36 @@ export default function NotesHubPage() {
         </div>
       )}
 
-      {/* Cascading Topic -> Sub-topic Filter Bar (Subject is selected via pills above) */}
+      {/* Compact Topic -> Sub-topic Filter Bar */}
       {!focusMode && (
-        <section className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
-          <label className="space-y-1 text-[11px] font-extrabold uppercase tracking-wide text-slate-600">
-            <span>Topic</span>
+        <section className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
+          <div className="flex min-w-[210px] flex-1 items-center gap-2">
+            <span className="shrink-0 text-[11px] font-bold text-slate-500">Topic</span>
             <select
               aria-label="Filter by topic"
               value={selectedTopic}
               onChange={(e) => onTopicChange(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-[#176b3c]"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-semibold text-slate-900 outline-none focus:border-[#176b3c] focus:bg-white"
             >
               <option value="ALL">All Topics ({topics.length})</option>
               {topics.map((t) => {
                 const c = topicNoteCounts.get(t) || 0;
                 return (
                   <option key={t} value={t}>
-                    {t} {c > 0 ? `(${c} note${c > 1 ? "s" : ""})` : ""}
+                    {t} {c > 0 ? `(${c})` : ""}
                   </option>
                 );
               })}
             </select>
-          </label>
+          </div>
 
-          <label className="space-y-1 text-[11px] font-extrabold uppercase tracking-wide text-slate-600">
-            <span>Sub-topic</span>
+          <div className="flex min-w-[210px] flex-1 items-center gap-2">
+            <span className="shrink-0 text-[11px] font-bold text-slate-500">Sub-topic</span>
             <select
               aria-label="Filter by sub-topic"
               value={selectedSubTopic}
               onChange={(e) => setSelectedSubTopic(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-[#176b3c]"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-semibold text-slate-900 outline-none focus:border-[#176b3c] focus:bg-white"
             >
               <option value="ALL">All Sub-topics ({subTopics.length})</option>
               {subTopics.map((st) => (
@@ -441,13 +441,13 @@ export default function NotesHubPage() {
                 </option>
               ))}
             </select>
-          </label>
+          </div>
 
-          <div className="flex items-end gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={resetAll}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -455,7 +455,7 @@ export default function NotesHubPage() {
             {activeLab && (
               <Link
                 href={activeLab.href}
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#176b3c]/35 bg-[#f2f9f4] px-3 py-2 text-xs font-extrabold text-[#176b3c] hover:bg-[#176b3c] hover:text-white"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#176b3c]/35 bg-[#f2f9f4] px-2.5 py-1.5 text-xs font-extrabold text-[#176b3c] hover:bg-[#176b3c] hover:text-white"
               >
                 <Flame className="h-3.5 w-3.5" />
                 {activeLab.label}
