@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { randomUUID } from "node:crypto";
+let _pyqImportSeq = 0;
 import fs from "node:fs";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
@@ -263,7 +264,7 @@ export async function POST(req: Request) {
     const now = new Date().toISOString();
     const rows = items.map((item: Record<string, unknown>) => {
       const normalized = normalizeQuestionPayload(item);
-      const id = typeof item.id === "string" && item.id.trim() ? item.id.trim() : `pyq-${randomUUID()}`;
+      const id = typeof item.id === "string" && item.id.trim() ? item.id.trim() : `pyq-${Date.now()}-${String(++_pyqImportSeq).padStart(4, "0")}-${randomUUID().slice(0, 6)}`;
       return {
         id,
         content_type: "pyq",
