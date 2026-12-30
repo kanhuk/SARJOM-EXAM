@@ -1,6 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import nextDynamic from "next/dynamic";
-const PyqPageView = nextDynamic(() => import("@/components/PyqPageView"), { loading: () => <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-text-secondary">Loading PYQ explorer…</div> });
+import { cookies } from "next/headers";
+import { isValidAdminSession } from "@/lib/admin-session";
+const PyqPageView = nextDynamic(() => import("@/components/PyqPageView"), { loading: () => <div className="flex min-h-[65vh] flex-col items-center justify-center gap-3 bg-[#f8fbf8] p-6 text-center"><img src="/logo-rounded.png" alt="Sarjom Exam" className="h-12 w-12 animate-pulse rounded-xl object-contain" /><p className="text-xs font-extrabold tracking-wide text-[#176b3c]">SARJOM EXAM</p></div> });
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +33,17 @@ async function getInitialPyqs() {
 }
 
 export default async function PyqPage() {
+  const cookieStore = await cookies();
+  const cookieHeader = cookieStore.getAll().map((c) => `${c.name}=${c.value}`).join("; ");
+  const isAdmin = Boolean(cookieHeader && await isValidAdminSession({ headers: new Headers({ cookie: cookieHeader }) } as never));
+  if (!isAdmin) {
+    return (
+      <div className="flex min-h-[65vh] flex-col items-center justify-center gap-3 bg-[#f8fbf8] p-6 text-center">
+        <img src="/logo-rounded.png" alt="Sarjom Exam" className="h-12 w-12 animate-pulse rounded-xl object-contain" />
+        <p className="text-xs font-extrabold tracking-wide text-[#176b3c]">SARJOM EXAM</p>
+      </div>
+    );
+  }
   const initialRecords = await getInitialPyqs();
   return <PyqPageView initialRecords={initialRecords} />;
 }
