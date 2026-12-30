@@ -103,6 +103,36 @@ export default function OdishaLabPage() {
               <span className="text-xs font-medium text-slate-500">{selected.district}</span>
             </div>
 
+            <div className="relative mt-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+              <div className="relative aspect-[16/10] w-full">
+                <img
+                  src={selected.imageUrl}
+                  alt={selected.name}
+                  loading="lazy"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (selected.fallbackUrl && img.src !== selected.fallbackUrl) {
+                      img.src = selected.fallbackUrl;
+                    }
+                  }}
+                  className="h-full w-full object-cover"
+                />
+                {selected.hotspots?.map((hs) => (
+                  <span
+                    key={hs.id}
+                    title={hs.note}
+                    style={{ left: `${hs.xPct}%`, top: `${hs.yPct}%` }}
+                    className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-slate-900/85 px-2 py-0.5 text-[10px] font-semibold text-white shadow"
+                  >
+                    {hs.label}
+                  </span>
+                ))}
+              </div>
+              <p className="bg-slate-900/90 px-3 py-1 text-[10px] text-slate-300">
+                Photo: {selected.attribution} ({selected.license})
+              </p>
+            </div>
+
             <h2 className="mt-4 text-2xl font-bold text-slate-900">{selected.name}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{selected.summary}</p>
 
