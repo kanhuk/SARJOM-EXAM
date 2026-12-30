@@ -1,5 +1,5 @@
 "use client";
-import { PYQ_SUBJECTS } from "@/lib/pyqTaxonomy";
+import { PYQ_SUBJECTS, resolveTaxonomyFallback } from "@/lib/pyqTaxonomy";
 
 import React, { useEffect, useMemo, useState } from "react";
 import ReportQuestionModal from "./ReportQuestionModal";
@@ -134,7 +134,18 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
         const rawSubject = String(m.subject || q.subject || paper || "General").trim();
         const rawTopic = String(m.topic || q.topic || "General").trim();
         const rawSub = String(m.subtopic || m.subTopic || q.subtopic || "").trim();
-        const { topic, subtopic } = parseTopicPair(rawTopic, rawSub);
+        const parsedPair = parseTopicPair(rawTopic, rawSub);
+        const resolvedTax = parsedPair.subtopic
+          ? { subject: rawSubject, topic: parsedPair.topic, subtopic: parsedPair.subtopic }
+          : resolveTaxonomyFallback(
+              rawSubject,
+              parsedPair.topic,
+              "",
+              String(m.question || q.question || q.title || ""),
+              String(m.explanation || q.explanation || "")
+            );
+        const topic = resolvedTax.topic;
+        const subtopic = resolvedTax.subtopic;
 
         const ans =
           typeof m.answerIndex === "number"
@@ -155,7 +166,7 @@ export default function PyqExplorer({ initialExam = "All", onClose, inline = fal
           exam,
           year,
           paper,
-          subject: normalizeSubject(rawSubject || "General"),
+          subject: normalizeSubject(resolvedTax.subject || rawSubject || "General"),
           topic: topic || "General",
           subtopic: subtopic || "",
           question: String(m.question || q.question || q.title || ""),

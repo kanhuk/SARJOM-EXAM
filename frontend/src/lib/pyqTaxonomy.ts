@@ -617,3 +617,69 @@ export function getTopicsForSubject(subject: string): string[] {
 export function getSubtopicsForTopic(subject: string, topic: string): string[] {
   return PYQ_TAXONOMY[subject]?.[topic] || [];
 }
+
+const NON_GS_SUBJECT_MAP: Record<string, string> = {
+  mathematics: "Mathematics",
+  maths: "Mathematics",
+  "quantitative aptitude": "Mathematics",
+  reasoning: "Reasoning",
+  "logical reasoning": "Reasoning",
+  english: "English",
+  "english language": "English",
+  odia: "Odia Language",
+  "odia language": "Odia Language",
+  computer: "Computer Awareness",
+  "computer awareness": "Computer Awareness",
+  csat: "CSAT",
+};
+
+const FALLBACK_RULES: Array<[RegExp, string, string, string]> = [
+  [/\b(fundamental right|article 1[2-9]|article 2[0-9]|article 3[0-2]|writ)\b/i, "Polity & Governance", "Fundamental Rights, Duties and Directive Principles", "Fundamental Rights: general and remedies"],
+  [/\b(directive principle|dpsp|article 3[6-9]|article 4[0-9]|article 5[01])\b/i, "Polity & Governance", "Fundamental Rights, Duties and Directive Principles", "Directive Principles of State Policy"],
+  [/\b(preamble|constituent assembly|schedule|parts of constitution)\b/i, "Polity & Governance", "Making and Features of the Constitution", "Constituent Assembly and making of the Constitution"],
+  [/\b(president|governor|chief minister|prime minister|council of ministers)\b/i, "Polity & Governance", "Union and State Executive", "President"],
+  [/\b(lok sabha|rajya sabha|parliament|money bill|speaker)\b/i, "Polity & Governance", "Parliament", "Lok Sabha, Rajya Sabha and members"],
+  [/\b(supreme court|high court|judiciary|tribunal|judicial review)\b/i, "Polity & Governance", "Judiciary", "Supreme Court"],
+  [/\b(panchayati raj|73rd amendment|74th amendment|municipality)\b/i, "Polity & Governance", "Local Government", "Panchayati Raj"],
+  [/\b(election commission|anti-defection|tenth schedule)\b/i, "Polity & Governance", "Elections and Political Parties", "Election Commission and electoral process"],
+  [/\b(finance commission|cag|upsc|niti aayog)\b/i, "Polity & Governance", "Constitutional and Statutory Bodies", "Constitutional bodies: other"],
+  [/\b(amendment|article 368|basic structure)\b/i, "Polity & Governance", "Amendment of the Constitution", "Constitutional Amendment Acts"],
+  [/\b(yojana|scheme|abhiyan|mgnrega|ayushman)\b/i, "Polity & Governance", "Welfare Schemes", "Social welfare schemes"],
+  [/\b(harappa|mohenjo|indus valley|vedic|buddha|buddhism|jainism|maurya|ashoka|gupta|sangam)\b/i, "Ancient History", "Jainism and Buddhism", "Buddhist teachings and literature"],
+  [/\b(delhi sultanate|mughal|akbar|aurangzeb|vijayanagara|maratha|shivaji|bhakti|sufi)\b/i, "Medieval History", "Mughal Empire", "Mughal rulers and events"],
+  [/\b(1857|gandhi|champaran|non[- ]cooperation|civil disobedience|quit india|swadeshi|brahmo samaj|subhas chandra bose|viceroy)\b/i, "Modern History", "Gandhian Phase (1917–1934)", "Non-Cooperation and Khilafat"],
+  [/\b(temple|nagara|dravida|ajanta|ellora|konark|classical dance|folk dance|odissi|unesco)\b/i, "Art & Culture", "Indian Architecture", "Nagara, Dravida and Vesara temples"],
+  [/\b(himalaya|western ghats|river|ganga|mahanadi|chilika|monsoon|cyclone|earthquake|volcano|latitude|longitude|census|mineral)\b/i, "Geography", "Physical Geography of India", "The Himalayas and northern mountains"],
+  [/\b(gdp|inflation|rbi|repo rate|monetary policy|gst|budget|fiscal deficit|soil|kharif|rabi|crop|msp|agriculture)\b/i, "Economy & Agriculture", "Money, Banking and Monetary Policy", "RBI and monetary policy"],
+  [/\b(national park|wildlife sanctuary|biosphere reserve|ramsar|wetland|biodiversity|climate change|greenhouse|pollution|paris agreement)\b/i, "Environment", "Protected Areas", "National parks and wildlife sanctuaries"],
+  [/\b(isro|satellite|missile|drdo|nuclear|vitamin|disease|virus|vaccine|dna|acid|base|periodic table|light|electricity|gravity)\b/i, "Science & Technology", "Biology", "Human body and physiology"],
+  [/\b(united nations|unicef|who|imf|world bank|brics|g20|saarc|asean|quad|nato)\b/i, "Int. Relations", "International Organisations and Summits", "United Nations and its agencies"],
+  [/\b(nobel prize|bharat ratna|padma|award|author of|olympic|cricket|football|hockey)\b/i, "Miscellaneous", "Awards, Books and Personalities", "Awards and honours"],
+];
+
+export function resolveTaxonomyFallback(
+  rawSubject: string,
+  rawTopic: string,
+  rawSubtopic: string,
+  questionText = "",
+  explanationText = ""
+): { subject: string; topic: string; subtopic: string } {
+  if (rawSubtopic) {
+    return { subject: rawSubject, topic: rawTopic || "General", subtopic: rawSubtopic };
+  }
+  const lowSubj = rawSubject.trim().toLowerCase();
+  if (NON_GS_SUBJECT_MAP[lowSubj]) {
+    const clean = NON_GS_SUBJECT_MAP[lowSubj];
+    const tp = rawTopic || "General";
+    return { subject: clean, topic: tp, subtopic: tp };
+  }
+  const text = `${rawSubject} ${rawTopic} ${questionText} ${explanationText.slice(0, 200)}`;
+  for (const [re, subject, topic, subtopic] of FALLBACK_RULES) {
+    if (re.test(text)) return { subject, topic, subtopic };
+  }
+  return {
+    subject: rawSubject || "Miscellaneous",
+    topic: rawTopic || "Unclassified",
+    subtopic: rawTopic || "Unclassified questions",
+  };
+}
