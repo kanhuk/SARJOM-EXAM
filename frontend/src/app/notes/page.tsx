@@ -312,13 +312,10 @@ export default function NotesHubPage() {
     <main className="w-full min-w-0 max-w-none space-y-4 px-0 py-4" data-notes-source={source}>
       {/* Top Header */}
       {!focusMode && (
-        <header className="flex flex-col gap-3 rounded-2xl border border-[#dce8dd] bg-gradient-to-br from-[#f4fbf6] via-white to-white p-5 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#cce0d0] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#176b3c]">
-              <Sparkles className="h-3.5 w-3.5" />
-              Universal Subject → Topic → Sub-topic Notes Hub
-            </div>
-            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <header className="grid grid-cols-1 items-center gap-3 rounded-2xl border border-[#dce8dd] bg-gradient-to-br from-[#f4fbf6] via-white to-white p-5 lg:grid-cols-[1fr_auto_1fr]">
+          <div className="hidden lg:block" />
+          <div className="text-center">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               Complete Exam Notes
             </h1>
             <p className="mt-0.5 text-xs font-medium text-slate-600">
@@ -326,7 +323,7 @@ export default function NotesHubPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-end">
             <div className="relative flex-1 sm:flex-none">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
