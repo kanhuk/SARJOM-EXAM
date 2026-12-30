@@ -1,4 +1,5 @@
 "use client";
+import { PYQ_SUBJECTS } from "@/lib/pyqTaxonomy";
 
 import React, { useEffect, useMemo, useState } from "react";
 import ReportQuestionModal from "./ReportQuestionModal";
@@ -2268,6 +2269,9 @@ function CompactSelect({
 }
 
 function normalizeSubject(raw: string): string {
+  const trimmed = String(raw || "").trim();
+  const exactTax = PYQ_SUBJECTS.find((s) => s.toLowerCase() === trimmed.toLowerCase());
+  if (exactTax) return exactTax;
   const s = raw.trim();
   const lower = s.toLowerCase();
   if (

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { PYQ_SUBJECTS, getTopicsForSubject, getSubtopicsForTopic } from "@/lib/pyqTaxonomy";
 import { adminTabClass, ADMIN_TAB_ACTIVE } from "@/lib/adminTabStyles";
 import { generateSarjomProPdf, type SarjomPdfQuestion } from "@/lib/sarjomPdfGenerator";
 
@@ -42,6 +43,7 @@ type FormState = {
   paper: string;
   subject: string;
   topic: string;
+  subtopic: string;
   question: string;
   question_or: string;
   imageUrl: string;
@@ -59,6 +61,7 @@ const EMPTY_FORM: FormState = {
   paper: "Paper 1",
   subject: "General Awareness",
   topic: "Indian Polity",
+  subtopic: "",
   question: "",
   question_or: "",
   imageUrl: "",
@@ -114,6 +117,7 @@ function recordToForm(rec: SavedPyqRecord): FormState {
     paper: m.paper || "Paper 1",
     subject: m.subject || "General Awareness",
     topic: m.topic || "General",
+    subtopic: m.subtopic || "",
     question: m.question || rec.title || "",
     question_or: m.question_or || "",
     imageUrl: m.imageUrl || "",
@@ -600,6 +604,7 @@ export default function PyqStudioClient() {
             paper: form.paper,
             subject: form.subject,
             topic: form.topic,
+            subtopic: form.subtopic,
           };
           setForm(resetNew);
           setOriginalSnapshot(JSON.stringify(resetNew));
@@ -1595,10 +1600,10 @@ export default function PyqStudioClient() {
                     required
                   />
                   <datalist id="subject-suggestions">
-                    {filterOptions.subjects.map((sub) => (
-                      <option key={sub} value={sub} />
-                    ))}
-                  </datalist>
+                      {Array.from(new Set([...PYQ_SUBJECTS, ...records.map((r: any) => String(r.metadata?.subject || r.subject || "")).filter(Boolean)])).map((sb) => (
+                        <option key={sb} value={sb} />
+                      ))}
+                    </datalist>
                 </div>
 
                 <div>
@@ -1615,10 +1620,28 @@ export default function PyqStudioClient() {
                     required
                   />
                   <datalist id="topic-suggestions">
-                      {Array.from(new Set(records.filter((r: any) => !form.subject || r.subject === form.subject).map((r: any) => String(r.topic || "")).filter(Boolean))).sort().map((tp) => (
+                      {Array.from(new Set([...getTopicsForSubject(form.subject), ...records.filter((r: any) => !form.subject || (r.metadata?.subject || r.subject) === form.subject).map((r: any) => String(r.metadata?.topic || r.topic || "")).filter(Boolean)])).map((tp) => (
                         <option key={tp} value={tp} />
                       ))}
                     </datalist>
+                </div>
+                <div>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    Sub-topic
+                  </label>
+                  <input
+                    type="text"
+                    list="subtopic-suggestions"
+                    value={form.subtopic}
+                    onChange={(e) => setForm({ ...form, subtopic: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                    placeholder="Select or type sub-topic"
+                  />
+                  <datalist id="subtopic-suggestions">
+                    {Array.from(new Set([...getSubtopicsForTopic(form.subject, form.topic), ...records.filter((r: any) => (!form.topic || (r.metadata?.topic || r.topic) === form.topic)).map((r: any) => String(r.metadata?.subtopic || "")).filter(Boolean)])).map((st) => (
+                      <option key={st} value={st} />
+                    ))}
+                  </datalist>
                 </div>
               </div>
             </div>
