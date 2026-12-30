@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { PDFDocument } from "pdf-lib";
 import type { MergePlan, NoteDocLike, NoteSectionItem } from "@/lib/notes-dedup";
+import { PYQ_SUBJECTS, getTopicsForSubject, getSubtopicsForTopic } from "@/lib/pyqTaxonomy";
 
 type AdminNoteRow = {
   id: string;
@@ -55,23 +56,19 @@ type GroupOverride = {
   subTopic?: string;
 };
 
-const SUBJECTS = [
-  "General Studies",
-  "Polity",
-  "History",
-  "Geography",
-  "Economy",
-  "Science & Tech",
-  "Environment",
-  "Odisha GK",
-  "Reasoning",
-  "Quantitative Aptitude",
-  "English",
-  "Odia",
-  "Computer",
-  "Current Affairs",
-  "Custom Subject",
-];
+const SUBJECTS = Array.from(
+  new Set([
+    ...PYQ_SUBJECTS,
+    "Odisha GK",
+    "Reasoning",
+    "Mathematics",
+    "English",
+    "Odia Language",
+    "Computer Awareness",
+    "CSAT",
+    "Custom Subject",
+  ])
+);
 
 function readFileAsBase64(file: File): Promise<BatchFile> {
   return new Promise((resolve, reject) => {
@@ -108,7 +105,7 @@ function slugify(value: string): string {
 
 export default function AdminNotesStudioPage() {
   const [activeTab, setActiveTab] = useState<StudioTab>("sarjom-ai");
-  const [subject, setSubject] = useState("General Studies");
+  const [subject, setSubject] = useState<string>(PYQ_SUBJECTS[0] || "Polity & Governance");
   const [customSubjectInput, setCustomSubjectInput] = useState("");
   const [chapter, setChapter] = useState("");
   const [topic, setTopic] = useState("");
@@ -1032,11 +1029,17 @@ export default function AdminNotesStudioPage() {
                 </label>
                 <input
                   type="text"
+                  list="notes-topic-suggestions"
                   value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
-                  placeholder="Optional — auto-detected"
+                  onChange={(e) => { setTopic(e.target.value); setSubTopic(""); }}
+                  placeholder="Select or type topic (PYQ taxonomy)"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 outline-none focus:border-[#176b3c] focus:bg-white"
                 />
+                <datalist id="notes-topic-suggestions">
+                  {getTopicsForSubject(effectiveSubject).map((tp) => (
+                    <option key={tp} value={tp} />
+                  ))}
+                </datalist>
               </div>
 
               <div>
@@ -1045,11 +1048,17 @@ export default function AdminNotesStudioPage() {
                 </label>
                 <input
                   type="text"
+                  list="notes-subtopic-suggestions"
                   value={subTopic}
                   onChange={(e) => setSubTopic(e.target.value)}
-                  placeholder="Optional — auto-detected"
+                  placeholder="Select or type sub-topic (PYQ taxonomy)"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 outline-none focus:border-[#176b3c] focus:bg-white"
                 />
+                <datalist id="notes-subtopic-suggestions">
+                  {getSubtopicsForTopic(effectiveSubject, topic).map((st) => (
+                    <option key={st} value={st} />
+                  ))}
+                </datalist>
               </div>
             </div>
 

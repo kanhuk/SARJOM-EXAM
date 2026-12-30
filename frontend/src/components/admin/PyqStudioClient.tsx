@@ -117,7 +117,7 @@ function recordToForm(rec: SavedPyqRecord): FormState {
     paper: m.paper || "Paper 1",
     subject: m.subject || "General Awareness",
     topic: m.topic || "General",
-    subtopic: m.subtopic || "",
+    subtopic: String((m as Record<string, unknown>).subtopic || ""),
     question: m.question || rec.title || "",
     question_or: m.question_or || "",
     imageUrl: m.imageUrl || "",
