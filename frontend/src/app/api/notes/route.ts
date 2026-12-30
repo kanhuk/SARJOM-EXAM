@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
     .eq("content_type", "study_note")
     .eq("status", "published")
     .order("created_at", { ascending: false })
-    .limit(300);
+    .limit(1000);
 
   if (error) {
     console.error("[api/notes GET]", error);
@@ -55,7 +55,7 @@ export async function GET(req: NextRequest) {
         subject: String(meta.subject || "General Studies"),
         chapter: String(meta.chapter || "General"),
         topic: String(meta.topic || row.title || ""),
-        subTopic: String(meta.subTopic || ""),
+        subTopic: String(meta.subTopic || meta.subtopic || ""),
         examTags: Array.isArray(meta.examTags) ? meta.examTags.map(String) : [],
         language: (meta.language as "en" | "or" | "bilingual") || "en",
         status: "published" as const,

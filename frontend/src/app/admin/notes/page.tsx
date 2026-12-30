@@ -619,7 +619,7 @@ export default function AdminNotesStudioPage() {
   const saveSingleGroupCore = async (
     group: TopicCardGroup,
     status: "draft" | "published"
-  ): Promise<{ ok: boolean; topic: string; count: number; error?: string }> => {
+  ): Promise<{ ok: boolean; topic: string; count: number; error?: string; info?: string }> => {
     const fields = getGroupFields(group);
     const finalChapter = fields.chapter.trim() || "General";
     const finalTopic = fields.topic.trim() || effectiveSubject;
@@ -684,12 +684,16 @@ export default function AdminNotesStudioPage() {
         summary: aiPrompt.trim(),
         status,
         sections: finalSections,
+        mergeMode: editingNoteId ? "replace" : "auto",
       }),
     });
 
     const data = (await res.json()) as {
       success?: boolean;
       error?: string;
+      action?: "created" | "merged" | "duplicate_skipped" | "conflict_review" | "updated";
+      resolvedTaxonomy?: { subject: string; topic: string; subTopic: string };
+      mergeReport?: { addedCount: number; skippedCount: number; conflictCount: number; targetTopic: string };
       note?: { id?: string };
     };
 
@@ -707,7 +711,20 @@ export default function AdminNotesStudioPage() {
     }
     setSavedGroupStatus((prev) => ({ ...prev, [group.key]: status }));
 
-    return { ok: true, topic: finalTopic, count: finalSections.length };
+    const rt = data.resolvedTaxonomy;
+    const mr = data.mergeReport;
+    const label = rt ? `${rt.subject} > ${rt.topic}` : finalTopic;
+    let info: string | undefined;
+    if (data.action === "merged" && mr) {
+      info = `Merged into "${label}" (+${mr.addedCount} new, ${mr.skippedCount} duplicate skipped${mr.conflictCount ? `, ${mr.conflictCount} conflict held` : ""}).`;
+    } else if (data.action === "duplicate_skipped" && mr) {
+      info = `Duplicate detected! Already exists in "${label}" (${mr.skippedCount} skipped — zero duplicate created).`;
+    } else if (data.action === "conflict_review" && mr) {
+      info = `Partial overlap found in "${label}" (${mr.conflictCount} conflict(s) held for review, zero duplicate created).`;
+    } else if (data.action === "created") {
+      info = `Created canonical note "${label}" (${finalSections.length} section(s)).`;
+    }
+    return { ok: true, topic: label, count: finalSections.length, info };
   };
 
   const handleSaveSingleGroup = async (
@@ -723,7 +740,7 @@ export default function AdminNotesStudioPage() {
       } else {
         setBanner({
           type: "ok",
-          text: `Saved "${result.topic}" (${result.count} sections) as ${status}.`,
+          text: result.info || `Saved "${result.topic}" (${result.count} sections) as ${status}.`,
         });
         await loadExistingNotes();
       }

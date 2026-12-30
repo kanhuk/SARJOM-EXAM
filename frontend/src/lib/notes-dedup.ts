@@ -9,6 +9,7 @@ export type NoteSectionItem = {
 };
 
 export type NoteDocLike = {
+  id?: string;
   slug: string;
   subject: string;
   chapter: string;
@@ -23,6 +24,7 @@ export type SectionDecision =
       action: "SKIP_PUBLISHED";
       reason: string;
       matchedSlug: string;
+      matchedHeading?: string;
       sectionId: string;
       similarity: number;
     }
@@ -40,7 +42,9 @@ export type SectionDecision =
 export type MergePlan = {
   status: "NEW_NOTE" | "MERGE_READY" | "PARTIAL_CONFLICT" | "ALL_PUBLISHED";
   targetSlug: string;
+  targetNoteId?: string;
   existingChapter?: string;
+  existingTopic?: string;
   summary: {
     added: number;
     skipped: number;
@@ -50,16 +54,24 @@ export type MergePlan = {
 };
 
 function normalizeText(value: string): string {
-  return value
+  return String(value || "")
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
+function tokenSet(value: string): Set<string> {
+  return new Set(
+    normalizeText(value)
+      .split(" ")
+      .filter((w) => w.length > 1)
+  );
+}
+
 function jaccardSimilarity(a: string, b: string): number {
-  const sa = new Set(normalizeText(a).split(" ").filter(Boolean));
-  const sb = new Set(normalizeText(b).split(" ").filter(Boolean));
+  const sa = tokenSet(a);
+  const sb = tokenSet(b);
   if (!sa.size || !sb.size) return 0;
   let inter = 0;
   for (const t of sa) if (sb.has(t)) inter++;
@@ -67,16 +79,49 @@ function jaccardSimilarity(a: string, b: string): number {
   return union ? inter / union : 0;
 }
 
+// Extract high-signal facts: Articles, Years, Amendments, Numbers
+function extractFactTokens(value: string): Set<string> {
+  const text = String(value || "").toLowerCase();
+  const facts = new Set<string>();
+  const matches = text.match(/(?:article\s*\d+[a-z]?|\b(?:1[5-9]\d{2}|20\d{2})\b|\b\d+(?:st|nd|rd|th)\b)/g);
+  if (matches) {
+    for (const m of matches) facts.add(m.replace(/\s+/g, ""));
+  }
+  return facts;
+}
+
+function factOverlapScore(a: string, b: string): number {
+  const fa = extractFactTokens(a);
+  const fb = extractFactTokens(b);
+  if (!fa.size || !fb.size) return 0;
+  let inter = 0;
+  for (const f of fa) if (fb.has(f)) inter++;
+  return inter / Math.min(fa.size, fb.size);
+}
+
+export function findMatchingExistingNote(
+  publishedNotes: NoteDocLike[],
+  incoming: NoteDocLike
+): NoteDocLike | undefined {
+  const incSubj = normalizeText(incoming.subject);
+  const incTopic = normalizeText(incoming.topic);
+
+  return (
+    publishedNotes.find((n) => incoming.id && n.id && n.id === incoming.id) ||
+    publishedNotes.find((n) => n.slug && incoming.slug && n.slug === incoming.slug) ||
+    publishedNotes.find(
+      (n) =>
+        normalizeText(n.subject) === incSubj &&
+        normalizeText(n.topic) === incTopic
+    )
+  );
+}
+
 export function planNoteMerge(
   publishedNotes: NoteDocLike[],
   incoming: NoteDocLike
 ): MergePlan {
-  const existing = publishedNotes.find(
-    (n) =>
-      n.slug === incoming.slug ||
-      (normalizeText(n.subject) === normalizeText(incoming.subject) &&
-        normalizeText(n.topic) === normalizeText(incoming.topic))
-  );
+  const existing = findMatchingExistingNote(publishedNotes, incoming);
 
   if (!existing) {
     return {
@@ -102,23 +147,35 @@ export function planNoteMerge(
     for (const ex of existing.sections || []) {
       const hScore = jaccardSimilarity(ex.heading, inc.heading);
       const bScore = jaccardSimilarity(ex.body, inc.body);
-      const score = hScore * 0.35 + bScore * 0.65;
+      const fScore = factOverlapScore(
+        `${ex.heading} ${ex.body}`,
+        `${inc.heading} ${inc.body}`
+      );
+      const exactHeading =
+        normalizeText(ex.heading).length > 4 &&
+        normalizeText(ex.heading) === normalizeText(inc.heading);
+
+      let score = hScore * 0.32 + bScore * 0.53 + fScore * 0.15;
+      if (exactHeading && bScore >= 0.5) score = Math.max(score, 0.85);
+      if (exactHeading && score < 0.55) score = Math.max(score, 0.56);
+
       if (score > bestScore) {
         bestScore = score;
         bestSec = ex;
       }
     }
 
-    if (bestSec && bestScore >= 0.85) {
+    if (bestSec && bestScore >= 0.80) {
       skipped++;
       decisions.push({
         action: "SKIP_PUBLISHED",
-        reason: "Already published in existing note",
+        reason: `Duplicate of "${bestSec.heading}"`,
         matchedSlug: existing.slug,
+        matchedHeading: bestSec.heading,
         sectionId: bestSec.id,
         similarity: Number(bestScore.toFixed(2)),
       });
-    } else if (bestSec && bestScore >= 0.52) {
+    } else if (bestSec && bestScore >= 0.48) {
       conflicts++;
       decisions.push({
         action: "REVIEW_CONFLICT",
@@ -142,8 +199,27 @@ export function planNoteMerge(
   return {
     status,
     targetSlug: existing.slug,
+    targetNoteId: existing.id,
     existingChapter: existing.chapter,
+    existingTopic: existing.topic,
     summary: { added, skipped, conflicts },
     decisions,
   };
+}
+
+export function mergeSectionLists(
+  existingSections: NoteSectionItem[],
+  toAppend: NoteSectionItem[]
+): NoteSectionItem[] {
+  const existingIds = new Set(existingSections.map((s) => s.id));
+  const out = [...existingSections];
+  for (const s of toAppend) {
+    const id =
+      s.id && !existingIds.has(s.id)
+        ? s.id
+        : `sec-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    existingIds.add(id);
+    out.push({ ...s, id });
+  }
+  return out;
 }
